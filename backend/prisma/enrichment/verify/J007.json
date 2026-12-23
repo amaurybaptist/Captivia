@@ -1,0 +1,818 @@
+[
+ {
+  "speciesId": 5282588,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "In the wild the otters eat primarily crustaceans and mollusks but will also eat fish, insects, amphibians and reptiles.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Crabes et autres crustacés",
+    "quote": "In the wild the otters eat primarily crustaceans and mollusks but will also eat fish, insects, amphibians and reptiles.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Crabes et autres crustacés",
+    "quote": "They dig in sand and mud at the shoreline for various types of shellfish (clams and mussels) and crabs.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Palourdes, moules et autres coquillages",
+    "quote": "They dig in sand and mud at the shoreline for various types of shellfish (clams and mussels) and crabs.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Poissons, insectes, amphibiens et reptiles, en complément",
+    "quote": "In the wild the otters eat primarily crustaceans and mollusks but will also eat fish, insects, amphibians and reptiles.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "In the wild the otters eat primarily crustaceans and mollusks but will also eat fish, insects, amphibians and reptiles.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "Asian small-clawed otters are found in southern India, southern China, Southeast Asia, Indonesia and the Philippines. These otters live in small streams, rivers, marshes, rice paddies, seacoasts and in mangroves.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Petits cours d’eau, rivières, marais, rizières, côtes et mangroves, du sud de l’Inde et de la Chine jusqu’à l’Indonésie et aux Philippines. Elle creuse son terrier dans les berges boueuses, souvent près d’une végétation dense où se cacher.",
+    "quote": "Asian small-clawed otters are found in southern India, southern China, Southeast Asia, Indonesia and the Philippines. These otters live in small streams, rivers, marshes, rice paddies, seacoasts and in mangroves.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Petits cours d’eau, rivières, marais, rizières, côtes et mangroves, du sud de l’Inde et de la Chine jusqu’à l’Indonésie et aux Philippines. Elle creuse son terrier dans les berges boueuses, souvent près d’une végétation dense où se cacher.",
+    "quote": "They dig nesting burrows called holts into the muddy banks where they live.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Petits cours d’eau, rivières, marais, rizières, côtes et mangroves, du sud de l’Inde et de la Chine jusqu’à l’Indonésie et aux Philippines. Elle creuse son terrier dans les berges boueuses, souvent près d’une végétation dense où se cacher.",
+    "quote": "There is often dense foliage nearby, which they use as defensive cover",
+    "url": "https://animaldiversity.org/accounts/Aonyx_cinerea/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "On la voit souvent jouer dans l’eau et sur les berges de boue. Elle repère et attrape ses proies avec les pattes avant, et non avec la gueule. Elle a au moins douze cris différents pour garder le contact, saluer, menacer ou donner l’alerte.",
+    "quote": "They are often seen playing on mud banks and in the water",
+    "url": "https://animaldiversity.org/accounts/Aonyx_cinerea/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "On la voit souvent jouer dans l’eau et sur les berges de boue. Elle repère et attrape ses proies avec les pattes avant, et non avec la gueule. Elle a au moins douze cris différents pour garder le contact, saluer, menacer ou donner l’alerte.",
+    "quote": "Asian small-clawed otters use their forepaws rather than their mouth to locate and capture food items.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "On la voit souvent jouer dans l’eau et sur les berges de boue. Elle repère et attrape ses proies avec les pattes avant, et non avec la gueule. Elle a au moins douze cris différents pour garder le contact, saluer, menacer ou donner l’alerte.",
+    "quote": "Asian small-clawed otters are a very vocal species and have a vocabulary of at least twelve different vocalizations. Vocalizations are used for contact, summons, greeting, threat and alarm calls",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "This is a social species, living in family groups of up to 15 to 20 individuals. Although they live in groups, they hunt by themselves.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle vit en famille, jusqu’à 15 ou 20 loutres, mais chasse seule. Elle partage son milieu avec trois autres espèces de loutres. Ses effectifs baissent dans la nature, et le commerce de loutres comme animaux de compagnie est une menace pressante en Asie du Sud-Est.",
+    "quote": "This is a social species, living in family groups of up to 15 to 20 individuals. Although they live in groups, they hunt by themselves.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle vit en famille, jusqu’à 15 ou 20 loutres, mais chasse seule. Elle partage son milieu avec trois autres espèces de loutres. Ses effectifs baissent dans la nature, et le commerce de loutres comme animaux de compagnie est une menace pressante en Asie du Sud-Est.",
+    "quote": "They share their habitat with three other species of otter: Eurasian, smooth coated and hairy nosed.",
+    "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle vit en famille, jusqu’à 15 ou 20 loutres, mais chasse seule. Elle partage son milieu avec trois autres espèces de loutres. Ses effectifs baissent dans la nature, et le commerce de loutres comme animaux de compagnie est une menace pressante en Asie du Sud-Est.",
+    "quote": "The online pet trade has emerged as a pressing threat to otters in Southeast Asia",
+    "url": "https://iucn.org/news/species/201806/southeast-asias-appetite-pet-otters-supplied-online"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle vit en famille, jusqu’à 15 ou 20 loutres, mais chasse seule. Elle partage son milieu avec trois autres espèces de loutres. Ses effectifs baissent dans la nature, et le commerce de loutres comme animaux de compagnie est une menace pressante en Asie du Sud-Est.",
+    "quote": "This species of otter is listed as Vulnerable to extinction on",
+    "url": "https://iucn.org/news/species/201806/southeast-asias-appetite-pet-otters-supplied-online"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle vit en famille, jusqu’à 15 ou 20 loutres, mais chasse seule. Elle partage son milieu avec trois autres espèces de loutres. Ses effectifs baissent dans la nature, et le commerce de loutres comme animaux de compagnie est une menace pressante en Asie du Sud-Est.",
+    "quote": "and its population is declining",
+    "url": "https://iucn.org/news/species/201806/southeast-asias-appetite-pet-otters-supplied-online"
+   }
+  ]
+ },
+ {
+  "speciesId": 5285942,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "insectivore",
+    "quote": "Aardvarks eat at night and are myrmecophagous, i.e. they specialize on ants and termites",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Fourmis, la plus grande part de ses repas",
+    "quote": "they specialize on ants and termites, with the majority of their diet being ants",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Termites",
+    "quote": "they specialize on ants and termites",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "Aardvarks also shortened their active periods by 25% during food scarcity",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "Aardvarks occupy grassland and savanna habitats in sub-Saharan Africa, preferring areas that have a large abundance of ants and termites year round.",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Prairies et savanes d’Afrique subsaharienne, là où fourmis et termites abondent toute l’année. On le trouve rarement sur les sols durs, rocheux ou souvent inondés. Certains de ses terriers ont huit entrées ou plus et s’étendent jusqu’à 6 m sous terre.",
+    "quote": "Aardvarks occupy grassland and savanna habitats in sub-Saharan Africa, preferring areas that have a large abundance of ants and termites year round.",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Prairies et savanes d’Afrique subsaharienne, là où fourmis et termites abondent toute l’année. On le trouve rarement sur les sols durs, rocheux ou souvent inondés. Certains de ses terriers ont huit entrées ou plus et s’étendent jusqu’à 6 m sous terre.",
+    "quote": "They are rarely found in areas that have hard, compact soil, rocky areas, or areas that frequently flood.",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Prairies et savanes d’Afrique subsaharienne, là où fourmis et termites abondent toute l’année. On le trouve rarement sur les sols durs, rocheux ou souvent inondés. Certains de ses terriers ont huit entrées ou plus et s’étendent jusqu’à 6 m sous terre.",
+    "quote": "can also live in complex and intricate burrows, which can have eight or more entrances and extend as much as 6 meters underground",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintif, il se montre rarement : on repère surtout ses traces et ses terriers. La nuit, il parcourt 2 à 5 km. Il ouvre fourmilières et termitières, puis ramasse les insectes avec sa longue langue collante. Menacé, il tente de creuser pour se cacher, ou se défend avec ses griffes avant.",
+    "quote": "are very shy",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintif, il se montre rarement : on repère surtout ses traces et ses terriers. La nuit, il parcourt 2 à 5 km. Il ouvre fourmilières et termitières, puis ramasse les insectes avec sa longue langue collante. Menacé, il tente de creuser pour se cacher, ou se défend avec ses griffes avant.",
+    "quote": "Aardvarks are rarely seen, rather their presence is indicated by their tracks, burrows, and scratch marks left by their powerful claws. Aardvarks forage at night, covering distances of 2 to 5 km each night.",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintif, il se montre rarement : on repère surtout ses traces et ses terriers. La nuit, il parcourt 2 à 5 km. Il ouvre fourmilières et termitières, puis ramasse les insectes avec sa longue langue collante. Menacé, il tente de creuser pour se cacher, ou se défend avec ses griffes avant.",
+    "quote": "They dig rapidly into the sides or center of ant and termite nests or mounds, while feeding at the same time. The ants and termites are swept into their small mouth with their long, sticky tongue.",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintif, il se montre rarement : on repère surtout ses traces et ses terriers. La nuit, il parcourt 2 à 5 km. Il ouvre fourmilières et termitières, puis ramasse les insectes avec sa longue langue collante. Menacé, il tente de creuser pour se cacher, ou se défend avec ses griffes avant.",
+    "quote": "If confronted by a predator, an aardvark will attempt to dig a hole in which to hide",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintif, il se montre rarement : on repère surtout ses traces et ses terriers. La nuit, il parcourt 2 à 5 km. Il ouvre fourmilières et termitières, puis ramasse les insectes avec sa longue langue collante. Menacé, il tente de creuser pour se cacher, ou se défend avec ses griffes avant.",
+    "quote": "defend itself with its large front claws",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Aardvarks are solitary and territorial, coming together only to breed.",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ses trous servent d’abri à d’autres animaux : phacochères, écureuils, hérissons, mangoustes, chauves-souris, oiseaux et reptiles. Le lion, la hyène et le léopard peuvent le tuer.",
+    "quote": "the holes they dig are used by a variety of other animals for shelter. These include hyenas , warthogs , squirrels , hedgehogs , mongooses , and bats , as well as birds and reptiles.",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ses trous servent d’abri à d’autres animaux : phacochères, écureuils, hérissons, mangoustes, chauves-souris, oiseaux et reptiles. Le lion, la hyène et le léopard peuvent le tuer.",
+    "quote": "lions, hyenas, and leopards are also known to kill them",
+    "url": "https://animaldiversity.org/accounts/Orycteropus_afer/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladies dentaires, observées en parc zoologique",
+    "quote": "Oral disease involving teeth is a common cause of morbidity in aardvarks ( Orycteropus afer ) under managed care.",
+    "url": "https://www.mdpi.com/2076-2615/12/7/845"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladies dentaires, observées en parc zoologique",
+    "quote": "The majority of dental abnormalities were identified on routine physical examination with no clinical signs or suspicion of progressive dental disease. Clinical signs in affected animals were generally considered mild and included ptyalism, facial swelling, and nasal discharge.",
+    "url": "https://www.mdpi.com/2076-2615/12/7/845"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladies dentaires, observées en parc zoologique",
+    "quote": "Eight cases (8/9) had some degree of dental abnormality identified",
+    "url": "https://www.mdpi.com/2076-2615/12/7/845"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladies dentaires, observées en parc zoologique",
+    "quote": "nine aardvarks housed at a single zoological institution in the United States",
+    "url": "https://www.mdpi.com/2076-2615/12/7/845"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladies dentaires, observées en parc zoologique",
+    "quote": "These cases highlight the importance of routine preventative dental examinations and dental imaging for the veterinary care of aardvarks housed at zoological institutions.",
+    "url": "https://www.mdpi.com/2076-2615/12/7/845"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Manque de nourriture lors des sécheresses, dans la nature",
+    "quote": "When body temperatures were low, aardvarks often emerged from burrows during daytime",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Manque de nourriture lors des sécheresses, dans la nature",
+    "quote": "During a summer drought, aardvarks relaxed the precision of body temperature regulation",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Manque de nourriture lors des sécheresses, dans la nature",
+    "quote": "those that subsequently died shifted their activity to progressively earlier times of day in the weeks before their deaths",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Manque de nourriture lors des sécheresses, dans la nature",
+    "quote": "Throughout the subsequent winter, the aardvarks’ minimum 24-h body temperatures declined",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Manque de nourriture lors des sécheresses, dans la nature",
+    "quote": "observed them for varying durations over 3 years in the Kalahari",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Manque de nourriture lors des sécheresses, dans la nature",
+    "quote": "Seven study aardvarks and several others died, presumably from starvation.",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full"
+   }
+  ]
+ },
+ {
+  "speciesId": 5286201,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "insectivore",
+    "quote": "feed on insects, namely ants and termites",
+    "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Fourmis, ses proies préférées",
+    "quote": "The Chinese pangolin selects ants over termites as prey, feeding on over 70 species of ant and 4 termite species",
+    "url": "https://www.mdpi.com/2076-2615/12/19/2518"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Termites",
+    "quote": "The Chinese pangolin selects ants over termites as prey, feeding on over 70 species of ant and 4 termite species",
+    "url": "https://www.mdpi.com/2076-2615/12/19/2518"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "When the food near the burrow decreases, the pangolin will migrate in search of additional sources of food and will dig new burrows for shelter.",
+    "url": "https://www.mdpi.com/2076-2615/15/11/1658"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "mammal species that occurs in forests, agricultural lands, and grasslands",
+    "url": "https://www.mdpi.com/2076-2615/12/19/2518"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts, terres agricoles et prairies d’Asie, du Népal et de l’Inde jusqu’à la Chine, Taïwan et au Vietnam. Il creuse des terriers qui atteignent environ 2,4 m de profondeur, puis en bouche l’entrée une fois à l’intérieur.",
+    "quote": "mammal species that occurs in forests, agricultural lands, and grasslands",
+    "url": "https://www.mdpi.com/2076-2615/12/19/2518"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts, terres agricoles et prairies d’Asie, du Népal et de l’Inde jusqu’à la Chine, Taïwan et au Vietnam. Il creuse des terriers qui atteignent environ 2,4 m de profondeur, puis en bouche l’entrée une fois à l’intérieur.",
+    "quote": "They use their strong, clawed forefeet to dig burrows up to 8 ft deep.",
+    "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/",
+    "converted": "8 pieds = 2,44 m"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts, terres agricoles et prairies d’Asie, du Népal et de l’Inde jusqu’à la Chine, Taïwan et au Vietnam. Il creuse des terriers qui atteignent environ 2,4 m de profondeur, puis en bouche l’entrée une fois à l’intérieur.",
+    "quote": "Once the pangolin is inside, it blocks the entrance.",
+    "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal nocturne, très craintif et lent. Il vit surtout au sol, mais on l’a déjà vu dans les arbres. Il ouvre fourmilières et termitières avec ses griffes, puis attrape les insectes avec sa langue collante. Il n’est pas agressif : pour se défendre, il se roule en boule, protégé par ses écailles dures.",
+    "quote": "Not only are they nocturnal animals, but they are extremely shy and slow moving creatures. They are not aggressive. They defend themselves by curling up into a ball, and they are also protected from predators by the hard scales that cover their bodies.",
+    "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal nocturne, très craintif et lent. Il vit surtout au sol, mais on l’a déjà vu dans les arbres. Il ouvre fourmilières et termitières avec ses griffes, puis attrape les insectes avec sa langue collante. Il n’est pas agressif : pour se défendre, il se roule en boule, protégé par ses écailles dures.",
+    "quote": "is a predominantly terrestrial species. It has, however, been observed in the jungle canopy",
+    "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal nocturne, très craintif et lent. Il vit surtout au sol, mais on l’a déjà vu dans les arbres. Il ouvre fourmilières et termitières avec ses griffes, puis attrape les insectes avec sa langue collante. Il n’est pas agressif : pour se défendre, il se roule en boule, protégé par ses écailles dures.",
+    "quote": "They use their claws to open up termite and ant mounds. Then they draw the prey into their mouths with their 25 cm long, sticky tongues.",
+    "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Manis pentadactyla is solitary and rarely lives with other individuals except during mating or offspring rearing",
+    "url": "https://www.mdpi.com/2076-2615/15/11/1658"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il vit rarement avec ses semblables, sauf pour se reproduire et élever son petit. Il occupe parfois le terrier d’un autre animal.",
+    "quote": "Manis pentadactyla is solitary and rarely lives with other individuals except during mating or offspring rearing",
+    "url": "https://www.mdpi.com/2076-2615/15/11/1658"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il vit rarement avec ses semblables, sauf pour se reproduire et élever son petit. Il occupe parfois le terrier d’un autre animal.",
+    "quote": "they have been observed occupying the burrow of another animal",
+    "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts, terres agricoles et prairies d’Asie, du Népal et de l’Inde jusqu’à la Chine, Taïwan et au Vietnam. Il creuse des terriers qui atteignent environ 2,4 m de profondeur, puis en bouche l’entrée une fois à l’intérieur.",
+    "quote": "occurs in Nepal, India, China, Taiwan, Bangladesh, Bhutan, Myanmar, Lao PDR, Thailand, and Vietnam",
+    "url": "https://www.mdpi.com/2076-2615/12/19/2518"
+   }
+  ]
+ },
+ {
+  "speciesId": 5282524,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "is omnivorous and opportunistic",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Fruits sauvages, baies, glands et noix",
+    "quote": "Plant foods vary from fruits to nuts, including wild grapes, cherries, apples, persimmons, berries, and acorns.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Écrevisses et insectes",
+    "quote": "Crayfish , insects , rodents , frogs , fish , and bird eggs are all possible components of a raccoon's diet.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Rongeurs, grenouilles, poissons et œufs d’oiseaux",
+    "quote": "Crayfish , insects , rodents , frogs , fish , and bird eggs are all possible components of a raccoon's diet.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "is omnivorous and opportunistic",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "Raccoons are extremely adaptable, being found in many kinds of habitats and easily living near humans.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Du sud du Canada au nord de l’Amérique du Sud ; il a aussi été introduit en Europe et en Asie. Il préfère les bois humides et a besoin d’eau à proximité, mais il vit aussi dans les campagnes et les villes. Il s’abrite de préférence dans les arbres, parfois dans un terrier, une grotte ou un bâtiment.",
+    "quote": "Raccoons are extremely adaptable, being found in many kinds of habitats and easily living near humans.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Du sud du Canada au nord de l’Amérique du Sud ; il a aussi été introduit en Europe et en Asie. Il préfère les bois humides et a besoin d’eau à proximité, mais il vit aussi dans les campagnes et les villes. Il s’abrite de préférence dans les arbres, parfois dans un terrier, une grotte ou un bâtiment.",
+    "quote": "Raccoons are found across southern Canada, throughout most of the United States, and into northern South America. They have been introduced to parts of Asia and Europe",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Du sud du Canada au nord de l’Amérique du Sud ; il a aussi été introduit en Europe et en Asie. Il préfère les bois humides et a besoin d’eau à proximité, mais il vit aussi dans les campagnes et les villes. Il s’abrite de préférence dans les arbres, parfois dans un terrier, une grotte ou un bâtiment.",
+    "quote": "They require ready access to water. Raccoons prefer to live in moist woodland areas. However, they can also be found in farmlands, suburban, and urban areas. Raccoons prefer to build dens in trees, but may also use woodchuck burrows, caves, mines, deserted buildings, barns, garages, rain sewers, or houses.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit, rarement le jour. Il grimpe avec agilité et nage bien. Ses pattes avant, très sensibles, lui servent à saisir sa nourriture. Par grand froid, il peut dormir longtemps et vivre sur ses réserves de graisse, sans hiberner. Dans les maisons et autour, l’adulte peut faire de gros dégâts.",
+    "quote": "Raccoons are nocturnal and seldom active in the daytime. During extremely cold, snowy periods raccoons have been observed sleeping for long periods at a time, but do not hibernate.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit, rarement le jour. Il grimpe avec agilité et nage bien. Ses pattes avant, très sensibles, lui servent à saisir sa nourriture. Par grand froid, il peut dormir longtemps et vivre sur ses réserves de graisse, sans hiberner. Dans les maisons et autour, l’adulte peut faire de gros dégâts.",
+    "quote": "they live off of their fat reserves",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit, rarement le jour. Il grimpe avec agilité et nage bien. Ses pattes avant, très sensibles, lui servent à saisir sa nourriture. Par grand froid, il peut dormir longtemps et vivre sur ses réserves de graisse, sans hiberner. Dans les maisons et autour, l’adulte peut faire de gros dégâts.",
+    "quote": "Raccoons climb with great agility",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit, rarement le jour. Il grimpe avec agilité et nage bien. Ses pattes avant, très sensibles, lui servent à saisir sa nourriture. Par grand froid, il peut dormir longtemps et vivre sur ses réserves de graisse, sans hiberner. Dans les maisons et autour, l’adulte peut faire de gros dégâts.",
+    "quote": "raccoons are strong swimmers",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit, rarement le jour. Il grimpe avec agilité et nage bien. Ses pattes avant, très sensibles, lui servent à saisir sa nourriture. Par grand froid, il peut dormir longtemps et vivre sur ses réserves de graisse, sans hiberner. Dans les maisons et autour, l’adulte peut faire de gros dégâts.",
+    "quote": "Their human-like forepaws are especially sensitive",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit, rarement le jour. Il grimpe avec agilité et nage bien. Ses pattes avant, très sensibles, lui servent à saisir sa nourriture. Par grand froid, il peut dormir longtemps et vivre sur ses réserves de graisse, sans hiberner. Dans les maisons et autour, l’adulte peut faire de gros dégâts.",
+    "quote": "They usually pick up food with their front paws before putting it in their mouth.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit, rarement le jour. Il grimpe avec agilité et nage bien. Ses pattes avant, très sensibles, lui servent à saisir sa nourriture. Par grand froid, il peut dormir longtemps et vivre sur ses réserves de graisse, sans hiberner. Dans les maisons et autour, l’adulte peut faire de gros dégâts.",
+    "quote": "Once grown, however, raccoons can be quite destructive in and around homes.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Primarily a solitary animal, the only real social groups raccoons form are that of mother and young.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il peut porter la rage, d’autres maladies et des parasites, transmissibles à l’être humain et aux animaux domestiques.",
+    "quote": "Raccoons also carry sylvatic plague, rabies, and other diseases and parasites that can be transmitted to humans and domestic animals.",
+    "url": "https://animaldiversity.org/accounts/Procyon_lotor/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5285167,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "herbivore",
+    "quote": "Mountain viscachas are reputed to eat just about any plant they encounter.",
+    "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Graminées sauvages",
+    "quote": "Their diet is principally composed of grasses, mosses and lichens.",
+    "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Graminées sauvages",
+    "quote": "Their diet was concentrated on a few types of food, mainly grasses",
+    "url": "https://link.springer.com/article/10.1007/s13364-012-0078-9"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Mousses et lichens",
+    "quote": "Their diet is principally composed of grasses, mosses and lichens.",
+    "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "In winter, when food was scarce and of lower quality than summer, diet was dominated by Stipa speciosa",
+    "url": "https://link.springer.com/article/10.1007/s13364-012-0078-9"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "Viscachas inhabit rugged, rocky mountanous country with sparse vegetation.",
+    "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Montagnes escarpées et rocheuses à la végétation clairsemée, du sud du Pérou à la Bolivie, au Chili et à l’Argentine. Comme les autres viscaches de montagne, elle s’abrite dans les fentes des amas de rochers.",
+    "quote": "Viscachas inhabit rugged, rocky mountanous country with sparse vegetation.",
+    "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Montagnes escarpées et rocheuses à la végétation clairsemée, du sud du Pérou à la Bolivie, au Chili et à l’Argentine. Comme les autres viscaches de montagne, elle s’abrite dans les fentes des amas de rochers.",
+    "quote": "The mountain viscacha is found in the extreme southern portion of Peru, Western and Central Bolivia, Northern and Central Chile, and in Western Argentina.",
+    "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Montagnes escarpées et rocheuses à la végétation clairsemée, du sud du Pérou à la Bolivie, au Chili et à l’Argentine. Comme les autres viscaches de montagne, elle s’abrite dans les fentes des amas de rochers.",
+    "quote": "mountain viscachas (genus Lagidium ) live in the Andes Mountains at elevations between 3,000 and 5,000 m above sea level (asl). They establish dens in the crevices of rock piles.",
+    "url": "https://animaldiversity.org/accounts/Chinchillidae/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active le jour, surtout vers le lever et le coucher du soleil. Elle passe la journée perchée, à se toiletter et à prendre le soleil, et cherche sa nourriture près de son abri rocheux. Agile sur les rochers, elle n’hiberne pas.",
+    "quote": "These animals are diurnal and most active near sunrise and sunset. They spend the day on perches, grooming and sunning themselves. They are adept at moving over rocky surfaces. They do not hibernate.",
+    "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active le jour, surtout vers le lever et le coucher du soleil. Elle passe la journée perchée, à se toiletter et à prendre le soleil, et cherche sa nourriture près de son abri rocheux. Agile sur les rochers, elle n’hiberne pas.",
+    "quote": "allocated most of their time to foraging near the rock shelter",
+    "url": "https://link.springer.com/article/10.1007/s13364-018-0410-0"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Chinchillas and viscachas are highly social.",
+    "url": "https://animaldiversity.org/accounts/Chinchillidae/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "is a specialist of rocky habitats with colonies distributed along elevation gradients",
+    "url": "https://link.springer.com/article/10.1007/s13364-018-0410-0"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle vit en colonie. Chez les chinchillas et les viscaches, celui qui repère un prédateur crie pour prévenir son groupe. Le lièvre d’Europe et le bétail, au régime proche du sien, peuvent nuire à ses colonies en broutant trop.",
+    "quote": "is a specialist of rocky habitats with colonies distributed along elevation gradients",
+    "url": "https://link.springer.com/article/10.1007/s13364-018-0410-0"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle vit en colonie. Chez les chinchillas et les viscaches, celui qui repère un prédateur crie pour prévenir son groupe. Le lièvre d’Europe et le bétail, au régime proche du sien, peuvent nuire à ses colonies en broutant trop.",
+    "quote": "All species the family Chinchillidae live in groups, which affords them further protection from predators. If an individual detects a predator nearby, they produce alarm calls to alert other members of their social group.",
+    "url": "https://animaldiversity.org/accounts/Chinchillidae/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle vit en colonie. Chez les chinchillas et les viscaches, celui qui repère un prédateur crie pour prévenir son groupe. Le lièvre d’Europe et le bétail, au régime proche du sien, peuvent nuire à ses colonies en broutant trop.",
+    "quote": "overgrazing caused by alien species with similar diets, as the European hare and livestock, could negatively affect their colonies",
+    "url": "https://link.springer.com/article/10.1007/s13364-012-0078-9"
+   }
+  ]
+ },
+ {
+  "speciesId": 5282475,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "In the winter, they primarily prey on mammals . Primary Diet carnivore",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Petits mammifères : musaraignes, lapins, souris et rats musqués",
+    "quote": "along with small mammals such as shrews , rabbits , mice , and muskrats",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Écrevisses et petites grenouilles, l’été",
+    "quote": "During the summer it consists of crayfish and small frogs",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Poissons, canards et autres oiseaux d’eau",
+    "quote": "Fish , ducks and other water fowl provide additional food choices.",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "The diet of mink varies with the season.",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "Although mink are found throughout North America, they tend to frequent forested areas that are in close proximity to water. Streams, ponds, and lakes, with some sort of brushy or rocky cover nearby are considered optimal territory.",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Amérique du Nord proches d’un ruisseau, d’un étang ou d’un lac, avec des broussailles ou des rochers pour se cacher. Amené en Europe pour sa fourrure, il s’est échappé des élevages et vit aujourd’hui à l’état sauvage, y compris en France. Il creuse son terrier dans la berge ou reprend celui d’un autre mammifère, comme le rat musqué.",
+    "quote": "Although mink are found throughout North America, they tend to frequent forested areas that are in close proximity to water. Streams, ponds, and lakes, with some sort of brushy or rocky cover nearby are considered optimal territory.",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Amérique du Nord proches d’un ruisseau, d’un étang ou d’un lac, avec des broussailles ou des rochers pour se cacher. Amené en Europe pour sa fourrure, il s’est échappé des élevages et vit aujourd’hui à l’état sauvage, y compris en France. Il creuse son terrier dans la berge ou reprend celui d’un autre mammifère, comme le rat musqué.",
+    "quote": "Mink dig their burrows in the banks of rivers, lakes and streams, or they may utilize the old dens of other mammals, such as muskrats.",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout la nuit, en particulier vers l’aube et le crépuscule. Il grimpe et nage très bien : pour chasser, il peut parcourir 30 m sous l’eau et plonger à 5 m de profondeur. Il marque les limites de son domaine avec une odeur musquée.",
+    "quote": "They are mostly active at night, especially near dawn and dusk. Mink are also skilled swimmers and climbers. In searching for food, they can swim up to 30 meters (100 feet) underwater and dive to depths of 5 meters",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout la nuit, en particulier vers l’aube et le crépuscule. Il grimpe et nage très bien : pour chasser, il peut parcourir 30 m sous l’eau et plonger à 5 m de profondeur. Il marque les limites de son domaine avec une odeur musquée.",
+    "quote": "They mark the boundaries of their home range using musky secretions from enlarged anal glands.",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Mink are primarily solitary animals, with males being particularly intolerant of one another.",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Les mâles se supportent très mal entre eux. Ce prédateur n’hésite pas à se défendre contre des animaux plus grands que lui. En Europe, où il a été introduit, il a décimé des colonies d’oiseaux de mer et fait reculer des oiseaux d’eau.",
+    "quote": "males being particularly intolerant of one another",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Les mâles se supportent très mal entre eux. Ce prédateur n’hésite pas à se défendre contre des animaux plus grands que lui. En Europe, où il a été introduit, il a décimé des colonies d’oiseaux de mer et fait reculer des oiseaux d’eau.",
+    "quote": "are aggressive and fearless predators. They do not hesitate to defend themselves against animals larger than themselves.",
+    "url": "https://animaldiversity.org/accounts/Neovison_vison/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Amérique du Nord proches d’un ruisseau, d’un étang ou d’un lac, avec des broussailles ou des rochers pour se cacher. Amené en Europe pour sa fourrure, il s’est échappé des élevages et vit aujourd’hui à l’état sauvage, y compris en France. Il creuse son terrier dans la berge ou reprend celui d’un autre mammifère, comme le rat musqué.",
+    "quote": "was introduced to Europe for fur farming, and spread due to accidental escapes and deliberate release",
+    "url": "https://www.iucngisd.org/gisd/species.php?sc=969"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Amérique du Nord proches d’un ruisseau, d’un étang ou d’un lac, avec des broussailles ou des rochers pour se cacher. Amené en Europe pour sa fourrure, il s’est échappé des élevages et vit aujourd’hui à l’état sauvage, y compris en France. Il creuse son terrier dans la berge ou reprend celui d’un autre mammifère, comme le rat musqué.",
+    "quote": "This study investigates the genetic structure and diversity of American mink populations in France over two decades (1997–2016). The analysis involves feral and farmed mink",
+    "url": "https://agris.fao.org/search/en/records/6878e3820868163a2f751b79"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Les mâles se supportent très mal entre eux. Ce prédateur n’hésite pas à se défendre contre des animaux plus grands que lui. En Europe, où il a été introduit, il a décimé des colonies d’oiseaux de mer et fait reculer des oiseaux d’eau.",
+    "quote": "In Europe, mink predation has caused the decimation of seabird colonies and reduction of some waterfowl populations.",
+    "url": "https://www.iucngisd.org/gisd/species.php?sc=969"
+   }
+  ]
+ },
+ {
+  "speciesId": 5289124,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "regularly forage on coniferous seeds, beechnuts, acorns, and nuts",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Graines de conifères",
+    "quote": "regularly forage on coniferous seeds, beechnuts, acorns, and nuts",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Faînes, noisettes et autres fruits à coque",
+    "quote": "regularly forage on coniferous seeds, beechnuts, acorns, and nuts",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Champignons, œufs d’oiseaux, fleurs et légumes de jardin, quand le reste manque",
+    "quote": "When their regular dietary staples are not available, these squirrels may eat mushrooms and other fungi, birds' eggs, and garden flowers and vegetables.",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "The daily food intake varies depending upon the time of year.",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "lives and nests in deciduous and coniferous forests. These squirrels prefer to live in large, mature trees that can provide them with an abundant supply of food in the form of seeds or acorns. Trees chosen as nesting sites usually have hollowed out cavities or large holes in their trunks which can be used as nests.",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts de feuillus et de conifères d’Europe et du nord de l’Asie. Il préfère les grands arbres âgés, riches en graines. Il niche dans un tronc creux ou dans une boule de brindilles tapissée de mousse, haut dans l’arbre, et garde plusieurs nids pour échapper aux prédateurs.",
+    "quote": "lives and nests in deciduous and coniferous forests. These squirrels prefer to live in large, mature trees that can provide them with an abundant supply of food in the form of seeds or acorns. Trees chosen as nesting sites usually have hollowed out cavities or large holes in their trunks which can be used as nests.",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts de feuillus et de conifères d’Europe et du nord de l’Asie. Il préfère les grands arbres âgés, riches en graines. Il niche dans un tronc creux ou dans une boule de brindilles tapissée de mousse, haut dans l’arbre, et garde plusieurs nids pour échapper aux prédateurs.",
+    "quote": "can be found throughout the forests of Europe and northern Asia",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts de feuillus et de conifères d’Europe et du nord de l’Asie. Il préfère les grands arbres âgés, riches en graines. Il niche dans un tronc creux ou dans une boule de brindilles tapissée de mousse, haut dans l’arbre, et garde plusieurs nids pour échapper aux prédateurs.",
+    "quote": "individuals always maintain several nests to which they can escape when being pursued by a predator",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout le matin et en fin d’après-midi, il passe l’essentiel de son temps dans les arbres. Il fait des réserves, enterrées ou cachées dans l’écorce. Au printemps et en été, il se repose au nid aux heures chaudes. Il n’hiberne pas, mais reste à l’abri par gros temps.",
+    "quote": "They are normally most active in the morning and late afternoon when they consume the most food. During spring and summer, they rest in their nests during the mid-day hours to avoid the extreme heat.",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout le matin et en fin d’après-midi, il passe l’essentiel de son temps dans les arbres. Il fait des réserves, enterrées ou cachées dans l’écorce. Au printemps et en été, il se repose au nid aux heures chaudes. Il n’hiberne pas, mais reste à l’abri par gros temps.",
+    "quote": "these squirrels spend most of their time in the trees",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout le matin et en fin d’après-midi, il passe l’essentiel de son temps dans les arbres. Il fait des réserves, enterrées ou cachées dans l’écorce. Au printemps et en été, il se repose au nid aux heures chaudes. Il n’hiberne pas, mais reste à l’abri par gros temps.",
+    "quote": "this species stores food supplies by burying them in the ground or hiding them in the bark of trees",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout le matin et en fin d’après-midi, il passe l’essentiel de son temps dans les arbres. Il fait des réserves, enterrées ou cachées dans l’écorce. Au printemps et en été, il se repose au nid aux heures chaudes. Il n’hiberne pas, mais reste à l’abri par gros temps.",
+    "quote": "While Eurasian red squirrels do not hibernate, they do stay in their nests and rest when there are bad storms or strong winds",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "and other tree squirrels are not found in groups, except when males gather within a female's home range",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il ne défend pas de territoire : les domaines de plusieurs écureuils peuvent se chevaucher. En Grande-Bretagne, l’introduction de l’écureuil gris l’a fait disparaître d’une grande partie du pays. Les grands rapaces et la martre le chassent.",
+    "quote": "They are not territorial and the home ranges of individuals may overlap considerably.",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il ne défend pas de territoire : les domaines de plusieurs écureuils peuvent se chevaucher. En Grande-Bretagne, l’introduction de l’écureuil gris l’a fait disparaître d’une grande partie du pays. Les grands rapaces et la martre le chassent.",
+    "quote": "In Great Britain, the introduction of a North American species of tree squirrel, the eastern gray squirrel ( Sciurus carolinensis ), has led to the disappearance of native Eurasian red squirrels throughout much of the country",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il ne défend pas de territoire : les domaines de plusieurs écureuils peuvent se chevaucher. En Grande-Bretagne, l’introduction de l’écureuil gris l’a fait disparaître d’une grande partie du pays. Les grands rapaces et la martre le chassent.",
+    "quote": "They are mainly preyed on by large birds of prey and arboreal mustelids like the European marten .",
+    "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Faînes, noisettes et autres fruits à coque",
+    "quote": "Pine seeds are a particular favourite, but they will also take hazelnuts, and the seeds of larch and spruce.",
+    "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/red-squirrel/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts de feuillus et de conifères d’Europe et du nord de l’Asie. Il préfère les grands arbres âgés, riches en graines. Il niche dans un tronc creux ou dans une boule de brindilles tapissée de mousse, haut dans l’arbre, et garde plusieurs nids pour échapper aux prédateurs.",
+    "quote": "Dreys are located high up in trees and made from twigs and lined with moss, leaves and other soft materials.",
+    "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/red-squirrel/"
+   }
+  ]
+ }
+]

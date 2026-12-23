@@ -1,7 +1,12 @@
 import { API_URL } from './config';
-import type { CarnetExport } from './carnet';
+import type { CarnetExport, CarnetHealthRecord } from './carnet';
+import type { AuthPayload, SessionUser } from './guest';
+import { deviceTimeZone } from './device';
 import { refreshAccessToken } from './session';
-import { notifyCareScheduled } from './care-events';
+import { notifyCareChanged, notifyCareScheduled } from './care-events';
+import { offlineRead } from './offline/reads';
+import { isOffline, noteLive, noteWriteRefused } from './offline/status';
+import { GATEWAY_STATUSES, waitUntilAwake } from './wake';
 
 const NETWORK_ERROR_MESSAGES = ['Failed to fetch', 'Load failed', 'NetworkError when attempting to fetch resource'];
 
@@ -9,10 +14,28 @@ const NETWORK_ERROR_MESSAGES = ['Failed to fetch', 'Load failed', 'NetworkError 
 export function getApiBase(): string { return API_URL; }
 
 export const BACKEND_UNAVAILABLE_MESSAGE =
-  'Le service est momentanément indisponible. Veuillez réessayer dans quelques instants.';
+  'Le service est momentanément indisponible. Réessayez dans quelques instants.';
 
 function isNetworkError(err: unknown): boolean {
   return err instanceof TypeError && NETWORK_ERROR_MESSAGES.some((m) => (err as Error).message?.includes(m));
+}
+
+/**
+ * L'appareil se sait sans réseau. Même message que `BACKEND_UNAVAILABLE_MESSAGE` : tout ce qui traite
+ * déjà un service injoignable traite aussi ce cas ; `errorKey` choisit le texte plus précis.
+ */
+export class OfflineError extends Error {
+  /** Écriture (rien n'est mis en attente), sinon lecture jamais conservée. */
+  readonly write: boolean;
+  /** Écriture partie juste avant la coupure : personne ne sait si le serveur l'a reçue. */
+  readonly sent: boolean;
+
+  constructor(write: boolean, sent = false) {
+    super(BACKEND_UNAVAILABLE_MESSAGE);
+    this.name = 'OfflineError';
+    this.write = write;
+    this.sent = sent;
+  }
 }
 
 /** Indique si l’erreur correspond à un backend injoignable (pour affichage soft dans l’UI). */
@@ -31,13 +54,88 @@ export interface PublicLinkState {
 /** W0-06 — profil public (liste blanche renvoyée par GET /public/animal/:slug). */
 export interface PublicAnimalProfile {
   name: string;
-  species: { commonName: string; scientificName: string } | null;
+  species: PublicSpecies | null;
   sex: string | null;
   birthYear: number | null;
   photo: string | null;
+  /** Une photo existe mais a été laissée de côté (`photo: false`) : à demander ensuite. */
+  photoLater?: boolean;
   /** Présent uniquement si le propriétaire a activé « Afficher les vaccins ». */
   vaccinations?: Array<{ name: string; date: string }>;
+  /** Présent uniquement pendant un avis de recherche. */
+  lost?: PublicLostNotice;
 }
+
+/** 401 : mot de passe redemandé (changement, suppression, nouvelle adresse) et refusé. */
+export const INVALID_PASSWORD_CODE = 'INVALID_PASSWORD';
+
+export interface PublicSpecies {
+  /** Nom courant français. */
+  commonName: string;
+  scientificName: string;
+  /** Groupe du catalogue (« mammifère », « reptile »…) : silhouette et libellé traduit. */
+  category?: string | null;
+  /** Animal courant (« dog », « snake »…) ; absent d'une API plus ancienne. */
+  group?: string;
+  /** Noms courants sourcés, par langue (hors français). */
+  names?: Record<string, string>;
+}
+
+/** Contact choisi par le propriétaire et rendu public par un avis de recherche. */
+export interface PublicContact {
+  kind: 'phone' | 'email';
+  value: string;
+}
+
+export interface PublicLostNotice {
+  /** Jour de la disparition (AAAA-MM-JJ). */
+  since: string;
+  place: string | null;
+  message: string | null;
+  contact: PublicContact | null;
+  distinctiveMarks: string | null;
+  sterilized: boolean;
+  /** Identification enregistrée ; le numéro n'est jamais publié. */
+  identified: boolean;
+  /** Un message « J'ai vu cet animal » peut arriver au propriétaire. */
+  relay: boolean;
+}
+
+/** Avis de recherche vu par le propriétaire (GET / PUT / DELETE …/lost-notice). */
+export interface LostNoticeState {
+  active: boolean;
+  /** Resté 90 jours sans réponse : plus public, gardé en brouillon. */
+  lapsed: boolean;
+  /** « Toujours perdu ? » est à demander. */
+  askStillLost: boolean;
+  /** Jour où l'avis quitte la page publique sans nouvelle confirmation (AAAA-MM-JJ). */
+  onlineUntil: string | null;
+  /** La page publique répond en ce moment. */
+  online: boolean;
+  slug: string | null;
+  url: string | null;
+  since: string | null;
+  place: string | null;
+  message: string | null;
+  contact: PublicContact | null;
+  distinctiveMarks: string | null;
+  sterilized: boolean;
+  identified: boolean;
+  relay: boolean;
+  /** Faux si le serveur n'envoie aucun e-mail : le message relayé n'est pas proposé. */
+  relayOffered: boolean;
+  species: PublicSpecies | null;
+}
+
+export interface LostNoticeInput {
+  since: string;
+  place?: string;
+  message?: string;
+  contact?: string;
+  distinctiveMarks?: string;
+}
+
+const lostNoticeUrl = (animalId: string) => `${API_URL}/users/me/animals/${encodeURIComponent(animalId)}/lost-notice`;
 
 /** Délai maximal d'une requête vers l'API (le navigateur n'en impose pas de raisonnable). */
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -47,12 +145,15 @@ export class ApiError extends Error {
   readonly status: number;
   /** Code machine renvoyé par l'API (ex. `GUEST_ACCOUNT`, `ANIMAL_LIMIT`, `EMAIL_NOT_VERIFIED`). */
   readonly code?: string;
+  /** 429 : secondes à attendre, quand l'API les donne. */
+  readonly retryAfter?: number;
 
-  constructor(status: number, message: string, code?: string) {
+  constructor(status: number, message: string, code?: string, retryAfter?: number) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     if (code) this.code = code;
+    if (retryAfter) this.retryAfter = retryAfter;
   }
 }
 
@@ -60,11 +161,13 @@ export interface RequestOptions {
   /** Délai maximal en ms (15 s par défaut). */
   timeoutMs?: number;
   /**
-   * Émettre `auth:logout` sur une réponse 401. Par défaut : uniquement si la requête porte un
-   * en-tête Authorization. À désactiver pour les endpoints où 401 signifie autre chose qu'une
-   * session expirée (ex. mot de passe actuel incorrect). Jamais déclenché sur 403.
+   * Renouveler la session (puis émettre `auth:logout` si elle est perdue) sur une réponse 401. Par
+   * défaut : uniquement si la requête porte un en-tête Authorization. Un 401 `INVALID_PASSWORD`
+   * (mot de passe redemandé) ne touche jamais à la session. Jamais déclenché sur 403.
    */
   logoutOn401?: boolean;
+  /** Écriture d'arrière-plan : son échec sans réseau n'est pas annoncé à l'écran. */
+  quiet?: boolean;
 }
 
 function timeoutSignal(ms: number): AbortSignal {
@@ -93,6 +196,20 @@ function isTimeoutError(err: unknown): boolean {
 function notifyUnauthorized() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('auth:logout'));
+  }
+}
+
+/**
+ * Le 401 vise le mot de passe saisi, pas la session : l'API le dit par son code. Sans cette lecture,
+ * « jeton expiré » et « mauvais mot de passe » se confondaient dans les deux sens.
+ */
+async function isPasswordRefusal(response: Response): Promise<boolean> {
+  if (typeof response.clone !== 'function') return false;
+  try {
+    const body = (await response.clone().json()) as { code?: unknown } | null;
+    return body?.code === INVALID_PASSWORD_CODE;
+  } catch {
+    return false;
   }
 }
 
@@ -132,16 +249,39 @@ function withBearer(init: RequestInit | undefined, token: string): RequestInit {
   return { ...init, headers: next };
 }
 
-async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: number): Promise<Response> {
+function isWrite(init?: RequestInit): boolean {
+  return !['GET', 'HEAD'].includes((init?.method ?? 'GET').toUpperCase());
+}
+
+async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: number, quiet = false): Promise<Response> {
+  // Réponse d'un compte : hors du cache HTTP du navigateur, que la déconnexion ne peut pas vider.
+  const cache: RequestInit = !init?.cache && !isWrite(init) && hasAuthorization(init) ? { cache: 'no-store' } : {};
+  const write = isWrite(init);
+  // Refusée avant l'envoi : c'est ce qui permet d'affirmer que rien n'a été enregistré.
+  if (write && isOffline()) {
+    if (!quiet) noteWriteRefused();
+    throw new OfflineError(true);
+  }
   try {
-    return await fetch(url, { ...init, signal: init?.signal ?? timeoutSignal(timeoutMs) });
+    return await fetch(url, { ...init, ...cache, signal: init?.signal ?? timeoutSignal(timeoutMs) });
   } catch (err) {
+    // Requête abandonnée par l'écran qui l'a lancée : ce n'est pas une panne.
+    if (init?.signal?.aborted && (err as { name?: string }).name === 'AbortError') throw err;
     if (isNetworkError(err) || isTimeoutError(err)) {
-      throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
+      if (isOffline()) {
+        if (write && !quiet) noteWriteRefused(true);
+        throw new OfflineError(write, write);
+      }
+      const failure = new Error(BACKEND_UNAVAILABLE_MESSAGE);
+      if (isTimeoutError(err)) timedOut.add(failure);
+      throw failure;
     }
     throw err;
   }
 }
+
+/** Échecs dus au délai dépassé, les seuls qu'une API endormie explique (une connexion refusée reste un échec). */
+const timedOut = new WeakSet<Error>();
 
 /**
  * fetch + timeout + gestion des sessions (W1-01) : sur un 401 d'une requête authentifiée,
@@ -150,12 +290,13 @@ async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: n
  * tour, un vrai refresh est tenté, une seule fois. Session révoquée → `auth:logout` ; refresh en
  * échec passager (réseau, 5xx) → `BACKEND_UNAVAILABLE_MESSAGE`, sans déconnexion.
  */
-async function safeFetch(url: string, init?: RequestInit, options: RequestOptions = {}): Promise<Response> {
-  const { timeoutMs = REQUEST_TIMEOUT_MS, logoutOn401 } = options;
-  const response = await rawFetch(url, init, timeoutMs);
+async function sessionFetch(url: string, init?: RequestInit, options: RequestOptions = {}): Promise<Response> {
+  const { timeoutMs = REQUEST_TIMEOUT_MS, logoutOn401, quiet } = options;
+  const response = await rawFetch(url, init, timeoutMs, quiet);
   if (response.status !== 401 || !(logoutOn401 ?? hasAuthorization(init))) {
     return response;
   }
+  if (await isPasswordRefusal(response)) return response;
   const failedToken = bearerOf(init);
   if (!failedToken) {
     notifyUnauthorized();
@@ -163,13 +304,14 @@ async function safeFetch(url: string, init?: RequestInit, options: RequestOption
   }
   let refreshed = await refreshAccessToken(failedToken);
   if (!refreshed.ok) return refreshFailed(refreshed.revoked, response);
-  let retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs);
+  let retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs, quiet);
+  if (retried.status === 401 && (await isPasswordRefusal(retried))) return retried;
   if (retried.status === 401 && refreshed.reused) {
     refreshed = await refreshAccessToken(refreshed.accessToken, { force: true });
     if (!refreshed.ok) return refreshFailed(refreshed.revoked, retried);
-    retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs);
+    retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs, quiet);
   }
-  if (retried.status === 401) notifyUnauthorized();
+  if (retried.status === 401 && !(await isPasswordRefusal(retried))) notifyUnauthorized();
   return retried;
 }
 
@@ -177,6 +319,81 @@ function refreshFailed(revoked: boolean, response: Response): Response {
   if (!revoked) throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
   notifyUnauthorized();
   return response;
+}
+
+/** Au-delà, une lecture sans réponse fait vérifier si l'API dort. */
+const WAKE_CHECK_MS = 4_000;
+
+/**
+ * Une lecture, reprise une fois quand l'API se réveille (délai dépassé ou relais sans API). Une copie
+ * gardée sur l'appareil (`held`) s'affiche sans attendre ; hors ligne, l'échec reste immédiat. Une
+ * écriture n'est jamais rejouée : la première a pu arriver.
+ */
+async function awake(send: () => Promise<Response>, init: RequestInit | undefined, held?: () => Promise<unknown>): Promise<Response> {
+  if (isWrite(init) || init?.signal) return send();
+  const check = setTimeout(() => void waitForApi(1_000), WAKE_CHECK_MS);
+  const woken = async () => !(await held?.()) && waitForApi(1_000);
+  try {
+    const response = await send();
+    return GATEWAY_STATUSES.includes(response.status) && (await woken()) ? await send() : response;
+  } catch (err) {
+    if (err instanceof Error && timedOut.has(err) && (await woken())) return send();
+    throw err;
+  } finally {
+    clearTimeout(check);
+  }
+}
+
+/** Au-delà, une copie conservée s'affiche sans attendre la fin de la requête (API en veille, réseau faible). */
+export const SLOW_READ_MS = 5_000;
+/** Dernière écriture réussie : une copie plus ancienne ne remplace pas une réponse simplement lente. */
+let lastWriteAt = 0;
+
+/**
+ * `sessionFetch`, avec la lecture hors ligne (docs/OFFLINE.md) : une réponse utile est conservée sur
+ * l'appareil, et rendue si l'API ne répond pas. Réseau d'abord : la copie n'est jamais préférée à une
+ * réponse, et une réponse 4xx reste une réponse. Les écritures ne sont ni conservées ni rejouées.
+ */
+async function safeFetch(url: string, init?: RequestInit, options: RequestOptions = {}): Promise<Response> {
+  const read = offlineRead(url, init?.method, bearerOf(init));
+  if (!read) {
+    const response = await awake(() => sessionFetch(url, init, options), init);
+    if (!GATEWAY_STATUSES.includes(response.status)) noteLive();
+    if (response.ok && isWrite(init)) lastWriteAt = Date.now();
+    return response;
+  }
+
+  let settled = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const live = (async () => {
+    try {
+      const response = await awake(() => sessionFetch(url, init, options), init, () => read.recall());
+      if (GATEWAY_STATUSES.includes(response.status)) return (await read.recall()) ?? response;
+      noteLive();
+      if (response.status === 200 && typeof response.clone === 'function') {
+        // Corps lu en entier avant de rendre la main : coupé en route, il ne vaut pas une réponse.
+        const body = await response.clone().text().catch(() => null);
+        if (body === null) throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
+        void read.remember(body);
+      }
+      return response;
+    } catch (err) {
+      const held = isBackendUnavailable(err) ? await read.recall() : null;
+      if (held) return held;
+      throw err;
+    } finally {
+      settled = true;
+      clearTimeout(timer);
+    }
+  })();
+  const slow = new Promise<Response>((resolve) => {
+    timer = setTimeout(async () => {
+      if (settled) return;
+      const held = await read.recall(lastWriteAt);
+      if (held) resolve(held);
+    }, SLOW_READ_MS);
+  });
+  return Promise.race([live, slow]);
 }
 
 /**
@@ -188,10 +405,12 @@ export function authFetch(url: string, init?: RequestInit, options?: RequestOpti
   return safeFetch(url, init, options);
 }
 
-async function readJson(response: Response): Promise<unknown> {
+async function readJson(response: Response, write: boolean): Promise<unknown> {
   try {
     return await response.json();
-  } catch {
+  } catch (err) {
+    // Lecture coupée en route : une erreur, pas une réponse vide (« aucun animal »).
+    if (!write && (isNetworkError(err) || isTimeoutError(err))) throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
     return {};
   }
 }
@@ -209,37 +428,77 @@ function errorMessage(data: unknown, response: Response): string {
  * Un corps vide ou non JSON sur une réponse OK donne `{}`.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- conserve les signatures exportées (réponses non typées)
-async function request<T = any>(url: string, init?: RequestInit, options?: RequestOptions): Promise<T> {
+export async function request<T = any>(url: string, init?: RequestInit, options?: RequestOptions): Promise<T> {
   const response = await safeFetch(url, init, options);
-  const data = await readJson(response);
+  const data = await readJson(response, isWrite(init));
   if (!response.ok) {
-    const code = (data as { code?: unknown } | null)?.code;
-    throw new ApiError(response.status, errorMessage(data, response), typeof code === 'string' ? code : undefined);
+    const { code, retryAfter } = (data ?? {}) as { code?: unknown; retryAfter?: unknown };
+    throw new ApiError(
+      response.status,
+      errorMessage(data, response),
+      typeof code === 'string' ? code : undefined,
+      typeof retryAfter === 'number' ? retryAfter : undefined,
+    );
   }
   return data as T;
 }
 
-export interface SearchSpeciesFilters {
-  limit?: number;
-  offset?: number;
-  kingdom?: string;
-  phylum?: string;
-  class?: string;
-  order?: string;
-  family?: string;
-  genus?: string;
-  rank?: string;
-  iucnStatus?: string;
-  country?: string;
+/** Taille d'une page de l'API (sans paramètre, elle rend les 100 premiers éléments). */
+const PAGE_SIZE = 100;
+/** Garde-fou : 5 000 entrées par rubrique. */
+const MAX_PAGES = 50;
+
+/**
+ * Liste complète d'une rubrique : les pages suivantes ne sont demandées que si la précédente est
+ * pleine. Une page en échec fait échouer l'ensemble : une liste tronquée passerait pour complète.
+ */
+async function requestAll<T extends { id: string }>(url: string, token: string): Promise<T[]> {
+  const init: RequestInit = { headers: { Authorization: `Bearer ${token}` } };
+  const items = new Map<string, T>();
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const data = await request<unknown>(page === 0 ? url : `${url}?limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}`, init);
+    if (!Array.isArray(data)) break;
+    const before = items.size;
+    for (const item of data as T[]) items.set(item.id, item);
+    if (data.length < PAGE_SIZE || items.size === before) break;
+  }
+  return [...items.values()];
 }
+
+export interface SearchSpeciesFilters {
+  /** Groupe demandé (classe GBIF : « Mammalia », « Aves »…). */
+  class?: string;
+  /** `gbif` : espèces hors du catalogue Captivia, cherchées à la demande de l'utilisateur. */
+  source?: 'catalog' | 'gbif';
+}
+
+export interface SpeciesSearchPage {
+  results?: unknown[];
+  total?: number;
+  source?: string;
+  /** Aucun résultat : fiches au nom approchant. */
+  suggestions?: unknown[];
+  /** Service externe indisponible : une liste vide ne prouve rien. */
+  degraded?: boolean;
+}
+
+export type MedicationKind = 'treatment' | 'dewormer' | 'antiparasitic' | 'supplement';
+export type MedicationFrequency = 'daily' | 'every_x_hours' | 'weekly' | 'every_x_days' | 'every_x_months';
 
 export interface Medication {
   id: string;
+  /** Absent d'une réponse antérieure à ce champ : un traitement. */
+  kind?: MedicationKind;
   name: string;
   dose: string;
   unit?: string | null;
-  frequency: 'daily' | 'every_x_hours' | 'weekly';
+  frequency: MedicationFrequency;
+  /** Pas en heures, pour `every_x_hours`. */
   intervalHours?: number | null;
+  /** Pas en jours ou en mois, pour `every_x_days` et `every_x_months`. */
+  intervalCount?: number | null;
+  /** Heures de prise « HH:mm », dans l'ordre de la journée. */
+  times?: string[];
   startDate: string;
   endDate?: string | null;
   notes?: string | null;
@@ -255,6 +514,8 @@ export interface VetAppointment {
   notes?: string | null;
   status: 'scheduled' | 'done' | 'cancelled';
   reminderDays: number[];
+  /** Rappel N heures avant ; `null` : pas de rappel le jour même. */
+  reminderHours?: number | null;
 }
 
 export interface AnimalMeasurement {
@@ -275,9 +536,11 @@ export interface Vaccination {
   notes?: string | null;
 }
 
+export type BreedingEventType = 'heat' | 'mating' | 'pregnancy' | 'birth' | 'weaning' | 'laying' | 'incubation' | 'hatching';
+
 export interface BreedingRecord {
   id: string;
-  eventType: 'heat' | 'mating' | 'pregnancy' | 'birth' | 'weaning';
+  eventType: BreedingEventType;
   date: string;
   partnerName?: string | null;
   offspringCount?: number | null;
@@ -305,21 +568,42 @@ export interface AnimalParent {
   photos?: string[];
 }
 
+export type IdentificationType = 'microchip' | 'tattoo' | 'ring' | 'other';
+export type ArchiveReason = 'deceased' | 'rehomed' | 'other';
+
 /** Animal du user (module F : parenté + groupe/enclos). */
 export interface Animal {
   id: string;
   name: string;
   speciesId: number;
-  birthDate?: string;
-  sex?: string;
+  birthDate?: string | null;
+  sex?: string | null;
   photos?: string[];
-  notes?: string;
-  publicSlug?: string;
+  notes?: string | null;
+  publicSlug?: string | null;
+  /** Numéro d'identification et sa nature : jamais envoyés à la page publique. */
+  identificationNumber?: string | null;
+  identificationType?: IdentificationType | null;
+  /** `null` : non renseigné. */
+  sterilized?: boolean | null;
+  distinctiveMarks?: string | null;
+  allergies?: string | null;
+  /** Archivé : hors du quotidien et de la limite gratuite, carnet en lecture. */
+  archivedAt?: string | null;
+  archiveReason?: ArchiveReason | null;
   fatherId?: string | null;
   motherId?: string | null;
   groupName?: string | null;
   father?: AnimalParent | null;
   mother?: AnimalParent | null;
+  /** Fourni par la liste seulement : noms de l'espèce ou de la race. */
+  speciesProfile?: AnimalSpeciesNames | null;
+}
+
+export interface AnimalSpeciesNames {
+  commonNameFr?: string | null;
+  scientificName: string;
+  subcategory?: string | null;
 }
 
 /** Routine par défaut proposée pour une espèce (module D). */
@@ -347,10 +631,43 @@ export interface SubscriptionStatusView {
   manageUrl?: string | null;
 }
 
+/** GET /auth/sessions — un appareil ou navigateur connecté au compte. */
+export interface DeviceSession {
+  id: string;
+  device: { os: string | null; browser: string | null; app: boolean };
+  lastActiveAt: string;
+  current: boolean;
+}
+
 /** Soin à rappeler créé : prévient l'app native (rappels de l'appareil, proposition des notifications). */
 function careCreated<T>(value: T): T {
   notifyCareScheduled();
   return value;
+}
+
+/** Soin modifié ou supprimé : les rappels programmés sur le téléphone ne sont plus à jour. */
+function careChanged<T>(value: T): T {
+  notifyCareChanged();
+  return value;
+}
+
+const localeQuery = (locale?: string) => (!locale || locale === 'fr' ? '' : `?locale=${encodeURIComponent(locale)}`);
+
+export type CarnetImportSection =
+  | 'healthRecords'
+  | 'measurements'
+  | 'vaccinations'
+  | 'medications'
+  | 'vetAppointments'
+  | 'breedingRecords'
+  | 'routines'
+  | 'environmentReadings'
+  | 'actionLogs';
+
+export interface CarnetImportPreview {
+  animal: { name: string; speciesId: number };
+  /** Entrées reprises, et entrées incomplètes laissées de côté. */
+  sections: Record<CarnetImportSection, { kept: number; skipped: number }>;
 }
 
 export const api = {
@@ -365,48 +682,18 @@ export const api = {
     params.set('q', query);
     params.set('limit', String(limit));
     params.set('offset', String(offset));
-    if (filters) {
-      if (filters.kingdom) params.set('kingdom', filters.kingdom);
-      if (filters.phylum) params.set('phylum', filters.phylum);
-      if (filters.class) params.set('class', filters.class);
-      if (filters.order) params.set('order', filters.order);
-      if (filters.family) params.set('family', filters.family);
-      if (filters.genus) params.set('genus', filters.genus);
-      if (filters.rank) params.set('rank', filters.rank);
-      if (filters.iucnStatus) params.set('iucnStatus', filters.iucnStatus);
-      if (filters.country) params.set('country', filters.country);
-    }
-    return request<{ results?: unknown[]; total?: number; source?: string }>(
-      `${API_URL}/species/search?${params.toString()}`
-    );
+    if (filters?.class) params.set('class', filters.class);
+    if (filters?.source) params.set('source', filters.source);
+    return request<SpeciesSearchPage>(`${API_URL}/species/search?${params.toString()}`);
   },
 
-  getSpecies: async (id: string) => {
-    return request(`${API_URL}/species/${id}`);
-  },
-
-  getVernacularNames: async (id: string) => {
-    return request(`${API_URL}/species/${id}/vernacular`);
-  },
-
-  getIucn: async (id: string) => {
-    return request(`${API_URL}/species/${id}/iucn`);
-  },
-
-  getDistributions: async (id: string) => {
-    return request(`${API_URL}/species/${id}/distributions`);
+  /** `locale` : langue des sections rédigées ; chacune revient en français si elle n'est pas traduite. */
+  getSpecies: async (id: string, locale = 'fr') => {
+    return request(`${API_URL}/species/${id}${localeQuery(locale)}`);
   },
 
   getMedia: async (id: string) => {
     return request(`${API_URL}/species/${id}/media`);
-  },
-
-  getMetrics: async (id: string) => {
-    return request(`${API_URL}/species/${id}/metrics`);
-  },
-
-  countOccurrences: async (id: string) => {
-    return request(`${API_URL}/species/${id}/occurrences/count`);
   },
 
   // Health endpoints
@@ -424,18 +711,9 @@ export const api = {
   },
 
   // Food endpoints
-  searchFood: async (query: string, category?: string, species?: string) => {
-    const params = new URLSearchParams();
-    params.set('q', query);
-    if (category) params.set('category', category);
-    if (species) params.set('species', species);
-    return request(`${API_URL}/food/search?${params.toString()}`);
-  },
-
-  getFoodBySpecies: async (species: string, type?: string) => {
-    const encoded = encodeURIComponent(species);
-    const params = type ? `?type=${type}` : '';
-    return request(`${API_URL}/food/species/${encoded}${params}`);
+  /** Produits pour chien ou chat (nom scientifique) ; liste vide pour tout autre animal. */
+  getFoodBySpecies: async (species: string) => {
+    return request(`${API_URL}/food/species/${encodeURIComponent(species)}`);
   },
 
   // Equipment endpoints
@@ -463,13 +741,12 @@ export const api = {
   },
 
   // Animals endpoints
-  getMyAnimals: async (token: string) => {
-    return request<Animal[]>(`${API_URL}/users/me/animals`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-  },
+  /** Animaux du quotidien : sans ceux qui sont archivés, qu'aucun écran de tous les jours ne propose. */
+  getMyAnimals: async (token: string): Promise<Animal[]> =>
+    (await requestAll<Animal>(`${API_URL}/users/me/animals`, token)).filter((animal) => !animal.archivedAt),
+
+  /** Tous les animaux, archivés compris (liste des animaux, choix d'un parent). */
+  getAllAnimals: async (token: string): Promise<Animal[]> => requestAll<Animal>(`${API_URL}/users/me/animals`, token),
 
   getAnimal: async (id: string, token: string) => {
     const url = `${API_URL}/users/me/animals/${id}`;
@@ -511,81 +788,44 @@ export const api = {
     });
   },
 
-  // Descendants (petits) d'un animal (module F)
-  getOffspring: async (animalId: string, token: string): Promise<Animal[]> => {
-    const data = await request(
-      `${API_URL}/users/me/animals/${animalId}/offspring`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
-    return Array.isArray(data) ? (data as Animal[]) : [];
+  /** Range l'animal hors du quotidien (décès, nouveau foyer, autre) ; son carnet reste lisible. */
+  archiveAnimal: async (id: string, reason: ArchiveReason, token: string) => {
+    return request<Pick<Animal, 'id' | 'archivedAt' | 'archiveReason'>>(`${API_URL}/users/me/animals/${id}/archive`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ reason }),
+    });
   },
 
-  // Grade & notification events
+  /** 403 `ANIMAL_LIMIT` quand l'offre gratuite n'a plus de place : l'API décide. */
+  unarchiveAnimal: async (id: string, token: string) => {
+    return request<Pick<Animal, 'id' | 'archivedAt' | 'archiveReason'>>(`${API_URL}/users/me/animals/${id}/unarchive`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  // Descendants (petits) d'un animal (module F)
+  getOffspring: async (animalId: string, token: string): Promise<Animal[]> =>
+    requestAll<Animal>(`${API_URL}/users/me/animals/${animalId}/offspring`, token),
+
+  // Grade
   getGrade: async (token: string) => {
     return request(`${API_URL}/users/me/grade`, {
       headers: { Authorization: `Bearer ${token}` },
     });
   },
 
-  getNotificationEvents: async (token: string, date?: string, refresh = false) => {
-    const params = new URLSearchParams();
-    if (date) params.set('date', date);
-    if (refresh) params.set('refresh', 'true');
-    const qs = params.toString();
-    const url = `${API_URL}/users/me/notification-events${qs ? `?${qs}` : ''}`;
-    return request(url, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-  },
-
-  setNotificationEventStatus: async (
-    eventId: string,
-    status: 'done' | 'skipped',
-    token: string
-  ) => {
-    const url = `${API_URL}/users/me/notification-events/${eventId}`;
-    return request(
-      url,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ status }),
-      }
-    );
-  },
-
-  deleteNotificationEvent: async (eventId: string, token: string) => {
-    const authToken = (token || (typeof window !== 'undefined' ? localStorage.getItem('token') : null))?.trim();
-    if (!authToken) throw new Error('Non connecté');
-    const id = String(eventId ?? '').trim();
-    if (!id) throw new Error('ID du rappel invalide');
-    try {
-      return await request<{ deleted?: boolean }>(
-        `${API_URL}/users/me/notification-events/${id}`,
-        {
-          method: 'DELETE',
-          headers: { Authorization: `Bearer ${authToken}` },
-        }
-      );
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 404) {
-        throw new ApiError(404, 'Rappel introuvable.');
-      }
-      throw err;
-    }
-  },
-
   // Routines endpoints
-  getAnimalRoutines: async (animalId: string, token: string) => {
+  /** `locale` : langue des noms recommandés (défaut : celle du compte). */
+  getAnimalRoutines: async (animalId: string, token: string, locale?: string) => {
     return request(
-      `${API_URL}/users/me/animals/${animalId}/routines`,
+      `${API_URL}/users/me/animals/${animalId}/routines${localeQuery(locale)}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -594,10 +834,10 @@ export const api = {
     );
   },
 
-  getRoutineTemplates: async (animalId: string, token: string) => {
+  getRoutineTemplates: async (animalId: string, token: string, locale?: string) => {
     try {
       const data = await request(
-        `${API_URL}/users/me/animals/${animalId}/routine-templates`,
+        `${API_URL}/users/me/animals/${animalId}/routine-templates${localeQuery(locale)}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -642,7 +882,7 @@ export const api = {
         },
         body: JSON.stringify(data),
       }
-    );
+    ).then(careChanged);
   },
 
   deleteRoutine: async (
@@ -658,19 +898,12 @@ export const api = {
           Authorization: `Bearer ${token}`,
         },
       }
-    );
+    ).then(careChanged);
   },
 
   // Health records (carnet de santé)
-  getAnimalHealthRecords: async (animalId: string, token: string) => {
-    const data = await request(
-      `${API_URL}/users/me/animals/${animalId}/health-records`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    return Array.isArray(data) ? data : [];
-  },
+  getAnimalHealthRecords: async (animalId: string, token: string): Promise<CarnetHealthRecord[]> =>
+    requestAll<CarnetHealthRecord>(`${API_URL}/users/me/animals/${animalId}/health-records`, token),
 
   createAnimalHealthRecord: async (
     animalId: string,
@@ -724,17 +957,8 @@ export const api = {
   },
 
   // Medications (traitements médicaux)
-  getMedications: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/medications`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getMedications: async (animalId: string, token: string): Promise<Medication[]> =>
+    requestAll<Medication>(`${API_URL}/users/me/animals/${animalId}/medications`, token),
 
   createMedication: async (
     animalId: string,
@@ -770,7 +994,7 @@ export const api = {
         },
         body: JSON.stringify(data),
       }
-    );
+    ).then(careChanged);
   },
 
   deleteMedication: async (
@@ -784,21 +1008,12 @@ export const api = {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       }
-    );
+    ).then(careChanged);
   },
 
   // Vet appointments (rendez-vous vétérinaires)
-  getVetAppointments: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/vet-appointments`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getVetAppointments: async (animalId: string, token: string): Promise<VetAppointment[]> =>
+    requestAll<VetAppointment>(`${API_URL}/users/me/animals/${animalId}/vet-appointments`, token),
 
   createVetAppointment: async (
     animalId: string,
@@ -834,7 +1049,7 @@ export const api = {
         },
         body: JSON.stringify(data),
       }
-    );
+    ).then(careChanged);
   },
 
   deleteVetAppointment: async (
@@ -848,21 +1063,12 @@ export const api = {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       }
-    );
+    ).then(careChanged);
   },
 
   // Measurements (poids & mesures)
-  getMeasurements: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/measurements`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getMeasurements: async (animalId: string, token: string): Promise<AnimalMeasurement[]> =>
+    requestAll<AnimalMeasurement>(`${API_URL}/users/me/animals/${animalId}/measurements`, token),
 
   createMeasurement: async (
     animalId: string,
@@ -916,17 +1122,8 @@ export const api = {
   },
 
   // Vaccinations
-  getVaccinations: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/vaccinations`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getVaccinations: async (animalId: string, token: string): Promise<Vaccination[]> =>
+    requestAll<Vaccination>(`${API_URL}/users/me/animals/${animalId}/vaccinations`, token),
 
   createVaccination: async (
     animalId: string,
@@ -962,7 +1159,7 @@ export const api = {
         },
         body: JSON.stringify(data),
       }
-    );
+    ).then(careChanged);
   },
 
   deleteVaccination: async (
@@ -976,21 +1173,12 @@ export const api = {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       }
-    );
+    ).then(careChanged);
   },
 
   // Breeding records (suivi de reproduction)
-  getBreedingRecords: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/breeding`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getBreedingRecords: async (animalId: string, token: string): Promise<BreedingRecord[]> =>
+    requestAll<BreedingRecord>(`${API_URL}/users/me/animals/${animalId}/breeding`, token),
 
   createBreedingRecord: async (
     animalId: string,
@@ -1044,10 +1232,10 @@ export const api = {
   },
 
   // Reproduction de l'espèce (public)
-  getSpeciesReproduction: async (speciesId: string): Promise<SpeciesReproduction | null> => {
+  getSpeciesReproduction: async (speciesId: string, locale = 'fr'): Promise<SpeciesReproduction | null> => {
     let data: unknown;
     try {
-      data = await request(`${API_URL}/species/${speciesId}/reproduction`);
+      data = await request(`${API_URL}/species/${speciesId}/reproduction${localeQuery(locale)}`);
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) return null;
       throw err;
@@ -1057,7 +1245,25 @@ export const api = {
   },
 
   // Carnet de santé (export)
-  exportCarnet: async (animalId: string, token: string): Promise<string> => {
+  /** Ce que reprendrait l'import d'un carnet exporté ; rien n'est écrit. */
+  previewCarnetImport: async (carnet: object, token: string): Promise<CarnetImportPreview> => {
+    return request(
+      `${API_URL}/users/me/animals/import/preview`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ carnet }) },
+      { timeoutMs: 60_000 }
+    );
+  },
+
+  /** Crée un animal et tout son carnet, ou rien. */
+  importCarnet: async (carnet: object, token: string): Promise<{ animal: Animal }> => {
+    return request(
+      `${API_URL}/users/me/animals/import`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ carnet }) },
+      { timeoutMs: 60_000 }
+    );
+  },
+
+  exportCarnet: async (animalId: string, token: string): Promise<Blob> => {
     // Export potentiellement volumineux : délai plus large que les appels JSON.
     const response = await safeFetch(
       `${API_URL}/users/me/animals/${animalId}/carnet/export`,
@@ -1067,11 +1273,10 @@ export const api = {
       { timeoutMs: 60_000 }
     );
     if (!response.ok) {
-      const data = await readJson(response);
+      const data = await readJson(response, false);
       throw new ApiError(response.status, errorMessage(data, response));
     }
-    const blob = await response.blob();
-    return URL.createObjectURL(blob);
+    return response.blob();
   },
 
   /** Carnet de santé (JSON) pour la mise en page imprimable (Premium : 403 sinon). */
@@ -1084,27 +1289,13 @@ export const api = {
   },
 
   // History endpoints
-  getAnimalHistory: async (animalId: string, token: string, limit = 100) => {
+  getAnimalHistory: async (animalId: string, token: string, limit = 100, locale?: string) => {
     return request(
-      `${API_URL}/users/me/animals/${animalId}/history?limit=${limit}`,
+      `${API_URL}/users/me/animals/${animalId}/history?limit=${limit}${locale ? `&locale=${encodeURIComponent(locale)}` : ''}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
         },
-      }
-    );
-  },
-
-  logAction: async (animalId: string, data: object, token: string) => {
-    return request(
-      `${API_URL}/users/me/animals/${animalId}/history`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(data),
       }
     );
   },
@@ -1117,35 +1308,19 @@ export const api = {
     locale = 'fr',
     consent?: { acceptTerms: boolean; ageConfirmed: boolean },
   ) => {
-    const response = await safeFetch(`${API_URL}/auth/register`, {
+    return request<AuthPayload>(`${API_URL}/auth/register`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email, password, locale, ...consent }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, locale, timezone: deviceTimeZone(), ...consent }),
     });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      // ApiError : l'écran d'inscription traduit lui-même le statut (409 = adresse déjà utilisée).
-      throw new ApiError(response.status, errorMessage(data, response));
-    }
-    return data;
   },
 
   login: async (email: string, password: string) => {
-    const response = await safeFetch(`${API_URL}/auth/login`, {
+    return request<AuthPayload>(`${API_URL}/auth/login`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      // ApiError : l'écran de connexion traduit lui-même un 401 (identifiants refusés).
-      throw new ApiError(response.status, errorMessage(data, response));
-    }
-    return data;
   },
 
   forgotPassword: async (email: string) => {
@@ -1179,18 +1354,7 @@ export const api = {
         },
         body: JSON.stringify({ currentPassword, newPassword }),
       },
-      // 401 = « mot de passe actuel incorrect » : ce n'est pas une session expirée.
-      { logoutOn401: false }
     );
-  },
-
-  /** Renouvelle la paire de jetons (rotation). Préférer `refreshAccessToken` (lib/session). */
-  refreshSession: async (refreshToken: string) => {
-    return request<{ accessToken: string; refreshToken: string }>(`${API_URL}/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken }),
-    });
   },
 
   /** Révoque la session courante (famille du refresh token). Idempotent. */
@@ -1212,7 +1376,7 @@ export const api = {
 
   /** W2-04 — valide le lien reçu par e-mail. */
   verifyEmail: async (token: string) => {
-    return request<{ message: string; emailVerified: boolean }>(`${API_URL}/auth/verify-email`, {
+    return request<{ message: string; emailVerified: boolean; alreadyVerified?: boolean }>(`${API_URL}/auth/verify-email`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token }),
@@ -1225,6 +1389,56 @@ export const api = {
       `${API_URL}/auth/resend-verification`,
       { method: 'POST', headers: { Authorization: `Bearer ${token}` } },
     );
+  },
+
+  /** Langue et fuseau du compte (e-mails, notifications). Accepté aussi pour un invité. */
+  updateProfile: async (token: string, data: { locale?: string; timezone?: string }) => {
+    return request<SessionUser>(`${API_URL}/users/me`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  /** Acceptation de la version des conditions affichée par ce site (409 `TERMS_VERSION_MISMATCH`). */
+  acceptTerms: async (token: string, version: string) => {
+    return request<SessionUser>(`${API_URL}/users/me/terms`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ version }),
+    });
+  },
+
+  /** Appareils connectés (une session par appareil ou navigateur). */
+  getSessions: async (token: string): Promise<DeviceSession[]> => {
+    const list = await request<unknown>(`${API_URL}/auth/sessions`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return Array.isArray(list) ? (list as DeviceSession[]) : [];
+  },
+
+  revokeSession: async (token: string, id: string) => {
+    await request(`${API_URL}/auth/sessions/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  /** Envoie un lien de confirmation à la nouvelle adresse ; l'ancienne reste valable jusque-là. */
+  changeEmail: async (token: string, newEmail: string, password: string) => {
+    return request<{ pendingEmail: string }>(`${API_URL}/auth/change-email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ newEmail, password }),
+    });
+  },
+
+  confirmEmailChange: async (linkToken: string) => {
+    return request<{ email: string; alreadyConfirmed: boolean }>(`${API_URL}/auth/confirm-email-change`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: linkToken }),
+    });
   },
 
   getProfile: async (token: string) => {
@@ -1288,7 +1502,54 @@ export const api = {
     );
   },
 
-  getPublicAnimal: async (slug: string): Promise<PublicAnimalProfile> => {
-    return request<PublicAnimalProfile>(`${API_URL}/public/animal/${encodeURIComponent(slug)}`);
+  /** `photo: false` : tout sauf la photo enregistrée dans la fiche, pour un réseau lent. */
+  getPublicAnimal: async (slug: string, { photo = true }: { photo?: boolean } = {}): Promise<PublicAnimalProfile> => {
+    return request<PublicAnimalProfile>(`${API_URL}/public/animal/${encodeURIComponent(slug)}${photo ? '' : '?photo=0'}`);
+  },
+
+  /** « J'ai vu cet animal » : message relayé par e-mail au propriétaire, sans compte. */
+  sendSighting: async (slug: string, body: { message: string; contact?: string; website?: string }): Promise<{ status: string }> => {
+    return request<{ status: string }>(`${API_URL}/public/animal/${encodeURIComponent(slug)}/sightings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      // Le serveur attend que l'e-mail soit parti : renoncer avant lui ferait envoyer deux fois.
+    }, { timeoutMs: 45_000 });
+  },
+
+  getLostNotice: async (animalId: string, token: string): Promise<LostNoticeState> => {
+    return request<LostNoticeState>(lostNoticeUrl(animalId), { headers: { Authorization: `Bearer ${token}` } });
+  },
+
+  publishLostNotice: async (animalId: string, token: string, body: LostNoticeInput): Promise<LostNoticeState> => {
+    return request<LostNoticeState>(lostNoticeUrl(animalId), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+  },
+
+  /** « Toujours perdu » : l'avis reste en ligne pour une période, ou y revient tel quel. */
+  confirmLostNotice: async (animalId: string, token: string): Promise<LostNoticeState> => {
+    return request<LostNoticeState>(`${lostNoticeUrl(animalId)}/confirm`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+  },
+
+  /** « Il est retrouvé » : les informations publiques sont effacées aussitôt. */
+  closeLostNotice: async (animalId: string, token: string): Promise<LostNoticeState> => {
+    return request<LostNoticeState>(lostNoticeUrl(animalId), {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
   },
 };
+
+/** Question sans session et sans effet : l'API est-elle là ? */
+const health = (signal?: AbortSignal) => fetch(`${API_URL}/health`, { cache: 'no-store', signal });
+
+/** Le serveur répond-il ? Rejette s'il est injoignable. */
+export async function isApiAwake(): Promise<boolean> {
+  return (await health()).ok;
+}
+
+/** Attend le réveil de l'API (lib/wake.ts). */
+export const waitForApi = (noticeAfterMs?: number) => waitUntilAwake(health, noticeAfterMs);

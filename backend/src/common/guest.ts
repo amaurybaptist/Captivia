@@ -18,20 +18,33 @@ export const GUEST_ACCOUNT_CODE = 'GUEST_ACCOUNT';
 /** Actions refusées à un invité (champ `action` du corps de la 403, pour le client). */
 export type GuestRestrictedAction =
   | 'public_link'
+  | 'lost_notice'
   | 'calendar_feed'
+  | 'care_share'
   | 'publish'
   | 'subscription'
   | 'password'
-  | 'email_verification';
+  | 'quiz_ranking'
+  | 'email_verification'
+  | 'email_change'
+  | 'terms'
+  | 'claim_guest';
 
 const GUEST_MESSAGES: Record<GuestRestrictedAction, string> = {
   public_link: 'Create an account to share a public page for your animal.',
+  lost_notice: 'Create an account to publish a lost notice for your animal.',
   calendar_feed: 'Create an account to subscribe to your care calendar.',
+  care_share: 'Create an account to share a care link with a pet sitter.',
   publish: 'Create an account to publish in the community.',
   subscription: 'Create an account before subscribing to Premium.',
+  quiz_ranking: 'Create an account to join the quiz ranking.',
   password: 'Guest accounts have no password: create an account first.',
   email_verification:
     'Guest accounts have no e-mail address: create an account first.',
+  email_change:
+    'Guest accounts have no e-mail address: create an account first.',
+  terms: 'Guests accept the terms when they create an account.',
+  claim_guest: 'Sign in to an account to attach a guest animal to it.',
 };
 
 export class GuestAccountException extends ForbiddenException {

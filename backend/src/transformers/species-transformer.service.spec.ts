@@ -236,60 +236,6 @@ describe('SpeciesTransformerService', () => {
     });
   });
 
-  describe('transformVernacularNames', () => {
-    it('should transform vernacular names', () => {
-      const gbifResults = [
-        {
-          language: 'french',
-          name: 'Boa constrictor',
-        },
-        {
-          language: 'english',
-          name: 'Boa Constrictor',
-        },
-        {
-          language: 'spanish',
-          name: 'Boa Constrictor',
-        },
-      ];
-
-      const result = service.transformVernacularNames(gbifResults);
-
-      expect(result).toEqual({
-        results: ['Boa constrictor'],
-        source: 'gbif',
-        cachedAt: expect.any(Date),
-      });
-    });
-
-    it('should return empty array when no french names', () => {
-      const gbifResults = [
-        {
-          language: 'english',
-          name: 'Boa Constrictor',
-        },
-        {
-          language: 'spanish',
-          name: 'Boa Constrictor',
-        },
-      ];
-
-      const result = service.transformVernacularNames(gbifResults);
-
-      expect(result.results).toEqual([]);
-    });
-
-    it('should handle empty results', () => {
-      const result = service.transformVernacularNames([]);
-
-      expect(result).toEqual({
-        results: [],
-        source: 'gbif',
-        cachedAt: expect.any(Date),
-      });
-    });
-  });
-
   describe('transformMedia', () => {
     it('should transform media items', () => {
       const gbifResults = [
@@ -436,53 +382,6 @@ describe('SpeciesTransformerService', () => {
         issues: 0,
         extensions: [],
       });
-    });
-  });
-
-  describe('transformOccurrenceCount', () => {
-    it('should transform occurrence count', () => {
-      const gbifResult = {
-        count: 1000,
-        limit: 20,
-        offset: 0,
-      };
-
-      const result = service.transformOccurrenceCount(gbifResult);
-
-      expect(result).toEqual({
-        count: 1000,
-        limit: 20,
-        offset: 0,
-        source: 'gbif',
-        cachedAt: expect.any(Date),
-      });
-    });
-
-    it('should parse count as integer', () => {
-      const gbifResult = {
-        count: '1000',
-        limit: '20',
-        offset: '0',
-      };
-
-      const result = service.transformOccurrenceCount(gbifResult);
-
-      expect(result.count).toBe(1000);
-      expect(result.limit).toBe(20);
-      expect(result.offset).toBe(0);
-    });
-
-    it('should handle missing count', () => {
-      const gbifResult = {
-        limit: 20,
-        offset: 0,
-      };
-
-      const result = service.transformOccurrenceCount(gbifResult);
-
-      expect(result.count).toBe(0);
-      expect(result.limit).toBe(20);
-      expect(result.offset).toBe(0);
     });
   });
 });

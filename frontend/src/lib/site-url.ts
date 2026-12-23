@@ -2,7 +2,10 @@
  * Origine publique du site web, utilisable côté client comme côté serveur (aucune dépendance
  * serveur). `NEXT_PUBLIC_SITE_URL` (inlinée au build) ou valeur par défaut.
  */
-export const DEFAULT_SITE_URL = 'https://captivia-app.netlify.app';
+export const DEFAULT_SITE_URL = 'https://captivia.net';
+
+/** Ancienne adresse : redirigée (netlify.toml), mais encore dans des e-mails et des QR codes imprimés. */
+export const LEGACY_SITE_URL = 'https://captivia-app.netlify.app';
 
 /** Origine (sans slash final) : `NEXT_PUBLIC_SITE_URL` si c'est une URL http(s) valide, sinon le défaut. */
 export function getSiteUrl(): string {

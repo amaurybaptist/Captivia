@@ -10,7 +10,7 @@
 import { API_URL } from './config';
 import { ApiError, authFetch, isBackendUnavailable } from './api';
 import { mediaOriginFor } from './csp';
-import { COMMUNITY_BUILD_FLAG } from './community-flag';
+import { speciesDisplayName, type SpeciesNames } from './species';
 
 // ---------------------------------------------------------------------------------------------
 // Types (miroir de backend/src/community/community.presenter.ts et des services)
@@ -62,9 +62,11 @@ export interface CommunityPost {
   speciesCategory: CommunityCategory | null;
   status: ContentStatus;
   createdAt: string;
+  /** Dernière modification du texte par son auteur ; null : jamais modifiée. */
+  editedAt?: string | null;
   author: CommunityAuthor;
   /** Animal montré par l'auteur : nom et espèce, rien d'autre (jamais le carnet). */
-  animal: { name: string; species: string; scientificName: string } | null;
+  animal: { name: string; species: string; names?: SpeciesNames; scientificName: string } | null;
   media: CommunityMedia[];
   likeCount: number;
   commentCount: number;
@@ -80,6 +82,7 @@ export interface CommunityComment {
   body: string;
   status: ContentStatus;
   createdAt: string;
+  editedAt?: string | null;
   author: CommunityAuthor;
   isMine: boolean;
   isHelpful: boolean;
@@ -91,7 +94,13 @@ export interface Page<T> {
   nextCursor: string | null;
 }
 
-export type PostDetail = CommunityPost & { comments: Page<CommunityComment> };
+export type PostDetail = CommunityPost & {
+  comments: Page<CommunityComment>;
+  /** Vue d'opérateur : la publication masquée d'un autre membre, lisible pour décider. */
+  operatorView?: boolean;
+  /** Pour l'auteur d'une publication masquée : la décision à lire. */
+  decisionId?: string | null;
+};
 
 export type IneligibilityReason =
   | 'GUEST_ACCOUNT'
@@ -107,6 +116,12 @@ export interface MyProfile {
   rulesAcceptedAt: string;
   suspendedUntil: string | null;
   createdAt: string;
+  /** Activité : réponses à mes publications et à mes réponses. */
+  notifyReplies: boolean;
+  /** Activité : « j'aime » et réponses marquées utiles. */
+  notifyReactions: boolean;
+  /** Réponses envoyées aussi sur les appareils où les notifications sont activées. */
+  notifyPush: boolean;
 }
 
 /** `GET /community/profile` : mon profil (ou null) et ce qui m'empêche de publier. */
@@ -135,6 +150,24 @@ export interface BlockedMember {
   handle: string;
   avatarUrl: string | null;
   blockedAt: string;
+}
+
+export const ACTIVITY_KINDS = ['comment', 'reply', 'like', 'helpful', 'moderation'] as const;
+export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
+
+/** Ligne de la page « Activité » (`GET /community/me/notifications`), déjà regroupée par l'API. */
+export interface ActivityItem {
+  id: string;
+  kind: ActivityKind;
+  /** Nombre d'événements réunis depuis la dernière lecture. */
+  count: number;
+  read: boolean;
+  at: string;
+  actor: CommunityAuthor | null;
+  post: { id: string; type: CommunityPostType; excerpt: string; imageUrl: string | null } | null;
+  commentId: string | null;
+  excerpt: string | null;
+  decision: { id: string; action: ModerationActionType; targetType: ModerationTarget; appealStatus: AppealStatus } | null;
 }
 
 export type ModerationActionType = 'AUTO_HIDE' | 'HIDE' | 'RESTORE' | 'DELETE' | 'DISMISS' | 'SUSPEND' | 'UNSUSPEND';
@@ -183,8 +216,11 @@ export interface ModerationContent {
   hiddenAt: string | null;
   reviewedAt: string | null;
   createdAt: string;
+  editedAt?: string | null;
   media: CommunityMedia[];
   authorHandle: string | null;
+  /** Mon propre contenu : un autre opérateur doit décider. */
+  isMine?: boolean;
 }
 
 export interface QueueItem extends ModerationContent {
@@ -194,7 +230,38 @@ export interface QueueItem extends ModerationContent {
   details: { details: string | null; reason: CommunityReason; createdAt: string }[];
 }
 
+/** Membre signalé (`GET /community/moderation/members`). */
+export interface ReportedMember {
+  handle: string;
+  avatarUrl: string | null;
+  memberSince: string;
+  suspendedUntil: string | null;
+  isMe: boolean;
+  openReports: number;
+  firstReportedAt: string | null;
+  reasons: Partial<Record<CommunityReason, number>>;
+  details: { details: string | null; reason: CommunityReason; createdAt: string }[];
+  /** Dernières décisions prises sur ce membre. */
+  decisions: Pick<ModerationDecision, 'id' | 'action' | 'targetType' | 'reason' | 'createdAt'>[];
+}
+
+/** Ce qui attend une décision (`GET /community/moderation/counts`). */
+export interface ModerationCounts {
+  reports: number;
+  members: number;
+  appeals: number;
+  hidden: number;
+}
+
+/** Page d'une file de modération (décalage, pas de curseur : la file bouge quand on décide). */
+export interface ModerationPage<T> {
+  items: T[];
+  nextOffset: number | null;
+}
+
 export interface LogItem extends ModerationDecision {
+  /** Suspension en cours, que cette décision permet de lever (même si le membre est parti). */
+  canLift?: boolean;
   subjectHandle: string | null;
   operatorHandle: string | null;
   reportCount: number;
@@ -208,8 +275,11 @@ export interface LogItem extends ModerationDecision {
  */
 export interface MyReport {
   id: string;
-  targetType: 'POST' | 'COMMENT';
-  targetId: string;
+  targetType: ModerationTarget;
+  /** Null : contenu disparu, ou signalement d'un membre. */
+  targetId: string | null;
+  targetHandle?: string | null;
+  targetExists?: boolean;
   reason: CommunityReason | null;
   status: 'OPEN' | 'ACTIONED' | 'DISMISSED';
   createdAt: string;
@@ -226,7 +296,10 @@ export interface MyReport {
 export interface AppealItem extends ModerationDecision {
   subjectHandle: string | null;
   appealText: string | null;
+  appealedAt?: string | null;
   content: ModerationContent | null;
+  /** Pourquoi je ne peux pas trancher : recours qui me concerne, ou décision que j'ai prise. */
+  blockedBy?: 'OWN_CASE' | 'SAME_OPERATOR' | null;
 }
 
 /**
@@ -253,6 +326,8 @@ export const COMMUNITY_LIMITS = {
   mediaAlt: 300,
   suspensionMaxDays: 365,
   feedPageSize: 20,
+  searchMin: 2,
+  searchMax: 80,
 } as const;
 
 /**
@@ -274,149 +349,8 @@ export function normalizeHandleInput(raw: string): string {
   return raw.normalize('NFKC').trim().replace(/^@/, '');
 }
 
-// ---------------------------------------------------------------------------------------------
-// Ouverture du volet : drapeau de build + détection par l'API
-// ---------------------------------------------------------------------------------------------
-
-export { COMMUNITY_BUILD_FLAG, parseCommunityFlag, type CommunityBuildFlag } from './community-flag';
-
-export type CommunityAvailability = 'unknown' | 'available' | 'unavailable';
-
-/**
- * Interprète la réponse de la sonde `GET /community/rules`, envoyée SANS session :
- *  - 404 : `COMMUNITY_ENABLED=false` côté serveur (premier garde, avant l'authentification) ;
- *  - 200, 401, 403 : les routes existent (401 = authentification exigée, donc volet actif) ;
- *  - autre (5xx, 429…) : on ne sait pas ; la destination reste « Bientôt », sans lien mort.
- */
-export function availabilityFromStatus(status: number): CommunityAvailability {
-  if (status === 404) return 'unavailable';
-  if (status === 200 || status === 401 || status === 403) return 'available';
-  return 'unknown';
-}
-
-const PROBE_TIMEOUT_MS = 8_000;
-const AVAILABILITY_CACHE_KEY = 'captivia.community';
-/**
- * Durée de validité du résultat de la sonde. Le navigateur journalise toujours la réponse 404
- * (volet fermé) ou 401 (sans session) dans la console : une ouverture est gardée 12 h dans ce
- * navigateur ; une fermeture est recontrôlée après une minute. Une page de
- * la communauté qui reçoit une réponse le corrige aussitôt (`markCommunity*`). En production,
- * `NEXT_PUBLIC_COMMUNITY_ENABLED=false` supprime toute sonde tant que le volet est fermé.
- */
-export const AVAILABILITY_CACHE_TTL_MS = 12 * 3_600_000;
-/** Une fermeture est recontrôlée rapidement pour rendre une nouvelle ouverture visible. */
-export const UNAVAILABLE_CACHE_TTL_MS = 60_000;
-
-/** Sonde l'API (une requête, sans jeton : jamais de déconnexion ni de rafraîchissement). */
-export async function probeCommunity(fetchImpl: typeof fetch = fetch, apiUrl: string = API_URL): Promise<CommunityAvailability> {
-  try {
-    const signal =
-      typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(PROBE_TIMEOUT_MS) : undefined;
-    const response = await fetchImpl(`${apiUrl}/community/rules`, { method: 'GET', signal, credentials: 'omit' });
-    return availabilityFromStatus(response.status);
-  } catch {
-    return 'unknown';
-  }
-}
-
-function readCachedAvailability(now: number = Date.now()): CommunityAvailability {
-  try {
-    const raw = localStorage.getItem(AVAILABILITY_CACHE_KEY);
-    const cached = raw ? (JSON.parse(raw) as { value?: unknown; at?: unknown }) : null;
-    const ttl = cached?.value === 'unavailable' ? UNAVAILABLE_CACHE_TTL_MS : AVAILABILITY_CACHE_TTL_MS;
-    if (!cached || typeof cached.at !== 'number' || now - cached.at >= ttl || cached.at > now) {
-      return 'unknown';
-    }
-    return cached.value === 'available' || cached.value === 'unavailable' ? cached.value : 'unknown';
-  } catch {
-    return 'unknown';
-  }
-}
-
-function writeCachedAvailability(value: CommunityAvailability) {
-  try {
-    if (value === 'unknown') localStorage.removeItem(AVAILABILITY_CACHE_KEY);
-    else localStorage.setItem(AVAILABILITY_CACHE_KEY, JSON.stringify({ value, at: Date.now() }));
-  } catch {
-    // stockage indisponible : la sonde sera relancée au prochain chargement
-  }
-}
-
-/** Magasin partagé ; une fermeture est recontrôlée pendant que l'application est visible. */
-let availability: CommunityAvailability | null = null;
-let probing: Promise<void> | null = null;
-const listeners = new Set<() => void>();
-let recheckTimer: ReturnType<typeof setInterval> | null = null;
-
-function recheckAvailability() {
-  if (document.visibilityState === 'hidden' || COMMUNITY_BUILD_FLAG === 'off') return;
-  if (availability !== 'available' && readCachedAvailability() === 'unknown') {
-    availability = null;
-    ensureCommunityProbe();
-  }
-}
-
-function setAvailability(value: CommunityAvailability) {
-  availability = value;
-  writeCachedAvailability(value);
-  listeners.forEach((listener) => listener());
-}
-
-export function getCommunityAvailability(): CommunityAvailability {
-  if (COMMUNITY_BUILD_FLAG === 'off') return 'unavailable';
-  if (availability === null) availability = readCachedAvailability();
-  return availability;
-}
-
-/** Lance la sonde si le résultat n'est pas connu (idempotent). */
-export function ensureCommunityProbe(): void {
-  if (COMMUNITY_BUILD_FLAG === 'off' || probing) return;
-  if (getCommunityAvailability() !== 'unknown') return;
-  probing = probeCommunity().then((value) => {
-    probing = null;
-    setAvailability(value);
-  });
-}
-
-export function subscribeCommunityAvailability(listener: () => void): () => void {
-  listeners.add(listener);
-  ensureCommunityProbe();
-  if (!recheckTimer && typeof window !== 'undefined' && COMMUNITY_BUILD_FLAG !== 'off') {
-    recheckTimer = setInterval(recheckAvailability, UNAVAILABLE_CACHE_TTL_MS);
-    window.addEventListener('focus', recheckAvailability);
-    document.addEventListener('visibilitychange', recheckAvailability);
-  }
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0 && recheckTimer) {
-      clearInterval(recheckTimer);
-      recheckTimer = null;
-      window.removeEventListener('focus', recheckAvailability);
-      document.removeEventListener('visibilitychange', recheckAvailability);
-    }
-  };
-}
-
-/** Une page de la communauté a reçu un 404 « volet fermé » : on le mémorise pour la session. */
-export function markCommunityUnavailable(): void {
-  if (availability !== 'unavailable') setAvailability('unavailable');
-}
-
-/** Une route `/community/*` a répondu : le volet est ouvert (la destination devient un lien). */
-export function markCommunityAvailable(): void {
-  if (COMMUNITY_BUILD_FLAG !== 'off' && availability !== 'available') setAvailability('available');
-}
-
-/** Tests uniquement : remet le magasin à zéro. */
-export function resetCommunityAvailabilityForTests(): void {
-  if (recheckTimer) clearInterval(recheckTimer);
-  recheckTimer = null;
-  window.removeEventListener('focus', recheckAvailability);
-  document.removeEventListener('visibilitychange', recheckAvailability);
-  availability = null;
-  probing = null;
-  listeners.clear();
-}
+// Ouverture du volet (drapeau de build et détection par l'API) : `community-availability.ts`.
+export * from './community-availability';
 
 // ---------------------------------------------------------------------------------------------
 // Médias
@@ -443,6 +377,11 @@ export function isAllowedMediaUrl(
   }
 }
 
+/** Nom d'espèce d'un animal montré, dans la langue du lecteur s'il existe (comme les fiches). */
+export function animalSpeciesName(animal: { species: string; names?: SpeciesNames; scientificName: string }, locale: string) {
+  return speciesDisplayName(locale, animal.species, animal.scientificName, animal.names);
+}
+
 /**
  * Texte alternatif d'une photo publiée : la description de l'auteur (`media[index].alt`) si elle
  * existe, sinon un repli composé à partir de la légende (tronquée), de l'animal montré, puis de
@@ -453,13 +392,14 @@ export function photoAlt(
   index: number,
   total: number,
   labels: { photoOf: (n: number, total: number) => string; byAuthor: (handle: string) => string; fallback: string },
+  locale = 'fr',
 ): string {
   const own = post.media?.[index]?.alt?.replace(/\s+/g, ' ').trim();
   if (own) return own;
   const prefix = total > 1 ? `${labels.photoOf(index + 1, total)} · ` : '';
   const caption = post.body.replace(/\s+/g, ' ').trim();
   if (caption) return `${prefix}${caption.length > 120 ? `${caption.slice(0, 119)}…` : caption}`;
-  if (post.animal) return `${prefix}${post.animal.name}, ${post.animal.species}`;
+  if (post.animal) return `${prefix}${post.animal.name}, ${animalSpeciesName(post.animal, locale).name}`;
   if (post.author.handle) return `${prefix}${labels.byAuthor(post.author.handle)}`;
   return `${prefix}${labels.fallback}`;
 }
@@ -492,6 +432,14 @@ export function formatLongDate(iso: string | null | undefined, locale: string): 
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
 }
 
+/** Version des règles (`2026-10`) telle qu'on la lit : « octobre 2026 ». Un autre format reste tel quel. */
+export function formatRulesVersion(version: string, locale: string): string {
+  const parts = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(version);
+  if (!parts) return version;
+  const month = new Date(Date.UTC(Number(parts[1]), Number(parts[2]) - 1, 1));
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(month);
+}
+
 // ---------------------------------------------------------------------------------------------
 // Erreurs
 // ---------------------------------------------------------------------------------------------
@@ -515,6 +463,7 @@ export type CommunityErrorKey =
   | 'handleInvalid'
   | 'handleReserved'
   | 'handleTaken'
+  | 'handleOffensive'
   | 'mediaType'
   | 'mediaTooLarge'
   | 'mediaInvalid'
@@ -526,6 +475,11 @@ export type CommunityErrorKey =
   | 'bodyRequired'
   | 'invalidParent'
   | 'notAuthor'
+  | 'editLocked'
+  | 'contentHidden'
+  | 'ownCase'
+  | 'sameOperator'
+  | 'statementRequired'
   | 'notFound'
   | 'forbidden'
   | 'generic';
@@ -544,6 +498,7 @@ const CODE_TO_KEY: Record<string, CommunityErrorKey> = {
   HANDLE_INVALID: 'handleInvalid',
   HANDLE_RESERVED: 'handleReserved',
   HANDLE_TAKEN: 'handleTaken',
+  HANDLE_OFFENSIVE: 'handleOffensive',
   MEDIA_UNSUPPORTED_TYPE: 'mediaType',
   MEDIA_TOO_LARGE: 'mediaTooLarge',
   MEDIA_INVALID_IMAGE: 'mediaInvalid',
@@ -556,6 +511,11 @@ const CODE_TO_KEY: Record<string, CommunityErrorKey> = {
   COMMUNITY_INVALID_PARENT: 'invalidParent',
   COMMUNITY_NOT_POST_AUTHOR: 'notAuthor',
   COMMUNITY_NOT_A_QUESTION: 'generic',
+  COMMUNITY_EDIT_LOCKED: 'editLocked',
+  COMMUNITY_CONTENT_HIDDEN: 'contentHidden',
+  COMMUNITY_OWN_CASE: 'ownCase',
+  COMMUNITY_APPEAL_SAME_OPERATOR: 'sameOperator',
+  COMMUNITY_STATEMENT_REQUIRED: 'statementRequired',
 };
 
 export function communityErrorKey(err: unknown): CommunityErrorKey {
@@ -576,6 +536,11 @@ export function communityErrorKey(err: unknown): CommunityErrorKey {
   if (err.status === 404) return 'notFound';
   if (err.status === 403) return 'forbidden';
   return 'generic';
+}
+
+/** Lecture par l'adresse : un identifiant mal formé (400) est, pour le lecteur, une page qui n'existe pas. */
+export function lookupErrorKey(err: unknown): CommunityErrorKey {
+  return err instanceof ApiError && err.status === 400 ? 'notFound' : communityErrorKey(err);
 }
 
 /** Raisons d'inéligibilité → clé d'erreur (même texte qu'un refus de l'API). */
@@ -623,6 +588,8 @@ function query(params: Record<string, string | number | null | undefined>): stri
 export interface FeedFilters {
   category?: CommunityCategory | null;
   type?: CommunityPostType | null;
+  /** Mots cherchés dans le texte, le pseudo et l'espèce. */
+  q?: string | null;
 }
 
 export const communityApi = {
@@ -630,13 +597,32 @@ export const communityApi = {
   me: (token: string) => call<CommunityMe>(token, '/community/profile'),
   activate: (token: string, body: { handle: string; acceptRules: true; rulesVersion: string; ageConfirmed?: boolean }) =>
     call<MyProfile>(token, '/community/profile', { method: 'POST', body: jsonBody(body) }),
-  updateProfile: (token: string, body: { handle?: string; avatarMediaId?: string | null; acceptRulesVersion?: string }) =>
+  updateProfile: (
+    token: string,
+    body: {
+      handle?: string;
+      avatarMediaId?: string | null;
+      acceptRulesVersion?: string;
+      notifyReplies?: boolean;
+      notifyReactions?: boolean;
+      notifyPush?: boolean;
+    },
+  ) =>
     call<MyProfile>(token, '/community/profile', { method: 'PATCH', body: jsonBody(body) }),
   leave: (token: string) => call<void>(token, '/community/profile', { method: 'DELETE' }),
 
   publicProfile: (token: string, handle: string) => call<PublicProfile>(token, `/community/users/${enc(handle)}`),
   userPosts: (token: string, handle: string, cursor?: string | null) =>
     call<Page<CommunityPost>>(token, `/community/users/${enc(handle)}/posts${query({ cursor, limit: COMMUNITY_LIMITS.feedPageSize })}`),
+
+  reportUser: (token: string, handle: string, body: { reason: CommunityReason; details?: string }) =>
+    call<{ reported: true; alreadyReported: boolean }>(token, `/community/users/${enc(handle)}/report`, { method: 'POST', body: jsonBody(body) }),
+
+  activity: (token: string, cursor?: string | null) => call<Page<ActivityItem>>(token, `/community/me/notifications${query({ cursor, limit: 30 })}`),
+  unreadActivity: (token: string) => call<{ count: number }>(token, '/community/me/notifications/unread'),
+  /** Une ligne ouverte (`ids`), celles d'une publication (`postId`), ou toutes. Rend le nombre restant. */
+  markActivityRead: (token: string, only: { ids?: string[]; postId?: string } = {}) =>
+    call<{ count: number }>(token, '/community/me/notifications/read', { method: 'POST', body: jsonBody(only) }),
 
   blocks: (token: string) => call<{ items: BlockedMember[] }>(token, '/community/blocks'),
   block: (token: string, handle: string) => call<{ handle: string; blocked: true }>(token, `/community/blocks/${enc(handle)}`, { method: 'PUT' }),
@@ -646,7 +632,7 @@ export const communityApi = {
   feed: (token: string, filters: FeedFilters, cursor?: string | null) =>
     call<Page<CommunityPost>>(
       token,
-      `/community/posts${query({ cursor, limit: COMMUNITY_LIMITS.feedPageSize, category: filters.category, type: filters.type })}`,
+      `/community/posts${query({ cursor, limit: COMMUNITY_LIMITS.feedPageSize, category: filters.category, type: filters.type, q: filters.q })}`,
     ),
   createPost: (
     token: string,
@@ -661,6 +647,8 @@ export const communityApi = {
     },
   ) => call<CommunityPost>(token, '/community/posts', { method: 'POST', body: jsonBody(body) }),
   post: (token: string, id: string) => call<PostDetail>(token, `/community/posts/${enc(id)}`),
+  editPost: (token: string, id: string, body: { body?: string; mediaAlts?: string[] }) =>
+    call<CommunityPost>(token, `/community/posts/${enc(id)}`, { method: 'PATCH', body: jsonBody(body) }),
   deletePost: (token: string, id: string) => call<void>(token, `/community/posts/${enc(id)}`, { method: 'DELETE' }),
   comments: (token: string, id: string, cursor?: string | null) =>
     call<Page<CommunityComment>>(token, `/community/posts/${enc(id)}/comments${query({ cursor, limit: 50 })}`),
@@ -672,6 +660,8 @@ export const communityApi = {
   reportPost: (token: string, id: string, body: { reason: CommunityReason; details?: string }) =>
     call<{ reported: true; alreadyReported: boolean }>(token, `/community/posts/${enc(id)}/report`, { method: 'POST', body: jsonBody(body) }),
 
+  editComment: (token: string, id: string, body: string) =>
+    call<CommunityComment>(token, `/community/comments/${enc(id)}`, { method: 'PATCH', body: jsonBody({ body }) }),
   deleteComment: (token: string, id: string) => call<void>(token, `/community/comments/${enc(id)}`, { method: 'DELETE' }),
   markHelpful: (token: string, id: string) =>
     call<{ postId: string; helpfulCommentId: string | null }>(token, `/community/comments/${enc(id)}/helpful`, { method: 'PUT' }),
@@ -706,24 +696,40 @@ export const communityApi = {
   },
 };
 
+type Statement = { statement: string };
+type Decision = Statement & { reason: CommunityReason };
+
+const decide = (token: string, path: string, body: Json) =>
+  call<ModerationDecision>(token, `/community/moderation/${path}`, { method: 'POST', body: jsonBody(body) });
+
 /** File de modération (opérateurs, e-mail vérifié). */
 export const moderationApi = {
-  queue: (token: string) => call<{ items: QueueItem[] }>(token, '/community/moderation/queue'),
-  hidden: (token: string) => call<{ items: ModerationContent[] }>(token, '/community/moderation/hidden'),
-  appeals: (token: string) => call<{ items: AppealItem[] }>(token, '/community/moderation/appeals'),
+  counts: (token: string) => call<ModerationCounts>(token, '/community/moderation/counts'),
+  queue: (token: string, offset = 0) => call<ModerationPage<QueueItem>>(token, `/community/moderation/queue${query({ offset })}`),
+  members: (token: string, offset = 0) => call<ModerationPage<ReportedMember>>(token, `/community/moderation/members${query({ offset })}`),
+  hidden: (token: string, offset = 0) => call<ModerationPage<ModerationContent>>(token, `/community/moderation/hidden${query({ offset })}`),
+  appeals: (token: string, offset = 0) => call<ModerationPage<AppealItem>>(token, `/community/moderation/appeals${query({ offset })}`),
   log: (token: string, cursor?: string | null) => call<Page<LogItem>>(token, `/community/moderation/log${query({ cursor })}`),
-  hide: (token: string, kind: 'posts' | 'comments', id: string, body: { reason: CommunityReason; statement: string }) =>
-    call<ModerationDecision>(token, `/community/moderation/${kind}/${enc(id)}/hide`, { method: 'POST', body: jsonBody(body) }),
-  remove: (token: string, kind: 'posts' | 'comments', id: string, body: { reason: CommunityReason; statement: string }) =>
-    call<ModerationDecision>(token, `/community/moderation/${kind}/${enc(id)}/delete`, { method: 'POST', body: jsonBody(body) }),
-  restore: (token: string, kind: 'posts' | 'comments', id: string, body: { statement: string }) =>
-    call<ModerationDecision>(token, `/community/moderation/${kind}/${enc(id)}/restore`, { method: 'POST', body: jsonBody(body) }),
-  dismiss: (token: string, kind: 'posts' | 'comments', id: string, body: { statement: string }) =>
-    call<ModerationDecision>(token, `/community/moderation/${kind}/${enc(id)}/dismiss`, { method: 'POST', body: jsonBody(body) }),
-  suspend: (token: string, handle: string, body: { reason: CommunityReason; statement: string; days: number }) =>
-    call<ModerationDecision>(token, `/community/moderation/users/${enc(handle)}/suspend`, { method: 'POST', body: jsonBody(body) }),
-  unsuspend: (token: string, handle: string, body: { statement: string }) =>
-    call<ModerationDecision>(token, `/community/moderation/users/${enc(handle)}/unsuspend`, { method: 'POST', body: jsonBody(body) }),
-  resolveAppeal: (token: string, id: string, body: { outcome: 'UPHELD' | 'REVERSED'; statement: string }) =>
-    call<ModerationDecision>(token, `/community/moderation/appeals/${enc(id)}/resolve`, { method: 'POST', body: jsonBody(body) }),
+  hide: (token: string, kind: 'posts' | 'comments', id: string, body: Decision) => decide(token, `${kind}/${enc(id)}/hide`, body),
+  remove: (token: string, kind: 'posts' | 'comments', id: string, body: Decision) => decide(token, `${kind}/${enc(id)}/delete`, body),
+  restore: (token: string, kind: 'posts' | 'comments', id: string, body: Statement) => decide(token, `${kind}/${enc(id)}/restore`, body),
+  dismiss: (token: string, kind: 'posts' | 'comments', id: string, body: Statement) => decide(token, `${kind}/${enc(id)}/dismiss`, body),
+  suspend: (token: string, handle: string, body: Decision & { days: number }) => decide(token, `users/${enc(handle)}/suspend`, body),
+  /** Par la décision, pas par le pseudo : le membre a pu en changer ou partir. */
+  liftSuspension: (token: string, decisionId: string, body: Statement) => decide(token, `decisions/${enc(decisionId)}/unsuspend`, body),
+  removeAvatar: (token: string, handle: string, body: Decision) => decide(token, `users/${enc(handle)}/avatar/remove`, body),
+  resetHandle: (token: string, handle: string, body: Decision) => decide(token, `users/${enc(handle)}/handle/reset`, body),
+  dismissMember: (token: string, handle: string, body: Statement) => decide(token, `users/${enc(handle)}/dismiss`, body),
+  resolveAppeal: (token: string, id: string, body: Statement & { outcome: 'UPHELD' | 'REVERSED' }) => decide(token, `appeals/${enc(id)}/resolve`, body),
 };
+
+/**
+ * Image d'un contenu masqué : retirée de l'adresse publique, l'API ne la rend qu'à son auteur et aux
+ * opérateurs, sur présentation de la session (un `<img>` n'envoie pas d'en-tête).
+ */
+export async function hiddenMediaObjectUrl(token: string, url: string): Promise<string> {
+  const key = new URL(url).pathname.split('/').pop() ?? '';
+  const response = await authFetch(`${API_URL}/community/media/${enc(key)}`, { headers: { Authorization: `Bearer ${token}` } });
+  if (!response.ok) throw new ApiError(response.status, `HTTP ${response.status}`);
+  return URL.createObjectURL(await response.blob());
+}

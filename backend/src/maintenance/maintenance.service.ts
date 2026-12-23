@@ -2,22 +2,29 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { CommunityAlertsService } from '../community/community-alerts.service';
+import { NOTIFICATION_RETRY_DAYS } from '../community/community.constants';
 import { CommunityMediaService } from '../community/media/community-media.service';
 import {
   CommunityModerationService,
   NotificationRetryCounts,
 } from '../community/community-moderation.service';
+import { RANKED_ID_PREFIX } from '../quiz/quiz.constants';
+import { LostNoticeService } from '../animals/lost-notice.service';
 import {
   MAINTENANCE_BATCH_SIZE,
   MAINTENANCE_LOCK_KEY,
   MAINTENANCE_MAX_PER_TABLE,
   maintenanceCutoffs,
+  type MaintenanceCutoffs,
 } from './maintenance.constants';
 
 /** Nombre de lignes supprimées par catégorie lors d'une exécution. */
 export interface MaintenanceCounts {
   passwordResetTokens: number;
   emailVerificationTokens: number;
+  /** Demandes de changement d'adresse e-mail. */
+  emailChangeTokens: number;
   refreshTokens: number;
   notificationEvents: number;
   /** Jetons de push natif non réenregistrés depuis 270 jours (W6-07). */
@@ -26,12 +33,19 @@ export interface MaintenanceCounts {
   communityModerationActions: number;
   /** Communauté : signalements traités de plus de 365 jours. */
   communityReports: number;
+  /** Communauté : signalements de membres traités de plus de 365 jours. */
+  communityUserReports: number;
+  /** Communauté : activité (réponses, « j'aime ») sans nouveauté depuis 90 jours. */
+  communityNotifications: number;
   /** Communauté : images orphelines (fichier + ligne). */
   communityMedia: number;
   /** Communauté : réservations de pseudos libérés arrivées à expiration (60 jours). */
   communityHandleHolds: number;
   /** Communauté : tentatives de téléversement de plus de 24 h (limite horaire). */
   communityUploadAttempts: number;
+  /** Quiz : parties classées abandonnées ou qui ne comptent plus au classement. */
+  careShares: number;
+  quizRuns: number;
 }
 
 export interface MaintenanceResult {
@@ -40,22 +54,33 @@ export interface MaintenanceResult {
   deleted: MaintenanceCounts;
   /** Notifications de modération relancées (DSA art. 16(5) et 17), après la purge. */
   retried: NotificationRetryCounts;
+  /** E-mails « Toujours perdu ? » envoyés (avis de recherche sans nouvelle depuis 30 jours). */
+  lostNoticesAsked: number;
+  /** Rappels envoyés aux opérateurs : la file de modération attend depuis plus de 12 h. */
+  operatorReminders: number;
   durationMs: number;
 }
 
 type Tx = Prisma.TransactionClient;
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 const EMPTY_COUNTS: MaintenanceCounts = {
   passwordResetTokens: 0,
   emailVerificationTokens: 0,
+  emailChangeTokens: 0,
   refreshTokens: 0,
   notificationEvents: 0,
   deviceTokens: 0,
   communityModerationActions: 0,
   communityReports: 0,
+  communityUserReports: 0,
+  communityNotifications: 0,
   communityMedia: 0,
   communityHandleHolds: 0,
   communityUploadAttempts: 0,
+  careShares: 0,
+  quizRuns: 0,
 };
 
 const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
@@ -65,17 +90,22 @@ const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
  *
  * Supprime, par lots de {@link MAINTENANCE_BATCH_SIZE} lignes :
  * - les jetons de réinitialisation de mot de passe expirés (durée de vie 1 h) ;
- * - les jetons de vérification d'e-mail expirés ou invalidés (durée de vie 24 h) ;
+ * - les liens de vérification et de changement d'adresse, 24 h après leur expiration ou leur usage ;
  * - les refresh tokens expirés ou révoqués depuis plus de 30 jours (tous les comptes) ;
  * - les `NotificationEvent` dont la date prévue remonte à plus de 90 jours ;
  * - les jetons de push natif (`DeviceToken`) que l'app n'a pas réenregistrés depuis 270 jours ;
  * - communauté : décisions de modération (sauf recours en attente) et signalements traités de plus
  *   de 365 jours, images orphelines (ni publication ni avatar ; propriétaire supprimé ou
  *   téléversées depuis plus de 24 h), fichier compris (1 000 au plus par exécution), réservations
- *   de pseudos expirées, tentatives de téléversement de plus de 24 h.
+ *   de pseudos expirées, tentatives de téléversement de plus de 24 h ;
+ * - quiz : parties classées abandonnées depuis 7 jours, parties terminées depuis 30 jours sauf la
+ *   meilleure de chaque joueur à chaque niveau, gardée 12 mois (réponses supprimées en cascade).
+ * - communauté : activité sans nouveauté depuis 90 jours.
  *
  * Puis, hors transaction, relance les notifications de modération en échec de moins de 7 jours
- * (auteurs des contenus : `notificationPending` ; auteurs des signalements : `notifiedAt` NULL).
+ * (auteurs des contenus : `notificationPending` ; auteurs des signalements : `notifiedAt` NULL),
+ * rejoue le retrait des images de contenus masqués, rappelle aux opérateurs ce qui attend et demande
+ * « Toujours perdu ? » aux propriétaires d'un avis de recherche ancien (lost-notice.policy).
  *
  * Ne touche JAMAIS à `PaymentEvent` : journal des notifications de paiement des stores, conservé
  * au titre des obligations comptables et de la preuve des transactions (cf. registre).
@@ -95,6 +125,8 @@ export class MaintenanceService {
     @Optional() private readonly communityMedia?: CommunityMediaService,
     @Optional()
     private readonly communityModeration?: CommunityModerationService,
+    @Optional() private readonly lostNotices?: LostNoticeService,
+    @Optional() private readonly communityAlerts?: CommunityAlertsService,
   ) {}
 
   get enabled(): boolean {
@@ -119,12 +151,18 @@ export class MaintenanceService {
       this.logger.log(
         `Maintenance : ${d.passwordResetTokens} jeton(s) de réinitialisation, ` +
           `${d.emailVerificationTokens} jeton(s) de vérification d'e-mail, ` +
+          `${d.emailChangeTokens} demande(s) de changement d'adresse, ` +
           `${d.refreshTokens} refresh token(s), ${d.notificationEvents} événement(s) de rappel, ` +
           `${d.deviceTokens} jeton(s) de push natif inactif(s), ` +
           `${d.communityModerationActions} décision(s) de modération, ${d.communityReports} signalement(s) ` +
-          `traité(s), ${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
-          `${d.communityUploadAttempts} tentative(s) de téléversement supprimé(s) ; ` +
-          `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s) en ${res.durationMs} ms.`,
+          `traité(s), ${d.communityUserReports} signalement(s) de membre, ${d.communityNotifications} ligne(s) d'activité, ` +
+          `${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
+          `${d.communityUploadAttempts} tentative(s) de téléversement, ` +
+          `${d.careShares} lien(s) de garde, ` +
+          `${d.quizRuns} partie(s) de quiz supprimé(s) ; ` +
+          `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s), ` +
+          `${res.operatorReminders} rappel(s) aux opérateurs en ${res.durationMs} ms ; ` +
+          `${res.lostNoticesAsked} avis de recherche à confirmer.`,
       );
     } catch (error) {
       this.logger.error(
@@ -154,7 +192,12 @@ export class MaintenanceService {
           emailVerificationTokens: await this.deleteInBatches(
             tx,
             Prisma.sql`"EmailVerificationToken"`,
-            Prisma.sql`"expiresAt" < ${cutoffs.oneTimeTokensExpiredBefore}`,
+            Prisma.sql`"expiresAt" < ${cutoffs.emailLinksBefore}`,
+          ),
+          emailChangeTokens: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"EmailChangeToken"`,
+            Prisma.sql`"expiresAt" < ${cutoffs.emailLinksBefore}`,
           ),
           refreshTokens: await this.deleteInBatches(
             tx,
@@ -182,6 +225,16 @@ export class MaintenanceService {
             Prisma.sql`"CommunityReport"`,
             Prisma.sql`"status" <> 'OPEN' AND "createdAt" < ${cutoffs.moderationBefore}`,
           ),
+          communityUserReports: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"CommunityUserReport"`,
+            Prisma.sql`"status" <> 'OPEN' AND "createdAt" < ${cutoffs.moderationBefore}`,
+          ),
+          communityNotifications: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"CommunityNotification"`,
+            Prisma.sql`"updatedAt" < ${cutoffs.communityNotificationsBefore}`,
+          ),
           communityMedia: this.communityMedia
             ? await this.communityMedia.purgeOrphans(now, tx)
             : 0,
@@ -195,6 +248,16 @@ export class MaintenanceService {
             Prisma.sql`"CommunityUploadAttempt"`,
             Prisma.sql`"createdAt" < ${cutoffs.uploadAttemptsBefore}`,
           ),
+          careShares: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"CareShare"`,
+            Prisma.sql`"endsAt" < ${cutoffs.careSharesBefore}`,
+          ),
+          quizRuns: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"QuizRun"`,
+            this.staleQuizRuns(cutoffs),
+          ),
         };
         return { locked: true, deleted };
       },
@@ -206,7 +269,52 @@ export class MaintenanceService {
       result.locked && this.communityModeration
         ? await this.communityModeration.retryNotifications(now)
         : { ...NO_RETRY };
-    return { ...result, retried, durationMs: Date.now() - started };
+    // Un échec ici ne masque pas la purge déjà faite : l'envoi reprend le lendemain.
+    const lostNoticesAsked =
+      result.locked && this.lostNotices
+        ? await this.lostNotices.askStillLost(now).catch((error: unknown) => {
+            this.logger.error(
+              `Avis de recherche à confirmer : ${error instanceof Error ? error.message : 'erreur inconnue'}`,
+            );
+            return 0;
+          })
+        : 0;
+    if (result.locked) {
+      await this.communityMedia?.reconcile(
+        new Date(now.getTime() - NOTIFICATION_RETRY_DAYS * DAY_MS),
+      );
+    }
+    const operatorReminders =
+      result.locked && this.communityAlerts
+        ? await this.communityAlerts.remind(now)
+        : 0;
+    return {
+      ...result,
+      retried,
+      lostNoticesAsked,
+      operatorReminders,
+      durationMs: Date.now() - started,
+    };
+  }
+
+  /** Une partie terminée reste tant qu'aucune autre, encore classée, ne la dépasse. */
+  private staleQuizRuns(cutoffs: MaintenanceCutoffs): Prisma.Sql {
+    const ranked = `${RANKED_ID_PREFIX}%`;
+    return Prisma.sql`
+      ("completedAt" IS NULL AND "expiresAt" < ${cutoffs.quizOpenRunsBefore})
+      OR ("completedAt" < ${cutoffs.quizRunsBefore} AND (
+        "completedAt" <= ${cutoffs.quizRankingSince}
+        OR "questionIds"[1] NOT LIKE ${ranked}
+        OR EXISTS (
+          SELECT 1 FROM "QuizRun" b
+          WHERE b."userId" = "QuizRun"."userId"
+            AND b."difficulty" = "QuizRun"."difficulty"
+            AND b."questionIds"[1] LIKE ${ranked}
+            AND b."completedAt" > ${cutoffs.quizRankingSince}
+            AND (b."score" > "QuizRun"."score" OR (b."score" = "QuizRun"."score"
+              AND (b."completedAt", b."id") < ("QuizRun"."completedAt", "QuizRun"."id")))
+        )
+      ))`;
   }
 
   /**

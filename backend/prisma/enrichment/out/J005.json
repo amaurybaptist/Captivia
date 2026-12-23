@@ -1,0 +1,1114 @@
+[
+ {
+  "speciesId": 104232708,
+  "behavior": {
+   "generalBehavior": "Animal sauvage et nocturne. Dans la garrigue, il se cache sous les pierres ou dans les fentes des rochers. La nuit, il reste immobile et attend qu’une proie passe assez près. Les femelles adultes chassent souvent à l’entrée de leur terrier.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Ne le touchez pas et tenez les enfants à distance : il est venimeux. En France, sa piqûre donne le plus souvent des signes légers (nausées, palpitations, faiblesse musculaire), mais des complications graves sont possibles. Même des signes légers demandent une surveillance à l’hôpital. Une femme enceinte piquée doit être vue par un médecin sans attendre.",
+   "compatibilityWithOtherAnimals": "Le cannibalisme est assez fréquent : les petits grimpent plus souvent sur les buissons quand un scorpion plus grand est proche. Il chasse des insectes, des araignées et d’autres scorpions.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5031422/",
+     "title": "Climbing onto Shrubs Is Related to Risk of Cannibalism in the Scorpion Buthus cf. occitanus — PLoS One"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.larousse.fr/encyclopedie/vie-sauvage/scorpion/184018",
+     "title": "Scorpion — Encyclopédie Larousse"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9611377/",
+     "title": "French Scorpionism: Narrative Review — Toxins"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5299876,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Grillons",
+     "frequency": "2 ou 3 grillons adultes par semaine",
+     "notes": "Retirez ceux qu’il n’a pas mangés au bout d’une heure environ, et réessayez quelques jours plus tard."
+    },
+    {
+     "name": "Vers de cire (larves à corps mou)",
+     "frequency": "une fois par semaine, en alternance avec les grillons"
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "weekly",
+   "specificNeeds": "Nourrissez-le le soir : il est actif la nuit. Laissez de l’eau fraîche dans une coupelle peu profonde, nettoyée tous les quelques jours. Avant une mue, il refuse la nourriture : c’est normal.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/scorpions.html",
+     "title": "Scorpion caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.uky.edu/Ag/CritterFiles/casefile/bugconnection/petbugs/exotic/exotic.htm",
+     "title": "Pet Bugs: Exotic Arthropods — University of Kentucky Entomology"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.veterinarypracticenews.com/?p=42436",
+     "title": "Got spiders? An overview of potential invertebrate patients — Veterinary Practice News"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 25,
+   "tempMax": 32,
+   "humidityMin": 70,
+   "humidityMax": 75,
+   "minSpaceSize": "Pour un seul scorpion : un bac en verre de 19 à 38 litres, avec un couvercle aéré dont il ne peut pas s’échapper.",
+   "lightNeeds": "Il vit la nuit et n’a pas besoin de lampe. Gardez son bac à l’abri du soleil direct. Pour chauffer, fixez un tapis chauffant sur un côté du bac plutôt que dessous : il peut ainsi creuser sans danger et rejoindre le côté le plus frais. Contrôlez la température avec des thermomètres.",
+   "activityEnrichment": "Une couche de 8 à 13 cm de terreau humide, sans engrais ni pesticide, pour creuser. Ajoutez une cachette : pierre plate, écorce de liège ou demi-noix de coco.",
+   "hygieneNotes": "Gardez le sol humide, sans le détremper, en vaporisant un peu d’eau. Changez la terre au moins une fois par mois et surveillez les moisissures.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/scorpions.html",
+     "title": "Scorpion caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.uky.edu/Ag/CritterFiles/casefile/bugconnection/petbugs/exotic/exotic.htm",
+     "title": "Pet Bugs: Exotic Arthropods — University of Kentucky Entomology"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.veterinarypracticenews.com/?p=42436",
+     "title": "Got spiders? An overview of potential invertebrate patients — Veterinary Practice News"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Plutôt craintif malgré son allure, il sort la nuit et passe le jour dans un terrier ou sous les feuilles mortes. Menacé, il préfère fuir ; coincé, il se met en défense, dard levé.",
+   "sociability": "semi-grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Un animal à regarder, pas à prendre en main. Sa piqûre rappelle celle d’une abeille, mais elle peut déclencher une réaction sérieuse chez une personne allergique. Ses pinces font mal aussi.",
+   "compatibilityWithOtherAnimals": "Les avis divergent. Dans la nature, il peut vivre en groupe et le cannibalisme est rare. Une société d’entomologistes admet de petits groupes pour la plupart des scorpions, mais l’université du Kentucky conseille un seul scorpion par bac : c’est le choix le plus prudent.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Pandinus_imperator/",
+     "title": "Pandinus imperator — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.uky.edu/Ag/CritterFiles/casefile/bugconnection/petbugs/exotic/exotic.htm",
+     "title": "Pet Bugs: Exotic Arthropods — University of Kentucky Entomology"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/scorpions.html",
+     "title": "Scorpion caresheet — Amateur Entomologists’ Society"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Coup de chaleur",
+     "symptoms": "Au-dessus de 35 °C, il souffre de la chaleur. Il s’enfouit pour y échapper et peut en mourir s’il se rapproche du tapis chauffant.",
+     "prevention": "Placez le tapis chauffant sur un côté du bac, pas sous tout le fond, et vérifiez la température à plusieurs endroits avec des thermomètres. Par forte chaleur, il peut être utile de l’éteindre."
+    },
+    {
+     "name": "Blessure de la carapace ou d’une patte",
+     "symptoms": "Fissure de la carapace, trou laissé par une patte perdue. Un membre abîmé peut se reformer lors d’une mue.",
+     "whenToConsult": "Sans attendre devant une fissure ou une patte perdue : chez les invertébrés, l’équivalent du sang s’échappe par la plaie. Un vétérinaire peut la refermer."
+    },
+    {
+     "name": "Mue difficile",
+     "prevention": "Chez les invertébrés, un sol trop sec peut gêner la mue : gardez une bonne humidité et des cachettes.",
+     "whenToConsult": "Chez les invertébrés, c’est un motif connu de consultation : demandez conseil à un vétérinaire qui les suit."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.veterinarypracticenews.com/?p=42436",
+     "title": "Got spiders? An overview of potential invertebrate patients — Veterinary Practice News"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/scorpions.html",
+     "title": "Scorpion caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/managing-invertebrates-in-practice",
+     "title": "Managing Invertebrates in Practice — dvm360"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/invertebrate-medicine-proceedings",
+     "title": "Invertebrate medicine (Proceedings) — dvm360"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104232579,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes, comme les criquets et les termites"
+    },
+    {
+     "name": "Araignées et autres scorpions"
+    },
+    {
+     "name": "Petits vertébrés, comme les lézards et les petits rongeurs"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.larousse.fr/encyclopedie/vie-sauvage/scorpion/184018",
+     "title": "Scorpion — Encyclopédie Larousse"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Déserts et milieux secs d’Afrique, de l’Algérie à la Somalie, et d’Asie, jusqu’en Inde. Il vit dans les sols pierreux, les montagnes arides et les hauts plateaux, sous les pierres ou dans des fentes naturelles. On le trouve aussi près des maisons, dans les fissures des murs.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.ntnu.no/ub/scorpion-files/a_australis.php",
+     "title": "Androctonus australis — The Scorpion Files, NTNU"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Animal sauvage et nocturne : il part en chasse la nuit et s’abrite le jour sous de grosses pierres ou dans un court terrier. Il supporte très bien la chaleur, la sécheresse et le jeûne.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Danger : c’est l’un des scorpions les plus dangereux pour l’être humain, et son venin peut être mortel. Il cause plusieurs décès chaque année. Une piqûre est une urgence médicale. Il n’a pas sa place chez un particulier : seuls des scientifiques ou des professionnels devraient en détenir.",
+   "compatibilityWithOtherAnimals": "Il chasse seul des proies vivantes, y compris d’autres scorpions.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.larousse.fr/encyclopedie/vie-sauvage/scorpion/184018",
+     "title": "Scorpion — Encyclopédie Larousse"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.ntnu.no/ub/scorpion-files/a_australis.php",
+     "title": "Androctonus australis — The Scorpion Files, NTNU"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9611377/",
+     "title": "French Scorpionism: Narrative Review — Toxins"
+    }
+   ]
+  },
+  "health": null
+ },
+ {
+  "speciesId": 5301234,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Grillons ou criquets",
+     "frequency": "2 ou 3 grillons par semaine pour une mygale de 3 à 4 cm de corps",
+     "notes": "Pas de proie plus longue que la moitié de son corps. Retirez ce qu’elle n’a pas mangé au bout d’une dizaine de minutes : un grillon affamé peut la mordre."
+    },
+    {
+     "name": "Vers de farine et blattes Dubia",
+     "frequency": "pour varier, à la place des grillons",
+     "notes": "Donnez des insectes eux-mêmes bien nourris."
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "weekly",
+   "specificNeeds": "L’eau est vitale : une coupelle basse, remplie chaque jour. Avant une mue, elle cesse de manger : retirez alors toute proie vivante. Attendez 7 à 10 jours après la mue pour la nourrir.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.belfastcity.gov.uk/zoo/our-animals/invertebrates/honduran-curly-haired-tarantula",
+     "title": "Honduran curly haired tarantula — Belfast Zoo"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/tarantula.html",
+     "title": "Tarantula caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.illinois.edu/?p=5428",
+     "title": "Care and Keeping of Tarantulas — University of Illinois Veterinary Medicine"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.veterinarypracticenews.com/?p=42436",
+     "title": "Got spiders? An overview of potential invertebrate patients — Veterinary Practice News"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.thebts.co.uk/basic-guide-to-keeping/",
+     "title": "Basic guide to keeping tarantulas — British Tarantula Society"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 22,
+   "tempMax": 29,
+   "humidityMin": 60,
+   "humidityMax": 70,
+   "minSpaceSize": "Pour une seule mygale terrestre : au moins 30 × 20 × 15 cm, et plus grand si le sol est épais. Une vétérinaire de l’université de l’Illinois conseille 76 litres ou plus, pour qu’elle puisse marcher. Couvercle bien fermé. Une chute est souvent mortelle : évitez de lui offrir trop de hauteur.",
+   "lightNeeds": "Pas de lampe : les mygales fuient la lumière. Placez le bac dans un coin calme et peu éclairé, loin d’une fenêtre : le soleil peut le surchauffer et la tuer. Si vous chauffez, mettez un tapis chauffant à l’arrière du bac, jamais dessous, sur la moitié de la largeur, avec un thermomètre dans le bac.",
+   "activityEnrichment": "Dans la nature, elle creuse son terrier au pied des grands arbres : offrez-lui jusqu’à 15 cm de sol à creuser et une cachette, comme un pot de fleurs couché. Calez bien les pierres pour qu’elles ne tombent pas sur elle.",
+   "hygieneNotes": "Gardez un côté du sol humide, sans le détremper, et laissez l’autre sécher. Contrôlez l’humidité avec un hygromètre et vérifiez souvent qu’aucune moisissure ne s’installe.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/tarantula.html",
+     "title": "Tarantula caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.veterinarypracticenews.com/?p=42436",
+     "title": "Got spiders? An overview of potential invertebrate patients — Veterinary Practice News"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.illinois.edu/?p=5428",
+     "title": "Care and Keeping of Tarantulas — University of Illinois Veterinary Medicine"
+    },
+    {
+     "type": "guide",
+     "url": "https://buffalozoo.org/animal/costa-rican-curly-haired-tarantula",
+     "title": "Costa Rican Curly Haired Tarantula — Buffalo Zoo"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.thebts.co.uk/basic-guide-to-keeping/",
+     "title": "Basic guide to keeping tarantulas — British Tarantula Society"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Calme et active la nuit, elle ne tisse pas de toile pour chasser : elle attend dans son terrier qu’une proie approche. Pour muer, elle se couche sur le dos ; ne la dérangez pas.",
+   "sociability": "solitaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "À observer sans la prendre en main. Elle mord rarement, mais elle est venimeuse. Ses poils irritent la peau et peuvent faire perdre la vue s’ils touchent les yeux : protégez-vous aussi quand vous nettoyez son bac. Une chute peut la tuer.",
+   "compatibilityWithOtherAnimals": "Gardez une seule mygale par bac : elles se mangent volontiers entre elles.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.belfastcity.gov.uk/zoo/our-animals/invertebrates/honduran-curly-haired-tarantula",
+     "title": "Honduran curly haired tarantula — Belfast Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.illinois.edu/?p=5428",
+     "title": "Care and Keeping of Tarantulas — University of Illinois Veterinary Medicine"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/tarantula.html",
+     "title": "Tarantula caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://buffalozoo.org/animal/costa-rican-curly-haired-tarantula",
+     "title": "Costa Rican Curly Haired Tarantula — Buffalo Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.veterinarypracticenews.com/?p=42436",
+     "title": "Got spiders? An overview of potential invertebrate patients — Veterinary Practice News"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.uky.edu/Ag/CritterFiles/casefile/bugconnection/petbugs/exotic/exotic.htm",
+     "title": "Pet Bugs: Exotic Arthropods — University of Kentucky Entomology"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.thebts.co.uk/basic-guide-to-keeping/",
+     "title": "Basic guide to keeping tarantulas — British Tarantula Society"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Vers parasites de la bouche (nématodes)",
+     "symptoms": "Elle mange moins et une matière blanche apparaît autour de sa bouche.",
+     "prevention": "Choisissez une mygale née en captivité : elle est moins souvent touchée.",
+     "whenToConsult": "Dès que vous voyez du blanc autour de la bouche : un vétérinaire peut retirer les vers. Un refus de manger seul peut annoncer une mue, c’est alors normal."
+    },
+    {
+     "name": "Déshydratation",
+     "symptoms": "L’abdomen, rond chez une mygale en forme, ressemble à un ballon dégonflé.",
+     "prevention": "Une coupelle d’eau basse, remplie chaque jour.",
+     "whenToConsult": "Sans attendre si l’abdomen se dégonfle : c’est une cause fréquente de mort. Affaiblie, elle pourrait se noyer dans un bol d’eau : en attendant, posez une éponge imbibée d’eau sur une coupelle."
+    },
+    {
+     "name": "Mue difficile",
+     "prevention": "Ne laissez pas l’humidité passer sous 50 % et ne la touchez pas pendant la mue.",
+     "whenToConsult": "Une mue dure de 15 minutes à une journée entière. Si elle se prolonge, appelez un vétérinaire."
+    },
+    {
+     "name": "Blessure après une chute",
+     "symptoms": "Carapace abîmée, d’où s’échappe l’équivalent du sang.",
+     "prevention": "Ne la prenez pas en main : c’est en la manipulant trop qu’on finit par la faire tomber.",
+     "whenToConsult": "Tout de suite : perdre ce liquide est grave, et un vétérinaire peut refermer la plaie."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vetmed.illinois.edu/?p=5428",
+     "title": "Care and Keeping of Tarantulas — University of Illinois Veterinary Medicine"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/managing-invertebrates-in-practice",
+     "title": "Managing Invertebrates in Practice — dvm360"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.veterinarypracticenews.com/?p=42436",
+     "title": "Got spiders? An overview of potential invertebrate patients — Veterinary Practice News"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/tarantula.html",
+     "title": "Tarantula caresheet — Amateur Entomologists’ Society"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5296482,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits et légumes frais : salade verte, pomme, carotte, banane",
+     "frequency": "régulièrement, pas forcément chaque jour",
+     "notes": "L’essentiel est qu’elles aient toujours de quoi manger."
+    },
+    {
+     "name": "Croquettes sèches pour chien ou chat",
+     "frequency": "en petite quantité, toujours à disposition"
+    },
+    {
+     "name": "Flocons d’avoine"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Fruits moisis",
+     "reason": "Retirez les restes de fruits avant qu’ils ne moisissent."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Si la nourriture manque, elles peuvent se manger entre elles. Proposez l’eau dans une coupelle peu profonde garnie de coton, à changer dès qu’il se salit.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/cockroach.html",
+     "title": "Cockroach caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.uky.edu/Ag/CritterFiles/casefile/bugconnection/petbugs/exotic/exotic.htm",
+     "title": "Pet Bugs: Exotic Arthropods — University of Kentucky Entomology"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 25,
+   "tempMax": 32,
+   "humidityMin": 50,
+   "minSpaceSize": "Pour une douzaine d’adultes : un bac d’au moins 9,5 litres. Le couvercle doit être bien ajusté et aéré : elles grimpent sur les parois lisses et s’échappent, surtout les petites.",
+   "lightNeeds": "Pas de lampe : elle vit la nuit et fuit la lumière. Un tapis chauffant sous une partie du bac lui laisse le choix entre un coin chaud et un coin plus frais.",
+   "activityEnrichment": "Des cachettes à explorer : boîtes à œufs en carton, rouleaux d’essuie-tout, morceau de bois ou demi-noix de coco, sur 2,5 à 5 cm de litière sèche.",
+   "hygieneNotes": "Changez la litière au moins une fois par mois : crottes et vieilles mues favorisent les moisissures. Pas de copeaux de cèdre, qui peuvent être toxiques. De petits acariens vivent parfois sur elle : ils l’aident à rester propre.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.uky.edu/Ag/CritterFiles/casefile/bugconnection/petbugs/exotic/exotic.htm",
+     "title": "Pet Bugs: Exotic Arthropods — University of Kentucky Entomology"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/cockroach.html",
+     "title": "Cockroach caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Gromphadorhina_portentosa/",
+     "title": "Gromphadorhina portentosa — Animal Diversity Web"
+    },
+    {
+     "type": "scientific",
+     "url": "https://news.osu.edu/hissing-cockroaches-are-popular-but-they-also-host-potent-mold-allergens/",
+     "title": "Hissing Cockroaches Host Potent Mold Allergens — Ohio State University"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Grande blatte sans ailes, active la nuit. Elle siffle en soufflant l’air par de petits orifices de l’abdomen, pour séduire, impressionner un rival ou faire peur à un prédateur.",
+   "sociability": "semi-grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Elle ne mord pas et peut être prise en main. Lavez-vous les mains ensuite : son corps et ses crottes portent des moisissures qui peuvent déclencher des allergies.",
+   "compatibilityWithOtherAnimals": "Elle vit bien avec d’autres blattes de son espèce si la nourriture suffit. Les mâles défendent un petit territoire et se bousculent, sans se blesser en apparence.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Gromphadorhina_portentosa/",
+     "title": "Gromphadorhina portentosa — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.uky.edu/Ag/CritterFiles/casefile/bugconnection/petbugs/exotic/exotic.htm",
+     "title": "Pet Bugs: Exotic Arthropods — University of Kentucky Entomology"
+    },
+    {
+     "type": "scientific",
+     "url": "https://news.osu.edu/hissing-cockroaches-are-popular-but-they-also-host-potent-mold-allergens/",
+     "title": "Hissing Cockroaches Host Potent Mold Allergens — Ohio State University"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie due aux champignons",
+     "prevention": "Chez les invertébrés, un sol trop mouillé peut la provoquer : gardez une litière sèche et un couvercle bien aéré.",
+     "whenToConsult": "Chez les invertébrés, c’est un motif connu de consultation : demandez conseil à un vétérinaire qui les suit."
+    },
+    {
+     "name": "Mue difficile",
+     "prevention": "Chez les invertébrés, un milieu trop sec peut gêner la mue. Une coupelle d’eau dans le bac apporte de l’humidité.",
+     "whenToConsult": "Chez les invertébrés, c’est un motif connu de consultation : demandez conseil à un vétérinaire qui les suit."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/managing-invertebrates-in-practice",
+     "title": "Managing Invertebrates in Practice — dvm360"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.uky.edu/Ag/CritterFiles/casefile/bugconnection/petbugs/exotic/exotic.htm",
+     "title": "Pet Bugs: Exotic Arthropods — University of Kentucky Entomology"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/invertebrate-medicine-proceedings",
+     "title": "Invertebrate medicine (Proceedings) — dvm360"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5296455,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Restes de repas humains : féculents, sucreries, graisses, viande"
+    },
+    {
+     "name": "Graines et céréales"
+    },
+    {
+     "name": "Déchets et matière animale morte"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Blattella_germanica/",
+     "title": "Blattella germanica — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.psu.edu/german-cockroaches",
+     "title": "German Cockroaches — Penn State Extension"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Presque toujours dans les bâtiments, près des humains, dans une grande partie du monde. Elle cherche la chaleur et l’humidité : cuisines et salles de bains. Le jour, elle se cache dans des fentes sombres.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://content.ces.ncsu.edu/biology-behavior-of-the-german-cockroach",
+     "title": "Biology and Behavior of the German Cockroach — NC State Extension"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Blattella_germanica/",
+     "title": "Blattella germanica — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.psu.edu/german-cockroaches",
+     "title": "German Cockroaches — Penn State Extension"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Elle sort surtout la nuit pour chercher à manger et à boire. En voir le jour peut signaler une population nombreuse. Son corps plat se glisse dans des fentes étroites, et elle court sans voler.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Un insecte à ne pas laisser s’installer : ses crottes et ses mues contiennent des allergènes liés à l’asthme, et il peut déposer des microbes sur les aliments et les ustensiles.",
+   "compatibilityWithOtherAnimals": "Elle vit en groupe avec ses semblables, attirés par des substances présentes dans les crottes. Araignées, mille-pattes, chiens et chats comptent parmi ses prédateurs.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://extension.psu.edu/german-cockroaches",
+     "title": "German Cockroaches — Penn State Extension"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Blattella_germanica/",
+     "title": "Blattella germanica — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://content.ces.ncsu.edu/biology-behavior-of-the-german-cockroach",
+     "title": "Biology and Behavior of the German Cockroach — NC State Extension"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 11689892,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Algues et micro-organismes du bac",
+     "notes": "Elle les broute sur les plantes et le décor d’un bac bien installé."
+    },
+    {
+     "name": "Pastilles d’algues",
+     "frequency": "2 ou 3 fois par semaine",
+     "notes": "Laissez-les au moins 30 minutes, le temps qu’elles mangent."
+    },
+    {
+     "name": "Granulés pour crevettes d’eau douce",
+     "frequency": "2 ou 3 fois par semaine, en alternance avec les pastilles",
+     "notes": "La plupart contiennent du calcium et de l’iode, utiles pour la mue."
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": "Donnez peu : les restes se décomposent et polluent l’eau.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/",
+     "title": "How to look after freshwater shrimp and snails — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/",
+     "title": "FAQ on Neocaridina shrimps — Practical Fishkeeping"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 21,
+   "tempMax": 26,
+   "minSpaceSize": "Au moins 15 litres pour un groupe de six. Plus grand, c’est mieux : l’eau y change moins vite, et la colonie grandit rapidement.",
+   "lightNeeds": "Un éclairage au-dessus du bac pour marquer le jour et la nuit, loin du soleil direct.",
+   "activityEnrichment": "Plantes, mousses, racines et pierres : elle s’y cache et y trouve à manger. Elle préfère un fond sombre à un fond clair.",
+   "hygieneNotes": "Installez-la dans un bac déjà rodé : ni ammoniac ni nitrites, pH de 6,5 à 8. Changez 25 % de l’eau chaque semaine avec une eau traitée contre le chlore, sans écart brusque de température : il est souvent mortel. Couvrez l’entrée du filtre d’une mousse fine pour protéger les petites.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/",
+     "title": "FAQ on Neocaridina shrimps — Practical Fishkeeping"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/",
+     "title": "How to look after freshwater shrimp and snails — OATA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8069546/",
+     "title": "All Shades of Shrimp: Preferences of Colour Morphs of Neocaridina davidi"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petite crevette qui broute les algues et se cache dans les plantes. Elle change souvent de carapace : la « peau » vide ressemble à une crevette morte. Le temps que la nouvelle durcisse, elle est vulnérable.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithOtherAnimals": "Gardez-en au moins six : en plus petit nombre, elles deviennent craintives. Pas de poisson capable de les avaler ni d’espèce prédatrice. D’autres crevettes naines et des escargots font de bons voisins.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/",
+     "title": "How to look after freshwater shrimp and snails — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/",
+     "title": "FAQ on Neocaridina shrimps — Practical Fishkeeping"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Intoxication au cuivre",
+     "symptoms": "Des crevettes amorphes, puis des morts.",
+     "prevention": "Aucun produit contenant du cuivre dans l’eau. Faites tremper et rincez bien les plantes neuves : elles peuvent porter des traces d’anti-escargots."
+    },
+    {
+     "name": "Mue ratée",
+     "symptoms": "La crevette commence à muer, puis meurt sans cause visible.",
+     "prevention": "Une nourriture qui apporte du calcium et de l’iode. Une eau trop douce peut manquer de calcium.",
+     "whenToConsult": "Si les morts à la mue se répètent : la mue difficile est un motif connu de consultation chez les invertébrés."
+    },
+    {
+     "name": "Empoisonnement par une eau de mauvaise qualité",
+     "symptoms": "Crevettes inactives ou agitées, respiration changée. Même une trace d’ammoniac peut les tuer.",
+     "prevention": "Testez l’eau au moins une fois par semaine et ajoutez les nouvelles crevettes petit à petit."
+    },
+    {
+     "name": "Parasites et algues fixés sur la carapace",
+     "symptoms": "De petits organismes fixés sur le corps ou dans les branchies abîment la carapace. Dans une étude, trois crevettes importées de Taïwan sur quatre en portaient.",
+     "prevention": "Si vos crevettes en portent, retirez vite les carapaces vides : beaucoup de ces organismes partent avec la mue, puis cherchent une autre crevette.",
+     "whenToConsult": "Une maladie se repère mal sans microscope : un vétérinaire peut examiner une crevette suspecte."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/",
+     "title": "How to look after freshwater shrimp and snails — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/",
+     "title": "FAQ on Neocaridina shrimps — Practical Fishkeeping"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/invertebrate-medicine-proceedings",
+     "title": "Invertebrate medicine (Proceedings) — dvm360"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10215206/",
+     "title": "Epibiont Cohabitation in Freshwater Shrimp Neocaridina davidi — Animals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 10928934,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Choux et feuilles vert foncé",
+     "notes": "Riches en calcium, utile pour la coquille."
+    },
+    {
+     "name": "Fruits et légumes variés : pissenlit, brocoli, courge, haricots verts, banane, fraise",
+     "notes": "Variez autant que possible."
+    },
+    {
+     "name": "Os de seiche",
+     "frequency": "toujours à disposition",
+     "notes": "Il le râpe pour en tirer du calcium."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments moisis",
+     "reason": "Dans un bac chaud et humide, la nourriture moisit vite : retirez-la."
+    },
+    {
+     "name": "Végétaux non lavés",
+     "reason": "Ils peuvent porter des pesticides ou des granulés anti-limaces."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Le calcium garde sa coquille solide. Il lui faut aussi des protéines, jusqu’à 40 % de la ration : il existe des mélanges prêts à l’emploi. Laissez une coupelle d’eau peu profonde, pour boire et se baigner.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Achatina_fulica/",
+     "title": "Achatina fulica — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.com/clinical/exotics/dealing-with-giant-african-land-snails",
+     "title": "Dealing with giant African land snails — Vet Times"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/giant-african-land-snails.html",
+     "title": "Giant African Land Snail caresheet — Amateur Entomologists’ Society"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 20,
+   "tempMax": 25,
+   "humidityMin": 70,
+   "humidityMax": 80,
+   "minSpaceSize": "Pour deux escargots : un bac d’au moins 60 × 45 × 40 cm. Prévoyez plus grand s’ils sont plus nombreux ou plus gros. Couvercle percé de trous.",
+   "activityEnrichment": "Il aime s’enfouir : étalez 5 à 10 cm de terreau sans tourbe, peu riche en engrais et sans agent mouillant, gardé humide. Ajoutez un grand morceau d’écorce, de la mousse et des feuilles mortes.",
+   "hygieneNotes": "Vaporisez de l’eau chaque jour, sans détremper le sol. Ne changez pas plus d’un quart du terreau à la fois. Nettoyez à l’eau chaude avec un chiffon, sans produit ménager.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/documents/1494939/7712578/Giant+African+land+snails",
+     "title": "Giant African land snails — RSPCA (PDF)"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/giant-african-land-snails.html",
+     "title": "Giant African Land Snail caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.com/clinical/exotics/dealing-with-giant-african-land-snails",
+     "title": "Dealing with giant African land snails — Vet Times"
+    },
+    {
+     "type": "guide",
+     "url": "https://conchsoc.org/node/2026",
+     "title": "Giant African Land Snails — Conchological Society of Great Britain and Ireland"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif la nuit, il dort le jour, souvent enfoui dans le sol. S’il fait trop sec ou trop froid, il ferme sa coquille avec un voile de mucus durci : réchauffez ou humidifiez le bac, sans jamais arracher ce voile.",
+   "sociability": "solitaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Il supporte d’être pris en main avec douceur, sans toucher le bord de la coquille, très fragile. Lavez-vous bien les mains ensuite : il peut porter des salmonelles et parfois un ver qui, si l’on avale un morceau d’escargot cru, peut très rarement donner une méningite. Un jeune enfant ne doit pas le porter à la bouche.",
+   "compatibilityWithOtherAnimals": "Deux escargots peuvent partager un bac assez grand, mais ils se reproduisent : 100 à 200 œufs par ponte en général. Même seul, il peut pondre. Cherchez les œufs enfouis et congelez-les 48 heures avant de les jeter. Ne relâchez jamais ni œufs ni escargots : l’espèce est envahissante.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Achatina_fulica/",
+     "title": "Achatina fulica — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.com/clinical/exotics/dealing-with-giant-african-land-snails",
+     "title": "Dealing with giant African land snails — Vet Times"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/giant-african-land-snails.html",
+     "title": "Giant African Land Snail caresheet — Amateur Entomologists’ Society"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Manque de calcium",
+     "symptoms": "Coquille cassante, qui pousse lentement ou de travers. Les escargots se râpent la coquille entre eux.",
+     "prevention": "Un os de seiche toujours à disposition et des feuilles riches en calcium.",
+     "whenToConsult": "Si la coquille se fragilise ou se déforme : le vétérinaire peut revoir l’apport en calcium avec vous."
+    },
+    {
+     "name": "Coquille cassée",
+     "symptoms": "Coquille fendue ou cassée.",
+     "prevention": "Tenez-le doucement par la coquille en soutenant le corps.",
+     "whenToConsult": "Si la coquille est cassée : les deux bords doivent être maintenus, un vétérinaire peut le faire. Un petit éclat au bord se répare souvent seul."
+    },
+    {
+     "name": "Acariens",
+     "symptoms": "De petites bêtes sur le corps de l’escargot, le plus souvent peu gênantes, sauf en grand nombre.",
+     "prevention": "N’utilisez pas de terre de jardin brute. Un sol neuf et stérile aide à en réduire le nombre.",
+     "whenToConsult": "S’ils deviennent nombreux : c’est un motif connu de consultation chez les invertébrés."
+    },
+    {
+     "name": "Intoxication",
+     "prevention": "Lavez ses aliments et choisissez un sol sain. N’utilisez ni antipuces en spray ni insecticide dans la pièce où il vit.",
+     "whenToConsult": "Si vous pensez qu’il a été en contact avec un produit : l’intoxication est un motif connu de consultation chez les invertébrés."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.com/clinical/exotics/dealing-with-giant-african-land-snails",
+     "title": "Dealing with giant African land snails — Vet Times"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/invertebrate-medicine-proceedings",
+     "title": "Invertebrate medicine (Proceedings) — dvm360"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5296821,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Drosophiles et pucerons, pour les jeunes",
+     "frequency": "autant qu’elles en mangent"
+    },
+    {
+     "name": "Mouches, criquets et grillons, pour les plus grandes",
+     "notes": "Ne laissez pas traîner les proies vivantes : elles peuvent lui ronger les pattes ou les ailes."
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": "Des insectes vivants : elle ne réagit qu’à ce qui bouge. Elle boit les gouttes d’eau : vaporisez de l’eau fraîche une fois par jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/praying-mantids.html",
+     "title": "Praying Mantid caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.universalis.fr/encyclopedie/mante/",
+     "title": "Mante — Encyclopædia Universalis"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/praying-mantis",
+     "title": "Praying mantis — National Geographic"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 20,
+   "tempMax": 25,
+   "minSpaceSize": "Un bac plus haut que large, pour une seule mante. Entre le haut de la branche et le sol, comptez au moins quatre fois la longueur de l’insecte, et agrandissez quand elle grandit.",
+   "activityEnrichment": "Une branche ou un bâton solide : elle s’y suspend pour changer de peau.",
+   "hygieneNotes": "Vaporisez chaque jour, surtout à l’approche d’une mue, mais sans laisser de grosses gouttes : une petite mante peut s’y noyer. Gardez une température stable.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/praying-mantids.html",
+     "title": "Praying Mantid caresheet — Amateur Entomologists’ Society"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Chasseuse patiente, verte ou brune comme les plantes qui l’entourent. Elle attend sans bouger, puis saisit sa proie avec ses pattes avant épineuses. Dans la nature, elle vit dans les prairies et les broussailles.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Elle est sans danger pour les humains.",
+   "compatibilityWithOtherAnimals": "Une seule mante par bac : en groupe, elles se dévorent. La femelle mange parfois le mâle pendant l’accouplement.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/praying-mantis",
+     "title": "Praying mantis — National Geographic"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/praying-mantids.html",
+     "title": "Praying Mantid caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.universalis.fr/encyclopedie/mante/",
+     "title": "Mante — Encyclopædia Universalis"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Mue difficile",
+     "symptoms": "Elle peine à sortir de sa vieille peau et peut perdre une patte. Une jeune mante peut la refaire à la mue suivante, pas une adulte.",
+     "prevention": "Un bac pas trop sec, haut, avec une branche où se suspendre.",
+     "whenToConsult": "Chez les invertébrés, c’est un motif connu de consultation : demandez conseil à un vétérinaire qui les suit."
+    },
+    {
+     "name": "Blessure par une proie",
+     "symptoms": "Pattes ou ailes rongées.",
+     "prevention": "Retirez les grillons, criquets et blattes qu’elle n’a pas mangés.",
+     "whenToConsult": "Chez les invertébrés, c’est un motif connu de consultation : demandez conseil à un vétérinaire qui les suit."
+    },
+    {
+     "name": "Noyade des petites mantes",
+     "prevention": "Vaporisez une brume légère, sans grosses gouttes sur les parois."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/praying-mantids.html",
+     "title": "Praying Mantid caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/invertebrate-medicine-proceedings",
+     "title": "Invertebrate medicine (Proceedings) — dvm360"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5296756,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Feuilles de ronce",
+     "frequency": "toujours à disposition",
+     "notes": "On en trouve même l’hiver, dans les endroits abrités."
+    },
+    {
+     "name": "Feuilles de troène et de lierre",
+     "frequency": "pour varier"
+    },
+    {
+     "name": "Feuilles de chêne et d’aubépine",
+     "frequency": "pour varier"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Feuilles cueillies au bord des routes",
+     "reason": "Elles peuvent être polluées par les gaz d’échappement. À défaut, lavez-les avant de les donner."
+    },
+    {
+     "name": "Feuilles traitées aux pesticides",
+     "reason": "Assurez-vous que la plante n’a reçu aucun pesticide."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Des tiges dans l’eau restent fraîches plusieurs jours : couvrez le récipient pour qu’il ne s’y noie pas. Vaporisez les feuilles chaque soir, c’est là qu’il boit.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/stick-insect.html",
+     "title": "Stick Insect caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://phasmid-study-group.org/print/6703",
+     "title": "Looking After Stick Insects — Phasmid Study Group"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "minSpaceSize": "Un bac haut et bien aéré, d’au moins 30 cm : trois fois la longueur de l’adulte, pour qu’il puisse se suspendre et changer de peau.",
+   "lightNeeds": "La température d’une pièce habitée, à partir de 17 °C, lui convient. Ne laissez pas son bac au soleil : il chaufferait trop. Si vous utilisez une ampoule, placez-la hors de sa portée pour éviter les brûlures.",
+   "activityEnrichment": "Des rameaux frais où grimper, se cacher et se suspendre pour muer.",
+   "hygieneNotes": "Ses œufs ressemblent à ses crottes et il en pond beaucoup. Avant de jeter les déchets du bac, enfermez-les dans un sac et congelez-les, pour que l’espèce ne s’installe pas dehors.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/stick-insect.html",
+     "title": "Stick Insect caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://phasmid-study-group.org/print/6703",
+     "title": "Looking After Stick Insects — Phasmid Study Group"
+    },
+    {
+     "type": "guide",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/indian-walking-stick/",
+     "title": "Indian Walking Stick — University of California IPM"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Il ressemble à une brindille et bouge lentement, en se balançant, souvent la nuit. Dérangé, il replie ses pattes et reste immobile. Les femelles pondent sans mâle des œufs qui éclosent.",
+   "sociability": "semi-grégaire",
+   "compatibilityWithChildren": "Assez robuste pour un premier contact avec un enfant. Ne le tenez jamais par une patte : elle peut se détacher.",
+   "compatibilityWithOtherAnimals": "Plusieurs phasmes d’espèces courantes peuvent vivre ensemble, mais pas avec une espèce massive ou qui pince. Donnez-leur de la place : trop serrés, ils se mordent ou se cassent les pattes.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/indian-walking-stick/",
+     "title": "Indian Walking Stick — University of California IPM"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/stick-insect.html",
+     "title": "Stick Insect caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "guide",
+     "url": "https://phasmid-study-group.org/print/6703",
+     "title": "Looking After Stick Insects — Phasmid Study Group"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Perte d’une patte",
+     "symptoms": "Une patte manque. Un jeune peut la refaire à la mue suivante, pas un adulte.",
+     "prevention": "Évitez la surpopulation et manipulez-le avec douceur.",
+     "whenToConsult": "Chez les invertébrés, c’est un motif connu de consultation : demandez conseil à un vétérinaire qui les suit."
+    },
+    {
+     "name": "Infection due aux champignons",
+     "symptoms": "Elle fait partie des causes de perte de pattes.",
+     "prevention": "En cas de doute, nettoyez bien le bac et isolez les insectes touchés.",
+     "whenToConsult": "Chez les invertébrés, c’est un motif connu de consultation : demandez conseil à un vétérinaire qui les suit."
+    },
+    {
+     "name": "Mue difficile",
+     "symptoms": "L’insecte tombe de son support pendant qu’il change de peau.",
+     "prevention": "Un bac assez haut, des branches solides et de l’eau vaporisée chaque soir : un milieu trop sec peut gêner la mue.",
+     "whenToConsult": "Chez les invertébrés, c’est un motif connu de consultation : demandez conseil à un vétérinaire qui les suit."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.amentsoc.org/insects/caresheets/stick-insect.html",
+     "title": "Stick Insect caresheet — Amateur Entomologists’ Society"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/invertebrate-medicine-proceedings",
+     "title": "Invertebrate medicine (Proceedings) — dvm360"
+    },
+    {
+     "type": "guide",
+     "url": "https://phasmid-study-group.org/print/6703",
+     "title": "Looking After Stick Insects — Phasmid Study Group"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dvm360.com/view/managing-invertebrates-in-practice",
+     "title": "Managing Invertebrates in Practice — dvm360"
+    }
+   ]
+  }
+ }
+]

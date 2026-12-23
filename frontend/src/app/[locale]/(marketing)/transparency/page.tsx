@@ -1,18 +1,11 @@
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { SectionHeader } from '@/components/ui';
-import { Field } from '@/content/legal/ui';
+import { SHOP_ENABLED } from '@/lib/config';
 import { LEGAL, LEGAL_ROUTES, contactMailto } from '@/lib/legal';
 
 type Props = { params: Promise<{ locale: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'transparency' });
-  return { title: t('title'), description: t('metaDescription') };
-}
 
 const linkClass = 'font-medium text-accent-text underline decoration-1 underline-offset-[0.18em] transition-colors hover:text-ink';
 
@@ -71,13 +64,15 @@ export default async function TransparencyPage({ params }: Props) {
                 <li>{t('affiliateSamePrice')}</li>
                 <li>{t('affiliateIndependence')}</li>
                 <li>
-                  {t.rich('affiliatePartners', {
-                    link: (chunks) => (
-                      <Link href="/magasin" className={linkClass}>
-                        {chunks}
-                      </Link>
-                    ),
-                  })}
+                  {SHOP_ENABLED
+                    ? t.rich('affiliatePartners', {
+                        link: (chunks) => (
+                          <Link href="/magasin" className={linkClass}>
+                            {chunks}
+                          </Link>
+                        ),
+                      })
+                    : t('affiliateNone')}
                 </li>
               </List>
             </Section>
@@ -106,20 +101,16 @@ export default async function TransparencyPage({ params }: Props) {
               </p>
             </Section>
 
-            <Section id="transparency-contact" index={6} title={t('contactTitle')}>
-              <p className="m-0 max-w-prose">{t('contactBody')}</p>
-              <p className="m-0">
-                {mailto ? (
+            {mailto ? (
+              <Section id="transparency-contact" index={6} title={t('contactTitle')}>
+                <p className="m-0 max-w-prose">{t('contactBody')}</p>
+                <p className="m-0">
                   <a href={mailto} className={linkClass}>
                     {LEGAL.contactEmail}
                   </a>
-                ) : (
-                  <span lang="fr">
-                    <Field value={LEGAL.contactEmail} />
-                  </span>
-                )}
-              </p>
-            </Section>
+                </p>
+              </Section>
+            ) : null}
           </div>
         </article>
       </div>

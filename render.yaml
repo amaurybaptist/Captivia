@@ -1,18 +1,18 @@
-# Render Blueprint — API NestJS Captivia (offre gratuite, région Francfort).
-# Création : Render Dashboard → New → Blueprint → ce dépôt. Voir docs/DEPLOY.md.
+# Render Blueprint — API NestJS Captivia (offre gratuite, région Francfort). Voir docs/DEPLOY.md.
 #
-# Pipeline à build automatique (DEP-01) : le service est relié à GitHub et se
-# redéploie tout seul après un push sur la branche principale.
-#   autoDeployTrigger: checksPass → Render attend que TOUS les checks GitHub du
-#   commit soient verts (tests, build, et le job « migrate-production » de
-#   .github/workflows/ci.yml qui applique les migrations Prisma sur Neon), puis
-#   déploie. (Valeurs possibles : off | commit | checksPass ; ce champ remplace
-#   l'ancien booléen autoDeploy, déprécié.)
-#   Les anciens Deploy Hooks ne sont plus utilisés.
+# Décrit le service EN PLACE, reconnu par son nom : ne pas le renommer ici, Render en créerait un
+# second. Une valeur écrite ci-dessous remplace celle du Dashboard à chaque synchronisation ;
+# `sync: false` signifie « réglée dans le Dashboard », que Render ne touche pas. Aucun secret ici.
+#
+# autoDeployTrigger: checksPass → Render attend que TOUTES les vérifications GitHub du commit
+# soient vertes (tests, build, et le job « migrate-production » de .github/workflows/ci.yml, qui
+# applique les migrations Prisma sur Neon), puis déploie.
 services:
   - type: web
-    name: captivia-api
+    name: Captiviacaptivia-api
     runtime: docker
+    repo: https://github.com/amaurybaptist/Captivia
+    branch: main
     plan: free
     region: frankfurt
     rootDir: backend
@@ -30,21 +30,30 @@ services:
       # (les migrations, elles, utilisent l'URL directe via le secret GitHub NEON_DATABASE_URL_DIRECT).
       - key: DATABASE_URL
         sync: false
+      # Au moins 32 caractères aléatoires. Jamais `generateValue` : une nouvelle valeur
+      # déconnecterait tout le monde.
       - key: JWT_SECRET
-        generateValue: true
-      # Origines autorisées (CORS) et URL publique du site. À ajuster si le nom du site
-      # Netlify diffère de « captivia ». Obligatoires en production (voir docs/DEPLOY.md).
-      # Inclut les origines de la WebView des apps mobiles Capacitor (docs/MOBILE.md § 5) :
+        sync: false
+      # Pseudonymes du classement du quiz (HMAC). Sans valeur, ils dérivent de JWT_SECRET ; en saisir une
+      # permet de changer JWT_SECRET sans renommer les joueurs (docs/JEU-ANIMAUX.md).
+      - key: QUIZ_ALIAS_SECRET
+        sync: false
+      # Origines autorisées à appeler l'API : le site, son ancienne adresse (pages encore ouvertes,
+      # Netlify la redirige) et la WebView des apps mobiles (docs/MOBILE.md § 5) :
       # capacitor://localhost = iOS, https://localhost = Android.
       - key: CORS_ORIGIN
-        value: https://captivia-app.netlify.app,capacitor://localhost,https://localhost
+        value: https://captivia.net,https://www.captivia.net,https://captivia-app.netlify.app,capacitor://localhost,https://localhost
       - key: FRONTEND_URL
-        value: https://captivia-app.netlify.app
-      # URL publique du site web, utilisée pour les liens des e-mails et des pages publiques.
+        value: https://captivia.net
+      # Adresse publique du site, utilisée pour les liens des e-mails et des pages publiques.
       - key: PUBLIC_WEB_URL
-        value: https://captivia-app.netlify.app
+        value: https://captivia.net
       - key: TRUST_PROXY
         value: "true"
+      # Render est derrière Cloudflare : IP réelle du visiteur pour les limites de débit
+      # (backend/src/common/http/client-ip.ts). À retirer si l'API change d'hébergeur.
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
       - key: CACHE_TYPE
         value: memory
       - key: REDIS_ENABLED
@@ -83,6 +92,8 @@ services:
       # docs/RUNBOOK.md). Laisser vide pour garder le défaut.
       - key: GUEST_RETENTION_DAYS
         sync: false
+      - key: GUEST_PURGE_ENABLED
+        sync: false
       # Maintenance quotidienne (W2-08, 03:41 UTC) : purge des jetons expirés, des refresh
       # tokens périmés et des événements de rappel de plus de 90 jours. « false » la suspend
       # (incident, enquête) ; laisser vide pour la garder active (docs/RUNBOOK.md).
@@ -91,7 +102,7 @@ services:
       - key: SENTRY_TRACES_SAMPLE_RATE
         sync: false
       # Intégrations externes (W3-05) — facultatives, à saisir dans le Dashboard.
-      # Species+ (CITES/UE) : sans jeton, /speciesplus/* répond 503 INTEGRATION_DISABLED.
+      # Species+ (CITES/UE) : sans jeton, la fiche législation l'indique comme indisponible.
       - key: SPECIESPLUS_API_TOKEN
         sync: false
       # PubMed (NCBI) est public : la clé et l'e-mail relèvent seulement le quota.
@@ -105,6 +116,8 @@ services:
         sync: false
       - key: MAIL_SECURE
         sync: false
+      - key: MAIL_REQUIRE_TLS
+        sync: false
       - key: MAIL_USER
         sync: false
       - key: MAIL_PASS
@@ -114,7 +127,7 @@ services:
       - key: REMINDERS_ENABLED
         sync: false
       # Communauté (volet social) — désactivée par défaut : toutes les routes /community/*
-      # répondent 404. COMMUNITY_ENABLED=true en production EXIGE le pilote s3 (le disque du
+      # répondent 404. COMMUNITY_ENABLED=true en production EXIGE COMMUNITY_CONTACT_EMAIL et le pilote s3 (le disque du
       # service gratuit est éphémère) : MEDIA_DRIVER=s3, MEDIA_BUCKET, MEDIA_PUBLIC_BASE_URL,
       # S3_ENDPOINT, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY (Cloudflare R2, docs/DEPLOY.md).
       - key: COMMUNITY_ENABLED
@@ -136,6 +149,9 @@ services:
       - key: MEDIA_MAX_BYTES
         sync: false
       - key: MEDIA_BUCKET
+        sync: false
+      # Facultatif : bucket sans accès public pour les images des contenus masqués.
+      - key: MEDIA_PRIVATE_BUCKET
         sync: false
       - key: MEDIA_PUBLIC_BASE_URL
         sync: false

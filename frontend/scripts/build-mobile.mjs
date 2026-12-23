@@ -6,7 +6,7 @@
  *
  * Étapes (voir docs/MOBILE.md) :
  *  1. Écarte temporairement les fichiers serveur incompatibles avec `output: 'export'`
- *     (route API, middleware next-intl, catch-all 404 force-dynamic, layout SEO de species/[id]).
+ *     (route API, middleware next-intl, 404 du site, images de partage, layout SEO de species/[id]).
  *  2. Copie les overlays de `mobile/app/**` dans `src/app/**` (routes à query `detail?id=`,
  *     paramètres factices des routes dynamiques).
  *  3. `next build` avec MOBILE_BUILD=1 (next.config.ts → output: 'export', trailingSlash…).
@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { APP_HOME, bootstrapScript } from './mobile-bootstrap.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'out');
@@ -38,32 +39,22 @@ const STASH = path.join(ROOT, 'mobile', '.build-stash');
 /** Fichiers web écartés le temps du build mobile (chemins relatifs à frontend/). */
 const EXCLUDED = [
   'src/proxy.ts', // middleware next-intl : aucun serveur dans l'app (localePrefix 'always' + amorce)
-  'src/app/api', // route handlers (dev uniquement)
   'src/app/.well-known', // fichiers d'association Universal Links / App Links : servis par le site, pas par l'app
-  'src/app/[locale]/[...rest]', // catch-all 404 en force-dynamic
+  'src/app/global-not-found.tsx', // 404 du site : lit la langue dans les en-têtes, donc un serveur
   'src/app/[locale]/(app)/species/[id]/layout.tsx', // métadonnées SEO via l'API → remplacé par l'overlay
-  // Routes de métadonnées web (SEO / PWA) : sans objet dans l'app, et refusées par l'export
+  'src/app/[locale]/(app)/mes-animaux/[id]/layout.tsx', // textes de la fiche, sans objet ici → remplacé par l'overlay
+  'src/app/[locale]/(marketing)/page.tsx', // page d'accueil commerciale → l'overlay renvoie vers « Aujourd'hui »
+  'src/app/[locale]/(marketing)/animal-public/[slug]/layout.tsx', // aperçu de lien du site → remplacé par l'overlay
+  // Routes de métadonnées web (SEO) : sans objet dans l'app, et refusées par l'export
   // tant qu'elles ne déclarent pas `dynamic = 'force-static'`.
-  'src/app/manifest.ts',
   'src/app/robots.ts',
   'src/app/sitemap.ts',
-  // Image Open Graph de la landing (next/og, lecture de fichier au build) : sans objet dans l'app.
-  'src/app/[locale]/(marketing)/opengraph-image.tsx',
+  'src/app/[locale]/IntlProvider.tsx', // textes recopiés dans chaque page → un fichier par langue (overlay)
+  // Images de partage (next/og, composées au build) : l'app partage des liens vers le site.
+  'src/app/[locale]/og.jpg',
+  'src/app/og',
 ];
 
-/**
- * Routes dynamiques web → routes à query de l'app (miroir de src/lib/platform.ts) :
- * [préfixe (segments séparés par « / »), route de l'app, nom du paramètre]. Le dernier segment de
- * l'URL web devient le paramètre (`/communaute/u/<pseudo>` → `/communaute/u/?handle=<pseudo>`).
- */
-const DYNAMIC_ROUTES = [
-  ['mes-animaux', '/mes-animaux/detail/', 'id'],
-  ['species', '/species/', 'id'],
-  ['animal-public', '/animal-public/', 'slug'],
-  ['communaute/publication', '/communaute/publication/', 'id'],
-  ['communaute/u', '/communaute/u/', 'handle'],
-  ['communaute/decisions', '/communaute/decisions/', 'id'],
-];
 const PLACEHOLDER_SEGMENT = '/_/';
 
 const log = (msg) => console.log(`[build:mobile] ${msg}`);
@@ -217,16 +208,8 @@ const PAGE_SHIM =
   "history.replaceState(history.state,'',p+l.search+l.hash)}var m=/^\\/([a-z]{2})(\\/|$)/.exec(p);" +
   "if(m)localStorage.setItem('captivia.locale',m[1])}catch(e){}})();";
 
-function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
-  const script = `(function(){
-var LOCALES=${JSON.stringify(locales)},DEF=${JSON.stringify(defaultLocale)},ROUTES=${JSON.stringify(routes)},DYN=${JSON.stringify(DYNAMIC_ROUTES)};
-function pick(){try{var s=localStorage.getItem('captivia.locale');if(LOCALES.indexOf(s)>=0)return s}catch(e){}
-var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(LOCALES.indexOf(c)>=0)return c}return DEF}
-var l=location,seg=l.pathname.split('/').filter(Boolean);if(seg[seg.length-1]==='index.html')seg.pop();
-var loc=LOCALES.indexOf(seg[0])>=0?seg.shift():pick(),q=new URLSearchParams(l.search),rest='/'+seg.join('/')+(seg.length?'/':'');
-if(seg.length>=2&&ROUTES.indexOf(rest)<0){for(var j=0;j<DYN.length;j++){var pre=DYN[j][0].split('/'),last=seg[seg.length-1];if(seg.length===pre.length+1&&seg.slice(0,-1).join('/')===DYN[j][0]){try{q.set(DYN[j][2],decodeURIComponent(last))}catch(e){q.set(DYN[j][2],last)}rest=DYN[j][1];break}}}
-if(ROUTES.indexOf(rest)<0)rest='/';var s=q.toString();l.replace('/'+loc+rest+'index.html'+(s?'?'+s:'')+l.hash);
-})();`;
+export function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
+  const script = bootstrapScript({ locales, defaultLocale, routes });
   return `<!DOCTYPE html>
 <html lang="${defaultLocale}">
 <head>
@@ -235,8 +218,8 @@ if(ROUTES.indexOf(rest)<0)rest='/';var s=q.toString();l.replace('/'+loc+rest+'in
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Captivia</title>
-<style>html,body{margin:0;min-height:100%;background:#f4f7f2}</style>
-<!-- Amorce de l'app (scripts/build-mobile.mjs) : / → /<locale>/, routes dynamiques → routes à query. -->
+<style>html,body{margin:0;min-height:100%;background:#f6f3ec}html[data-theme=dark],html[data-theme=dark] body{background:#121714}</style>
+<!-- Amorce de l'app (scripts/build-mobile.mjs) : / → /<locale>/mes-animaux/, routes dynamiques → routes à query. -->
 <script>${script}</script>
 </head>
 <body></body>
@@ -244,11 +227,42 @@ if(ROUTES.indexOf(rest)<0)rest='/';var s=q.toString();l.replace('/'+loc+rest+'in
 `;
 }
 
+/**
+ * Fichiers de `public/` sans usage dans l'app : service worker du Web Push (remplacé par les rappels et
+ * le push natifs), manifestes et captures de l'installation web, textes rédigés pour le dépôt, et images AVIF. L'app n'utilise que les WebP
+ * (`src/content/photos.ts`), lus par toutes les WebViews visées, iOS 14 et 15 compris.
+ */
+function pruneOut() {
+  let bytes = 0;
+  for (const file of listFiles(OUT)) {
+    const rel = path.relative(OUT, file).split(path.sep).join('/');
+    if (rel !== 'sw.js' && !/\.(avif|md|webmanifest)$|^images\/pwa\//.test(rel)) continue;
+    bytes += fs.statSync(file).size;
+    fs.rmSync(file);
+  }
+  log(`${(bytes / 1e6).toFixed(1)} Mo de fichiers propres au site retirés`);
+}
+
+/** Poids de l'export par dossier, du plus lourd au plus léger (Google Play refuse plus de 200 Mo). */
+function reportWeight() {
+  const sizes = new Map();
+  for (const file of listFiles(OUT)) {
+    const [top] = path.relative(OUT, file).split(path.sep);
+    sizes.set(top, (sizes.get(top) ?? 0) + fs.statSync(file).size);
+  }
+  const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} Mo`;
+  const total = [...sizes.values()].reduce((sum, size) => sum + size, 0);
+  const top = [...sizes].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  log(`poids de out/ : ${mb(total)} (${top.map(([name, size]) => `${name} ${mb(size)}`).join(', ')})`);
+}
+
 async function postProcess() {
   const { locales, defaultLocale } = readLocales();
   const missing = locales.filter((l) => !fs.existsSync(path.join(OUT, l, 'index.html')));
   if (missing.length) throw new Error(`Export incomplet : out/<locale>/index.html manquant pour ${missing.join(', ')}`);
   if (fs.existsSync(path.join(OUT, 'index.html'))) throw new Error('out/index.html existe déjà (route racine inattendue)');
+
+  pruneOut();
 
   const cspFor = cspFactory(await loadCspModule());
   const shimHash = scriptHash(PAGE_SHIM);
@@ -270,8 +284,10 @@ async function postProcess() {
     .map((f) => `/${path.relative(localeRoot, path.dirname(f)).split(path.sep).join('/')}/`.replace(/^\/\/$/, '/'))
     .filter((r) => !r.includes(PLACEHOLDER_SEGMENT))
     .sort();
+  if (!routes.includes(APP_HOME)) throw new Error(`Écran d'arrivée absent de l'export : ${APP_HOME}`);
   fs.writeFileSync(path.join(OUT, 'index.html'), bootstrapHtml({ locales, defaultLocale, routes, cspFor }));
   log(`${htmlFiles.length} page(s) HTML traitées, ${routes.length} route(s) par locale, amorce out/index.html écrite`);
+  reportWeight();
 }
 
 // --- main ----------------------------------------------------------------------------------------
@@ -315,4 +331,4 @@ async function main() {
   log('terminé : lancez `npx cap sync` pour copier out/ dans les projets natifs');
 }
 
-await main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

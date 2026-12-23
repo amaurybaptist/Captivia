@@ -1,133 +1,252 @@
-# Jeu de connaissances sur les animaux
+# Quiz des animaux
 
-La page `/fr/jeu` est accessible sans compte, depuis la navigation de bureau et le menu mobile. Elle est distincte du guide Premium. Le jeu, les questions, les options, les explications, les anecdotes, les légendes des images et les métadonnées suivent les six langues de l’application : français, anglais, allemand, espagnol, italien et portugais. Le changement de langue ouvre une nouvelle partie pour éviter de mélanger les textes ou les réponses en cours.
+Page `/jeu`, ouverte sans compte, dans les six langues. Deux façons de jouer :
 
-## Contenu
-
-Six banques locales de 200 questions, chacune répartie entre les niveaux facile, moyen et difficile (au moins 40 questions par niveau) : Oiseaux, Reptiles, Insectes, Poissons, Mammifères et Insolite. La dernière comprend notamment amphibiens, arachnides et invertébrés marins. Chaque question comporte quatre choix, une seule réponse correcte, une explication portant sur le sujet demandé et un fait complémentaire sur un autre aspect du même animal. Les niveaux sont éditoriaux : les questions difficiles privilégient des mécanismes ou des distinctions précises, avec des distracteurs plausibles. Les parties libres fonctionnent sans compte ni service de traduction externe. Les parties classées nécessitent un compte et le backend.
-
-Les banques JSON sont dans `frontend/src/lib/quiz/data/`. Les indices `answer` désignent la bonne option **dans l’ordre du fichier**. Le moteur mélange les choix en conservant cet indice. Lors d’une modification éditoriale, contrôler ensemble question, options, indice, explication et « Saviez-vous ? ». Un test de schéma ne constitue pas une validation scientifique : toute nouvelle question doit aussi être relue pour son exactitude, son ambiguïté et les répétitions de sens.
-
-## Images des animaux
-
-Chaque ID de question possède une association dans `data/*-image-subjects.json` : sujet, requête scientifique et légende. Une question sur une espèce précise utilise cette espèce ; pour un groupe général, la légende indique l’espèce représentative. Plusieurs questions concernant le même animal peuvent partager une image. Les questions ne nécessitent pas de reconnaître une photo pour répondre.
-
-Les images sont livrées localement sous `frontend/public/quiz/images/`. Les licences et les auteurs sont conservés dans `frontend/src/lib/quiz/image-assets.json`. Les images retenues ont une licence CC BY, CC BY-SA, CC0, ou une déclaration explicite de domaine public. La source, le titre, l’auteur et le lien vers les conditions sont accessibles dans le jeu. Les illustrations scientifiques sont identifiées comme telles. Les photographies ne sont pas remplacées par une autre espèce en cas d’échec de chargement : le quiz affiche un message et reste utilisable.
-
-La livraison comprend 629 images distinctes pour les 1 200 questions. Les fichiers ont été contrôlés par empreinte SHA-256 et décodage, avec vérification des associations scientifiques et des preuves de provenance. Les crédits restent accessibles avant la réponse ; la légende donnant le nom de l’animal apparaît après la réponse.
-
-Le collecteur `scripts/fetch-quiz-images.py` utilise les images des articles Wikipedia correspondant aux taxons, puis vérifie les métadonnées du fichier sur Wikimedia Commons. Les requêtes sont regroupées, les délais `Retry-After` respectés et le proxy/TLS de l’environnement conservé. La recherche de secours exige le nom scientifique complet, et non des mots séparés : cette distinction évite notamment de confondre *Gekko gecko* et *Gekko chinensis*. Une validation humaine reste nécessaire pour les correspondances et les synonymes.
-
-Après une modification du manifeste ou des associations, reconstruire les petits catalogues chargés à la demande :
-
-```sh
-node scripts/build-quiz-images.mjs
-python scripts/test_quiz_image_sources.py
-```
-
-La première commande refuse de livrer un catalogue incomplet : elle vérifie les 1 200 associations, les licences, les fichiers locaux et leurs empreintes SHA-256. Son option `--allow-missing` sert uniquement aux étapes de développement et ne doit pas être utilisée pour la validation finale. Le manifeste de provenance complet ne fait pas partie du JavaScript initial ; seul le catalogue du thème choisi est chargé au démarrage d’une partie. Les fichiers image sont chargés pour la question affichée.
-
-Les liens « Pour aller plus loin » conduisent aux pages générales d’Animal Diversity Web, base naturaliste de l’Université du Michigan. Ils permettent d’approfondir un thème et ne constituent pas des références précises pour chaque assertion. Les questions sont rédigées pour le jeu, sans reproduire de textes d’encyclopédies. Les réponses ne remplacent pas des recommandations vétérinaires ou des fiches d’entretien propres à chaque espèce.
-
-## Traductions
-
-Les cinq traductions de chaque banque sont dans `frontend/src/lib/quiz/data/translations/<locale>/`. Les indices des réponses, les catégories et les niveaux proviennent toujours de la banque française commune ; les choix traduits conservent leur ordre canonique avant leur mélange à l’écran. La langue et le thème choisis sont chargés à la demande. Une traduction manquante provoque une erreur de chargement explicite, sans afficher discrètement du français.
-
-La préparation a utilisé une traduction automatique du contenu éditorial public, suivie d’une relecture et de corrections zoologiques par catégorie dans les cinq langues. Des noms ambigus et des termes anatomiques ont notamment été corrigés. Ce contrôle ne remplace pas une révision éditoriale native exhaustive. Aucun texte de compte utilisateur n’est envoyé au traducteur. Les crédits originaux, noms d’auteurs, titres de fichiers et licences restent dans leur forme d’origine.
-
-`python scripts/check-quiz-content.py` vérifie hors ligne la fraîcheur des traductions par SHA-256 de leur source française, les associations, les choix et la répartition des niveaux, puis génère les petits compteurs de difficulté. `scripts/translate-quiz.py` est un outil éditorial facultatif avec accès réseau et cache dans `/tmp`, jamais un service appelé par l’application. Il conserve les banques à jour et leurs corrections manuelles. Une banque devenue obsolète est refusée par défaut ; `--refresh` régénère volontairement cette banque et nécessite de reprendre les corrections éditoriales avant livraison.
+- **partie libre** : dix questions, ou autant que le chronomètre le permet, sans compte. Les questions et
+  les photos se téléchargent avec le site ; réponses et scores ne quittent pas l'appareil ;
+- **partie classée** : vingt questions choisies et corrigées par le serveur, réservée aux comptes.
 
 ## Règles
 
-- **Découverte** : vingt questions tirées sans répétition, aucune limite de temps.
-- **Aléatoire** : mélange des six banques. Chaque groupe de six questions comprend un représentant de chaque thème, dans un ordre mélangé. Une partie découverte explore donc les six catégories, en respectant le niveau choisi.
-- **Chronomètre** : départ à 30, 60 ou 90 secondes, au choix. Chaque bonne réponse ajoute exactement cinq secondes ; une mauvaise réponse n’ajoute pas de temps. La période de lecture des explications est suspendue. Le bouton « Question suivante » relance le temps restant.
-- Le chronomètre utilise une échéance basée sur `performance.now()`. Une réponse donnée à l’échéance ou après est refusée, même si le rafraîchissement visuel a été retardé. Une double activation ne compte jamais deux réponses ou deux bonus.
-- Aucune question n’est répétée dans une partie. La partie s’arrête aussi lorsque la banque est épuisée. La dernière question sans réponse est expliquée à la fin du temps sans compter comme une tentative.
-- Le bilan conserve les explications de toutes les questions jouées. Les records sont enregistrés uniquement sur l’appareil, séparément par thème, difficulté, mode et durée. Le jeu continue si le stockage est indisponible. La nouvelle version des records utilise des clés distinctes des anciennes parties de dix questions. Ces records ne modifient ni le grade ni l’abonnement du compte.
+### Partie libre
 
-Le chien est un SVG original, animé brièvement après la réponse. Les états correct et incorrect disposent aussi de textes explicites et d’icônes. La réduction des animations est respectée. Les banques sont chargées à la demande, uniquement au démarrage d’une partie.
+- Deux jeux : des **questions** (six thèmes ou tous mélangés) ou des **photos à reconnaître**
+  (tous les animaux mélangés). Trois niveaux. Sans limite de temps, ou 30, 60 ou 90 secondes au
+  départ, plus cinq secondes par bonne réponse.
+- Une partie chronométrée attend « Prêt ? » ; le temps s'arrête pendant la lecture de
+  l'explication ou dès que la page passe à l'arrière-plan. Le décompte suit une échéance, pas le
+  nombre de rafraîchissements de l'écran.
+- Les questions déjà vues passent en dernier : la banque d'un niveau se parcourt avant de se répéter.
+- Chaque réponse est suivie de son explication, du nom de l'animal et de pages à lire : la fiche
+  Captivia quand elle existe, Wikipédia dans la langue, Animal Diversity Web quand l'animal y a un compte rendu.
+- La fin de partie liste les animaux à relire et propose de rejouer les questions manquées.
+- La partie en cours est gardée sur l'appareil (`localStorage`) et l'adresse porte `?partie=libre` :
+  un rechargement reprend à la même question, ou retrouve le résultat d'une partie finie. Le
+  chronomètre redémarre en pause.
 
-## Classement général et future communauté
+### Partie classée
 
-Le classement général est implémenté pour les parties Découverte de **20 questions**, avec inscription volontaire avant chaque partie. Les visiteurs peuvent jouer librement. Le chronomètre reste un entraînement non classé, pour comparer des parties de longueur identique. Le tableau sélectionne la catégorie et la difficulté choisies, conserve le meilleur score par compte, affiche les 50 premiers et attribue le même rang aux scores égaux. Les langues partagent le même classement pour une sélection donnée.
+- Vingt questions, les six thèmes à tour de rôle, un classement par niveau.
+- Les questions viennent d'une **banque réservée** (`backend/src/quiz/data/ranked.json`), jamais
+  livrée au navigateur. Le serveur envoie une question à la fois, mélange les réponses par partie, et
+  ne donne la bonne réponse, l'explication et le nom de l'animal qu'après avoir enregistré celle du
+  joueur. Le score n'est jamais lu dans une requête.
+- Deux secondes au moins entre deux réponses (`MIN_ANSWER_MS`), dix parties par vingt-quatre heures
+  (`RUNS_PER_DAY`), deux heures pour finir (`RUN_LIFETIME_MS`). Commencer une partie abandonne la
+  précédente.
+- Une réponse partie sans confirmation (réseau coupé) reste affichée et ne peut être que renvoyée.
+- Une réponse enregistrée ne change plus ; renvoyer la même est sans effet, deux envois simultanés ne
+  comptent qu'une fois (verrou de ligne).
+- La partie se joue sur plusieurs écrans : si elle a avancé ailleurs, le site relit son état et montre
+  la question en cours ; si elle est terminée ou remplacée, il le dit.
+- Le classement garde le meilleur score de chaque joueur sur douze mois. Les cinquante premiers sont
+  publics ; un joueur connecté voit aussi son rang.
 
-Le serveur choisit les identifiants, contrôle chaque réponse par son index d’origine et calcule le score. Le client attend la confirmation avant d’afficher la correction ; une erreur réseau permet de reprendre le même choix sans recompter la réponse. Les réponses sont vérifiées dans l’ordre, une partie expire après deux heures, et un verrou PostgreSQL rend les nouvelles tentatives concurrentes idempotentes. Le tableau public expose un pseudonyme HMAC, jamais l’adresse e-mail ni l’identifiant du compte. Les réponses restent des contenus éducatifs téléchargeables : ce mécanisme contrôle la persistance des scores, sans prétendre empêcher toute consultation des réponses.
+### Noms des joueurs
 
-API : `POST /quiz/runs`, `POST /quiz/runs/:id/answers` (authentifiés), `GET /quiz/leaderboard?category=all&difficulty=medium` (public). La copie compacte des réponses backend est générée par `node scripts/generate-quiz-bank.cjs` depuis `backend/`. La migration `20261018100000_quiz_leaderboard` doit être appliquée lors du déploiement autorisé ; elle a été testée uniquement sur une base locale jetable. Aucune base existante n’a été migrée pour ce travail.
+`playerCode` = HMAC-SHA-256 de l'identifiant du compte. L'API ne publie que ce code ; le site en tire
+un nom d'animal dans la langue du lecteur et quatre caractères (`playerName`,
+`src/lib/quiz/ranked.ts`). Le secret est `QUIZ_ALIAS_SECRET`, à défaut `JWT_SECRET` : **changer le
+secret utilisé renomme tous les joueurs**.
 
-L’onglet **Amis** présente son état à venir, sans personnes ni scores fictifs. Son activation dépendra des profils communautaires et de relations d’amitié acceptées, vérifiées côté serveur. Elle réutilisera les parties classées, le filtrage catégorie/niveau et les pseudonymes/profils, avec visibilité réservée aux amis autorisés. Les records locaux ne seront pas importés comme des résultats vérifiés.
+## API
 
-## Vérifications locales
+| Route | Accès | Rôle |
+| --- | --- | --- |
+| `POST /quiz/runs` | compte | commence une partie (`difficulty`, `locale`) |
+| `GET /quiz/runs/current` | compte | `run` : partie encore ouverte, réponses données comprises ; à défaut `finished` : partie terminée depuis moins de deux heures |
+| `POST /quiz/runs/:id/answers` | compte | enregistre une réponse, renvoie la correction et la suite |
+| `GET /quiz/leaderboard?difficulty=` | public | cinquante premiers, nombre de joueurs |
+| `GET /quiz/leaderboard/me?difficulty=` | compte | code public et rang du joueur |
 
-Depuis `frontend/` :
+`locale` est facultative (français par défaut) ; une langue inconnue est refusée. Une partie inconnue
+ou d'un autre joueur reçoit `404`.
 
-```sh
-npm test -- --runInBand
-./node_modules/.bin/eslint src/lib/quiz src/components/quiz 'src/app/[locale]/jeu/page.tsx' src/components/AppHeader.tsx
-npm run build
-./node_modules/.bin/next start -H localhost -p 4318
-```
+Un compte invité reçoit `403` (`quiz_ranking`). Codes à traduire : `QUIZ_DAILY_LIMIT`,
+`QUIZ_TOO_FAST`, `QUIZ_RUN_EXPIRED`.
 
-Dans un autre terminal :
+## Conservation
 
-```sh
-QUIZ_BASE_URL=http://localhost:4318 node scripts/check-quiz-local.mjs
-QUIZ_BROWSER=webkit QUIZ_BASE_URL=http://localhost:4318 node scripts/check-quiz-local.mjs
-```
+Tâche de maintenance quotidienne (`backend/src/maintenance/`) :
 
-Installer préalablement les navigateurs Playwright et leurs bibliothèques système si nécessaires. `PLAYWRIGHT_BROWSERS_PATH` permet d’utiliser une installation temporaire. Le script refuse les URL autres que la boucle locale et utilise seulement une session factice interceptée pour vérifier la navigation connectée ; aucun compte réel, aucune écriture serveur.
+- partie non terminée : supprimée sept jours après son expiration ;
+- partie terminée : supprimée après trente jours, sauf la meilleure de chaque joueur à chaque niveau,
+  gardée tant qu'elle compte dans le classement (douze mois).
 
-Le script couvre : catégories, six thèmes du mode aléatoire, réponses correctes et incorrectes, images chargées et créditées, chien, bilan, relecture, record, refus du stockage, clavier, appui tactile, temps additionnel, pause de lecture, expiration, thèmes clair/sombre, réduction des animations et largeurs de 320 à 1 920 px. Les captures sont placées dans `/tmp/captivia-quiz-browser-results`. Chromium et WebKit sont des vérifications de navigateurs ; elles ne remplacent pas un essai sur un téléphone Android ou un iPhone physique.
+Les parties sont supprimées avec le compte et figurent dans l'export des données (version 5).
 
-Ces vérifications sont locales. Les changements ne doivent pas être poussés, fusionnés ou déployés avant l’accord de l’utilisateur ; aucune CI n’est déclenchée par ce travail.
+## Contenu
 
-Dernière validation locale : 205 tests frontend, 220 tests unitaires backend (dont 7 pour le classement) et 11 tests du collecteur réussis. Les compilations frontend/backend passent. Les parcours Chromium et WebKit couvrent les six langues et les trois niveaux, les images, les appuis tactiles et les dimensions de 320 à 1 920 px. Le test API avec PostgreSQL réel vérifie les réponses concurrentes, la confidentialité, les égalités, la sélection et l’expiration ; le parcours classé de 20 réponses est aussi vérifié depuis le navigateur, avec une erreur réseau suivie d’une reprise.
+432 questions (six thèmes × trois niveaux : seize libres et huit classées) et 200 photos à reconnaître.
 
-## Rejouer les tests du classement en isolation
+| Fichier (`frontend/src/lib/quiz/`) | Contenu |
+| --- | --- |
+| `data/<thème>.json` | identifiant, niveau, animal illustré |
+| `data/<langue>/<thème>.json` | question, quatre réponses, explication ; **la première réponse est la bonne** |
+| `data/photo.json`, `data/<langue>/photo.json` | animal, trois autres propositions ; indice de lecture |
+| `data/<langue>/taxa.json` | nom courant de chaque animal |
+| `data/sources.json` | fiche Captivia, compte rendu Animal Diversity Web |
+| `image-assets.json` | photo de chaque animal : auteur, licence, page source, empreintes |
+| `images/<thème>.json` | extrait du précédent chargé par le jeu, généré |
 
-Utiliser exclusivement une base PostgreSQL jetable locale, sur `127.0.0.1:55439`, nommée `captivia_quiz_test`. Les scripts refusent les autres destinations. Ne jamais leur fournir une base existante. Appliquer les migrations à cette base avec `DATABASE_URL` défini pour cette commande, puis lancer le backend compilé sur le port 4319 avec `NODE_ENV=test`, `NOTIFICATIONS_SCHEDULER_ENABLED=false`, `REDIS_ENABLED=false`, un `JWT_SECRET` de test et `CORS_ORIGIN=http://localhost:4318`.
+Règles vérifiées par `src/lib/quiz/__tests__/content.test.ts` et `backend/src/quiz/quiz.bank.spec.ts` :
 
-Depuis `backend/`, avec `QUIZ_TEST_DATABASE_URL` pointant explicitement vers cette base :
+- les six langues portent les mêmes questions ;
+- quatre réponses distinctes ;
+- la bonne réponse n'est la plus longue ni plus souvent ni moins souvent que le hasard ne le veut ;
+- une question classée n'existe pas dans la banque libre.
 
-```sh
-node scripts/check-quiz-api-local.mjs
-node scripts/check-quiz-ranked-browser-local.mjs
-QUIZ_BROWSER=webkit node scripts/check-quiz-ranked-browser-local.mjs
-```
+Règles à relire à la main :
 
-Le parcours navigateur nécessite aussi le frontend compilé sur `localhost:4318` et les navigateurs Playwright installés pour le frontend. Il redirige les appels quiz et profil vers le backend local de test. Les scripts créent leurs propres comptes de test puis les suppriment, avec leurs parties. Exécuter les deux parcours navigateur successivement sur une base vide pour garder leurs assertions de classement indépendantes. Arrêter les serveurs et retirer uniquement le conteneur de test créé pour cette vérification après usage.
+- une seule réponse juste, sans « toutes ces réponses », et des réponses fausses plausibles ;
+- au jeu photo, les autres propositions ressemblent à l'animal : une au moins en facile, deux en moyen
+  et en difficile, sans deux espèces que la photo ne départage pas ;
+- portugais du Portugal ; ni point d'exclamation, ni superlatif de réclame.
 
-## Nouveau jeu : reconnaître l’animal sur une photo
+Ces tests ne disent rien de l'exactitude. Avant d'ajouter une question : vérifier le fait dans deux
+sources, écarter ce qui se discute (« le plus intelligent », un record contesté), écrire l'explication
+dans les six langues, puis lancer `node scripts/build-quiz-catalogs.mjs`.
 
-Le sélecteur en haut de l’onglet Jeu ouvre soit le quiz connaissances, soit le défi photo. Ce second jeu comporte **200 espèces distinctes et 200 photographies distinctes** tirées de la photothèque locale créditée. La sélection privilégie des animaux moins familiers tout en conservant quelques silhouettes accessibles pour débuter : saola, chat pêcheur, ménure, tortue mata mata, poisson-fantôme arlequin, cécilie, etc. Les photos ont été examinées en planches : plusieurs spécimens mal cadrés, un crâne et des illustrations ont été exclus du catalogue de ce jeu.
+## Photos
 
-Répartition éditoriale : **59 faciles, 79 moyens, 62 difficiles**. Une partie tire 20 animaux sans répétition dans le niveau choisi. Les choix faciles proviennent de grands groupes différents; les choix moyens restent dans le même grand groupe; les choix difficiles privilégient des silhouettes apparentées lorsqu’elles sont disponibles dans le catalogue. Les quatre réponses et leur ordre sont mélangés. Le niveau est une intention pédagogique, pas une mesure issue de statistiques de joueurs.
+Elles viennent de Wikimedia Commons et d'iNaturalist, sous CC0, CC BY, CC BY-SA ou dans le domaine public. Elles sont
+servies par le site en WebP, 800 px au plus sur le grand côté, 120 Ko au plus. L'auteur et la licence
+s'affichent sous chaque photo ; la liste complète est sur `/sources-et-licences/photos-du-quiz`.
 
-Après chaque réponse, le jeu révèle le nom courant, le nom scientifique, des caractéristiques à observer et un « Saviez-vous ? ». Les anecdotes ont été relues par comparaison avec les anciennes anecdotes associées au même taxon; le contrôle automatique empêche une reprise textuelle, sans prétendre prouver à lui seul une différence de sens. Les liens vers les 200 articles d’espèces ont été contrôlés, mais restent des références générales pour approfondir, pas des citations précises pour chaque phrase.
-
-Les noms, descriptions, anecdotes, métadonnées et commandes sont disponibles dans les six langues. La préparation automatique a été suivie de corrections de noms et de contresens, notamment des noms pris pour des plantes ou des objets. Les fichiers de langue sont le contenu éditorial de référence; ne pas écraser leurs corrections sans revue.
-
-Les images sont affichées sans recadrage forcé, avec un agrandissement modal accessible au clavier et au toucher. Les réponses restent désactivées tant que la photo n’a pas chargé; une erreur permet de la recharger sans compter une réponse. L’auteur et la licence restent visibles avant de répondre. Le nom scientifique, le titre du fichier et le lien original ne sont dévoilés qu’après la réponse pour éviter de livrer l’identification dans la légende.
-
-Les records du défi photo sont locaux et séparés par niveau (`captivia.photoquiz.v1`); ils ne sont pas envoyés au classement général du quiz connaissances. Le bilan permet de relire les 20 corrections et anecdotes. Ce jeu ne nécessite ni compte ni nouvel endpoint backend.
-
-Données : `frontend/src/lib/quiz/photo/animals.json`, `images.json`, `translations/<locale>.json` et `locales/<locale>.json`. Les images elles-mêmes restent dans `frontend/public/quiz/images/`, sans duplication des fichiers. Après une modification du contenu, utiliser :
-
-```sh
+```bash
 cd frontend
-python scripts/check-photo-quiz.py
-npm test -- --runInBand
-npm run build
+node scripts/add-quiz-photo.mjs "Lynx lynx" "File:<fichier Commons>.jpg"
+node scripts/add-quiz-photo.mjs "Lynx lynx" https://www.inaturalist.org/observations/<numéro> --photo 2
+node scripts/build-quiz-catalogs.mjs --prune   # catalogues refaits, photos inutilisées retirées
 ```
 
-Le contrôle hors ligne vérifie les espèces uniques, les 200 associations d’images, les fichiers et SHA-256, les crédits, les distracteurs, les six langues et leurs empreintes de source. Les caractéristiques visibles et l’exactitude des anecdotes nécessitent toujours une relecture éditoriale.
+`add-quiz-photo.mjs` lit la licence à la source et refuse les autres. `build-quiz-catalogs.mjs` refuse une photo sans auteur ni licence, absente du disque ou dont
+l'empreinte a changé. Il ne sait pas reconnaître un animal : regardez la photo.
 
-Avec le frontend compilé sur `localhost:4318`, les parcours suivants vérifient une partie de 20 réponses, les six langues et les trois niveaux, l’agrandissement et sa fermeture au clavier, les erreurs d’image, les records et la relecture, le toucher, le thème sombre et les largeurs de 320 à 1 440 px :
+Le manifeste complet n'est jamais importé par un composant client.
+
+## Vérifier
+
+```bash
+cd frontend && npx jest src/lib/quiz src/components/quiz
+cd backend && npx jest src/quiz test/quiz.e2e-spec.ts test/maintenance.e2e-spec.ts
+```
+
+## Jeu « Qu'est-ce qui cloche ? » (habitats)
+
+Page `/jeu/habitat`, ouverte sans compte, sur le site comme dans l'app. Un habitat de l'atelier 3D contient de une à quatre erreurs ; la personne les désigne dans la scène ou dans la liste, valide, lit pourquoi avec la source, puis « Réparer l'habitat » corrige la scène, une erreur après l'autre (d'un coup si la réduction des animations est active). Pas de chronomètre, pas de point de soin, pas de série, aucune requête réseau.
+
+- **Habitat du jour** : un habitat, le même pour tout le monde à la même date (jour civil de l'appareil). Chaque espèce revient une fois par cycle de 27 jours.
+- **Partie libre** : cinq habitats de une à quatre erreurs (1, 2, 2, 3, 4). Leur nombre est annoncé pour les trois premiers. La difficulté monte par la nature des erreurs (`FAULT_KIND`) : d'abord ce qui se voit, puis ce qui se lit sur un appareil, puis ce qu'il faut savoir de l'espèce. Un sujet déjà en faute dans la partie est repris en dernier, et une nouvelle partie évite les espèces de la précédente. Milieu au choix : tous, dans l'eau, au sec.
+
+- **Observer** : un sujet qui se juge à l'œil n'est pas décrit dans la liste (« À observer dans l'image ») ; « Décrire ce qui se voit » donne le texte, que le lecteur d'écran reçoit toujours. Couvercle, sol, et abris quand il en faut plusieurs restent décrits : l'image ne suffit pas à en juger.
+- **Relevés** : températures, humidité, pH et densité s'écrivent dans le repère numéroté de leur sujet.
+- **Un indice** : deux lignes à comparer à ce que demande l'espèce, dont une seule ne va pas. Le bilan compte les indices.
+
+### Ce qui a le droit d'être une erreur
+
+`docs/HABITAT-JEU.json` liste, espèce par espèce, les seules erreurs permises. Chaque ligne porte un code d'erreur, l'explication à afficher et un passage exact d'une citation de `docs/HABITAT-SOURCES.json` ; sans `quote`, la citation est celle de l'avertissement nommé. `node scripts/build-habitat-data.mjs` retrouve la page de chaque citation, écrit `src/content/habitat/game.json`, et s'arrête si une citation est introuvable. Le fichier a trois parties :
+
+- `species` : les erreurs. La source doit imposer, interdire, décrire un dommage ou publier une plage ou un minimum.
+- `advice` : une préférence ou une suggestion (« prefer », « appreciate », « provide branches »). Jamais une erreur ; elle s'affiche après la réponse, sous « Bon à savoir ».
+- `right` : valeurs choisies là où plusieurs plages publiées se rejoignent, et `unjudged` pour un sujet sur lequel les sources se contredisent (humidité du serpent des blés), que le jeu n'affiche pas. `contested` : les sources s'accordent sur l'erreur, pas sur la bonne valeur (point chaud du gecko léopard et du serpent des blés, humidité du gecko à crête) ; le sujet peut être une erreur, jamais une ligne donnée pour correcte. « La taille » ne l'est pas non plus quand il y a trop d'animaux.
+
+Une erreur vraie « en général » mais absente des sources de l'espèce ne s'ajoute pas : hognose sans UVB (seulement conseillés), gecko diurne à deux (admis selon le sexe), rainette seule ne sont donc jamais comptés comme des erreurs.
+
+Le reste de l'habitat vient des données de l'atelier (`rightState`) et doit être conforme. Les relevés fautifs sortent franchement de la plage : 4 °C, 15 points d'humidité ou 0,8 de pH au moins ; une cuve trop petite l'est d'au moins 20 %. Ce que la scène ne dessine pas (couche de drainage, garde d'aspiration, points d'accroche) n'est jamais jugé.
+
+Une partie enregistrée porte l'empreinte de `game.json` : si les erreurs publiées changent, elle recommence au lieu d'être rejugée autrement.
+
+### Carte du code
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/habitat/game/state.ts` | habitat correct, effet de chaque erreur, scène, place des repères |
+| `src/lib/habitat/game/scenario.ts` | tirage déterministe : une graine donne toujours la même partie |
+| `src/lib/habitat/game/round.ts`, `storage.ts` | déroulé, reprise ; `captivia:habitat-game:{daily,free}:v1:<compte>` sur l'appareil |
+| `src/components/habitat/game/` | écrans ; l’entrée du jeu est la liste « Trois autres jeux » de l’accueil (`quiz/OtherGames`) |
+
+La scène et le plan sont ceux de l'atelier. Trois options de `StudioScene` ne servent qu'au jeu : des repères libres avec un état (`markers[].position`, `markers[].state`), le couvercle (`lid`) et un courant fort (`strongFlow`). Sans elles, l'atelier est inchangé. Sans WebGL, le plan coté remplace la scène, avec les mêmes repères à toucher ; la liste donne toutes les mesures dans les deux cas.
+
+### Ajouter ou corriger une erreur
+
+1. Vérifier la citation dans `docs/HABITAT-SOURCES.json` (l'ajouter d'abord, avec sa page, si elle manque).
+2. Ajouter la ligne dans `docs/HABITAT-JEU.json`. `text` renvoie à `habitatStudio.warnings.<espèce>`, à `habitatStudio.items.<code>.why` ou à `habitatGame.reasons` (`habitatGame.advice` pour un conseil), dans les six langues.
+3. `node scripts/build-habitat-data.mjs`, puis `npx jest src/lib/habitat src/components/habitat`.
+
+Les tests relisent les données brutes sans passer par le code du jeu : ils échouent si une erreur n'en est pas une, si un habitat contient un défaut qui n'est pas annoncé, si un relevé fautif entre dans une plage écrite dans une citation, ou si un texte manque dans une langue.
+
+## « Comprendre son animal » et « Qui suis-je ? »
+
+Contenu et fonctions pures ; les écrans sont décrits plus bas (« Écrans »). Aucun appel réseau : tout est calculé sur l’appareil.
+
+### Le thème « Comprendre son animal »
+
+182 questions sur les animaux que l’on garde chez soi : besoins, comportement, alimentation, dangers de la maison, signes d’alerte, idées reçues. Faciles : 61, moyennes : 63, difficiles : 58. Aucune ne pose de diagnostic, ne donne de dose ni ne conseille un traitement ; toute urgence renvoie au vétérinaire ou au centre antipoison.
+
+| Fichier (`frontend/src/lib/quiz/`) | Rôle |
+|---|---|
+| `data/companions.json` | Banque française, au format des autres banques, avec `species`, `group`, `scope`, `topic`, `page` et `photo` en plus. |
+| `data/translations/<langue>/companions.json` | Cinq traductions, avec l’empreinte du français dont elles partent. |
+| `companions/bank.ts` | `loadCompanionQuestions(locale)` : questions prêtes pour le moteur, photo créditée comprise. |
+| `companions/daily.ts` | `dailyQuestion` (un animal), `dailyQuestionForAnimals` (tous mes animaux), `questionsForAnimal`. |
+| `companions/links.ts` | `companionPath` : fiche, atelier d’habitat ou page des dangers à ouvrir après la réponse. |
+
+`species` liste les espèces pour lesquelles la question est vraie. `scope` n’est rempli que si elle l’est pour tout un groupe (`parrot`, `rodent`, `freshwater-fish`…) : c’est le seul repli de la question du jour. Un animal sans question à lui et sans question de groupe reçoit `null`, jamais une question hors sujet.
+
+La question du jour dépend de la date locale (`AAAA-MM-JJ`), de l’identifiant de l’animal et de son espèce. Elle ne revient pas avant que toutes les questions de l’animal soient passées. Ajouter des questions change l’ordre à la mise à jour de l’app : une question récente peut alors revenir plus tôt.
+
+Les photos viennent de `src/content/photos.ts`. `photo` vaut `null` quand aucune ne montre bien l’animal.
+
+### Les sources
+
+`docs/QUIZ-SOURCES.json` donne, pour chaque question, les pages consultées, la citation exacte et ce qu’elle prouve (`for` : réponse, explication ou anecdote), puis la raison pour laquelle chaque autre choix est faux. `docs/QUI-SUIS-JE-SOURCES.json` fait de même pour chaque indice. `converted` détaille une conversion d’unités.
 
 ```sh
-node scripts/check-photo-quiz-local.mjs
-QUIZ_BROWSER=webkit node scripts/check-photo-quiz-local.mjs
+python3 frontend/scripts/check-companions.py            # hors ligne : traductions et empreintes
+python3 frontend/scripts/check-companions.py --online   # rouvre chaque page, cherche chaque citation mot pour mot
+python3 frontend/scripts/check-companions.py --stamp    # après reprise des traductions
 ```
 
-Les scripts refusent les hôtes distants et interceptent le classement public initial avec un tableau vide; aucun compte ni résultat serveur n’est créé par ces parcours photo. Aucune CI ni publication n’est autorisée sans nouveau feu vert de l’utilisateur.
+Le contrôle en ligne n’inscrit sa date et son empreinte que si toutes les citations sont retrouvées. Les tests refusent ensuite une citation modifiée sans nouveau contrôle, une question sans source et une traduction plus ancienne que le français. Une citation retrouvée ne suffit pas : à chaque ajout, relire aussi si elle prouve la réponse et si les autres choix sont vraiment faux.
+
+### Le jeu « Qui suis-je ? »
+
+110 espèces, sept indices au plus, dans cet ordre : milieu, taille, longévité, comportement, signe particulier, début du nom latin, photo. L’indice de longévité est absent quand la fiche espèce donne un autre chiffre (néon bleu, caméléon casqué) : l’énigme compte alors six indices. Les fichiers sont dans `frontend/src/lib/quiz/who-am-i/`.
+
+| Fonction | Rôle |
+|---|---|
+| `loadRiddles(locale)`, `loadWhoAmICopy(locale)` | Énigmes et mots du jeu dans la langue. |
+| `dailyRiddle(riddles, date)` | Énigme du jour, la même pour tous, et son numéro. |
+| `freeRiddles(riddles, n, { exclude })` | Partie libre. |
+| `cluesOf(riddle, round.revealed)` | Indices visibles. |
+| `startRound`, `guess`, `revealNext`, `giveUp`, `resultOf` | Déroulé et résultat : 7 points dès le premier indice, 1 devant la photo. |
+| `shareText(result, copy, { number, url })` | Partage sans nom, indice ni réponse essayée. |
+
+La comparaison des réponses ignore accents, majuscules, articles, pluriels et petites fautes, et accepte les synonymes et le nom latin. Un nom juste mais trop large (« hamster » pour le hamster russe, « poisson » pour le guppy) ou une espèce voisine absente du jeu (« cygne blanc ») donne `close` : ni erreur ni indice perdu. Une faute de frappe qui ressemble autant à une autre espèce du jeu est refusée.
+
+Quelques espèces ont une voisine presque identique, que le nom courant ne distingue pas : *Brachypelma hamorii* pour la mygale à genoux rouges, *Amphiprion percula* pour le poisson-clown. Ne pas ajouter la voisine au jeu.
+
+Pour ajouter des espèces : les placer À LA FIN de `riddles.json`, puis ajouter à `DAILY_EDITIONS` une édition qui commence quand la mise à jour est largement installée. Sans cela, deux versions de l’app n’auraient pas la même énigme du jour.
+
+### Écrans
+
+| Jeu | Page | Code | Clés sur l’appareil |
+|---|---|---|---|
+| Thème « Comprendre son animal » | `/jeu`, partie libre | `lib/quiz/companions/round.ts`, `components/quiz/` | `captivia:quiz:*` |
+| Question du jour | « Aujourd’hui » (`/mes-animaux`) | `components/quiz/DailyPetQuestion.tsx` | `captivia:daily-question:v1:<compte>` |
+| « Dangereux ou pas ? » | `/jeu/dangers` | `lib/dangers/game.ts`, `components/dangers/game/` | `captivia:danger-game:{round,seen}:v1:<compte>` |
+| « Qui suis-je ? » | `/jeu/qui-suis-je` | `lib/quiz/who-am-i/`, `components/quiz/whoami/` | `captivia:who-am-i:{daily,free}:v1:<compte>` |
+
+Les quatre jeux se rejoignent sur `/jeu` (`components/quiz/OtherGames.tsx`). Toutes les clés commencent par `captivia:` et sont effacées à la déconnexion ; aucun résultat n’est envoyé.
+
+Le thème « Comprendre son animal » reste en partie libre : le serveur ne le connaît pas, l’interface ne le propose pas en partie classée. Pour l’y faire entrer, ajouter la catégorie au DTO et relancer `node scripts/generate-quiz-bank.cjs`.
+
+« Dangereux ou pas ? » ne tire que des couples élément / groupe dont le niveau est établi dans les données de la page Dangers (`settledDangers`), sans le niveau « sans danger connu ». Dans `lib/dangers/game.ts` :
+
+- « À éviter ou limiter » ne concerne que les aliments et les plantes. Un médicament ou un produit de la maison n’y entre pas : « limiter » le paracétamol d’un furet ou la vitamine D d’un reptile serait un mauvais conseil ;
+- `SET_ASIDE` écarte, avec la raison, les cas que les sources se disputent, ceux dont la preuve ne vise pas exactement la fiche et ceux dont le nom donne la réponse ;
+- la limite entre « dangereux » et « à éviter ou limiter » est notre lecture : répondre « dangereux » à une carte « à éviter ou limiter » compte comme juste ;
+- un groupe n’est jouable qu’avec au moins dix cartes réparties sur deux niveaux : chien, chat, lapin, cheval, oiseau. Les autres voient l’explication et le lien vers la page Dangers.
+
+À chaque révision des données, relire `SET_ASIDE` : `src/lib/dangers/__tests__/game.test.ts` relit les citations brutes et échoue si une carte contredit l’une d’elles, si une carte « à limiter » a des signes graves ou si son nom donne la réponse.

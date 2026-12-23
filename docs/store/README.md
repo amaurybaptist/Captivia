@@ -1,20 +1,21 @@
 # Fiches store — mode d'emploi (W6-10, W6-11)
 
 Tout ce qui se copie-colle dans App Store Connect et la Play Console est ici ; le reste se génère.
-Contexte : projets natifs non générés, comptes développeurs pas encore créés (W6-01).
+Contexte : projet Android versionné, projet iOS à créer sur un Mac, comptes développeurs pas encore créés (W6-01).
 
 | Fichier | Contenu |
 | --- | --- |
-| `fiche-fr.md`, `fiche-en.md` | Titre, sous-titre, descriptions, mots-clés, notes de version, liens, catégories |
+| `fiche-fr.md`, `fiche-en.md`, `fiche-de.md`, `fiche-es.md`, `fiche-it.md`, `fiche-pt.md` | Titre, sous-titre, descriptions, mots-clés, notes de version, liens, catégories |
 | `declarations-confidentialite.md` | App Privacy (Apple), Sécurité des données (Google), suppression de compte, points de vigilance |
 | `classification-age.md` | Questionnaire d'âge Apple, IARC, public cible, effet du volet social |
-| `../../frontend/mobile/ios-template/PrivacyInfo.xcprivacy` | Manifeste de confidentialité iOS |
-| `../../frontend/mobile/assets/`, `../../frontend/mobile/android-template/` | Icônes, splash, icône de notification (logo provisoire, D-15) |
+| `../../frontend/mobile/ios-template/` | Manifeste de confidentialité iOS, textes d'autorisation en six langues, liens, `AppDelegate` |
+| `../../frontend/mobile/assets/` | Icônes et écran de lancement (logo provisoire, D-15) |
 
 ## Contrôles et générations (depuis `frontend/`)
 
 ```bash
 npm run store:check           # longueurs des textes (titre 30, sous-titre 30, courte 80, mots-clés 100, longue 4 000) et règle d'écriture
+node scripts/check-store-texts.mjs --release   # avant la saisie : refuse une fonction annoncée mais absente de l'app
 npm run assets:mobile:sources # régénère icônes et splash (sharp)
 npm run screenshots:store -- --out ~/captivia-captures      # captures : 3 tailles × 6 pages (--locales fr,en pour l'anglais)
 rm -rf .next out              # le script construit le frontend avec l'API simulée : nettoyer ensuite
@@ -26,13 +27,14 @@ espèce vient de l'API et reste en français : elle n'est produite qu'en `fr`.
 
 ## Ordre des opérations pour le propriétaire
 
-1. **Créer les projets natifs** (`docs/MOBILE.md` § 2) : `npx cap add android`, `npx cap add ios`.
-2. **Copier les gabarits** : icône de notification (`cp -R mobile/android-template/res/. mobile/android/app/src/main/res/`),
-   `PrivacyInfo.xcprivacy` (`docs/MOBILE.md` § 12), `allowBackup="false"`.
-3. **Générer icônes et splash** : `npm run assets:mobile` (après `cap add`).
-4. **Saisir les fiches** : copier chaque bloc de `fiche-fr.md` (langue principale) et `fiche-en.md`.
+1. **Projet iOS** sur un Mac (`docs/MOBILE.md` § 2.2). Le projet Android est prêt : icônes, écran de lancement, liens,
+   permissions et sauvegarde désactivée.
+2. **Contrôler les fonctions annoncées** : `node scripts/check-store-texts.mjs --release`. Les fiches citent les aliments et
+   plantes dangereux et l'avis « animal perdu » : retirer ces lignes si ces fonctions ne sont pas dans la version envoyée.
+3. **Saisir les fiches** : copier chaque bloc des six fiches (`fiche-fr.md` est la langue principale). Allemand, espagnol,
+   italien et portugais : relecture par une personne de langue maternelle conseillée avant l'envoi.
+4. **Captures** : `npm run screenshots:store`, puis téléverser les trois dossiers.
 5. **Déclarations** : suivre `declarations-confidentialite.md` § 3 et § 4, puis `classification-age.md` § 1 et § 2.
-6. **Captures** : `npm run screenshots:store`, puis téléverser les trois dossiers.
 
 ## Ce qui reste à la charge du propriétaire
 
@@ -41,7 +43,7 @@ espèce vient de l'API et reste en français : elle n'est produite qu'en `fr`.
   rend exploitable la page `/suppression-compte` ; il alimente aussi les URL d'assistance.
 - **URL d'assistance** : les fiches pointent sur `/mentions-legales` (coordonnées de l'éditeur). Une page d'assistance dédiée
   (FAQ + contact) serait préférable ; non créée ici (périmètre : pas de modification du frontend).
-- **Domaine définitif** (D-03) : remplacer `captivia-app.netlify.app` dans les fiches et déclarations.
+- **Domaine** : `captivia.net` dans les fiches et déclarations (l'ancienne adresse Netlify y renvoie).
 - **Logo définitif** (D-15) : icônes et splash sont provisoires ; le **graphique de présentation Play** (1 024 × 500) n'est
   pas produit.
 - **Prix** : à saisir dans les consoles (aucun prix dans les textes) ; produits, essai, paywall conforme et sandbox : W6-08, W6-13.

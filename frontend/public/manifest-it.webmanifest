@@ -1,0 +1,109 @@
+{
+  "name": "Captivia, libretto sanitario per animali",
+  "short_name": "Captivia",
+  "description": "Vaccini, terapie, pesate e appuntamenti dei tuoi animali, con promemoria al momento giusto e schede per specie.",
+  "lang": "it",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/it/mes-animaux",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
+  "categories": [
+    "lifestyle",
+    "health",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calendario",
+      "url": "/it/agenda",
+      "icons": [
+        {
+          "src": "/icons/shortcut-agenda.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "I miei animali",
+      "url": "/it/mes-animaux/liste",
+      "icons": [
+        {
+          "src": "/icons/shortcut-animals.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Schede delle specie",
+      "url": "/it/especes",
+      "icons": [
+        {
+          "src": "/icons/shortcut-species.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-it.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La giornata dei tuoi animali"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-it.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "L’agenda delle cure"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-it.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La scheda di un animale"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-it.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "La giornata dei tuoi animali"
+    }
+  ]
+}

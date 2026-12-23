@@ -61,6 +61,22 @@ describe('ui/CareTimeline', () => {
     expect(third.querySelector('time')).toHaveTextContent('Journée');
   });
 
+  it('jour relatif : écrit une fois par jour, sans <time> qui annoncerait une date inventée', () => {
+    renderTimeline({
+      items: [
+        { ...items[0], dayLabel: 'demain' },
+        { ...items[1], dayLabel: 'demain' },
+        { ...items[2], dayLabel: 'dans 3 jours' },
+      ],
+    });
+    const [first, second, third] = screen.getAllByRole('listitem');
+    expect(document.querySelector('time')).toBeNull();
+    expect(first).toHaveTextContent(/demain\s*08:00/);
+    expect(second).not.toHaveTextContent('demain');
+    expect(second).toHaveTextContent('20:00');
+    expect(third).toHaveTextContent(/dans 3 jours\s*Journée/);
+  });
+
   it('soin sauté : titre barré ; action propre à une entrée', () => {
     renderTimeline({
       items: [
@@ -75,5 +91,18 @@ describe('ui/CareTimeline', () => {
   it('liste vide : aucune entrée', () => {
     renderTimeline({ items: [] });
     expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+  });
+
+  it('l’année s’écrit dès qu’elle n’est pas celle en cours : un soin ancien ne passe pas pour récent', () => {
+    const year = new Date().getUTCFullYear();
+    renderTimeline({
+      items: [
+        { id: 'old', date: `${year - 1}-10-02T08:00:00Z`, title: 'Ancien', status: 'done' },
+        { id: 'now', date: `${year}-10-02T08:00:00Z`, title: 'Récent', status: 'done' },
+      ],
+    });
+    const [old, current] = screen.getAllByRole('listitem');
+    expect(old.querySelector('time')).toHaveTextContent(String(year - 1));
+    expect(current.querySelector('time')).not.toHaveTextContent(String(year));
   });
 });

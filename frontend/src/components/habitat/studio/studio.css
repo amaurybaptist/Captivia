@@ -1,0 +1,304 @@
+/* Atelier d'habitat : la scène 3D et ses repères. Uniquement les jetons du système (docs/DESIGN.md). */
+
+.habitat-studio-frame {
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 72px;
+  border-radius: var(--radius-card);
+  background: var(--tint, var(--sunken));
+}
+/* La scène et ce qui se pose dessus ; le panneau des dimensions s'attache dessous. */
+.habitat-studio-view {
+  position: relative;
+}
+.habitat-studio-canvas {
+  position: relative;
+  width: 100%;
+  height: clamp(20rem, 58svh, 38rem);
+  /* Un doigt vers le haut fait défiler la page, vers le côté il tourne la cuve. Les commandes 3D posent `none` en ligne. */
+  touch-action: pan-y !important;
+}
+.habitat-studio-canvas canvas {
+  display: block;
+  cursor: grab;
+}
+.habitat-studio-canvas canvas:active {
+  cursor: grabbing;
+}
+
+/* Commandes posées sur la scène, en haut : zoom à gauche, dimensions à droite. */
+.habitat-studio-zoom {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.habitat-studio-zoom button,
+.habitat-studio-size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.habitat-studio-zoom button + button {
+  border-left: 1px solid var(--line);
+}
+.habitat-studio-zoom button:hover {
+  color: var(--ink);
+  background: var(--sunken);
+}
+.habitat-studio-zoom button:focus-visible {
+  outline-offset: -3px;
+}
+.habitat-studio-size {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.habitat-studio-size[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.habitat-studio-sizes {
+  --dimension-label: 5.75rem;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+@media (min-width: 1024px) {
+  .habitat-studio-size,
+  .habitat-studio-sizes {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .habitat-studio-plan {
+    padding-top: 64px;
+  }
+}
+
+/* Bureau : la scène et, à côté, ses réglages. */
+.habitat-studio-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: 32px;
+}
+.habitat-studio-stage {
+  display: grid;
+  gap: 12px;
+  scroll-margin-top: 24px;
+}
+
+/* Petits écrans : une seule colonne ; la scène reste collée en haut pendant qu'on règle la taille. */
+@media (max-width: 1023px) {
+  .habitat-studio-bench {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .habitat-studio-stage {
+    display: contents;
+  }
+  .habitat-studio-canvas {
+    height: clamp(15rem, 40svh, 26rem);
+  }
+}
+@media (max-width: 1023px) {
+  .habitat-studio-frame {
+    scroll-margin-top: 0;
+  }
+}
+@media (max-width: 1023px) and (min-height: 600px) {
+  /* Dimensions ouvertes, la cuve et ses réglages ne font qu'un : rien à garder en vue pendant qu'on lit la suite. */
+  .habitat-studio-frame:not([data-sizing]) {
+    position: sticky;
+    top: calc(56px + env(safe-area-inset-top, 0px) + 8px);
+    z-index: 20;
+  }
+  /* `hidden` sur la racine ferait de body un conteneur de défilement : la scène ne collerait plus à la fenêtre. */
+  @supports (overflow: clip) {
+    html:has(.habitat-studio-bench),
+    html:has(.habitat-studio-bench) body {
+      overflow-x: clip;
+    }
+  }
+}
+
+/* Les repères sont posés par la scène (translate) ; le calque laisse passer les gestes. */
+.habitat-studio-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.habitat-studio-layer > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.habitat-studio-marker {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1.5px solid var(--on-accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+/* Zone de toucher plus large que la pastille. */
+.habitat-studio-marker::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 999px;
+}
+.habitat-studio-marker:hover {
+  background: var(--accent-strong);
+}
+.habitat-studio-marker[aria-pressed='true'],
+.habitat-studio-marker:focus-visible {
+  z-index: 1;
+}
+.habitat-studio-marker[aria-pressed='true'] {
+  background: var(--warn);
+  color: var(--surface);
+  border-color: var(--surface);
+}
+
+.habitat-studio-tag,
+.habitat-studio-measure {
+  display: block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.habitat-studio-tag {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.habitat-studio-tag[data-tone='warm'] {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.habitat-studio-tag[data-tone='cool'],
+.habitat-studio-tag[data-tone='water'] {
+  border-color: var(--info);
+  background: var(--info-soft);
+}
+.habitat-studio-measure {
+  background: var(--sunken);
+  color: var(--ink-2);
+}
+
+.habitat-studio-card {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  z-index: 30;
+  display: grid;
+  gap: 6px;
+  max-width: 26rem;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+/* Curseur natif : piste et poignée aux couleurs du système, zone de saisie de 44 px. */
+.habitat-studio-range {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.habitat-studio-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--slider-progress, 50%), var(--line-field) var(--slider-progress, 50%));
+}
+.habitat-studio-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--accent);
+}
+.habitat-studio-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line-field);
+}
+.habitat-studio-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.habitat-studio-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--accent);
+}
+.habitat-studio-range:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media print {
+  .habitat-studio-stage {
+    display: none;
+  }
+}

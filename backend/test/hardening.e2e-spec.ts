@@ -241,6 +241,11 @@ describe('Hardening E2E — verrouillage des corrections sécurité/fonctionnell
         .expect(201);
 
       expect(routine.body).toHaveProperty('id');
+      // Une routine créée après 08:00 ne commence que le lendemain : ce compte existe depuis hier.
+      await prisma.routine.update({
+        where: { id: bodyOf<IdBody>(routine).id },
+        data: { createdAt: new Date(Date.now() - 2 * 86_400_000) },
+      });
     });
 
     it('GET /users/me/notification-events?date=today → ≥1 event SANS préférences', async () => {
@@ -280,21 +285,6 @@ describe('Hardening E2E — verrouillage des corrections sécurité/fonctionnell
       expect(done.event).toHaveProperty('status', 'done');
       expect(done.grade).toHaveProperty('points');
       expect(done.grade.points).toBeGreaterThanOrEqual(2);
-    });
-  });
-
-  // ============================================================
-  // 6. Gateway — query requise + clear-cache authentifié
-  // ============================================================
-  describe('6. Gateway', () => {
-    it('GET /gateway/enriched sans query → 400', () => {
-      return request(httpServer(app)).get('/gateway/enriched').expect(400);
-    });
-
-    it('POST /gateway/clear-cache/5212 sans token → 401', () => {
-      return request(httpServer(app))
-        .post('/gateway/clear-cache/5212')
-        .expect(401);
     });
   });
 

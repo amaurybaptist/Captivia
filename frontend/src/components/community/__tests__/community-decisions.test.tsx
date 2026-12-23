@@ -20,6 +20,7 @@ jest.mock('@/lib/community', () => {
 
 const session: CommunitySession = {
   token: 't',
+  userId: 'u1',
   isGuest: false,
   reloadMe: async () => undefined,
   me: { profile: null, currentRulesVersion: '2026-10', canPublish: true, reasons: [], ageConfirmationRequired: false },

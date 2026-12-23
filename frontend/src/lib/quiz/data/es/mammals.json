@@ -1,0 +1,482 @@
+{
+ "mammals-easy-01": {
+  "prompt": "¿Cuál es el animal más grande que se conoce?",
+  "options": [
+   "La ballena azul",
+   "El tiburón ballena",
+   "El elefante africano",
+   "El cachalote"
+  ],
+  "explanation": "Puede superar los 30 m y las 150 toneladas. Se alimenta casi solo de kril, unos crustáceos pequeños."
+ },
+ "mammals-easy-02": {
+  "prompt": "¿Cuál es el animal terrestre más rápido?",
+  "options": [
+   "El guepardo",
+   "El león",
+   "La gacela saltarina",
+   "El caballo"
+  ],
+  "explanation": "Se acerca a los 100 km/h, pero solo durante unos cientos de metros. Sus garras, siempre algo salidas, se agarran al suelo."
+ },
+ "mammals-easy-03": {
+  "prompt": "¿Qué hace el ornitorrinco que no hacen los demás mamíferos, salvo los equidnas?",
+  "options": [
+   "Pone huevos",
+   "Da leche a sus crías",
+   "Respira aire",
+   "Tiene pelo"
+  ],
+  "explanation": "Las crías lamen la leche que brota de la piel de la madre, que no tiene pezones."
+ },
+ "mammals-easy-04": {
+  "prompt": "¿Qué come casi exclusivamente el panda gigante?",
+  "options": [
+   "Bambú",
+   "Pescado",
+   "Hormigas",
+   "Naranjas"
+  ],
+  "explanation": "Le dedica hasta catorce horas al día, porque lo digiere mal. Un hueso de la muñeca le sirve de pulgar para sujetar los tallos."
+ },
+ "mammals-easy-05": {
+  "prompt": "¿Por qué necesita carne el gato?",
+  "options": [
+   "No produce bastante taurina",
+   "Solo le gusta el sabor de la sal",
+   "Solo digiere alimentos crudos",
+   "Crece toda la vida"
+  ],
+  "explanation": "Este aminoácido protege el corazón y los ojos. Está en los tejidos animales y en los alimentos completos para gatos."
+ },
+ "mammals-easy-06": {
+  "prompt": "¿Por qué construye presas el castor?",
+  "options": [
+   "Para mantener el agua profunda",
+   "Para pescar truchas en el río",
+   "Para calentarse",
+   "Para echar a las nutrias"
+  ],
+  "explanation": "La entrada de su refugio queda bajo el agua, a salvo de depredadores. El castor es herbívoro: come corteza y plantas."
+ },
+ "mammals-easy-07": {
+  "prompt": "¿Dónde tiene el conejo su ángulo muerto?",
+  "options": [
+   "Justo delante de la nariz",
+   "Solo en el lado izquierdo",
+   "Por encima de las orejas",
+   "A ambos lados del cuerpo"
+  ],
+  "explanation": "Sus ojos, situados a los lados, ven casi todo a su alrededor, salvo bajo el hocico. Acerca la mano por el lado y no directamente a la nariz."
+ },
+ "mammals-easy-08": {
+  "prompt": "¿Para qué sirven sobre todo las grandes orejas del elefante africano?",
+  "options": [
+   "Para perder calor",
+   "Para almacenar grasa",
+   "Para llevar a sus crías",
+   "Para nadar mejor"
+  ],
+  "explanation": "Están llenas de vasos sanguíneos: al agitarlas, enfría la sangre."
+ },
+ "mammals-easy-09": {
+  "prompt": "¿Cuál es el alimento principal del koala?",
+  "options": [
+   "El eucalipto",
+   "El bambú",
+   "La miel",
+   "Los cocos"
+  ],
+  "explanation": "Sus hojas son poco nutritivas y tóxicas para muchos animales. Para ahorrar energía duerme hasta veinte horas al día."
+ },
+ "mammals-easy-10": {
+  "prompt": "¿Qué contiene la joroba del dromedario?",
+  "options": [
+   "Grasa",
+   "Agua",
+   "Aire",
+   "Leche"
+  ],
+  "explanation": "Es su reserva cuando falta comida. En cuanto al agua, pierde poca y puede beber más de cien litros de una vez."
+ },
+ "mammals-easy-11": {
+  "prompt": "¿Dónde crece la cría del canguro rojo tras nacer?",
+  "options": [
+   "En una bolsa",
+   "En una madriguera",
+   "En un nido",
+   "En la espalda del padre"
+  ],
+  "explanation": "Nace diminuta, con menos de un gramo, y repta hasta la bolsa de la madre, donde se agarra a un pezón."
+ },
+ "mammals-easy-12": {
+  "prompt": "¿De qué animal desciende el perro?",
+  "options": [
+   "Del lobo",
+   "Del zorro",
+   "Del chacal",
+   "De la hiena"
+  ],
+  "explanation": "La domesticación empezó hace al menos 15 000 años. Todas las razas, del chihuahua al dogo, son una sola especie."
+ },
+ "mammals-easy-13": {
+  "prompt": "¿Qué hay que ofrecer a un erizo sediento en el jardín?",
+  "options": [
+   "Agua",
+   "Leche",
+   "Zumo de fruta",
+   "Agua con azúcar"
+  ],
+  "explanation": "La leche de vaca le provoca diarrea. Basta un platito poco profundo con agua limpia."
+ },
+ "mammals-easy-14": {
+  "prompt": "¿Cómo localiza insectos de noche el murciélago enano?",
+  "options": [
+   "Por el eco de sus chillidos",
+   "Solo por el olor",
+   "Por la luz de la luna en sus alas",
+   "Tocando las hojas"
+  ],
+  "explanation": "Sus chillidos son demasiado agudos para nuestro oído. Puede atrapar cientos de mosquitos por noche."
+ },
+ "mammals-easy-15": {
+  "prompt": "¿Cuántas vértebras tiene la jirafa en el cuello?",
+  "options": [
+   "Siete, como nosotros",
+   "Catorce",
+   "Veinticinco",
+   "Cuarenta como mínimo"
+  ],
+  "explanation": "Casi todos los mamíferos tienen siete. Las de la jirafa miden hasta 25 cm cada una."
+ },
+ "mammals-easy-16": {
+  "prompt": "¿De qué color es la piel del oso polar bajo el pelaje?",
+  "options": [
+   "Negra",
+   "Blanca",
+   "Rosada",
+   "Azul"
+  ],
+  "explanation": "Sus pelos son huecos y transparentes: parecen blancos porque dispersan la luz."
+ },
+ "mammals-medium-01": {
+  "prompt": "¿Qué caza el cachalote a más de 1000 m de profundidad?",
+  "options": [
+   "Calamares",
+   "Kril",
+   "Focas jóvenes",
+   "Algas"
+  ],
+  "explanation": "Aguanta la respiración cerca de una hora y localiza a sus presas en la oscuridad con chasquidos muy potentes."
+ },
+ "mammals-medium-02": {
+  "prompt": "¿Para qué sirven en invierno las anchas patas del lince boreal?",
+  "options": [
+   "Para no hundirse en la nieve",
+   "Para patinar sobre el hielo del lago",
+   "Para pescar",
+   "Para cavar túneles"
+  ],
+  "explanation": "Cubiertas de pelo, reparten el peso. Caza sobre todo corzos, solo y al acecho."
+ },
+ "mammals-medium-03": {
+  "prompt": "¿Qué tiene casi siempre la hembra del armadillo de nueve bandas?",
+  "options": [
+   "Cuatrillizos idénticos",
+   "Una sola cría",
+   "Una decena de crías",
+   "Huevos de cáscara blanda"
+  ],
+  "explanation": "Un solo óvulo fecundado se divide en cuatro. Por eso las crías son todas del mismo sexo."
+ },
+ "mammals-medium-04": {
+  "prompt": "¿Con qué animales terrestres está más emparentado el manatí?",
+  "options": [
+   "Con los elefantes",
+   "Con las vacas",
+   "Con los hipopótamos",
+   "Con los osos"
+  ],
+  "explanation": "Tienen antepasados comunes de hace más de 50 millones de años. Come plantas acuáticas hasta ocho horas al día."
+ },
+ "mammals-medium-05": {
+  "prompt": "Entre las ballenas jorobadas, ¿quién canta durante largo rato?",
+  "options": [
+   "El macho",
+   "La hembra",
+   "La cría",
+   "Todo el grupo a la vez"
+  ],
+  "explanation": "Los machos de una misma región comparten un canto, que cambia con las temporadas."
+ },
+ "mammals-medium-06": {
+  "prompt": "¿Cómo viven las ratas topo desnudas?",
+  "options": [
+   "En colonia con una reina",
+   "Solas, salvo en primavera",
+   "En parejas de por vida",
+   "En manadas nómadas"
+  ],
+  "explanation": "Como en las abejas, solo se reproduce una hembra. Las demás cavan, alimentan y defienden la colonia."
+ },
+ "mammals-medium-07": {
+  "prompt": "¿Qué hace la nutria marina con una piedra?",
+  "options": [
+   "Rompe conchas",
+   "Levanta un dique",
+   "Se lastra para dormir",
+   "Se la da a sus crías"
+  ],
+  "explanation": "Tumbada de espaldas, pone la piedra sobre el vientre. Su pelaje es el más denso del reino animal."
+ },
+ "mammals-medium-08": {
+  "prompt": "¿Qué enfermedad diezma a los demonios de Tasmania?",
+  "options": [
+   "Un cáncer contagioso",
+   "La gripe aviar",
+   "La rabia",
+   "La mixomatosis"
+  ],
+  "explanation": "Se transmite por mordedura y deforma la cara. Se crían poblaciones sanas aisladas para salvar la especie."
+ },
+ "mammals-medium-09": {
+  "prompt": "¿Cuál es el pariente más próximo del okapi?",
+  "options": [
+   "La jirafa",
+   "La cebra",
+   "El caballo",
+   "El antílope"
+  ],
+  "explanation": "Sus rayas lo ocultan en la selva del Congo. Como la jirafa, tiene una lengua oscura y muy larga."
+ },
+ "mammals-medium-10": {
+  "prompt": "¿Qué hace el pangolín malayo cuando lo atacan?",
+  "options": [
+   "Se enrolla en una bola",
+   "Dispara sus escamas",
+   "Embiste con la cabeza baja",
+   "Se lanza al agua"
+  ],
+  "explanation": "Sus escamas son de queratina, como nuestras uñas. Esta defensa no lo protege de los furtivos."
+ },
+ "mammals-medium-11": {
+  "prompt": "¿Qué hace el hipopótamo por la noche?",
+  "options": [
+   "Pasta en tierra",
+   "Caza peces",
+   "Duerme en el fondo del río",
+   "Migra hacia el mar"
+  ],
+  "explanation": "Come unos 40 kg de hierba por noche. De día, el agua protege su piel delicada del sol."
+ },
+ "mammals-medium-12": {
+  "prompt": "¿Qué colores distingue mejor un perro?",
+  "options": [
+   "El azul y el amarillo",
+   "El rojo y el verde",
+   "El rojo y el naranja",
+   "Ninguno, lo ve todo gris"
+  ],
+  "explanation": "Sus ojos tienen dos tipos de células sensibles al color; los nuestros, tres. Un juguete rojo se pierde en la hierba, uno azul destaca."
+ },
+ "mammals-medium-13": {
+  "prompt": "¿Cómo se anuncia un delfín mular a los suyos?",
+  "options": [
+   "Con un silbido propio",
+   "Con un salto hacia atrás",
+   "Con un olor en el agua",
+   "Con un golpe de cola"
+  ],
+  "explanation": "Cada delfín inventa de joven su «firma» sonora. Los demás la imitan para llamarlo."
+ },
+ "mammals-medium-14": {
+  "prompt": "¿Quién dirige un clan de hienas manchadas?",
+  "options": [
+   "Una hembra",
+   "El macho más viejo",
+   "El mejor corredor",
+   "Nadie, van solas"
+  ],
+  "explanation": "Las hembras dominan y transmiten su rango a las crías. Estas hienas cazan ellas mismas la mayoría de sus presas."
+ },
+ "mammals-medium-15": {
+  "prompt": "¿Cómo vive el hámster dorado en la naturaleza?",
+  "options": [
+   "Solo, en una madriguera",
+   "En colonia, bajo un árbol",
+   "En pareja, entre las piedras",
+   "En grupo, entre la hierba"
+  ],
+  "explanation": "Las madrigueras estudiadas en Siria y Turquía bajaban a 65 cm de media. Por eso necesita un sustrato profundo y ningún compañero de jaula."
+ },
+ "mammals-medium-16": {
+  "prompt": "¿Qué construye casi cada noche el orangután de Borneo?",
+  "options": [
+   "Un nido de ramas",
+   "Un dique de barro",
+   "Una madriguera",
+   "Una balsa"
+  ],
+  "explanation": "Dobla y entrelaza ramas en pocos minutos, a varios metros de altura. Las crías aprenden mirando a su madre."
+ },
+ "mammals-hard-01": {
+  "prompt": "¿Cómo se distingue a cada ballena franca glacial?",
+  "options": [
+   "Por las callosidades de la cabeza",
+   "Por el color de los ojos",
+   "Por la forma de los dientes en la boca",
+   "Por el número de costillas"
+  ],
+  "explanation": "Estas placas de piel rugosa forman un dibujo único. Quedan menos de 400 ejemplares."
+ },
+ "mammals-hard-02": {
+  "prompt": "¿Dónde vive la vaquita marina, el cetáceo más amenazado del mundo?",
+  "options": [
+   "En el golfo de California",
+   "En el mar Báltico",
+   "En la bahía de Hudson",
+   "En el golfo de Bengala"
+  ],
+  "explanation": "Queda una decena. Muere ahogada en las redes tendidas para pescar un pez, la totoaba."
+ },
+ "mammals-hard-03": {
+  "prompt": "¿Qué hace un gato que se queda con la boca entreabierta tras olfatear algo?",
+  "options": [
+   "Lo analiza con un segundo órgano",
+   "Baja su temperatura corporal un poco",
+   "Se prepara para morder",
+   "Escupe un pelo"
+  ],
+  "explanation": "Unos conductos situados detrás de los incisivos llevan al órgano vomeronasal, que capta los mensajes químicos de otros gatos. Este gesto se llama flehmen."
+ },
+ "mammals-hard-04": {
+  "prompt": "¿Cuánto puede vivir una ballena de Groenlandia?",
+  "options": [
+   "Más de 200 años",
+   "Unos 40 años",
+   "Unos 80 años",
+   "Unos 110 años"
+  ],
+  "explanation": "En una de ellas se halló una punta de arpón fabricada hacia 1880. Es el mamífero más longevo."
+ },
+ "mammals-hard-05": {
+  "prompt": "¿Qué hace el tapir malayo con el hocico?",
+  "options": [
+   "Agarra hojas",
+   "Perfora la corteza",
+   "Atrapa peces",
+   "Amplifica sus gritos"
+  ],
+  "explanation": "Esta trompa corta es móvil y prensil. Las crías nacen con rayas y manchas, y después se vuelven blancas y negras."
+ },
+ "mammals-hard-06": {
+  "prompt": "¿Dónde viven los últimos rinocerontes de Java?",
+  "options": [
+   "En un solo parque indonesio",
+   "En todo Vietnam",
+   "En una reserva de Kenia",
+   "En el norte de Australia"
+  ],
+  "explanation": "El parque de Ujung Kulon alberga unas decenas. El último de Vietnam fue abatido hacia 2010."
+ },
+ "mammals-hard-07": {
+  "prompt": "¿Para qué sirve la gran nariz del saiga?",
+  "options": [
+   "Para filtrar y calentar el aire",
+   "Para guardar agua en la estación seca",
+   "Para cavar en la nieve",
+   "Para triturar semillas"
+  ],
+  "explanation": "Retiene el polvo de la estepa en verano y templa el aire helado en invierno."
+ },
+ "mammals-hard-08": {
+  "prompt": "¿Qué plantas poliniza el murciélago magueyero menor?",
+  "options": [
+   "Agaves y cactus",
+   "Girasoles del campo",
+   "Orquídeas de Asia",
+   "Rosales"
+  ],
+  "explanation": "Bebe su néctar de noche con su larga lengua. Del agave se hace el tequila."
+ },
+ "mammals-hard-09": {
+  "prompt": "¿Qué hace en verano la pica americana para preparar el invierno?",
+  "options": [
+   "Seca hierbas",
+   "Engorda y luego hiberna",
+   "Migra a la llanura",
+   "Cava en el hielo"
+  ],
+  "explanation": "Las amontona bajo las rocas y las come bajo la nieve. Este pariente del conejo soporta mal el calor."
+ },
+ "mammals-hard-10": {
+  "prompt": "¿Qué puede hacer la cabeza del delfín rosado del Amazonas, a diferencia de la de otros delfines?",
+  "options": [
+   "Girar a los lados",
+   "Meterse en el cuerpo",
+   "Emitir luz",
+   "Doblarse bajo el vientre"
+  ],
+  "explanation": "Sus vértebras del cuello no están soldadas. Así caza entre los árboles de la selva inundada."
+ },
+ "mammals-hard-11": {
+  "prompt": "¿Hasta qué profundidad ha buceado el elefante marino del sur?",
+  "options": [
+   "Más de 2000 m",
+   "Unos 100 m",
+   "Unos 400 m",
+   "Unos 900 m"
+  ],
+  "explanation": "Almacena oxígeno en la sangre y los músculos. Una inmersión puede durar más de hora y media."
+ },
+ "mammals-hard-12": {
+  "prompt": "¿Qué no puede hacer el tarsero filipino?",
+  "options": [
+   "Mover los ojos",
+   "Saltar entre árboles",
+   "Trepar",
+   "Ver de noche"
+  ],
+  "explanation": "Cada ojo es tan grande como su cerebro y no se mueve. Lo compensa girando la cabeza casi hasta la espalda."
+ },
+ "mammals-hard-13": {
+  "prompt": "En el mar, ¿qué parte del cerebro del oso marino ártico duerme?",
+  "options": [
+   "Una mitad cada vez",
+   "Ninguna, nunca duerme",
+   "Las dos a la vez",
+   "Solo la memoria"
+  ],
+  "explanation": "Mientras tanto, una aleta sigue remando. En tierra duerme sobre todo con el cerebro entero."
+ },
+ "mammals-hard-14": {
+  "prompt": "¿Qué animal doméstico desciende del guanaco?",
+  "options": [
+   "La llama",
+   "La oveja",
+   "El dromedario",
+   "La cabra de Angora"
+  ],
+  "explanation": "Los pueblos de los Andes la domesticaron hace más de 4000 años. La alpaca desciende sobre todo de la vicuña."
+ },
+ "mammals-hard-15": {
+  "prompt": "¿Cómo puede dormitar de pie un caballo?",
+  "options": [
+   "Bloquea las patas",
+   "Se apoya en la cola",
+   "Tensa todos los músculos",
+   "Se recuesta contra un árbol"
+  ],
+  "explanation": "Tendones y ligamentos sostienen sus patas casi sin esfuerzo. Aun así, debe tumbarse para el sueño REM: necesita espacio suficiente para echarse."
+ },
+ "mammals-hard-16": {
+  "prompt": "¿Cómo protegen los bueyes almizcleros a sus crías de los lobos?",
+  "options": [
+   "En círculo, con los cuernos hacia fuera",
+   "Escondiéndolas bajo la nieve",
+   "Huyendo a nado por el fiordo",
+   "Imitando al oso"
+  ],
+  "explanation": "Los adultos plantan cara, con las crías en el centro. Bajo el pelo largo, una lana muy cálida, el qiviut, los aísla del frío."
+ }
+}

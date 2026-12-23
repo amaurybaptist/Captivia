@@ -8,6 +8,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { GbifService } from '../external/gbif.service';
 import { isUpstreamNotFound } from '../external/http/external-errors';
+import { buildSearchText } from './species-search';
 import { isBreedId } from './species-parent';
 
 /** Codes d'erreur renvoyés au client quand l'espèce d'un animal ne peut pas être retenue. */
@@ -159,6 +160,12 @@ export class SpeciesCatalogService {
           domesticationType: 'NAC',
           description: null,
           sourceUrl: `https://www.gbif.org/species/${speciesId}`,
+          searchText: buildSearchText({
+            speciesId,
+            commonNameFr,
+            scientificName,
+            category,
+          }),
         },
       ],
       skipDuplicates: true,

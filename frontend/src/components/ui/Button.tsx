@@ -18,15 +18,18 @@ export interface ButtonStyleOptions {
   variant?: ButtonVariant | 'ghost';
   size?: ButtonSize;
   fullWidth?: boolean;
-  /** Autorise les libellés longs à passer sur plusieurs lignes. */
+  /**
+   * Autorise les libellés longs à passer sur plusieurs lignes à toute largeur. Sur téléphone
+   * (< 640 px), tout bouton le fait : un libellé allemand ou portugais ne sort jamais de l'écran.
+   */
   wrap?: boolean;
   className?: string;
 }
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-control border font-medium no-underline select-none ' +
+  'inline-flex max-w-full items-center justify-center gap-2 text-center rounded-control border font-medium no-underline select-none ' +
   'transition-[background-color,border-color,color] duration-150 ease-out ' +
-  'disabled:cursor-not-allowed disabled:opacity-55 aria-busy:cursor-progress';
+  'disabled:cursor-not-allowed disabled:opacity-55 aria-busy:cursor-progress [&>svg]:shrink-0';
 
 const SIZES: Record<ButtonSize, string> = {
   // 36 px en bureau ; la zone tactile remonte à 44 px sur pointeur grossier.
@@ -45,7 +48,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
 /** Classes d'un bouton, réutilisables sur un `<Link>` ou un `<a>`. */
 export function buttonClasses({ variant = 'primary', size = 'md', fullWidth = false, wrap = false, className }: ButtonStyleOptions = {}) {
   const intent: ButtonVariant = variant === 'ghost' ? 'quiet' : variant;
-  return cx(BASE, SIZES[size], VARIANTS[intent], wrap ? 'min-w-0 whitespace-normal wrap-anywhere' : 'whitespace-nowrap', fullWidth && 'w-full', className);
+  return cx(BASE, SIZES[size], VARIANTS[intent], wrap ? 'min-w-0 whitespace-normal wrap-anywhere' : 'whitespace-normal wrap-break-word sm:whitespace-nowrap', fullWidth && 'w-full', className);
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, Omit<ButtonStyleOptions, 'className'> {

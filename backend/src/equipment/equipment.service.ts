@@ -2,6 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import {
+  EQUIPMENT_LABELS,
+  HOUSING,
   domesticGroup,
   equipmentDefaults,
   type EquipmentItem,
@@ -34,8 +36,6 @@ export class EquipmentService {
               take: 1,
               select: {
                 habitatType: true,
-                activityEnrichment: true,
-                lightNeeds: true,
                 sources: true,
               },
             },
@@ -63,8 +63,6 @@ export class EquipmentService {
             take: 1,
             select: {
               habitatType: true,
-              activityEnrichment: true,
-              lightNeeds: true,
               sources: true,
             },
           },
@@ -99,6 +97,10 @@ export class EquipmentService {
     const recommendations: EquipmentItem[] = records.map((rec) => ({
       id: rec.id,
       label: rec.label,
+      // Un libellé modifié par l'équipe est montré tel quel : la traduction générique l'effacerait.
+      ...(EQUIPMENT_LABELS[rec.category]?.label === rec.label
+        ? { labelKey: EQUIPMENT_LABELS[rec.category].labelKey }
+        : {}),
       category: rec.category,
       size: rec.size,
       speciesId: rec.speciesId,
@@ -119,18 +121,8 @@ export class EquipmentService {
               take: PAGINATION_MAX_LIMIT,
             });
       const existingCategories = new Set(categories.map((rec) => rec.category));
-      const housingCategories = [
-        'cage',
-        'terrarium',
-        'vivarium',
-        'aquarium',
-        'aquaterrarium',
-        'voliere',
-        'enclos',
-        'bassin',
-      ];
-      if (housingCategories.some((value) => existingCategories.has(value))) {
-        housingCategories.forEach((value) => existingCategories.add(value));
+      if (HOUSING.some((value) => existingCategories.has(value))) {
+        HOUSING.forEach((value) => existingCategories.add(value));
       }
       const fallback = defaults.recommendations.filter(
         (rec) =>
@@ -210,14 +202,5 @@ export class EquipmentService {
       }
       throw error;
     }
-  }
-
-  async getCategories(): Promise<string[]> {
-    const categories = await this.prisma.recommendedEquipment.findMany({
-      select: { category: true },
-      distinct: ['category'],
-    });
-
-    return categories.map((c) => c.category);
   }
 }

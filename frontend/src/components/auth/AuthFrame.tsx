@@ -1,8 +1,9 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { cx } from '@/components/ui';
+import { PlaceScene, cx } from '@/components/ui';
+import type { Place } from '@/lib/place';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
 import type { PhotoKey } from '@/content/photos';
 
@@ -20,20 +21,39 @@ export interface AuthFrameProps {
   className?: string;
 }
 
+/** Milieu de l'animal photographié : sa teinte sur la planche, son décor sur téléphone. */
+const PHOTO_PLACE: Partial<Record<PhotoKey, Place>> = { catStraw: 'cat', rabbitStraw: 'garden', budgerigars: 'aviary', cockatiels: 'aviary', leopardGecko: 'desert' };
+
 /**
  * Habillage des écrans de compte (connexion, inscription, mot de passe, vérification d'e-mail,
  * passage invité → compte) : le formulaire sur le papier, à gauche ; à partir de 1024 px, une
- * planche texturée à droite, ouverte par une vraie photo Wikimedia Commons créditée (`Figure`,
- * crédit en légende — DESIGN.md § 6.6 et § 7). En mobile, le formulaire seul.
+ * planche teintée à droite, ouverte par une vraie photo Wikimedia Commons créditée (`Figure`,
+ * crédit en légende). Sur téléphone, le décor de l'animal en bandeau.
  */
 export function AuthFrame({ title, lead, children, aside, photo = 'catStraw', className }: AuthFrameProps) {
+  const place = PHOTO_PLACE[photo] ?? 'cat';
   const headingId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const shownTitle = useRef(title);
+
+  // L'écran change d'étape (envoyé, terminé, lien périmé) et le bouton utilisé a disparu : le
+  // nouveau titre prend le focus, sinon rien n'est annoncé et la tabulation repart du haut.
+  useEffect(() => {
+    if (shownTitle.current === title) return;
+    shownTitle.current = title;
+    // Perdu : sur la page, ou sur `main` après un double clic. Un champ que l'on remplit est laissé.
+    const focused = document.activeElement;
+    if (!focused || focused.contains(heading.current)) heading.current?.focus();
+  }, [title]);
+
   return (
     <div className={cx('cv-container py-8 sm:py-12 lg:py-16', className)}>
       <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-x-6">
-        <section aria-labelledby={headingId} className="mx-auto w-full max-w-md min-w-0 lg:col-span-5 lg:mx-0 lg:max-w-none lg:py-6">
+        <section aria-labelledby={headingId} data-place={place} className="mx-auto w-full max-w-md min-w-0 lg:col-span-5 lg:mx-0 lg:max-w-none lg:py-6">
+          {/* Sur téléphone, un aperçu de chez lui ; le premier champ reste visible sans défiler. */}
+          <PlaceScene place={place} className="cv-bleed -mt-8 mb-6 aspect-[3/1] sm:mt-0 sm:rounded-card lg:hidden" />
           <header className="mb-8 grid gap-3">
-            <h1 id={headingId} className="m-0 text-h1 text-balance text-ink">
+            <h1 id={headingId} ref={heading} tabIndex={-1} className="m-0 text-h1 text-balance text-ink outline-none">
               {title}
             </h1>
             {lead ? <p className="m-0 max-w-prose text-body text-ink-2">{lead}</p> : null}
@@ -46,12 +66,13 @@ export function AuthFrame({ title, lead, children, aside, photo = 'catStraw', cl
   );
 }
 
-/** Cadre commun aux panneaux de droite : papier creusé, grain, filet. */
-export function AuthPanel({ children, className }: { children: ReactNode; className?: string }) {
+/** Cadre commun aux panneaux de droite : la teinte du milieu de l'animal montré. */
+export function AuthPanel({ children, photo = 'catStraw', className }: { children: ReactNode; photo?: PhotoKey; className?: string }) {
   return (
     <aside
+      data-place={PHOTO_PLACE[photo] ?? 'cat'}
       className={cx(
-        'cv-texture flex w-full flex-col gap-8 overflow-hidden rounded-card border border-line bg-sunken p-8 text-ink xl:p-10',
+        'flex w-full flex-col gap-8 overflow-hidden rounded-card bg-tint p-6 text-ink xl:p-8',
         className,
       )}
     >
@@ -62,23 +83,22 @@ export function AuthPanel({ children, className }: { children: ReactNode; classN
 
 /**
  * Planche de droite : une photo d'animal (Commons, créditée), puis trois raisons de tenir le
- * carnet, numérotées en mono. Les textes restent lisibles (pas d'aria-hidden).
+ * carnet. Les textes restent lisibles (pas d'aria-hidden).
  */
 export function AuthPlate({ photo = 'catStraw' }: { photo?: PhotoKey }) {
   const t = useTranslations();
   return (
-    <AuthPanel>
+    <AuthPanel photo={photo}>
       <CommonsPhoto photo={photo} />
-      <div className="mt-auto grid gap-5">
-        <p className="m-0 font-display text-h3 text-ink">{t('authFrame.title')}</p>
-        <ol className="m-0 grid list-none gap-0 p-0">
+      <div className="grid gap-5">
+        <p className="m-0 font-display text-h2 font-semibold text-ink">{t('authFrame.title')}</p>
+        <ul className="m-0 grid list-none gap-0 p-0">
           {[1, 2, 3].map((n) => (
-            <li key={n} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-t border-line py-3">
-              <span className="font-mono text-meta leading-6 text-ink-2">{String(n).padStart(2, '0')}</span>
-              <span className="text-ui leading-6 text-ink-2">{t(`authFrame.point${n}`)}</span>
+            <li key={n} className="border-t border-line py-3 text-ui leading-6 text-ink-2">
+              {t(`authFrame.point${n}`)}
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </AuthPanel>
   );

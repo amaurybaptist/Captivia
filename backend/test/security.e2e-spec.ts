@@ -30,14 +30,14 @@ describe('Security Tests', () => {
 
     const user1Response = await request(url)
       .post('/auth/register')
-      .send({ email: user1Email, password: 'password123', ...TERMS });
+      .send({ email: user1Email, password: 'gecko-lent-42', ...TERMS });
 
     user1Token = bodyOf<AuthBody>(user1Response).accessToken;
     user1Id = bodyOf<AuthBody>(user1Response).user.id;
 
     const user2Response = await request(url)
       .post('/auth/register')
-      .send({ email: user2Email, password: 'password123', ...TERMS });
+      .send({ email: user2Email, password: 'gecko-lent-42', ...TERMS });
 
     user2Token = bodyOf<AuthBody>(user2Response).accessToken;
     user2Id = bodyOf<AuthBody>(user2Response).user.id;
@@ -131,7 +131,7 @@ describe('Security Tests', () => {
         .post('/auth/register')
         .send({
           email: 'not-an-email',
-          password: 'password123',
+          password: 'gecko-lent-42',
           acceptTerms: true,
           ageConfirmed: true,
         })

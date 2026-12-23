@@ -6,7 +6,8 @@
  * `src/lib/platform.ts` et `docs/MOBILE.md` § 3). Fonctions pures, sans dépendance au navigateur.
  */
 import { routing } from '../../i18n/routing';
-import { DEFAULT_SITE_URL, getSiteUrl } from './site-url';
+import { IS_MOBILE_BUILD } from './platform';
+import { DEFAULT_SITE_URL, LEGACY_SITE_URL, getSiteUrl } from './site-url';
 
 const LOCALES: readonly string[] = routing.locales;
 const DEFAULT_LOCALE: string = routing.defaultLocale;
@@ -18,19 +19,34 @@ export const APP_HOME_PATH = '/mes-animaux';
 const STATIC_ROUTES = new Set([
   '/mes-animaux',
   '/mes-animaux/liste',
+  '/mes-animaux/garde',
+  '/garde',
   '/agenda',
+  '/depenses',
+  '/agenda/calendrier',
   '/especes',
+  '/habitat',
+  '/guide',
+  '/dangers',
+  '/guides',
+  '/jeu',
+  '/jeu/habitat',
+  '/jeu/dangers',
+  '/jeu/qui-suis-je',
   '/magasin',
   '/parametres',
   '/parametres/compte',
   '/parametres/notifications',
+  '/parametres/notifications/avance',
   '/parametres/abonnement',
   '/parametres/grade',
+  '/parametres/grade/rapports',
   '/login',
   '/register',
   '/forgot-password',
   '/sauvegarder',
   '/communaute',
+  '/communaute/activite',
   '/communaute/nouvelle',
   '/communaute/profil',
   '/communaute/blocages',
@@ -41,9 +57,28 @@ const STATIC_ROUTES = new Set([
 
 /** Paramètres de query conservés, par page (les autres sont ignorés). */
 const KEPT_QUERY: Record<string, readonly string[]> = {
+  // Sans `action` : un lien ouvert depuis l'extérieur montre un soin, il ne le coche pas.
+  '/agenda': ['vue', 'jour', 'animal', 'type', 'periode', 'soin', 'soinType', 'source', 'heure'],
   '/especes': ['q', 'groupe'],
+  '/habitat': ['espece', 'l', 'p', 'h', 'v', 'animal'],
+  '/depenses': ['animal'],
+  '/jeu/habitat': ['partie'],
+  '/jeu/qui-suis-je': ['partie'],
+  '/dangers': ['fiche', 'q', 'groupe'],
+  '/guides': ['category', 'species', 'animal'],
+  '/communaute': ['type', 'espece', 'q'],
+  '/communaute/nouvelle': ['type'],
+  '/communaute/moderation': ['onglet'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
+  '/confirmer-adresse': ['token'],
+};
+
+/** Anciennes adresses → page qui les remplace. */
+const MOVED: Record<string, string> = {
+  '/agenda/calendrier': '/agenda?vue=mois',
+  '/parametres/notifications/avance': '/parametres/notifications',
+  '/parametres/grade/rapports': '/parametres/grade',
 };
 
 /** Identifiant d'animal, d'espèce ou slug public : caractères d'URL sûrs uniquement. */
@@ -60,14 +95,14 @@ const enc = encodeURIComponent;
 export interface DeepLinkOptions {
   /** Locale courante de l'app : utilisée quand l'URL n'en porte pas (site : français sans préfixe). */
   locale?: string;
-  /** Hôtes acceptés (défaut : hôte de `NEXT_PUBLIC_SITE_URL`, hôte par défaut, et leurs variantes `www.`). */
+  /** Hôtes acceptés (défaut : hôte de `NEXT_PUBLIC_SITE_URL`, domaine officiel, ancienne adresse, et leurs variantes `www.`). */
   allowedHosts?: readonly string[];
 }
 
-/** Hôtes associés à l'app : site public (`NEXT_PUBLIC_SITE_URL`) et domaine par défaut, avec ou sans `www.`. */
+/** Hôtes associés à l'app : site public (`NEXT_PUBLIC_SITE_URL`), domaine officiel et ancienne adresse, avec ou sans `www.`. */
 export function defaultAllowedHosts(): string[] {
   const hosts = new Set<string>();
-  for (const origin of [getSiteUrl(), DEFAULT_SITE_URL]) {
+  for (const origin of [getSiteUrl(), DEFAULT_SITE_URL, LEGACY_SITE_URL]) {
     try {
       const host = new URL(origin).hostname.toLowerCase();
       hosts.add(host);
@@ -118,16 +153,16 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
   const page = `/${segments.join('/')}`;
   const [first, second, third] = segments;
 
-  if (first === 'mes-animaux' && segments.length >= 2 && second !== 'liste') {
-    // Formes de l'app déjà converties : /mes-animaux/detail?id= et /mes-animaux/carnet?id=
-    if ((second === 'detail' || second === 'carnet') && segments.length === 2) {
+  if (first === 'mes-animaux' && segments.length >= 2 && second !== 'liste' && !(second === 'garde' && segments.length === 2)) {
+    // Formes de l'app déjà converties : /mes-animaux/detail?id=, /carnet?id=, /releves?id= et /affiche?id=
+    if (['detail', 'carnet', 'releves', 'affiche'].includes(second) && segments.length === 2) {
       const id = params.get('id');
       if (!id || !SAFE_SEGMENT.test(id)) return null;
       return `/mes-animaux/${second}?id=${enc(id)}`;
     }
     if (!SAFE_SEGMENT.test(second)) return null;
     if (segments.length === 2) return `/mes-animaux/detail?id=${enc(second)}`;
-    if (segments.length === 3 && third === 'carnet') return `/mes-animaux/carnet?id=${enc(second)}`;
+    if (segments.length === 3 && ['carnet', 'releves', 'affiche'].includes(third)) return `/mes-animaux/${third}?id=${enc(second)}`;
     return null;
   }
 
@@ -157,7 +192,8 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
     if (first === 'community') return null;
   }
 
-  if (page === '/reset-password' || page === '/verifier-email') return `${page}${keptQuery(page, params)}`;
+  if (['/reset-password', '/verifier-email', '/confirmer-adresse'].includes(page)) return `${page}${keptQuery(page, params)}`;
+  if (Object.prototype.hasOwnProperty.call(MOVED, page)) return MOVED[page];
   if (STATIC_ROUTES.has(page)) return `${page}${keptQuery(page, params)}`;
   return null;
 }
@@ -166,7 +202,7 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
  * Convertit une URL du site (Universal Link iOS / App Link Android) en route de l'app.
  *
  * - `https://<site>/mes-animaux/<id>` → `/fr/mes-animaux/detail/?id=<id>` (locale de l'URL, sinon
- *   `options.locale`, sinon `fr`) ; idem `/species/<id>`, `/animal-public/<slug>`, `/…/carnet`,
+ *   `options.locale`, sinon `fr`) ; idem `/species/<id>`, `/animal-public/<slug>`, `/…/carnet`, `/…/releves`,
  *   `/reset-password?token=`, `/verifier-email?token=`, `/especes`, la communauté
  *   (`/communaute/publication/<id>`, `/communaute/u/<pseudo>`, `/communaute/decisions/<id>`) et les
  *   pages de l'app ;
@@ -202,4 +238,46 @@ export function mapWebUrlToAppRoute(url: string, options: DeepLinkOptions = {}):
   if (!route) return appRoute(locale, APP_HOME_PATH);
   const hash = SAFE_HASH.test(parsed.hash) ? parsed.hash : '';
   return `${appRoute(locale, route)}${hash}`;
+}
+
+/** Fiches de l'app ouvertes par `?id=` : sans équivalent de même adresse sur le web. */
+const RECORD_PAGES = new Set(['/mes-animaux/detail', '/mes-animaux/carnet', '/mes-animaux/releves', '/mes-animaux/affiche', '/species', '/animal-public', '/communaute/publication', '/communaute/u', '/communaute/decisions']);
+
+/** Pages de session : y revenir après la connexion n'aurait pas de sens. */
+const AUTH_PAGES = new Set(['/login', '/register', '/forgot-password', '/sauvegarder', '/reset-password', '/verifier-email', '/confirmer-adresse']);
+
+/**
+ * Chemin interne sûr (sans locale) à partir d'une valeur non fiable comme `?next=`, ou null.
+ *
+ * Seules les pages de la liste blanche passent : ni autre domaine (`//hote`, `/\\hote`, `https:`), ni
+ * page inconnue, ni page de session. Les paramètres non prévus sont retirés.
+ */
+export function internalPath(raw: string | null | undefined): string | null {
+  if (!raw || !/^\/(?![/\\])/.test(raw)) return null;
+  const base = 'https://app.invalid';
+  let parsed: URL;
+  try {
+    parsed = new URL(raw, base);
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== base) return null;
+  const segments: string[] = [];
+  for (const segment of parsed.pathname.split('/').filter(Boolean)) {
+    const decoded = decodeSegment(segment);
+    if (decoded === null) return null;
+    segments.push(decoded);
+  }
+  if (segments.length && LOCALES.includes(segments[0])) segments.shift();
+  const route = routeForSegments(segments, parsed.searchParams);
+  if (!route) return null;
+  const [page, query = ''] = route.split('?');
+  if (AUTH_PAGES.has(page)) return null;
+  const hash = SAFE_HASH.test(parsed.hash) ? parsed.hash : '';
+  if (IS_MOBILE_BUILD) return `${route}${hash}`;
+  // Web : la fiche garde son identifiant dans le chemin (`/communaute/publication/<id>`), la route à
+  // query n'existe que dans l'app.
+  const path = `/${segments.map(enc).join('/')}`;
+  if (page !== path) return `${path}${hash}`;
+  return RECORD_PAGES.has(page) && query ? null : `${route}${hash}`;
 }

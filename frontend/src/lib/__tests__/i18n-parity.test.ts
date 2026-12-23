@@ -40,8 +40,13 @@ const inFrNamespace = (key: string) => frNamespaces.has(key.split('.')[0]);
  * - ALLOWED_PER_LOCALE : mots identiques (cognats ou emprunts) dans la langue cible.
  */
 const ALLOWED_EVERYWHERE = new Set([
+  'Hamster',
   'Captivia',
   'UVB',
+  'pH',
+  'Quiz',
+  // Titre composé de variables : « Gecko léopard, 90 × 45 × 45 cm »
+  '{species}, {size}',
   '+100 pts',
   // Formule gratuite ; aucun prix d'abonnement codé en dur (tarif des stores, via RevenueCat).
   '0 €',
@@ -60,11 +65,13 @@ const ALLOWED_EVERYWHERE = new Set([
   'Aquaterrarium',
   'Thermostat',
   'via GBIF',
+  // Quiz : symbole international de la seconde
+  '{seconds} s',
 ]);
 
 const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
   en: new Set([
-    'Reptiles',
+    'Reptiles', 'Branches', 'Guides',
     'Active', 'Bronze', 'Classification', 'Contact', 'Date', 'Description', 'Distribution',
     'Dose', 'Email', 'Grade', 'Habitat', 'Identification', 'Notes', 'Notifications',
     'Photos', 'Points', 'Restrictions', 'Routines', 'Type', 'Vaccinations',
@@ -77,13 +84,18 @@ const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
     '{count, plural, one {+# point} other {+# points}}',
     // Fiches espèces (régime, matériel, crédit photo)
     'Carnivore', 'Herbivore', 'Insectivore', 'Omnivore', 'Cage', 'Filtration', 'Photo', 'Budget',
+    // Quiz
+    'Score', 'Question {position}', 'Licences',
   ]),
-  es: new Set(['Email', 'Reptiles', 'Animal', 'Tropical / Subtropical', 'Visible']),
-  de: new Set(['Bronze', 'Diamant', 'Profil', 'Rang']),
-  it: new Set(['Dose', 'Email', 'Facile', 'Habitat', 'Bivalve', 'Budget', 'Classe']),
+  es: new Set(['Email', 'Reptiles', 'Animal', 'Tropical / Subtropical', 'Visible', 'Castor']),
+  de: new Set(['Bronze', 'Leptospirose', 'Diamant', 'Profil', 'Rang', 'Liste']),
+  it: new Set(['Dose', 'Email', 'E-mail', 'Facile', 'Difficile', 'Habitat', 'Bivalve', 'Budget', 'Classe']),
   pt: new Set([
-    'Bronze', 'Dose', 'Email', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
-    'Bivalve', 'Animal', 'Tropical / Subtropical', 'Classe',
+    // Nom d'une maladie, identique dans cette langue
+    'Leptospirose',
+    'Bronze', 'Dose', 'Email', 'E-mail', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
+    'Bivalve', 'Animal', 'Tropical / Subtropical', 'Classe', 'Castor',
+    'iPhone ou iPad',
   ]),
 };
 

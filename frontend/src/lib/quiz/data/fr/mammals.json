@@ -1,0 +1,482 @@
+{
+ "mammals-easy-01": {
+  "prompt": "Quel est le plus grand animal connu ?",
+  "options": [
+   "La baleine bleue",
+   "Le requin-baleine",
+   "L’éléphant d’Afrique",
+   "Le cachalot"
+  ],
+  "explanation": "Elle peut dépasser 30 m et 150 tonnes. Elle se nourrit presque uniquement de krill, de petits crustacés."
+ },
+ "mammals-easy-02": {
+  "prompt": "Quel est l’animal terrestre le plus rapide ?",
+  "options": [
+   "Le guépard",
+   "Le lion",
+   "Le springbok",
+   "Le cheval"
+  ],
+  "explanation": "Il approche 100 km/h, mais seulement sur quelques centaines de mètres. Ses griffes à demi sorties accrochent le sol."
+ },
+ "mammals-easy-03": {
+  "prompt": "Que fait l’ornithorynque que ne font pas les autres mammifères, sauf les échidnés ?",
+  "options": [
+   "Il pond des œufs",
+   "Il allaite ses petits",
+   "Il respire de l’air",
+   "Il a des poils"
+  ],
+  "explanation": "Les petits lèchent le lait qui suinte de la peau de leur mère : elle n’a pas de mamelons."
+ },
+ "mammals-easy-04": {
+  "prompt": "Que mange presque uniquement le panda géant ?",
+  "options": [
+   "Du bambou",
+   "Du poisson",
+   "Des fourmis",
+   "Des oranges"
+  ],
+  "explanation": "Il y passe jusqu’à quatorze heures par jour, car il le digère mal. Un os du poignet lui sert de pouce pour tenir les tiges."
+ },
+ "mammals-easy-05": {
+  "prompt": "Pourquoi le chat a-t-il besoin de viande ?",
+  "options": [
+   "Il ne fabrique pas assez de taurine",
+   "Il n’aime que le goût du sel",
+   "Il ne digère que la viande crue",
+   "Il grandit toute sa vie"
+  ],
+  "explanation": "Cet acide aminé protège son cœur et ses yeux. On le trouve dans les tissus animaux et dans les aliments complets pour chats."
+ },
+ "mammals-easy-06": {
+  "prompt": "Pourquoi le castor construit-il un barrage ?",
+  "options": [
+   "Pour garder l’eau profonde",
+   "Pour pêcher des truites",
+   "Pour se réchauffer",
+   "Pour chasser les loutres"
+  ],
+  "explanation": "L’entrée de son gîte reste sous l’eau, à l’abri des prédateurs. Le castor est herbivore : il mange de l’écorce et des plantes."
+ },
+ "mammals-easy-07": {
+  "prompt": "Où se trouve l’angle mort du lapin ?",
+  "options": [
+   "Juste devant son nez",
+   "Du côté gauche seulement",
+   "Au-dessus de ses oreilles",
+   "Sur ses côtés"
+  ],
+  "explanation": "Ses yeux, placés sur les côtés, voient presque tout autour de lui, sauf sous son museau. Approchez la main par le côté plutôt que droit sur son nez."
+ },
+ "mammals-easy-08": {
+  "prompt": "À quoi servent surtout les grandes oreilles de l’éléphant d’Afrique ?",
+  "options": [
+   "À évacuer la chaleur",
+   "À stocker de la graisse",
+   "À porter ses petits",
+   "À nager plus vite"
+  ],
+  "explanation": "Elles sont pleines de vaisseaux sanguins : en les agitant, il refroidit son sang."
+ },
+ "mammals-easy-09": {
+  "prompt": "Quel est l’aliment principal du koala ?",
+  "options": [
+   "L’eucalyptus",
+   "Le bambou",
+   "Le miel",
+   "Les noix de coco"
+  ],
+  "explanation": "Ces feuilles sont pauvres et toxiques pour beaucoup d’animaux. Pour économiser son énergie, il dort jusqu’à vingt heures par jour."
+ },
+ "mammals-easy-10": {
+  "prompt": "Que contient la bosse du dromadaire ?",
+  "options": [
+   "De la graisse",
+   "De l’eau fraîche",
+   "De l’air",
+   "Du lait"
+  ],
+  "explanation": "Cette réserve lui sert quand la nourriture manque. Pour l’eau, il en perd peu et peut en boire plus de cent litres d’un coup."
+ },
+ "mammals-easy-11": {
+  "prompt": "Où grandit le petit du kangourou roux après sa naissance ?",
+  "options": [
+   "Dans une poche",
+   "Dans un terrier",
+   "Dans un nid",
+   "Sur le dos de son père"
+  ],
+  "explanation": "Il naît minuscule, moins d’un gramme, puis rampe jusqu’à la poche de sa mère, où il s’accroche à une tétine."
+ },
+ "mammals-easy-12": {
+  "prompt": "De quel animal le chien descend-il ?",
+  "options": [
+   "Du loup",
+   "Du renard",
+   "Du chacal",
+   "De la hyène"
+  ],
+  "explanation": "La domestication a commencé il y a au moins 15 000 ans. Toutes les races, du chihuahua au dogue, forment une seule espèce."
+ },
+ "mammals-easy-13": {
+  "prompt": "Que faut-il offrir à un hérisson assoiffé dans un jardin ?",
+  "options": [
+   "De l’eau",
+   "Du lait",
+   "Du jus de fruit",
+   "De l’eau sucrée"
+  ],
+  "explanation": "Le lait de vache lui donne la diarrhée. Une coupelle d’eau peu profonde, propre, suffit."
+ },
+ "mammals-easy-14": {
+  "prompt": "Comment la pipistrelle repère-t-elle les insectes la nuit ?",
+  "options": [
+   "Par l’écho de ses cris",
+   "Par leur odeur seulement",
+   "Par la lumière de la lune",
+   "En touchant les feuilles"
+  ],
+  "explanation": "Ses cris sont trop aigus pour notre oreille. Elle peut attraper des centaines de moustiques et moucherons par nuit."
+ },
+ "mammals-easy-15": {
+  "prompt": "Combien de vertèbres la girafe a-t-elle dans le cou ?",
+  "options": [
+   "Sept, comme nous",
+   "Quatorze",
+   "Vingt-cinq",
+   "Quarante au moins"
+  ],
+  "explanation": "Presque tous les mammifères en ont sept. Celles de la girafe mesurent jusqu’à 25 cm chacune."
+ },
+ "mammals-easy-16": {
+  "prompt": "De quelle couleur est la peau de l’ours blanc sous sa fourrure ?",
+  "options": [
+   "Noire",
+   "Blanche",
+   "Rose",
+   "Bleue"
+  ],
+  "explanation": "Ses poils sont creux et transparents : ils paraissent blancs parce qu’ils dispersent la lumière."
+ },
+ "mammals-medium-01": {
+  "prompt": "Que chasse le cachalot à plus de 1 000 m de profondeur ?",
+  "options": [
+   "Des calmars",
+   "Du krill",
+   "Des phoques",
+   "Des algues"
+  ],
+  "explanation": "Il retient son souffle environ une heure et repère ses proies dans le noir grâce à des clics très puissants."
+ },
+ "mammals-medium-02": {
+  "prompt": "À quoi servent les larges pattes du lynx boréal en hiver ?",
+  "options": [
+   "À ne pas s’enfoncer dans la neige",
+   "À patiner sur la glace des grands lacs",
+   "À pêcher sous l’eau",
+   "À creuser des tunnels"
+  ],
+  "explanation": "Couvertes de poils, elles répartissent son poids. Il chasse surtout le chevreuil, seul et à l’affût."
+ },
+ "mammals-medium-03": {
+  "prompt": "Que met au monde presque toujours la femelle du tatou à neuf bandes ?",
+  "options": [
+   "Des quadruplés identiques",
+   "Un seul petit",
+   "Une dizaine de petits",
+   "Des œufs mous"
+  ],
+  "explanation": "Un seul œuf fécondé se divise en quatre. Les petits sont donc tous du même sexe."
+ },
+ "mammals-medium-04": {
+  "prompt": "De quels animaux terrestres le lamantin est-il le plus proche ?",
+  "options": [
+   "Des éléphants",
+   "Des vaches",
+   "Des hippopotames",
+   "Des ours"
+  ],
+  "explanation": "Leurs ancêtres communs vivaient il y a plus de 50 millions d’années. Il broute des plantes aquatiques jusqu’à huit heures par jour."
+ },
+ "mammals-medium-05": {
+  "prompt": "Qui chante longuement chez la baleine à bosse ?",
+  "options": [
+   "Le mâle",
+   "La femelle",
+   "Le baleineau",
+   "Tout le groupe à la fois"
+  ],
+  "explanation": "Les mâles d’une même région partagent un chant, qui évolue au fil des saisons."
+ },
+ "mammals-medium-06": {
+  "prompt": "Comment vivent les rats-taupes nus ?",
+  "options": [
+   "En colonie autour d’une reine",
+   "Seuls, sauf au début du printemps",
+   "En couples pour la vie",
+   "En troupeaux nomades"
+  ],
+  "explanation": "Comme chez les abeilles, une seule femelle se reproduit. Les autres creusent, nourrissent et défendent la colonie."
+ },
+ "mammals-medium-07": {
+  "prompt": "Que fait la loutre de mer avec une pierre ?",
+  "options": [
+   "Elle casse des coquillages",
+   "Elle bâtit une digue",
+   "Elle se leste pour dormir",
+   "Elle la donne à ses petits"
+  ],
+  "explanation": "Couchée sur le dos, elle pose la pierre sur son ventre. Sa fourrure est la plus dense du règne animal."
+ },
+ "mammals-medium-08": {
+  "prompt": "Quelle maladie décime les diables de Tasmanie ?",
+  "options": [
+   "Un cancer contagieux",
+   "La grippe des oiseaux",
+   "La rage",
+   "La myxomatose"
+  ],
+  "explanation": "Il se transmet par morsure et déforme la face. Des populations protégées sont élevées à l’abri pour sauver l’espèce."
+ },
+ "mammals-medium-09": {
+  "prompt": "De quel animal l’okapi est-il le plus proche parent ?",
+  "options": [
+   "De la girafe",
+   "Du zèbre",
+   "Du cheval",
+   "De l’antilope"
+  ],
+  "explanation": "Ses rayures le cachent dans la forêt du Congo. Comme la girafe, il a une très longue langue sombre."
+ },
+ "mammals-medium-10": {
+  "prompt": "Que fait le pangolin de Malaisie quand il est attaqué ?",
+  "options": [
+   "Il se roule en boule",
+   "Il projette ses écailles",
+   "Il charge tête baissée",
+   "Il plonge dans l’eau"
+  ],
+  "explanation": "Ses écailles sont en kératine, comme nos ongles. Cette défense ne le protège pas des braconniers."
+ },
+ "mammals-medium-11": {
+  "prompt": "Que fait l’hippopotame la nuit ?",
+  "options": [
+   "Il broute à terre",
+   "Il chasse des poissons",
+   "Il dort au fond du fleuve",
+   "Il migre vers la mer"
+  ],
+  "explanation": "Il avale environ 40 kg d’herbe par nuit. Le jour, l’eau protège sa peau fragile du soleil."
+ },
+ "mammals-medium-12": {
+  "prompt": "Quelles couleurs un chien distingue-t-il le mieux ?",
+  "options": [
+   "Le bleu et le jaune",
+   "Le rouge et le vert",
+   "Le rouge et l’orange",
+   "Aucune, il voit en gris"
+  ],
+  "explanation": "Ses yeux ont deux types de cellules sensibles aux couleurs, contre trois chez nous. Un jouet rouge se perd dans l’herbe, un jouet bleu s’y voit bien."
+ },
+ "mammals-medium-13": {
+  "prompt": "Comment un grand dauphin s’annonce-t-il à ses proches ?",
+  "options": [
+   "Par un sifflement à lui",
+   "Par un saut arrière",
+   "Par une odeur dans l’eau",
+   "Par un coup de queue"
+  ],
+  "explanation": "Chaque dauphin invente jeune sa « signature » sonore. Les autres l’imitent pour l’appeler."
+ },
+ "mammals-medium-14": {
+  "prompt": "Qui dirige un clan de hyènes tachetées ?",
+  "options": [
+   "Une femelle",
+   "Le plus vieux mâle",
+   "Le meilleur coureur",
+   "Personne, chacun est seul"
+  ],
+  "explanation": "Les femelles dominent et transmettent leur rang à leurs petits. Ces hyènes chassent elles-mêmes la plupart de leurs proies."
+ },
+ "mammals-medium-15": {
+  "prompt": "Comment vit le hamster doré dans la nature ?",
+  "options": [
+   "Seul, dans un terrier",
+   "En colonie, sous un arbre",
+   "En couple, entre des pierres",
+   "En bande, dans les herbes"
+  ],
+  "explanation": "Les terriers étudiés en Syrie et en Turquie descendaient à 65 cm en moyenne. D’où son besoin d’une litière profonde, sans compagnon de cage."
+ },
+ "mammals-medium-16": {
+  "prompt": "Que construit l’orang-outan de Bornéo presque chaque soir ?",
+  "options": [
+   "Un nid de branches",
+   "Un barrage de boue",
+   "Un terrier",
+   "Un radeau"
+  ],
+  "explanation": "Il plie et tresse des branches en quelques minutes, à plusieurs mètres de haut. Les jeunes apprennent en regardant leur mère."
+ },
+ "mammals-hard-01": {
+  "prompt": "Comment distingue-t-on chaque baleine franche de l’Atlantique Nord ?",
+  "options": [
+   "Par ses callosités sur la tête",
+   "Par la couleur de ses yeux",
+   "Par la forme de ses dents",
+   "Par le nombre de ses côtes"
+  ],
+  "explanation": "Ces plaques de peau rugueuse forment un dessin unique. L’espèce compte moins de 400 individus."
+ },
+ "mammals-hard-02": {
+  "prompt": "Où vit le vaquita, le cétacé le plus menacé du monde ?",
+  "options": [
+   "Dans le golfe de Californie",
+   "En mer Baltique",
+   "Dans la baie d’Hudson",
+   "Dans le golfe du Bengale"
+  ],
+  "explanation": "Il en reste une dizaine environ. Il meurt noyé dans les filets posés pour un poisson, le totoaba."
+ },
+ "mammals-hard-03": {
+  "prompt": "Que fait un chat qui reste la gueule entrouverte après avoir reniflé une odeur ?",
+  "options": [
+   "Il l’analyse avec un second organe",
+   "Il fait redescendre sa température",
+   "Il s’apprête à mordre",
+   "Il recrache un poil"
+  ],
+  "explanation": "De petits conduits, derrière ses incisives, mènent à l’organe voméronasal, qui capte les messages chimiques d’autres chats. Cette grimace s’appelle le flehmen."
+ },
+ "mammals-hard-04": {
+  "prompt": "Combien de temps une baleine boréale peut-elle vivre ?",
+  "options": [
+   "Plus de 200 ans",
+   "Environ 40 ans",
+   "Environ 80 ans",
+   "Environ 110 ans"
+  ],
+  "explanation": "On a retrouvé dans l’une d’elles une pointe de harpon fabriquée vers 1880. C’est le mammifère qui vit le plus longtemps."
+ },
+ "mammals-hard-05": {
+  "prompt": "Que fait le tapir de Malaisie de son museau ?",
+  "options": [
+   "Il saisit des feuilles",
+   "Il perce l’écorce",
+   "Il attrape des poissons",
+   "Il amplifie ses cris"
+  ],
+  "explanation": "Cette courte trompe est mobile et préhensile. Les petits naissent rayés et tachetés, puis deviennent noir et blanc."
+ },
+ "mammals-hard-06": {
+  "prompt": "Où vivent les derniers rhinocéros de Java ?",
+  "options": [
+   "Dans un seul parc indonésien",
+   "Dans tout le Viêt Nam",
+   "Dans une réserve du Kenya",
+   "Au nord de l’Australie"
+  ],
+  "explanation": "Le parc d’Ujung Kulon en abrite quelques dizaines. Le dernier du Viêt Nam a été tué vers 2010."
+ },
+ "mammals-hard-07": {
+  "prompt": "À quoi sert le gros nez du saïga ?",
+  "options": [
+   "À filtrer et réchauffer l’air",
+   "À stocker de l’eau pour la saison sèche",
+   "À creuser la neige",
+   "À écraser des graines"
+  ],
+  "explanation": "Il retient la poussière des steppes l’été et tiédit l’air glacé l’hiver."
+ },
+ "mammals-hard-08": {
+  "prompt": "Quelles plantes la chauve-souris Leptonycteris yerbabuenae pollinise-t-elle ?",
+  "options": [
+   "Des agaves et des cactus",
+   "Des tournesols dans les champs",
+   "Des orchidées d’Asie",
+   "Des rosiers"
+  ],
+  "explanation": "Elle boit leur nectar la nuit avec sa longue langue. L’agave sert à faire la tequila."
+ },
+ "mammals-hard-09": {
+  "prompt": "Que fait le pika d’Amérique en été pour préparer l’hiver ?",
+  "options": [
+   "Il fait sécher des herbes",
+   "Il s’engraisse, puis hiberne",
+   "Il migre en plaine",
+   "Il creuse dans la glace"
+  ],
+  "explanation": "Il en fait des tas sous les rochers et les mange sous la neige. Ce cousin du lapin supporte mal la chaleur."
+ },
+ "mammals-hard-10": {
+  "prompt": "Que peut faire la tête du dauphin rose de l’Amazone, contrairement à celle d’autres dauphins ?",
+  "options": [
+   "Tourner sur le côté",
+   "Rentrer dans le corps",
+   "Émettre de la lumière",
+   "Se replier sous le ventre"
+  ],
+  "explanation": "Ses vertèbres du cou ne sont pas soudées. Il chasse ainsi entre les arbres de la forêt inondée."
+ },
+ "mammals-hard-11": {
+  "prompt": "Jusqu’à quelle profondeur l’éléphant de mer du sud a-t-il plongé ?",
+  "options": [
+   "Plus de 2 000 m",
+   "Environ 100 m",
+   "Environ 400 m",
+   "Environ 900 m"
+  ],
+  "explanation": "Il stocke l’oxygène dans son sang et ses muscles. Une plongée peut durer plus d’une heure et demie."
+ },
+ "mammals-hard-12": {
+  "prompt": "Que ne peut pas faire le tarsier des Philippines ?",
+  "options": [
+   "Bouger ses yeux",
+   "Sauter",
+   "Grimper",
+   "Voir la nuit"
+  ],
+  "explanation": "Chaque œil est aussi gros que son cerveau et reste fixe. Il compense en tournant la tête presque jusqu’au dos."
+ },
+ "mammals-hard-13": {
+  "prompt": "Quelle partie de son cerveau l’otarie à fourrure du Nord endort-elle en mer ?",
+  "options": [
+   "Une moitié à la fois",
+   "Aucune, elle ne dort jamais",
+   "Les deux ensemble",
+   "Seulement la mémoire"
+  ],
+  "explanation": "Une nageoire continue de ramer pendant ce temps. À terre, elle dort plutôt avec tout son cerveau."
+ },
+ "mammals-hard-14": {
+  "prompt": "Quel animal domestique descend du guanaco ?",
+  "options": [
+   "Le lama",
+   "Le mouton",
+   "Le dromadaire",
+   "La chèvre angora"
+  ],
+  "explanation": "Les peuples des Andes l’ont domestiqué il y a plus de 4 000 ans. L’alpaga descend surtout de la vigogne."
+ },
+ "mammals-hard-15": {
+  "prompt": "Comment un cheval peut-il somnoler debout ?",
+  "options": [
+   "Il verrouille ses membres",
+   "Il s’appuie sur sa queue",
+   "Il contracte tous ses muscles",
+   "Il se cale contre un arbre"
+  ],
+  "explanation": "Tendons et ligaments maintiennent ses jambes presque sans effort. Il doit pourtant se coucher pour le sommeil paradoxal : il lui faut assez de place pour s’allonger."
+ },
+ "mammals-hard-16": {
+  "prompt": "Comment les bœufs musqués protègent-ils leurs petits des loups ?",
+  "options": [
+   "En cercle, cornes dehors",
+   "En les cachant sous la neige",
+   "En fuyant à la nage",
+   "En imitant le cri de l’ours"
+  ],
+  "explanation": "Les adultes font face au danger, les jeunes au milieu. Sous leur long poil, une laine très chaude, le qiviut, les isole du froid."
+ }
+}

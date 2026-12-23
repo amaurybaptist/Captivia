@@ -7,6 +7,7 @@ import {
   maintenanceCutoffs,
 } from './maintenance.constants';
 import { MaintenanceService } from './maintenance.service';
+import type { LostNoticeService } from '../animals/lost-notice.service';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const NOW = new Date('2027-06-15T03:41:00.000Z');
@@ -47,6 +48,7 @@ describe('maintenanceCutoffs', () => {
   it('derives the retention limits from the given instant', () => {
     const c = maintenanceCutoffs(NOW);
     expect(c.oneTimeTokensExpiredBefore).toEqual(NOW);
+    expect(c.emailLinksBefore).toEqual(new Date(NOW.getTime() - 86_400_000));
     expect(c.refreshTokensBefore).toEqual(
       new Date(NOW.getTime() - 30 * DAY_MS),
     );
@@ -76,19 +78,46 @@ describe('MaintenanceService (Prisma simulé)', () => {
     expect(res.deleted).toEqual({
       passwordResetTokens: 0,
       emailVerificationTokens: 0,
+      emailChangeTokens: 0,
       refreshTokens: 0,
       notificationEvents: 0,
       deviceTokens: 0,
       communityModerationActions: 0,
       communityReports: 0,
+      communityUserReports: 0,
+      communityNotifications: 0,
       communityMedia: 0,
       communityHandleHolds: 0,
       communityUploadAttempts: 0,
+      careShares: 0,
+      quizRuns: 0,
     });
     expect(res.retried).toEqual({ decisions: 0, reports: 0 });
     expect(tx.$executeRaw).not.toHaveBeenCalled();
     expect(statements[0].sql).toContain('pg_try_advisory_xact_lock');
     expect(statements[0].values).toEqual([MAINTENANCE_LOCK_KEY]);
+  });
+
+  it('demande « Toujours perdu ? » sous verrou seulement, sans faire échouer la purge', async () => {
+    const run = (locked: boolean, askStillLost: jest.Mock) =>
+      new MaintenanceService(
+        buildPrisma({ locked }).prisma,
+        undefined,
+        undefined,
+        { askStillLost } as unknown as LostNoticeService,
+      ).runOnce(NOW);
+
+    const ask = jest.fn().mockResolvedValue(3);
+    expect((await run(false, ask)).lostNoticesAsked).toBe(0);
+    expect(ask).not.toHaveBeenCalled();
+    expect((await run(true, ask)).lostNoticesAsked).toBe(3);
+    expect(ask).toHaveBeenCalledWith(NOW);
+
+    const broken = jest.fn().mockRejectedValue(new Error('base coupée'));
+    expect(await run(true, broken)).toMatchObject({
+      locked: true,
+      lostNoticesAsked: 0,
+    });
   });
 
   it('purges each category with the simulated-date cutoffs, in batches', async () => {
@@ -103,12 +132,17 @@ describe('MaintenanceService (Prisma simulé)', () => {
         }
         if (table === 'PasswordResetToken') return 3;
         if (table === 'EmailVerificationToken') return 2;
+        if (table === 'EmailChangeToken') return 1;
         if (table === 'NotificationEvent') return 11;
         if (table === 'DeviceToken') return 9;
         if (table === 'CommunityModerationAction') return 4;
         if (table === 'CommunityReport') return 5;
+        if (table === 'CommunityUserReport') return 10;
+        if (table === 'CommunityNotification') return 12;
         if (table === 'CommunityHandleHold') return 6;
         if (table === 'CommunityUploadAttempt') return 8;
+        if (table === 'CareShare') return 13;
+        if (table === 'QuizRun') return 10;
         return 0;
       },
     });
@@ -118,15 +152,20 @@ describe('MaintenanceService (Prisma simulé)', () => {
     expect(res.deleted).toEqual({
       passwordResetTokens: 3,
       emailVerificationTokens: 2,
+      emailChangeTokens: 1,
       refreshTokens: 2 * MAINTENANCE_BATCH_SIZE + 7,
       notificationEvents: 11,
       deviceTokens: 9,
       communityModerationActions: 4,
       communityReports: 5,
+      communityUserReports: 10,
+      communityNotifications: 12,
       // Sans service de médias (test unitaire) : aucune image purgée.
       communityMedia: 0,
       communityHandleHolds: 6,
       communityUploadAttempts: 8,
+      careShares: 13,
+      quizRuns: 10,
     });
     expect(deletesFor(statements, 'RefreshToken')).toHaveLength(3);
 
@@ -138,7 +177,10 @@ describe('MaintenanceService (Prisma simulé)', () => {
       MAINTENANCE_BATCH_SIZE,
     ]);
     const [verify] = deletesFor(statements, 'EmailVerificationToken');
-    expect(verify.values[0]).toEqual(cutoffs.oneTimeTokensExpiredBefore);
+    // Gardés 24 h après usage : un lien ouvert deux fois répond « déjà confirmée ».
+    expect(verify.values[0]).toEqual(cutoffs.emailLinksBefore);
+    const [change] = deletesFor(statements, 'EmailChangeToken');
+    expect(change.values[0]).toEqual(cutoffs.emailLinksBefore);
     const [refresh] = deletesFor(statements, 'RefreshToken');
     expect(refresh.sql).toContain('("expiresAt" < ? OR "revokedAt" < ?)');
     expect(refresh.values.slice(0, 2)).toEqual([
@@ -166,17 +208,49 @@ describe('MaintenanceService (Prisma simulé)', () => {
     const [reports] = deletesFor(statements, 'CommunityReport');
     // Les signalements encore ouverts ne sont jamais purgés.
     expect(reports.sql).toContain(`"status" <> 'OPEN'`);
+    const [memberReports] = deletesFor(statements, 'CommunityUserReport');
+    expect(memberReports.sql).toContain(`"status" <> 'OPEN'`);
+    // Activité de la communauté : 90 jours après la dernière nouveauté, lue ou non.
+    const [activity] = deletesFor(statements, 'CommunityNotification');
+    expect(activity.sql).toContain('"updatedAt" <');
+    expect(activity.values[0]).toEqual(new Date(NOW.getTime() - 90 * DAY_MS));
   });
 
   it('purge les médias communautaires orphelins dans la transaction verrouillée', async () => {
     const { prisma, tx } = buildPrisma({ locked: true });
     const purgeOrphans = jest.fn().mockResolvedValue(3);
+    const reconcile = jest.fn().mockResolvedValue(undefined);
     const service = new MaintenanceService(prisma, {
       purgeOrphans,
+      reconcile,
     } as unknown as ConstructorParameters<typeof MaintenanceService>[1]);
     const res = await service.runOnce(NOW);
     expect(res.deleted.communityMedia).toBe(3);
     expect(purgeOrphans).toHaveBeenCalledWith(NOW, tx);
+    // Images de contenus masqués depuis 7 jours : retrait du stockage public rejoué.
+    expect(reconcile).toHaveBeenCalledWith(
+      new Date(NOW.getTime() - 7 * DAY_MS),
+    );
+  });
+
+  it('rappelle aux opérateurs ce qui attend, seulement avec le verrou', async () => {
+    const remind = jest.fn().mockResolvedValue(2);
+    const alerts = { remind } as unknown as ConstructorParameters<
+      typeof MaintenanceService
+    >[4];
+    const run = (locked: boolean) =>
+      new MaintenanceService(
+        buildPrisma({ locked }).prisma,
+        undefined,
+        undefined,
+        undefined,
+        alerts,
+      ).runOnce(NOW);
+    expect((await run(true)).operatorReminders).toBe(2);
+    expect(remind).toHaveBeenCalledWith(NOW);
+    remind.mockClear();
+    expect((await run(false)).operatorReminders).toBe(0);
+    expect(remind).not.toHaveBeenCalled();
   });
 
   it('relance les notifications de modération après la purge, si le verrou est obtenu', async () => {
@@ -268,7 +342,7 @@ describe('MaintenanceService (Prisma simulé)', () => {
     await service.handleCron();
     expect(log).toHaveBeenCalledWith(
       expect.stringMatching(
-        /4 événement\(s\) de rappel, 0 jeton\(s\) de push natif inactif\(s\), 0 décision\(s\) de modération, .* supprimé\(s\) ; 0 notification\(s\) de modération relancée\(s\) en \d+ ms/,
+        /4 événement\(s\) de rappel, 0 jeton\(s\) de push natif inactif\(s\), 0 décision\(s\) de modération, .* supprimé\(s\) ; 0 notification\(s\) de modération relancée\(s\), 0 rappel\(s\) aux opérateurs en \d+ ms/,
       ),
     );
 

@@ -40,6 +40,18 @@ function partsFormatter(timeZone: string): Intl.DateTimeFormat {
   return fmt;
 }
 
+/** Fuseau IANA connu de l'environnement (« Europe/Paris », « UTC ») ? */
+export function isTimeZone(timeZone: string): boolean {
+  // « +02:00 » est accepté par `Intl` mais ne suit aucun changement d'heure.
+  if (!/^[A-Za-z]/.test(timeZone)) return false;
+  try {
+    partsFormatter(timeZone);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Fuseau IANA valide, sinon `DEFAULT_TIMEZONE`. */
 export function resolveTimeZone(timeZone: string | null | undefined): string {
   if (!timeZone) return DEFAULT_TIMEZONE;
@@ -175,4 +187,22 @@ export function makeLocalTimeResolver(
     }
     return zonedTimeToUtc(day, hour, minute, tz, offsets);
   };
+}
+
+/** Même jour et même heure murale, dans un autre fuseau (« 08:00 » à Paris → « 08:00 » à Tokyo). */
+export function sameWallClock(
+  at: Date,
+  from: string,
+  resolveTo: (day: string, hour: number, minute: number) => Date,
+): Date {
+  const ms = at.getTime();
+  const wall = new Date(ms + timeZoneOffsetMs(ms, from));
+  const rest = wall.getTime() % 60_000;
+  return new Date(
+    resolveTo(
+      wall.toISOString().slice(0, 10),
+      wall.getUTCHours(),
+      wall.getUTCMinutes(),
+    ).getTime() + rest,
+  );
 }

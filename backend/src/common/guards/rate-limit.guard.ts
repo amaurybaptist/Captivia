@@ -13,6 +13,7 @@ import {
 } from 'rate-limiter-flexible';
 import Redis from 'ioredis';
 import { Request, Response } from 'express';
+import { clientRateLimitKey } from '../http/client-ip';
 
 /** Same consume result shape for Redis and Memory limiters */
 interface RateLimitResult {
@@ -46,6 +47,11 @@ class RedisRateLimiter {
   async consume(ip: string, points = 1): Promise<RateLimitResult> {
     return this.limiter.consume(ip, points);
   }
+
+  /** Rend un point pris pour une action qui n'a pas abouti. */
+  async reward(ip: string): Promise<RateLimitResult> {
+    return this.limiter.reward(ip, 1);
+  }
 }
 
 /**
@@ -65,6 +71,23 @@ class MemoryRateLimiter {
   async consume(ip: string, points = 1): Promise<RateLimitResult> {
     return this.limiter.consume(ip, points);
   }
+
+  /** Rend un point pris pour une action qui n'a pas abouti. */
+  async reward(ip: string): Promise<RateLimitResult> {
+    return this.limiter.reward(ip, 1);
+  }
+}
+
+/** Limiteur à clé libre (IP, animal…) : Redis si REDIS_ENABLED=true, sinon en mémoire. */
+export function createRateLimiter(
+  name: string,
+  points: number,
+  duration: number,
+): Pick<MemoryRateLimiter, 'consume' | 'reward'> {
+  const keyPrefix = `rate-limit:${name}:${points}:${duration}`;
+  return process.env.REDIS_ENABLED === 'true'
+    ? new RedisRateLimiter(keyPrefix, points, duration)
+    : new MemoryRateLimiter(keyPrefix, points, duration);
 }
 
 /**
@@ -73,7 +96,7 @@ class MemoryRateLimiter {
  */
 abstract class BaseRateLimitGuard implements CanActivate {
   private readonly logger = new Logger('RateLimitGuard');
-  private readonly rateLimiter: RedisRateLimiter | MemoryRateLimiter;
+  private readonly rateLimiter: ReturnType<typeof createRateLimiter>;
 
   /**
    * @param name Identifiant du guard : sert de préfixe de clé. Deux guards de limites
@@ -85,18 +108,14 @@ abstract class BaseRateLimitGuard implements CanActivate {
     protected readonly points: number,
     protected readonly duration: number,
   ) {
-    const keyPrefix = `rate-limit:${name}:${points}:${duration}`;
-    this.rateLimiter =
-      process.env.REDIS_ENABLED === 'true'
-        ? new RedisRateLimiter(keyPrefix, points, duration)
-        : new MemoryRateLimiter(keyPrefix, points, duration);
+    this.rateLimiter = createRateLimiter(name, points, duration);
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<Request>();
     const response = context.switchToHttp().getResponse<Response>();
 
-    const ip = this.getClientIp(request);
+    const ip = clientRateLimitKey(request);
 
     try {
       // Consume rate limit tokens
@@ -139,22 +158,11 @@ abstract class BaseRateLimitGuard implements CanActivate {
     }
   }
 
-  /**
-   * Get client IP from request.
-   *
-   * Utilise request.ip, qui respecte le réglage Express 'trust proxy' défini dans main.ts :
-   *  - sans proxy : adresse socket directe (remoteAddress) ;
-   *  - derrière un proxy de confiance (TRUST_PROXY=true) : Express extrait la vraie IP client
-   *    depuis X-Forwarded-For (entrée la plus à droite, ajoutée par le proxy — non spoofable).
-   * On ne lit JAMAIS directement le header X-Forwarded-For fourni par le client :
-   * un attaquant pourrait le forger pour contourner la limite.
-   */
-  private getClientIp(request: Request): string {
-    const ip =
-      request.ip ||
-      request.socket?.remoteAddress ||
-      request.connection?.remoteAddress;
-    return ip || 'unknown';
+  /** Rend le point pris par une requête qui n'a rien produit. */
+  async refund(request: Request): Promise<void> {
+    await this.rateLimiter
+      .reward(clientRateLimitKey(request))
+      .catch(() => undefined);
   }
 }
 
@@ -192,12 +200,15 @@ export class AuthRateLimitGuard extends BaseRateLimitGuard {
   }
 }
 
-/** Créations de comptes invités autorisées par IP et par heure (POST /auth/guest). */
-export const GUEST_CREATION_LIMIT = 5;
+/**
+ * Créations de comptes invités autorisées par IP et par heure (POST /auth/guest). Une adresse de
+ * réseau mobile (CGNAT) ou d'un lieu public est partagée par de vrais visiteurs : 5 en bloquait.
+ */
+export const GUEST_CREATION_LIMIT = 30;
 export const GUEST_CREATION_WINDOW_SECONDS = 60 * 60;
 
 /**
- * Création de comptes invités (POST /auth/guest) : 5 par heure et par IP. Route anonyme qui
+ * Création de comptes invités (POST /auth/guest) : 30 par heure et par IP. Route anonyme qui
  * écrit en base : la limite empêche la création massive de comptes. Pas de captcha côté client
  * aujourd'hui ; une session invité existante est réutilisée par l'app (aucune création à
  * chaque lancement), et les invités inactifs sont purgés (GUEST_RETENTION_DAYS).
@@ -206,5 +217,54 @@ export const GUEST_CREATION_WINDOW_SECONDS = 60 * 60;
 export class GuestCreationRateLimitGuard extends BaseRateLimitGuard {
   constructor() {
     super('guest', GUEST_CREATION_LIMIT, GUEST_CREATION_WINDOW_SECONDS);
+  }
+}
+
+/** Messages « J'ai vu cet animal » acceptés par visiteur et par heure. */
+export const SIGHTING_LIMIT_PER_VISITOR = 5;
+export const SIGHTING_WINDOW_SECONDS = 60 * 60;
+
+/** Et par jour : une seule personne ne doit pas pouvoir épuiser la limite d'un animal. */
+export const SIGHTING_DAILY_LIMIT_PER_VISITOR = 10;
+
+class SightingDailyRateLimitGuard extends BaseRateLimitGuard {
+  constructor() {
+    super('sighting-day', SIGHTING_DAILY_LIMIT_PER_VISITOR, 24 * 60 * 60);
+  }
+}
+
+/** Route anonyme qui envoie un e-mail au propriétaire d'un animal perdu : volontairement étroite. */
+@Injectable()
+export class SightingRateLimitGuard extends BaseRateLimitGuard {
+  private readonly daily = new SightingDailyRateLimitGuard();
+
+  constructor() {
+    super('sighting', SIGHTING_LIMIT_PER_VISITOR, SIGHTING_WINDOW_SECONDS);
+  }
+
+  override async canActivate(context: ExecutionContext): Promise<boolean> {
+    await super.canActivate(context);
+    await this.daily.canActivate(context);
+    // Panne d'envoi ou formulaire refusé : rien n'est parti, l'essai ne compte pas.
+    const http = context.switchToHttp();
+    const request = http.getRequest<Request>();
+    const response = http.getResponse<Response>();
+    response.once('finish', () => {
+      if (response.statusCode !== 400 && response.statusCode !== 503) return;
+      void this.refund(request);
+      void this.daily.refund(request);
+    });
+    return true;
+  }
+}
+
+/**
+ * Page de la personne qui garde (`/public/care-shares/*`) : 60 requêtes / 60 s par IP. Le jeton de
+ * 256 bits ne se devine pas ; la limite borne le travail demandé sans compte.
+ */
+@Injectable()
+export class CareShareRateLimitGuard extends BaseRateLimitGuard {
+  constructor() {
+    super('care-share', 60, 60);
   }
 }

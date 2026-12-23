@@ -1,19 +1,19 @@
-'use client';
-
 import type { ReactNode } from 'react';
-import { AppShell } from '@/components/AppShell';
-import { EmailVerificationBanner } from '@/components/EmailVerificationBanner';
+import { setRequestLocale } from 'next-intl/server';
+import { AppFrame } from '@/components/frames/AppFrame';
+import { RouteMessages } from '@/components/i18n/RouteMessages';
+import { appMessageNames } from '@/lib/route-messages';
 
-/**
- * Couche « application » (DESIGN.md § 6.1) : mes animaux, agenda, paramètres, magasin.
- * `AppShell` rend le rail (bureau), la barre d'onglets (mobile) et le `<main>` ; le bandeau de
- * vérification d'e-mail se place en tête du contenu, sous la barre haute.
- */
-export default function AppGroupLayout({ children }: { children: ReactNode }) {
+type Props = { children: ReactNode; params: Promise<{ locale: string }> };
+
+/** Couche « application » : les textes de l'app, puis son cadre (`AppFrame`). */
+export default async function AppGroupLayout({ children, params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   return (
-    <AppShell>
-      <EmailVerificationBanner />
-      {children}
-    </AppShell>
+    <RouteMessages locale={locale} names={appMessageNames}>
+      <AppFrame>{children}</AppFrame>
+    </RouteMessages>
   );
 }

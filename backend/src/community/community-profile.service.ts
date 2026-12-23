@@ -10,6 +10,7 @@ import {
   CommunityErrorCode,
 } from './community.constants';
 import { badRequest, conflict, forbidden, notFound } from './community.errors';
+import { CommunityActivityService } from './community-activity.service';
 import { CommunityDataService } from './community-data.service';
 import { checkHandle, handleKey } from './handle';
 import { claimHandle, holdHandle } from './handle-hold';
@@ -21,6 +22,9 @@ const profileSelect = {
   handleKey: true,
   rulesVersion: true,
   rulesAcceptedAt: true,
+  notifyReplies: true,
+  notifyReactions: true,
+  notifyPush: true,
   createdAt: true,
   avatar: { select: { key: true } },
 } satisfies Prisma.CommunityProfileSelect;
@@ -47,6 +51,7 @@ export class CommunityProfileService {
     private readonly access: CommunityAccessService,
     private readonly media: CommunityMediaService,
     private readonly data: CommunityDataService,
+    private readonly activity: CommunityActivityService,
   ) {}
 
   /** `suspendedUntil` : suspension portée par le compte (User.communitySuspendedUntil). */
@@ -57,6 +62,9 @@ export class CommunityProfileService {
       rulesVersion: p.rulesVersion,
       rulesAcceptedAt: p.rulesAcceptedAt,
       suspendedUntil: isSuspended(suspendedUntil) ? suspendedUntil : null,
+      notifyReplies: p.notifyReplies,
+      notifyReactions: p.notifyReactions,
+      notifyPush: p.notifyPush,
       createdAt: p.createdAt,
     };
   }
@@ -152,7 +160,13 @@ export class CommunityProfileService {
         'Activate your community profile first.',
       );
     }
-    const data: Prisma.CommunityProfileUncheckedUpdateInput = {};
+    // Préférences d'activité : toujours modifiables, même suspendu ou avant d'accepter de nouvelles
+    // règles (recevoir moins de notifications n'est jamais un droit de publier).
+    const data: Prisma.CommunityProfileUncheckedUpdateInput = {
+      notifyReplies: dto.notifyReplies ?? undefined,
+      notifyReactions: dto.notifyReactions ?? undefined,
+      notifyPush: dto.notifyPush ?? undefined,
+    };
     let rulesVersion = actor.profile.rulesVersion;
     if (dto.acceptRulesVersion !== undefined) {
       if (dto.acceptRulesVersion !== COMMUNITY_RULES_VERSION) {
@@ -165,8 +179,10 @@ export class CommunityProfileService {
       data.rulesAcceptedAt = new Date();
       rulesVersion = COMMUNITY_RULES_VERSION;
     }
+    // `null` ne retire que l'avatar ; ailleurs, il vaut « absent ».
+    const newHandle = dto.handle ?? undefined;
     const changesIdentity =
-      dto.handle !== undefined || dto.avatarMediaId !== undefined;
+      newHandle !== undefined || dto.avatarMediaId !== undefined;
     if (changesIdentity && rulesVersion !== COMMUNITY_RULES_VERSION) {
       throw forbidden(
         CommunityErrorCode.RULES_NOT_ACCEPTED,
@@ -179,8 +195,8 @@ export class CommunityProfileService {
         'Your profile cannot be changed while publishing is suspended.',
       );
     }
-    if (dto.handle !== undefined) {
-      const handle = this.checkedHandle(dto.handle);
+    if (newHandle !== undefined) {
+      const handle = this.checkedHandle(newHandle);
       data.handle = handle.handle;
       data.handleKey = handle.key;
     }
@@ -332,6 +348,7 @@ export class CommunityProfileService {
       data: [{ blockerId: userId, blockedId: target.userId }],
       skipDuplicates: true,
     });
+    await this.activity.forgetBetween(userId, target.userId);
     return { handle: target.handle, blocked: true };
   }
 
@@ -353,15 +370,21 @@ export class CommunityProfileService {
   private checkedHandle(raw: string) {
     const res = checkHandle(raw);
     if (!res.ok) {
-      throw res.reason === 'reserved'
-        ? badRequest(
-            CommunityErrorCode.HANDLE_RESERVED,
-            'This handle is reserved.',
-          )
-        : badRequest(
-            CommunityErrorCode.HANDLE_INVALID,
-            'Handle: 3 to 30 characters, letters, digits, "_" or "." (not at the start or end).',
-          );
+      const [code, message] = {
+        reserved: [
+          CommunityErrorCode.HANDLE_RESERVED,
+          'This handle is reserved.',
+        ],
+        offensive: [
+          CommunityErrorCode.HANDLE_OFFENSIVE,
+          'This handle breaks the community rules.',
+        ],
+        invalid: [
+          CommunityErrorCode.HANDLE_INVALID,
+          'Handle: 3 to 30 characters, letters, digits, "_" or "." (not at the start or end).',
+        ],
+      }[res.reason];
+      throw badRequest(code, message);
     }
     return res;
   }

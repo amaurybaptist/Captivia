@@ -36,7 +36,7 @@ async function readStatus(): Promise<Status> {
  * pour le push ; couper annule tous les rappels programmés, n'en programme plus et retire le
  * téléphone du push.
  */
-export function NativeRemindersCard() {
+export function NativeRemindersCard({ onChange }: { onChange?: () => void }) {
   const t = useTranslations();
   const locale = useLocale();
   const { user, token } = useAuth();
@@ -47,7 +47,8 @@ export function NativeRemindersCard() {
 
   const refresh = useCallback(async () => {
     setStatus(await readStatus());
-  }, []);
+    onChange?.();
+  }, [onChange]);
 
   useEffect(() => {
     let cancelled = false;

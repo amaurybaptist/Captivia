@@ -6,7 +6,14 @@ import {
   SubscriptionStatus,
 } from '@prisma/client';
 import * as crypto from 'crypto';
+import {
+  effectivePremium,
+  entitledSubscriptionsSelect,
+  isEntitledSubscription,
+} from '../common/operators';
+import { MailService } from '../mail/mail.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { manageUrlFor } from './subscription.service';
 
 /** Sous-ensemble utile d'un événement webhook RevenueCat (api_version 1.0). */
 export interface RevenueCatEvent {
@@ -39,6 +46,15 @@ export type WebhookOutcome =
   | 'ignored_type'
   | 'ignored_invalid';
 
+/** Ce qu'il faut écrire à l'abonné une fois l'événement enregistré. */
+interface SubscriptionNotice {
+  kind: 'ended' | 'payment';
+  userId: string;
+  at: Date;
+  source: SubscriptionSource;
+  productId: string;
+}
+
 const PROVIDER = 'revenuecat';
 
 /** Types qui (ré)ouvrent l'accès. */
@@ -54,6 +70,12 @@ const ACTIVE_TYPES = new Set([
 ]);
 /** cancel_reason qui signifient un remboursement : accès retiré immédiatement. */
 const REFUND_REASONS = new Set(['CUSTOMER_SUPPORT', 'REFUND']);
+
+/** Un paiement refusé que le store relance encore : l'accès n'est pas terminé. */
+const PAYMENT_TROUBLE = new Set<SubscriptionStatus>([
+  SubscriptionStatus.BILLING_ISSUE,
+  SubscriptionStatus.IN_GRACE_PERIOD,
+]);
 
 /** Compare deux secrets en temps constant (hachage préalable : longueurs égales, pas de fuite de longueur). */
 export function safeSecretEqual(provided: string, expected: string): boolean {
@@ -101,7 +123,10 @@ function sourceFromStore(store: string | null): SubscriptionSource | null {
 export class RevenueCatWebhookService {
   private readonly logger = new Logger(RevenueCatWebhookService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mail: MailService,
+  ) {}
 
   entitlementId(): string {
     return (process.env.REVENUECAT_ENTITLEMENT_ID || '').trim() || 'premium';
@@ -115,8 +140,10 @@ export class RevenueCatWebhookService {
       return 'ignored_invalid';
     }
 
+    const notices: SubscriptionNotice[] = [];
+    let outcome: WebhookOutcome;
     try {
-      return await this.prisma.$transaction(async (tx) => {
+      outcome = await this.prisma.$transaction(async (tx) => {
         const userId = await this.resolveUserId(tx, event, type);
         // Insertion d'abord : la contrainte UNIQUE garantit l'idempotence même en concurrence.
         const log = await tx.paymentEvent.create({
@@ -129,7 +156,14 @@ export class RevenueCatWebhookService {
           },
           select: { id: true },
         });
-        const outcome = await this.apply(tx, event, type, eventId, userId);
+        const outcome = await this.apply(
+          tx,
+          event,
+          type,
+          eventId,
+          userId,
+          notices,
+        );
         if (outcome !== 'applied') {
           await tx.paymentEvent.update({
             where: { id: log.id },
@@ -148,6 +182,47 @@ export class RevenueCatWebhookService {
       }
       throw e;
     }
+    // Après l'enregistrement, sans retenir la réponse : le store rejouerait l'événement.
+    for (const notice of notices) {
+      void this.notify(notice).catch((error: unknown) =>
+        this.logger.error(
+          `Avis d'abonnement non envoyé : ${error instanceof Error ? error.message : 'erreur inconnue'}`,
+        ),
+      );
+    }
+    return outcome;
+  }
+
+  /** E-mail de fin d'abonnement ou de paiement refusé. Rien si Premium reste ouvert autrement. */
+  private async notify(notice: SubscriptionNotice): Promise<void> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: notice.userId },
+      select: {
+        email: true,
+        locale: true,
+        timezone: true,
+        isPremium: true,
+        role: true,
+        subscriptions: entitledSubscriptionsSelect(),
+      },
+    });
+    if (!user?.email) return;
+    if (notice.kind === 'ended') {
+      if (effectivePremium(user)) return;
+      await this.mail.sendSubscriptionEnded(
+        user.email,
+        user.locale,
+        notice.at,
+        user.timezone,
+      );
+      return;
+    }
+    if (effectivePremium({ ...user, subscriptions: [] })) return;
+    await this.mail.sendPaymentProblem(
+      user.email,
+      user.locale,
+      manageUrlFor(notice.source, notice.productId),
+    );
   }
 
   /** Payload journalisé sans les attributs d'abonné (peuvent contenir e-mail, nom…). */
@@ -185,6 +260,7 @@ export class RevenueCatWebhookService {
     type: string,
     eventId: string,
     userId: string | null,
+    notices: SubscriptionNotice[],
   ): Promise<WebhookOutcome> {
     if (type === 'TEST') return 'ignored_type';
     if (!userId) {
@@ -240,7 +316,10 @@ export class RevenueCatWebhookService {
       willRenew = type !== 'NON_RENEWING_PURCHASE';
     } else if (type === 'CANCELLATION') {
       const reason = str(event.cancel_reason);
-      if (reason && REFUND_REASONS.has(reason)) {
+      if (reason === 'BILLING_ERROR') {
+        // Même incident que BILLING_ISSUE, sans la date de grâce : personne n'a résilié.
+        status = SubscriptionStatus.BILLING_ISSUE;
+      } else if (reason && REFUND_REASONS.has(reason)) {
         status = SubscriptionStatus.REFUNDED;
         currentPeriodEnd = eventAt; // accès retiré immédiatement
       } else {
@@ -263,20 +342,64 @@ export class RevenueCatWebhookService {
       return 'ignored_type'; // SUBSCRIPTION_PAUSED, INVOICE_ISSUANCE…
     }
 
+    // Deux avis du même incident peuvent arriver ensemble : l'un après l'autre.
+    await tx.$queryRaw`
+      SELECT 1 FROM "Subscription"
+      WHERE "source" = ${source}::"SubscriptionSource"
+        AND "originalTransactionId" = ${originalTransactionId}
+      FOR UPDATE`;
     const existing = await tx.subscription.findUnique({
       where: {
         source_originalTransactionId: { source, originalTransactionId },
       },
-      select: { id: true, lastEventAt: true },
+      select: {
+        id: true,
+        lastEventAt: true,
+        status: true,
+        currentPeriodEnd: true,
+      },
     });
-    if (
-      existing?.lastEventAt &&
-      eventAt.getTime() < existing.lastEventAt.getTime()
-    ) {
+    const stale =
+      existing?.lastEventAt != null &&
+      eventAt.getTime() < existing.lastEventAt.getTime();
+    // Le délai de grâce n'est porté que par BILLING_ISSUE : arrivé après l'annulation du même
+    // incident, il reste à prendre.
+    const lateGrace =
+      status === SubscriptionStatus.IN_GRACE_PERIOD &&
+      existing?.status === SubscriptionStatus.BILLING_ISSUE;
+    if (stale && !lateGrace) {
       this.logger.log(
         `Webhook RevenueCat ${type} (${eventId}) plus ancien que le dernier appliqué : ignoré`,
       );
       return 'ignored_stale';
+    }
+
+    if (
+      status === SubscriptionStatus.BILLING_ISSUE &&
+      existing?.status === SubscriptionStatus.IN_GRACE_PERIOD &&
+      isEntitledSubscription(existing)
+    ) {
+      status = SubscriptionStatus.IN_GRACE_PERIOD;
+      currentPeriodEnd = existing.currentPeriodEnd;
+      willRenew = true;
+    }
+
+    if (environment === SubscriptionEnvironment.PRODUCTION) {
+      const ended =
+        status === SubscriptionStatus.EXPIRED ||
+        status === SubscriptionStatus.REFUNDED;
+      const wasOver =
+        !existing ||
+        existing.status === SubscriptionStatus.EXPIRED ||
+        existing.status === SubscriptionStatus.REFUNDED;
+      const known = existing != null && PAYMENT_TROUBLE.has(existing.status);
+      const kind =
+        ended && !wasOver
+          ? 'ended'
+          : PAYMENT_TROUBLE.has(status) && !known
+            ? 'payment'
+            : null;
+      if (kind) notices.push({ kind, userId, at: eventAt, source, productId });
     }
 
     const data = {
@@ -288,7 +411,7 @@ export class RevenueCatWebhookService {
       willRenew,
       environment,
       lastEventId: eventId,
-      lastEventAt: eventAt,
+      lastEventAt: stale ? existing?.lastEventAt : eventAt,
     };
     if (existing) {
       await tx.subscription.update({ where: { id: existing.id }, data });

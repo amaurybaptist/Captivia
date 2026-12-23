@@ -1,0 +1,109 @@
+{
+  "name": "Captivia, pet health record",
+  "short_name": "Captivia",
+  "description": "Vaccinations, treatments, weigh-ins and vet visits for your animals, with timely reminders and care sheets for each species.",
+  "lang": "en",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/en/mes-animaux",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
+  "categories": [
+    "lifestyle",
+    "health",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Schedule",
+      "url": "/en/agenda",
+      "icons": [
+        {
+          "src": "/icons/shortcut-agenda.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "My Animals",
+      "url": "/en/mes-animaux/liste",
+      "icons": [
+        {
+          "src": "/icons/shortcut-animals.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Species guides",
+      "url": "/en/especes",
+      "icons": [
+        {
+          "src": "/icons/shortcut-species.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-en.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Your animals’ day"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-en.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "The care schedule"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-en.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "An animal’s record"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-en.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Your animals’ day"
+    }
+  ]
+}

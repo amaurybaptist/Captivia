@@ -1,11 +1,10 @@
 /**
- * Partage du carnet de santé dans l'app native : `window.print()` est sans effet dans la WebView
- * Capacitor. Le carnet est écrit comme fichier HTML autonome (styles inclus, lisible dans tout
- * navigateur et imprimable en PDF) dans le cache de l'app, puis confié à la feuille de partage.
- * Les plugins sont importés dynamiquement : ils restent hors du bundle web.
+ * Documents HTML autonomes remis par l'app native, où `window.print()` est sans effet : styles inclus,
+ * lisibles dans tout navigateur et imprimables en PDF. L'envoi passe par `saveOrShareFile`.
  */
+import { fileSlug } from './save-file';
 
-const escapeHtml = (value: string) =>
+export const escapeHtml = (value: string) =>
   value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -39,43 +38,18 @@ export function buildCarnetHtml({
   ].join('\n');
 }
 
-/** Nom de fichier sûr : `carnet-<nom>-<YYYY-MM-DD>.html`. */
-export function carnetFileName(animalName: string, day: string): string {
-  const slug =
-    animalName
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'animal';
-  return `carnet-${slug}-${day}.html`;
+/** Nom de fichier sûr : `carnet-<nom>-<YYYY-MM-DD>.html` (ou `.json` pour l'export de données). */
+export function carnetFileName(animalName: string, day: string, extension: 'html' | 'json' = 'html'): string {
+  return `carnet-${fileSlug(animalName, 'animal')}-${day}.${extension}`;
 }
 
-/** true si l'utilisateur a simplement fermé la feuille de partage (pas une erreur). */
-export function isShareCancelled(err: unknown): boolean {
-  const message = err instanceof Error ? err.message : String(err ?? '');
-  return /cancel/i.test(message);
+const htmlFile = (fileName: string, html: string) => new File([html], fileName, { type: 'text/html' });
+
+/** Le navigateur sait-il confier un fichier HTML à une autre application (messagerie, courriel) ? */
+export function canShareCarnetOnWeb(): boolean {
+  return typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [htmlFile('carnet.html', '')] });
 }
 
-/** Écrit le fichier dans le cache de l'app puis ouvre la feuille de partage native. */
-export async function shareCarnetFile({
-  fileName,
-  html,
-  title,
-}: {
-  fileName: string;
-  html: string;
-  title: string;
-}): Promise<void> {
-  const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([
-    import('@capacitor/filesystem'),
-    import('@capacitor/share'),
-  ]);
-  const { uri } = await Filesystem.writeFile({
-    path: fileName,
-    data: html,
-    directory: Directory.Cache,
-    encoding: Encoding.UTF8,
-  });
-  await Share.share({ title, dialogTitle: title, files: [uri] });
+export async function shareCarnetOnWeb({ fileName, html, title }: { fileName: string; html: string; title: string }): Promise<void> {
+  await navigator.share({ title, files: [htmlFile(fileName, html)] });
 }

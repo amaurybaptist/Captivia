@@ -1,0 +1,40 @@
+{
+  "title": "Chi sono?",
+  "clues": {
+    "habitat": "Ambiente",
+    "size": "Dimensioni",
+    "lifespan": "Longevità",
+    "behaviour": "Comportamento",
+    "feature": "Segno particolare",
+    "latin": "Nome latino",
+    "photo": "Foto"
+  },
+  "play": {
+    "prompt": "La tua risposta",
+    "guess": "Rispondi",
+    "next": "Vedi l’indizio successivo",
+    "giveUp": "Mostra la risposta",
+    "progress": "Indizio {clues} di {total}"
+  },
+  "verdict": {
+    "correct": "È proprio lui.",
+    "close": "Sei sulla buona strada. Manca la specie esatta.",
+    "wrong": "Non è questo animale. Ecco un altro indizio.",
+    "lost": "Non è questo animale."
+  },
+  "rank": {
+    "expert": "Lo conosci a memoria.",
+    "sharp": "L’hai riconosciuto presto.",
+    "good": "Trovato prima della foto.",
+    "photo": "Riconosciuto dalla foto.",
+    "missed": "Andrà meglio la prossima volta."
+  },
+  "answer": "Era: {name}",
+  "share": {
+    "title": "Captivia · Chi sono? n. {number}",
+    "freeTitle": "Captivia · Chi sono?",
+    "found": "Trovato con {clues} indizi su {total}",
+    "foundOne": "Trovato al primo indizio",
+    "missed": "Questa volta non trovato"
+  }
+}

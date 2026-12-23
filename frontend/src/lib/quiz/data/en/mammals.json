@@ -1,0 +1,482 @@
+{
+ "mammals-easy-01": {
+  "prompt": "What is the largest known animal?",
+  "options": [
+   "The blue whale",
+   "The whale shark",
+   "The African savanna elephant",
+   "The sperm whale"
+  ],
+  "explanation": "It can exceed 30 m and 150 tonnes, yet it feeds almost entirely on krill, small shrimp-like animals."
+ },
+ "mammals-easy-02": {
+  "prompt": "What is the fastest land animal?",
+  "options": [
+   "The cheetah",
+   "The lion",
+   "The springbok",
+   "The horse"
+  ],
+  "explanation": "It gets close to 100 km/h, but only for a few hundred metres. Its half-exposed claws grip the ground."
+ },
+ "mammals-easy-03": {
+  "prompt": "What does the platypus do that no other mammals do, apart from echidnas?",
+  "options": [
+   "It lays eggs",
+   "It feeds its young on milk",
+   "It breathes air",
+   "It has fur"
+  ],
+  "explanation": "The young lap milk that seeps from their mother’s skin, as she has no teats."
+ },
+ "mammals-easy-04": {
+  "prompt": "What does the giant panda eat almost exclusively?",
+  "options": [
+   "Bamboo",
+   "Fish",
+   "Ants",
+   "Oranges"
+  ],
+  "explanation": "It spends up to fourteen hours a day eating, as it digests bamboo poorly. A wrist bone works as a thumb to grip stems."
+ },
+ "mammals-easy-05": {
+  "prompt": "Why do cats need meat?",
+  "options": [
+   "They cannot make enough taurine",
+   "They only like the taste of salt",
+   "They can only digest raw meat",
+   "They keep growing all their lives"
+  ],
+  "explanation": "This amino acid protects the heart and eyes. It is found in animal tissue and in complete cat food."
+ },
+ "mammals-easy-06": {
+  "prompt": "Why do beavers build dams?",
+  "options": [
+   "To keep the water deep",
+   "To catch trout",
+   "To keep themselves warm",
+   "To drive otters away"
+  ],
+  "explanation": "The entrance to their home stays under water, out of predators’ reach. Beavers are herbivores: they eat bark and plants."
+ },
+ "mammals-easy-07": {
+  "prompt": "Where is a rabbit’s blind spot?",
+  "options": [
+   "Right in front of its nose",
+   "On its left side only",
+   "Just above its ears",
+   "Along both sides of its body"
+  ],
+  "explanation": "Its eyes sit on the sides and see almost all the way round, except under its muzzle. Bring your hand in from the side rather than straight at its nose."
+ },
+ "mammals-easy-08": {
+  "prompt": "What are the African elephant’s big ears mainly for?",
+  "options": [
+   "Losing heat",
+   "Storing fat",
+   "Carrying its young",
+   "Swimming faster"
+  ],
+  "explanation": "They are full of blood vessels, and flapping them cools the blood."
+ },
+ "mammals-easy-09": {
+  "prompt": "What is the koala’s main food?",
+  "options": [
+   "Eucalyptus",
+   "Bamboo",
+   "Honey",
+   "Coconuts"
+  ],
+  "explanation": "The leaves are poor in nutrients and toxic to many animals. To save energy it sleeps up to twenty hours a day."
+ },
+ "mammals-easy-10": {
+  "prompt": "What is in a dromedary’s hump?",
+  "options": [
+   "Fat",
+   "Water",
+   "Air",
+   "Milk"
+  ],
+  "explanation": "It draws on this reserve when food is scarce. As for water, it loses little and can drink over a hundred litres at once."
+ },
+ "mammals-easy-11": {
+  "prompt": "Where does a red kangaroo joey grow after birth?",
+  "options": [
+   "In a pouch",
+   "In a burrow",
+   "In a nest",
+   "On its father’s back"
+  ],
+  "explanation": "It is born tiny, weighing less than a gram, then crawls to its mother’s pouch and latches on to a teat."
+ },
+ "mammals-easy-12": {
+  "prompt": "Which animal are dogs descended from?",
+  "options": [
+   "The wolf",
+   "The fox",
+   "The jackal",
+   "The hyena"
+  ],
+  "explanation": "Domestication began at least 15,000 years ago. All breeds, from the chihuahua to the Great Dane, are one species."
+ },
+ "mammals-easy-13": {
+  "prompt": "What should you offer a thirsty hedgehog in the garden?",
+  "options": [
+   "Water",
+   "Milk",
+   "Fruit juice",
+   "Sugar water"
+  ],
+  "explanation": "Cow’s milk gives it diarrhoea. A shallow dish of clean water is enough."
+ },
+ "mammals-easy-14": {
+  "prompt": "How does the common pipistrelle find insects at night?",
+  "options": [
+   "By the echo of its calls",
+   "By their smell alone",
+   "By moonlight on their wings",
+   "By touching leaves"
+  ],
+  "explanation": "Its calls are too high-pitched for our ears. It can catch hundreds of midges and mosquitoes a night."
+ },
+ "mammals-easy-15": {
+  "prompt": "How many vertebrae does a giraffe have in its neck?",
+  "options": [
+   "Seven, like us",
+   "Fourteen",
+   "Twenty-five",
+   "About forty"
+  ],
+  "explanation": "Almost all mammals have seven. A giraffe’s can be up to 25 cm long each."
+ },
+ "mammals-easy-16": {
+  "prompt": "What colour is a polar bear’s skin under its fur?",
+  "options": [
+   "Black",
+   "White",
+   "Pink",
+   "Blue"
+  ],
+  "explanation": "Its hairs are hollow and transparent, and look white because they scatter light."
+ },
+ "mammals-medium-01": {
+  "prompt": "What does the sperm whale hunt more than 1,000 m down?",
+  "options": [
+   "Squid",
+   "Krill",
+   "Seals",
+   "Seaweed"
+  ],
+  "explanation": "It holds its breath for around an hour and finds prey in the dark with very powerful clicks."
+ },
+ "mammals-medium-02": {
+  "prompt": "What are the Eurasian lynx’s broad paws for in winter?",
+  "options": [
+   "Staying on top of the snow",
+   "Skating across frozen lakes",
+   "Fishing under water",
+   "Digging tunnels"
+  ],
+  "explanation": "Covered in fur, they spread its weight. It hunts alone, by stealth, and mostly takes roe deer."
+ },
+ "mammals-medium-03": {
+  "prompt": "What does a female nine-banded armadillo almost always give birth to?",
+  "options": [
+   "Identical quadruplets",
+   "A single pup",
+   "About ten pups",
+   "Soft-shelled eggs"
+  ],
+  "explanation": "A single fertilised egg splits into four, so all the pups are of the same sex."
+ },
+ "mammals-medium-04": {
+  "prompt": "Which land animals are manatees most closely related to?",
+  "options": [
+   "Elephants",
+   "Cows",
+   "Hippopotamuses",
+   "Bears"
+  ],
+  "explanation": "They shared ancestors more than 50 million years ago. Manatees graze on water plants for up to eight hours a day."
+ },
+ "mammals-medium-05": {
+  "prompt": "Which humpback whales sing long songs?",
+  "options": [
+   "Males",
+   "Females",
+   "Calves",
+   "The whole pod at once"
+  ],
+  "explanation": "Males in the same region share a song, which changes from season to season."
+ },
+ "mammals-medium-06": {
+  "prompt": "How do naked mole-rats live?",
+  "options": [
+   "In a colony with one queen",
+   "Alone, except in spring",
+   "In pairs for life",
+   "In herds that roam the grasslands"
+  ],
+  "explanation": "As in bees, only one female breeds. The others dig, find food and defend the colony."
+ },
+ "mammals-medium-07": {
+  "prompt": "What does the sea otter do with a stone?",
+  "options": [
+   "It cracks shells",
+   "It builds a dam",
+   "It weighs itself down to sleep",
+   "It gives it to its pups"
+  ],
+  "explanation": "Lying on its back, it rests the stone on its belly. Its fur is the densest in the animal kingdom."
+ },
+ "mammals-medium-08": {
+  "prompt": "Which disease has devastated Tasmanian devils?",
+  "options": [
+   "A contagious cancer",
+   "Bird flu from chickens",
+   "Rabies",
+   "Myxomatosis"
+  ],
+  "explanation": "It spreads through bites and disfigures the face. Healthy populations are being kept apart to save the species."
+ },
+ "mammals-medium-09": {
+  "prompt": "Which animal is the okapi most closely related to?",
+  "options": [
+   "The giraffe",
+   "The zebra",
+   "The horse",
+   "The antelope"
+  ],
+  "explanation": "Its stripes hide it in the forests of the Congo. Like the giraffe, it has a very long, dark tongue."
+ },
+ "mammals-medium-10": {
+  "prompt": "What does the Sunda pangolin do when attacked?",
+  "options": [
+   "It curls into a ball",
+   "It shoots out its scales",
+   "It charges head down",
+   "It dives into water"
+  ],
+  "explanation": "Its scales are made of keratin, like our nails. This defence is no protection against poachers."
+ },
+ "mammals-medium-11": {
+  "prompt": "What does the hippopotamus do at night?",
+  "options": [
+   "It grazes on land",
+   "It hunts for fish",
+   "It sleeps on the river bed",
+   "It migrates to the sea"
+  ],
+  "explanation": "It eats about 40 kg of grass a night. By day, water protects its sensitive skin from the sun."
+ },
+ "mammals-medium-12": {
+  "prompt": "Which colours can a dog tell apart best?",
+  "options": [
+   "Blue and yellow",
+   "Red and green",
+   "Red and orange",
+   "None, it only sees grey"
+  ],
+  "explanation": "Its eyes have two kinds of colour-sensitive cells, ours have three. A red toy gets lost in the grass, while a blue one stands out."
+ },
+ "mammals-medium-13": {
+  "prompt": "How does a bottlenose dolphin announce itself to its companions?",
+  "options": [
+   "With its own whistle",
+   "With a backward leap",
+   "With a scent in the water",
+   "With a slap of its tail"
+  ],
+  "explanation": "Each dolphin invents its sound “signature” when young. Others copy it to call that dolphin."
+ },
+ "mammals-medium-14": {
+  "prompt": "Who leads a clan of spotted hyenas?",
+  "options": [
+   "A female",
+   "The oldest male",
+   "The fastest runner",
+   "Nobody, each lives alone"
+  ],
+  "explanation": "Females are dominant and pass their rank on to their cubs. These hyenas hunt most of their food themselves."
+ },
+ "mammals-medium-15": {
+  "prompt": "How does the golden hamster live in the wild?",
+  "options": [
+   "Alone, in a burrow",
+   "In a colony, under a tree",
+   "In pairs, among stones",
+   "In groups, in tall grass"
+  ],
+  "explanation": "Burrows studied in Syria and Turkey went down 65 cm on average. That is why it needs deep bedding, and no cage mate."
+ },
+ "mammals-medium-16": {
+  "prompt": "What does the Bornean orangutan build almost every evening?",
+  "options": [
+   "A nest of branches",
+   "A dam of mud and stones",
+   "A burrow",
+   "A raft"
+  ],
+  "explanation": "It bends and weaves branches in a few minutes, several metres up. Young ones learn by watching their mother."
+ },
+ "mammals-hard-01": {
+  "prompt": "How do scientists tell individual North Atlantic right whales apart?",
+  "options": [
+   "By rough patches on the head",
+   "By the colour of their eyes",
+   "By the shape of their teeth",
+   "By the number of their ribs"
+  ],
+  "explanation": "These patches of rough skin form a unique pattern. Fewer than 400 whales remain."
+ },
+ "mammals-hard-02": {
+  "prompt": "Where does the vaquita, the world’s most endangered cetacean, live?",
+  "options": [
+   "The Gulf of California",
+   "The Baltic Sea",
+   "Hudson Bay in Canada",
+   "The Bay of Bengal"
+  ],
+  "explanation": "About ten remain. They drown in nets set for a fish called the totoaba."
+ },
+ "mammals-hard-03": {
+  "prompt": "What is a cat doing when it holds its mouth half open after sniffing something?",
+  "options": [
+   "Analysing it with a second organ",
+   "Cooling itself down on a warm day",
+   "Getting ready to bite",
+   "Spitting out a hair"
+  ],
+  "explanation": "Small ducts behind its incisors lead to the vomeronasal organ, which picks up chemical messages from other cats. This grimace is called flehmen."
+ },
+ "mammals-hard-04": {
+  "prompt": "How long can a bowhead whale live?",
+  "options": [
+   "More than 200 years",
+   "About 40 years",
+   "About 80 years",
+   "About 110 years"
+  ],
+  "explanation": "One was found with a harpoon tip made around 1880 still inside it. No other mammal lives as long."
+ },
+ "mammals-hard-05": {
+  "prompt": "What does the Malayan tapir do with its snout?",
+  "options": [
+   "It grasps leaves",
+   "It drills into bark",
+   "It catches fish",
+   "It makes its calls louder"
+  ],
+  "explanation": "This short trunk is mobile and can grip. Calves are born striped and spotted, then turn black and white."
+ },
+ "mammals-hard-06": {
+  "prompt": "Where do the last Javan rhinos live?",
+  "options": [
+   "In one Indonesian park",
+   "Throughout Vietnam",
+   "In a reserve in Kenya",
+   "In northern Australia and Papua"
+  ],
+  "explanation": "Ujung Kulon National Park is home to a few dozen. The last one in Vietnam was killed around 2010."
+ },
+ "mammals-hard-07": {
+  "prompt": "What is the saiga antelope’s big nose for?",
+  "options": [
+   "Filtering and warming air",
+   "Storing water for the dry season",
+   "Digging in snow",
+   "Crushing seeds"
+  ],
+  "explanation": "It traps the dust of the steppe in summer and warms icy air in winter."
+ },
+ "mammals-hard-08": {
+  "prompt": "Which plants does the lesser long-nosed bat pollinate?",
+  "options": [
+   "Agaves and cacti",
+   "Sunflowers in open fields",
+   "Asian orchids",
+   "Roses"
+  ],
+  "explanation": "It drinks their nectar at night with its long tongue. Agave is used to make tequila."
+ },
+ "mammals-hard-09": {
+  "prompt": "What does the American pika do in summer to prepare for winter?",
+  "options": [
+   "It dries plants into hay",
+   "It fattens up, then hibernates",
+   "It moves to the plains",
+   "It digs into the ice"
+  ],
+  "explanation": "It piles the hay under rocks and eats it beneath the snow. This cousin of the rabbit copes badly with heat."
+ },
+ "mammals-hard-10": {
+  "prompt": "What can an Amazon river dolphin’s head do, unlike that of other dolphins?",
+  "options": [
+   "Turn to the side",
+   "Pull into the body",
+   "Give off light",
+   "Tuck under the belly"
+  ],
+  "explanation": "Its neck vertebrae are not fused, so it can hunt between the trees of the flooded forest."
+ },
+ "mammals-hard-11": {
+  "prompt": "How deep has the southern elephant seal been known to dive?",
+  "options": [
+   "More than 2,000 m",
+   "About 100 m",
+   "About 400 m",
+   "About 900 m"
+  ],
+  "explanation": "It stores oxygen in its blood and muscles. A dive can last more than an hour and a half."
+ },
+ "mammals-hard-12": {
+  "prompt": "What is the Philippine tarsier unable to do?",
+  "options": [
+   "Move its eyes",
+   "Leap",
+   "Climb",
+   "See at night"
+  ],
+  "explanation": "Each eye is as big as its brain and stays fixed. It makes up for it by turning its head almost right round."
+ },
+ "mammals-hard-13": {
+  "prompt": "At sea, how much of its brain does the northern fur seal put to sleep?",
+  "options": [
+   "One half at a time",
+   "None, it never sleeps",
+   "Both halves together, for hours",
+   "Only the part for memory"
+  ],
+  "explanation": "One flipper keeps paddling meanwhile. On land it mostly sleeps with its whole brain."
+ },
+ "mammals-hard-14": {
+  "prompt": "Which domestic animal is descended from the guanaco?",
+  "options": [
+   "The llama",
+   "The sheep",
+   "The dromedary",
+   "The Angora goat"
+  ],
+  "explanation": "Andean peoples domesticated it more than 4,000 years ago. The alpaca descends mainly from the vicuña."
+ },
+ "mammals-hard-15": {
+  "prompt": "How can a horse doze standing up?",
+  "options": [
+   "It locks its legs",
+   "It leans on its tail",
+   "It tenses all its muscles",
+   "It props itself against a tree"
+  ],
+  "explanation": "Tendons and ligaments hold its legs with almost no effort. Yet it must lie down for REM sleep, so it needs enough room to stretch out."
+ },
+ "mammals-hard-16": {
+  "prompt": "How do musk oxen protect their calves from wolves?",
+  "options": [
+   "In a circle, horns outwards",
+   "By hiding them under snow",
+   "By swimming away across a fjord",
+   "By mimicking a bear"
+  ],
+  "explanation": "Adults face the danger with the young in the middle. Beneath their long hair a very warm wool, qiviut, keeps out the cold."
+ }
+}

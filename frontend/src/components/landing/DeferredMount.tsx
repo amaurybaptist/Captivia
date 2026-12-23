@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { cx } from '@/components/ui';
+import { cx } from '@/components/ui/cx';
 
 /** Distance avant le viewport à partir de laquelle le contenu est monté. */
 const ROOT_MARGIN = '900px 0px';
@@ -36,7 +36,8 @@ export function DeferredMount({ children, placeholderClassName }: { children: Re
 
   return (
     <div ref={ref} className={cx(!visible && placeholderClassName)}>
-      {visible ? children : null}
+      {/* Sans JavaScript, rien ne viendra remplir cette place : elle se referme. */}
+      {visible ? children : <noscript><style>{'div:has(> noscript){min-height:0!important}'}</style></noscript>}
     </div>
   );
 }

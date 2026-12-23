@@ -1,16 +1,17 @@
 /**
- * Tableau de bord « Aujourd'hui » et fiche animal : fonctions pures (alertes graduées, statut
- * des soins, dernière pesée, conseil « Bon à savoir », âge, poids). Aucun appel réseau ici :
- * les pages chargent les données, ce module les interprète (testé dans lib/__tests__/today.test.ts).
+ * Fiche animal et repères partagés : fonctions pures (alertes graduées, dernière pesée, conseil
+ * « Bon à savoir », âge, poids). Aucun appel réseau ici : les pages chargent les données, ce module
+ * les interprète. L'écran « Aujourd'hui » a les siennes dans `day.ts`.
  */
-import type { AnimalMeasurement, Medication, Vaccination, VetAppointment } from './api';
-import { currentMedications } from './carnet';
-import { displayDay, type AgendaItem } from './agenda';
-import { localDayKey } from './dates';
+import { isWildSpecies } from '@/content/wild-species';
+import type { AnimalMeasurement, BreedingEventType, BreedingRecord, Medication, Vaccination, VetAppointment } from './api';
+import { currentBoosters, currentMedications } from './carnet';
+import { dayKey, daysBetween, localDayKey } from './dates';
 import { formatRange } from './units';
+import { speciesDisplayName, type SpeciesDisplayName, type SpeciesNames } from './species';
 import type { CareStatus } from '@/components/ui/CareTimeline';
 
-const DAY_MS = 86_400_000;
+export { formatWeight } from './weight';
 
 /** Seuils (jours) des alertes : rappel de vaccin proche, pesée à refaire, pesée très ancienne. */
 export const VACCINE_SOON_DAYS = 30;
@@ -22,67 +23,13 @@ function time(value: string | null | undefined): number {
   return Number.isNaN(ms) ? NaN : ms;
 }
 
-/** Début du jour local de `date`. */
-function startOfDay(date: Date): number {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-}
-
-/** Écart en jours calendaires locaux entre `now` et `value` (positif = dans le futur). */
-export function daysFrom(value: string | Date, now: Date = new Date()): number {
-  const d = value instanceof Date ? value : new Date(value);
-  return Math.round((startOfDay(d) - startOfDay(now)) / DAY_MS);
-}
-
-// ---------------------------------------------------------------------------
-// Agenda → frise
-// ---------------------------------------------------------------------------
-
 /**
- * Statut d'un soin de l'agenda pour la frise : fait, sauté, en retard (échéance passée encore à
- * faire), à faire aujourd'hui, prévu plus tard.
+ * Écart en jours entre `now` et `value` (positif = dans le futur). Une date calendaire de l'API se
+ * compte sur le jour écrit, un instant sur son jour local. `NaN` si la date est illisible.
  */
-export function careStatusOf(item: AgendaItem, now: Date = new Date()): CareStatus {
-  if (item.status === 'done') return 'done';
-  if (item.status === 'skipped' || item.status === 'cancelled') return 'skipped';
-  const today = localDayKey(now);
-  const day = displayDay(item);
-  if (day < today) return 'overdue';
-  if (day > today) return 'planned';
-  // Aujourd'hui : une prise à heure fixe dépassée depuis plus d'une heure est en retard.
-  if (!item.allDay && time(item.date) < now.getTime() - 3_600_000) return 'overdue';
-  return 'due';
-}
-
-export interface DaySummary {
-  /** Soins du jour restant à faire. */
-  due: number;
-  /** Soins en retard (jours précédents ou heure dépassée). */
-  overdue: number;
-  /** Soins du jour déjà faits. */
-  done: number;
-  /** Rendez-vous vétérinaires à venir sur la période. */
-  appointments: number;
-}
-
-export function summarizeAgenda(items: AgendaItem[], now: Date = new Date()): DaySummary {
-  const summary: DaySummary = { due: 0, overdue: 0, done: 0, appointments: 0 };
-  const today = localDayKey(now);
-  for (const item of items) {
-    const status = careStatusOf(item, now);
-    if (status === 'overdue') summary.overdue++;
-    else if (status === 'due') summary.due++;
-    else if (status === 'done' && displayDay(item) === today) summary.done++;
-    if (item.type === 'vet_appointment' && (status === 'planned' || status === 'due')) summary.appointments++;
-  }
-  return summary;
-}
-
-/** Frise : retards d'abord (au plus `overdueLimit`), puis le jour et les jours suivants, triés. */
-export function timelineItems(items: AgendaItem[], now: Date = new Date(), limit = 8): AgendaItem[] {
-  const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-  const overdue = sorted.filter((i) => careStatusOf(i, now) === 'overdue');
-  const rest = sorted.filter((i) => careStatusOf(i, now) !== 'overdue');
-  return [...overdue.slice(-3), ...rest].slice(0, limit);
+export function daysFrom(value: string | Date, now: Date = new Date()): number {
+  const day = dayKey(value);
+  return day ? daysBetween(localDayKey(now), day) : NaN;
 }
 
 // ---------------------------------------------------------------------------
@@ -125,15 +72,8 @@ export function animalAlerts({ animal, vaccinations, medications, measurements }
   const base = { animalId: animal.id, animalName: animal.name };
   const alerts: AnimalAlert[] = [];
 
-  // Un rappel par nom de vaccin : le plus récent fait foi.
-  const latestByVaccine = new Map<string, Vaccination>();
-  for (const v of vaccinations ?? []) {
-    const key = v.name.trim().toLowerCase();
-    const previous = latestByVaccine.get(key);
-    if (!previous || time(v.date) > time(previous.date)) latestByVaccine.set(key, v);
-  }
-  for (const v of latestByVaccine.values()) {
-    if (!v.nextDueDate || Number.isNaN(time(v.nextDueDate))) continue;
+  for (const v of currentBoosters(vaccinations ?? [])) {
+    if (!v.nextDueDate) continue;
     const days = daysFrom(v.nextDueDate, now);
     if (days < 0) alerts.push({ ...base, kind: 'vaccineOverdue', level: 'urgent', subject: v.name, date: v.nextDueDate, days });
     else if (days <= VACCINE_SOON_DAYS) alerts.push({ ...base, kind: 'vaccineSoon', level: 'warning', subject: v.name, date: v.nextDueDate, days });
@@ -141,7 +81,7 @@ export function animalAlerts({ animal, vaccinations, medications, measurements }
 
   if (medications) {
     for (const m of currentMedications(medications, now)) {
-      if (time(m.startDate) > now.getTime()) continue;
+      if (daysFrom(m.startDate, now) > 0) continue;
       alerts.push({ ...base, kind: 'treatment', level: 'info', subject: m.name, date: m.endDate ?? undefined, days: m.endDate ? daysFrom(m.endDate, now) : undefined });
     }
   }
@@ -179,43 +119,39 @@ export function lastWeighing(measurements: AnimalMeasurement[]): (AnimalMeasurem
   return best;
 }
 
-/** Variation entre les deux dernières pesées, en kg (null s'il en manque une). */
+/** Variation entre les deux dernières pesées, en kg au dixième de gramme (null s'il en manque une). */
 export function weightTrend(measurements: AnimalMeasurement[]): number | null {
   const weighed = measurements
     .filter((m) => typeof m.weightKg === 'number' && !Number.isNaN(time(m.measuredAt)))
     .sort((a, b) => time(b.measuredAt) - time(a.measuredAt));
   if (weighed.length < 2) return null;
-  return Math.round(((weighed[0].weightKg as number) - (weighed[1].weightKg as number)) * 1000) / 1000;
+  return Math.round(((weighed[0].weightKg as number) - (weighed[1].weightKg as number)) * 10_000) / 10_000;
+}
+
+export type AgeUnit = 'year' | 'month' | 'week' | 'day';
+export interface Age {
+  value: number;
+  unit: AgeUnit;
 }
 
 /**
- * Poids lisible dans la locale : en grammes sous 10 kg (« 2 340 g », l'unité des reptiles et des
- * oiseaux), en kilogrammes au-delà (« 12,5 kg »).
+ * Âge en années révolues, en mois sous un an, en semaines puis en jours pour un nouveau-né (null
+ * sans date de naissance valide). La naissance est une date calendaire : pas de décalage de fuseau.
  */
-export function formatWeight(kg: number, locale: string, signed = false): string {
-  const grams = Math.abs(kg) < 10;
-  const value = grams ? Math.round(kg * 1000) : Math.round(kg * 10) / 10;
-  return new Intl.NumberFormat(locale, {
-    style: 'unit',
-    unit: grams ? 'gram' : 'kilogram',
-    unitDisplay: 'short',
-    maximumFractionDigits: grams ? 0 : 1,
-    signDisplay: signed ? 'exceptZero' : 'auto',
-  }).format(value);
+export function ageOf(birthDate: string | null | undefined, now: Date = new Date()): Age | null {
+  const birth = dayKey(birthDate);
+  const today = localDayKey(now);
+  if (!birth || birth > today) return null;
+  const [by, bm, bd] = birth.split('-').map(Number);
+  const [ty, tm, td] = today.split('-').map(Number);
+  const months = (ty - by) * 12 + (tm - bm) - (td < bd ? 1 : 0);
+  if (months >= 12) return { value: Math.floor(months / 12), unit: 'year' };
+  if (months >= 1) return { value: months, unit: 'month' };
+  const days = daysBetween(birth, today);
+  return days >= 7 ? { value: Math.floor(days / 7), unit: 'week' } : { value: days, unit: 'day' };
 }
 
-/** Âge en années révolues, ou en mois sous un an (null sans date de naissance valide). */
-export function ageOf(birthDate: string | null | undefined, now: Date = new Date()): { value: number; unit: 'year' | 'month' } | null {
-  const ms = time(birthDate);
-  if (Number.isNaN(ms) || ms > now.getTime()) return null;
-  const birth = new Date(ms);
-  let months = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
-  if (now.getDate() < birth.getDate()) months--;
-  months = Math.max(0, months);
-  return months >= 12 ? { value: Math.floor(months / 12), unit: 'year' } : { value: months, unit: 'month' };
-}
-
-export function formatAge(age: { value: number; unit: 'year' | 'month' }, locale: string): string {
+export function formatAge(age: Age, locale: string): string {
   return new Intl.NumberFormat(locale, { style: 'unit', unit: age.unit, unitDisplay: 'long' }).format(age.value);
 }
 
@@ -240,32 +176,50 @@ export function nextAppointment(appointments: VetAppointment[], now: Date = new 
 export interface SpeciesSheet {
   key?: number;
   scientificName?: string;
+  /** Fiche Captivia : le nom français ; espèce de GBIF : le binôme latin. */
   canonicalName?: string;
   vernacularName?: string;
+  names?: SpeciesNames | null;
   class?: string;
-  profile?: { commonNameFr?: string | null; category?: string | null; description?: string | null } | null;
+  /** Animal courant (« dog », « snake »…) : silhouette. */
+  group?: string | null;
+  profile?: { commonNameFr?: string | null; scientificName?: string | null; category?: string | null; description?: string | null } | null;
   /** Ligne SpeciesHabitat de l'API : plages chiffrées (°C, %), pas de texte libre. */
   habitat?: { tempMin?: number | null; tempMax?: number | null; humidityMin?: number | null; humidityMax?: number | null } | null;
 }
 
 export interface SpeciesHealthSheet {
-  editorial?: { diseases?: Array<{ name: string; prevention?: string; whenToConsult?: string }> };
+  editorial?: {
+    diseases?: Array<{ name: string; prevention?: string; whenToConsult?: string }>;
+    /** Langue du texte : `fr` tant qu'il n'est pas traduit. */
+    contentLocale?: string;
+  } | null;
 }
 
-/** Binôme latin sans l'autorité (« Boa constrictor Linnaeus, 1758 » → « Boa constrictor »). */
+/** Nom latin sans l'autorité (« Boa constrictor Linnaeus, 1758 » → « Boa constrictor »). */
 export function latinName(species: SpeciesSheet | null | undefined, fallback?: string): string | undefined {
-  if (species?.canonicalName) return species.canonicalName;
+  // `canonicalName` d'une fiche Captivia est un nom français : il s'affichait en italique latin.
+  if (species?.profile) return species.profile.scientificName ?? species.scientificName ?? undefined;
+  const canonical = species?.canonicalName?.trim();
+  const genus = (name: string) => name.trim().split(/\s+/)[0].toLowerCase();
+  if (canonical && (!species?.scientificName || genus(canonical) === genus(species.scientificName))) return canonical;
   const raw = species?.scientificName ?? fallback;
   if (!raw) return undefined;
   const words = raw.trim().split(/\s+/);
   return words.slice(0, words[2] && /^[a-z]/.test(words[2]) ? 3 : 2).join(' ');
 }
 
-/** Nom commun dans la langue de l'utilisateur, s'il est connu (le profil éditorial est en français). */
+/** Nom d'une fiche espèce, avec la langue à annoncer (à afficher avec `SpeciesName`). */
+export function sheetDisplayName(species: SpeciesSheet | null | undefined, locale: string): SpeciesDisplayName | null {
+  if (!species) return null;
+  const display = speciesDisplayName(locale, species.profile?.commonNameFr ?? species.vernacularName, latinName(species) ?? '', species.names);
+  return display.name ? display : null;
+}
+
+/** Nom courant, dans la langue de l'app s'il existe, sinon en français ; `undefined` : seulement un nom latin. */
 export function commonName(species: SpeciesSheet | null | undefined, locale: string): string | undefined {
-  if (!species) return undefined;
-  if (locale === 'fr' && species.profile?.commonNameFr) return species.profile.commonNameFr;
-  return species.vernacularName || undefined;
+  const display = sheetDisplayName(species, locale);
+  return display && !display.isLatin ? display.name : undefined;
 }
 
 export type SpeciesTip =
@@ -276,14 +230,18 @@ export type SpeciesTip =
  * Conseil « Bon à savoir » tiré de la fiche espèce : la prévention de la première affection
  * décrite (GET /species/:id/health, `editorial.diseases[].prevention`), sinon les repères
  * d'ambiance de l'habitat (GET /species/:id, `habitat.tempMin/tempMax/humidityMin/humidityMax`),
- * mis en forme dans la locale (« 26–32 °C »). Null s'il n'y a rien de sourcé.
+ * mis en forme dans la locale (« 26–32 °C »). Un texte resté en français n'est pas glissé dans une
+ * app en allemand : les chiffres de l'habitat le remplacent. Null s'il n'y a rien de sourcé.
  */
 export function speciesTip(
   species: SpeciesSheet | null | undefined,
   health: SpeciesHealthSheet | null | undefined,
   locale = 'fr',
 ): SpeciesTip | null {
-  const disease = health?.editorial?.diseases?.find((d) => d.prevention?.trim());
+  // Un animal sauvage n'a pas de conseils de soins à la maison.
+  if (isWildSpecies(latinName(species))) return null;
+  const readable = (health?.editorial?.contentLocale ?? 'fr') === locale;
+  const disease = readable ? health?.editorial?.diseases?.find((d) => d.prevention?.trim()) : undefined;
   if (disease?.prevention) return { kind: 'prevention', text: disease.prevention.trim(), topic: disease.name };
   const habitat = species?.habitat;
   const temperature = formatRange(locale, habitat?.tempMin, habitat?.tempMax, '°C') ?? undefined;
@@ -296,7 +254,7 @@ export function speciesTip(
 // Frise de la fiche animal (à partir des données déjà chargées par la fiche)
 // ---------------------------------------------------------------------------
 
-export type SheetEventKind = 'visit' | 'vaccine' | 'vaccineDue' | 'weighing' | 'health' | 'treatmentStart' | 'treatmentEnd';
+export type SheetEventKind = 'visit' | 'vaccine' | 'vaccineDue' | 'weighing' | 'health' | 'treatmentStart' | 'treatmentEnd' | 'breeding';
 
 export interface SheetEvent {
   id: string;
@@ -315,22 +273,24 @@ export interface SheetTimelineInput {
   measurements: AnimalMeasurement[];
   healthRecords: Array<{ id: string; title: string; date: string; notes?: string | null }>;
   medications: Medication[];
+  breeding?: BreedingRecord[];
 }
 
-/** Date calendaire (champ « date » de l'API, stocké à minuit UTC) → midi local du même jour. */
+/** Date calendaire → midi local du même jour (la frise trie et groupe des instants). */
 function calendarNoon(value: string): string {
-  return `${value.slice(0, 10)}T12:00:00`;
+  return `${dayKey(value) ?? value.slice(0, 10)}T12:00:00`;
 }
 
 /**
- * Frise de la fiche : les 3 derniers repères (pesée, vaccin, acte de santé, rendez-vous passé)
+ * Frise de la fiche : les 3 derniers repères (pesée, vaccin, acte de santé, reproduction, visite passée)
  * puis les 5 prochaines échéances (rendez-vous, rappels de vaccin, fin de traitement), dans
  * l'ordre chronologique. `weight` met en forme les pesées dans la locale de l'utilisateur.
  */
 export function sheetTimeline(
-  { vetAppointments, vaccinations, measurements, healthRecords, medications }: SheetTimelineInput,
+  { vetAppointments, vaccinations, measurements, healthRecords, medications, breeding = [] }: SheetTimelineInput,
   now: Date = new Date(),
   weight: (kg: number) => string = (kg) => `${kg} kg`,
+  breedingLabel: (type: BreedingEventType) => string = (type) => type,
 ): SheetEvent[] {
   const events: SheetEvent[] = [];
   const statusOf = (date: string, allDay: boolean): CareStatus => {
@@ -347,11 +307,12 @@ export function sheetTimeline(
     if (status === 'overdue' && daysFrom(a.date, now) < -7) continue;
     events.push({ id: `visit-${a.id}`, date: a.date, allDay: false, title: a.vetName, detail: a.reason ?? a.location ?? undefined, status, kind: 'visit' });
   }
+  const boosters = new Set(currentBoosters(vaccinations).map((v) => v.id));
   for (const v of vaccinations) {
     if (!Number.isNaN(time(v.date))) {
       events.push({ id: `vaccine-${v.id}`, date: calendarNoon(v.date), allDay: true, title: v.name, detail: v.vetName ?? undefined, status: 'done', kind: 'vaccine' });
     }
-    if (v.nextDueDate && !Number.isNaN(time(v.nextDueDate))) {
+    if (boosters.has(v.id) && v.nextDueDate && !Number.isNaN(time(v.nextDueDate))) {
       const date = calendarNoon(v.nextDueDate);
       events.push({ id: `vaccine-due-${v.id}`, date, allDay: true, title: v.name, status: statusOf(date, true), kind: 'vaccineDue' });
     }
@@ -363,6 +324,10 @@ export function sheetTimeline(
   for (const r of healthRecords) {
     if (Number.isNaN(time(r.date))) continue;
     events.push({ id: `health-${r.id}`, date: calendarNoon(r.date), allDay: true, title: r.title, status: 'done', kind: 'health' });
+  }
+  for (const b of breeding) {
+    if (Number.isNaN(time(b.date))) continue;
+    events.push({ id: `breeding-${b.id}`, date: calendarNoon(b.date), allDay: true, title: breedingLabel(b.eventType), detail: b.partnerName ?? undefined, status: 'done', kind: 'breeding' });
   }
   for (const m of medications) {
     if (!m.active) continue;

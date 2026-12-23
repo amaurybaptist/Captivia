@@ -1,0 +1,2746 @@
+[
+ {
+  "speciesId": 2448340,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Boa constrictors are carnivorous generalists.",
+    "url": "https://animaldiversity.org/accounts/Boa_constrictor/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris et rats entiers, décongelés",
+    "quote": "Eats mice, rats, rabbits, and/or chicks. Feed young every 7-10 days adults every 10-14 days. Food as big around as the widest part of the snake’s body.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris et rats entiers, décongelés",
+    "quote": "Frozen-thawed food preferred.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Lapins ou poussins",
+    "quote": "Eats mice, rats, rabbits, and/or chicks. Feed young every 7-10 days adults every 10-14 days.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Lapins ou poussins",
+    "quote": "on a diet of rodents, chickens, and rabbits, for very large snakes",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Proies vivantes",
+    "quote": "Living prey, such as rats or mice, can bite and scratch snakes and inflict serious injury. Living prey should not be offered to pet snakes.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "Feed young every 7-10 days adults every 10-14 days.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence, dans un bac assez grand pour s’y baigner. Ne le manipulez pas pendant un jour ou deux après le repas : un grand boa peut mettre 4 à 5 jours à digérer.",
+    "quote": "water bowl large enough for soaking (e.g., large litter box), fresh water at all times",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence, dans un bac assez grand pour s’y baigner. Ne le manipulez pas pendant un jour ou deux après le repas : un grand boa peut mettre 4 à 5 jours à digérer.",
+    "quote": "Do not handle snake for a day or two after feeding (larger boas may need 4-5 days to fully digest their meal).",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "Large enclosure (suggest 4x2x2 minimum size for adult), undertank heating on one side",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 24,
+    "quote": "Gradient of 75˚F (23.5˚C) to 85˚F (29˚C)",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html",
+    "converted": "75 °F = 23,9 °C, arrondi à 24"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 29,
+    "quote": "Gradient of 75˚F (23.5˚C) to 85˚F (29˚C)",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html",
+    "converted": "85 °F = 29,4 °C, arrondi à 29"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 60,
+    "quote": "Humidity 60-70% - may have shed issues if not humid enough.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 70,
+    "quote": "Humidity 60-70% - may have shed issues if not humid enough.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : un terrarium au moins aussi long que le serpent, et jamais moins de 120 × 60 × 60 cm. Un jeune se sent mieux dans un espace plus petit.",
+    "quote": "Large enclosure (suggest 4x2x2 minimum size for adult)",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html",
+    "converted": "4 × 2 × 2 pieds = 122 × 61 × 61 cm"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : un terrarium au moins aussi long que le serpent, et jamais moins de 120 × 60 × 60 cm. Un jeune se sent mieux dans un espace plus petit.",
+    "quote": "Young require smaller caging.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté, avec un thermostat. Ampoule hors du terrarium et pas de pierre chauffante : il peut s’y brûler. Une lumière UV, 10 à 12 h par jour, lui est utile même s’il vit la nuit. Éteignez toute lumière blanche le soir.",
+    "quote": "with basking spot (undertank heat) 90-95˚F (31-34.5˚C)",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html",
+    "converted": "90-95 °F = 32,2-35 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté, avec un thermostat. Ampoule hors du terrarium et pas de pierre chauffante : il peut s’y brûler. Une lumière UV, 10 à 12 h par jour, lui est utile même s’il vit la nuit. Éteignez toute lumière blanche le soir.",
+    "quote": "undertank heating on one side",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Un abri, des branches solides et une plateforme en hauteur : il aime grimper.",
+    "quote": "shelter, will climb if provided branches and an elevated resting platform",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Un abri, des branches solides et une plateforme en hauteur : il aime grimper.",
+    "quote": "Ensure that any branches installed in a boa’s habitat are sturdy and strong enough to support the snake’s body weight.",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Un abri, des branches solides et une plateforme en hauteur : il aime grimper.",
+    "quote": "Enjoy climbing (semi-arboreal).",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de pin ni de cèdre : ils irritent la peau et les voies respiratoires.",
+    "quote": "Remove feces and dried urates every 24–72 hours and wash out the cage weekly.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de pin ni de cèdre : ils irritent la peau et les voies respiratoires.",
+    "quote": "water dishes should be cleaned and disinfected every 24–72 hours",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit ou au crépuscule, il chasse surtout à l’affût. Il peut être calme, mais un geste brusque devant lui l’effraie. C’est un constricteur puissant : la plupart des adultes mesurent 1,5 à 2,4 m, certains jusqu’à 3,7 m.",
+    "quote": "Boa constrictors are nocturnal or crepuscular",
+    "url": "https://animaldiversity.org/accounts/Boa_constrictor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit ou au crépuscule, il chasse surtout à l’affût. Il peut être calme, mais un geste brusque devant lui l’effraie. C’est un constricteur puissant : la plupart des adultes mesurent 1,5 à 2,4 m, certains jusqu’à 3,7 m.",
+    "quote": "Boa constrictors capture prey through ambush hunting, although occasionally they actively hunt.",
+    "url": "https://animaldiversity.org/accounts/Boa_constrictor/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit ou au crépuscule, il chasse surtout à l’affût. Il peut être calme, mais un geste brusque devant lui l’effraie. C’est un constricteur puissant : la plupart des adultes mesurent 1,5 à 2,4 m, certains jusqu’à 3,7 m.",
+    "quote": "Can be calm, but easily spooked if move too quickly in front of them.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit ou au crépuscule, il chasse surtout à l’affût. Il peut être calme, mais un geste brusque devant lui l’effraie. C’est un constricteur puissant : la plupart des adultes mesurent 1,5 à 2,4 m, certains jusqu’à 3,7 m.",
+    "quote": "Heavy bodied, powerful constrictor with large head and large teeth; care must be exercised in handling.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif la nuit ou au crépuscule, il chasse surtout à l’affût. Il peut être calme, mais un geste brusque devant lui l’effraie. C’est un constricteur puissant : la plupart des adultes mesurent 1,5 à 2,4 m, certains jusqu’à 3,7 m.",
+    "quote": "6-12’, females tend to be larger (most are 5-8’)",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html",
+    "converted": "5-8 pieds = 1,5-2,4 m ; 12 pieds = 3,7 m"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Boa constrictors are solitary, associating with conspecifics only to mate.",
+    "url": "https://animaldiversity.org/accounts/Boa_constrictor/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Sa morsure est douloureuse. Un grand boa se manipule avec une extrême prudence, surtout au moment du repas ; un très grand boa se nourrit et se manipule à plusieurs.",
+    "quote": "Boa constrictor bites are painful",
+    "url": "https://animaldiversity.org/accounts/Boa_constrictor/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Sa morsure est douloureuse. Un grand boa se manipule avec une extrême prudence, surtout au moment du repas ; un très grand boa se nourrit et se manipule à plusieurs.",
+    "quote": "Large captive snakes must always be handled with extreme care, especially when being fed",
+    "url": "https://animaldiversity.org/accounts/Boa_constrictor/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Sa morsure est douloureuse. Un grand boa se manipule avec une extrême prudence, surtout au moment du repas ; un très grand boa se nourrit et se manipule à plusieurs.",
+    "quote": "fed only with more than one person present",
+    "url": "https://animaldiversity.org/accounts/Boa_constrictor/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul boa par terrarium : à plusieurs, ils se stressent et peuvent s’agresser. Ne le logez jamais avec un python, à qui il peut transmettre un virus mortel.",
+    "quote": "Boas are solitary animals that should be housed alone. Keeping more than one boa in the same habitat can encourage stress, aggression, and competition.",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul boa par terrarium : à plusieurs, ils se stressent et peuvent s’agresser. Ne le logez jamais avec un python, à qui il peut transmettre un virus mortel.",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Signs of inclusion body disease can be related to any factor affecting the immune system and include loss of appetite or weight, secondary bacterial infections, poor wound healing, and regurgitation.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "some boas exhibit neurologic signs such as facial tics, abnormal tongue flicking, stargazing , twisting of the body, and seizures",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "they can harbor the virus for years without signs",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Inclusion body disease should be considered in every sick boa.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Inclusion body disease is not curable",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "New animals must be strictly quarantined to avoid potential disease spread.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection respiratoire",
+    "quote": "Snakes with respiratory infections may have excess mucus in their mouths, nasal discharge, lethargy, loss of appetite, wheezing, and may make “gurgling” sounds or breathe with an open mouth.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection respiratoire",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "Always check the shed skin to ensure that the spectacles have come off with the rest of the skin. If they are not shed, consult your veterinarian about how best to treat your snake. In the long term, retained spectacles can result in permanent eye damage and blindness.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "If pieces of old skin are retained on the body after a shed, your veterinarian should check the snake",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "The common underlying factor is often husbandry, such as improper environmental temperatures or humidity levels and/or incomplete nutrition.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "It is helpful to provide a number of rough surfaces, such as logs or rocks, that the snake can rub against to initiate the shed.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "eyecaps should never be forced off because of the possibility of damaging the new one underneath",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de pin ni de cèdre : ils irritent la peau et les voies respiratoires.",
+    "quote": "Pine and cedar chips should not be used, as they have oils that can irritate a snake’s skin and cause respiratory illness.",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : un terrarium au moins aussi long que le serpent, et jamais moins de 120 × 60 × 60 cm. Un jeune se sent mieux dans un espace plus petit.",
+    "quote": "pet parents must be prepared to maintain an enclosure that’s at least the same length as the snake’s body",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté, avec un thermostat. Ampoule hors du terrarium et pas de pierre chauffante : il peut s’y brûler. Une lumière UV, 10 à 12 h par jour, lui est utile même s’il vit la nuit. Éteignez toute lumière blanche le soir.",
+    "quote": "Heat sources should be attached to a thermostat to keep temperatures within a safe and comfortable range.",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté, avec un thermostat. Ampoule hors du terrarium et pas de pierre chauffante : il peut s’y brûler. Une lumière UV, 10 à 12 h par jour, lui est utile même s’il vit la nuit. Éteignez toute lumière blanche le soir.",
+    "quote": "Never use hot rocks as a heat source, as they can burn reptiles.",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté, avec un thermostat. Ampoule hors du terrarium et pas de pierre chauffante : il peut s’y brûler. Une lumière UV, 10 à 12 h par jour, lui est utile même s’il vit la nuit. Éteignez toute lumière blanche le soir.",
+    "quote": "Lightbulbs should never be placed inside a snake’s habitat and should instead be suspended above the enclosure with a light fixture.",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté, avec un thermostat. Ampoule hors du terrarium et pas de pierre chauffante : il peut s’y brûler. Une lumière UV, 10 à 12 h par jour, lui est utile même s’il vit la nuit. Éteignez toute lumière blanche le soir.",
+    "quote": "Although boas are nocturnal animals, daily exposure to UVA/UVB light can improve immune system function and promote normal behavior in all reptiles. As a rule of thumb, you should provide your boa 10–12 hours of UV light daily",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté, avec un thermostat. Ampoule hors du terrarium et pas de pierre chauffante : il peut s’y brûler. Une lumière UV, 10 à 12 h par jour, lui est utile même s’il vit la nuit. Éteignez toute lumière blanche le soir.",
+    "quote": "White lights should not be left on continuously",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "intermédiaire",
+    "quote": "Difficulty of Care Intermediate",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "During shedding periods, keep your boa’s tank at a suitable humidity level (70%) to encourage a proper shed.",
+    "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet"
+   }
+  ]
+ },
+ {
+  "speciesId": 2465228,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Rainbow boas are carnivores. They eat small mammals, birds, bird's eggs, reptiles, and amphibians.",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris et rats entiers, décongelés",
+    "quote": "Offer your snake freshly killed prey or thawed prey that was previously frozen.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Gerbilles, hamsters ou petits oiseaux",
+    "quote": "Constrictor species like boas and pythons, as well as adult king snakes and corn snakes, usually eat prey such as mice, rats, gerbils, small birds, and hamsters.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Gerbilles, hamsters ou petits oiseaux",
+    "quote": "Snakes should be trained to eat dead prey.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Proies vivantes",
+    "quote": "Living prey, such as rats or mice, can bite and scratch snakes and inflict serious injury. Living prey should not be offered to pet snakes.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il mange surtout de petits mammifères et des oiseaux. De l’eau fraîche toujours disponible, dans un grand bac lourd qui ne se renverse pas.",
+    "quote": "Rainbow boas in the wild predominantly eat small mammals and birds.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il mange surtout de petits mammifères et des oiseaux. De l’eau fraîche toujours disponible, dans un grand bac lourd qui ne se renverse pas.",
+    "quote": "Fresh, clean water should always be available.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il mange surtout de petits mammifères et des oiseaux. De l’eau fraîche toujours disponible, dans un grand bac lourd qui ne se renverse pas.",
+    "quote": "Provide it in a large, heavy, ceramic bowl that cannot be tipped over easily.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "They are popular vivarium (natural habitat) reptiles",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 24,
+    "quote": "This species does best in an environmental temperature of 24°C -30°C (75°F-86°F) and a relative humidity of 70%-80%.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 70,
+    "quote": "a relative humidity of 70%-80%",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 80,
+    "quote": "a relative humidity of 70%-80%",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Chez les boas et les pythons : au moins 0,6 m² de sol par mètre de serpent, soit 1,2 m² pour un adulte de 2 m.",
+    "quote": "Boas and pythons 0.6 m 2 /meter of snake",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+    "converted": "0,6 m² par mètre × 2 m = 1,2 m²"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Une zone plus chaude et une plus fraîche, sans dépasser 29 °C de façon prolongée : trop de chaleur peut le tuer rapidement. Chauffage réglé par thermostat, hors de portée, pas de pierre chauffante. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+    "quote": "Ideally, the cage should have a heat gradient, with one area of the tank warmer than the other end",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Une zone plus chaude et une plus fraîche, sans dépasser 29 °C de façon prolongée : trop de chaleur peut le tuer rapidement. Chauffage réglé par thermostat, hors de portée, pas de pierre chauffante. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+    "quote": "Heaters of an appropriate size should be thermostat controlled, screened from the animals, and positioned toward one end of the enclosure to provide a thermal gradient.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Une zone plus chaude et une plus fraîche, sans dépasser 29 °C de façon prolongée : trop de chaleur peut le tuer rapidement. Chauffage réglé par thermostat, hors de portée, pas de pierre chauffante. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+    "quote": "All reptiles, including nocturnal (active at night) and crepuscular (active at twilight) species, benefit from broad-spectrum lighting",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette de chaque côté, chaud et frais, et des branches basses : c’est là qu’il se repose et chasse dans la nature. Un jeune a besoin d’environ 95 % d’humidité. Pour un adulte, ajoutez une cachette garnie de mousse humide.",
+    "quote": "Provide visual security in the form of a hide box.",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette de chaque côté, chaud et frais, et des branches basses : c’est là qu’il se repose et chasse dans la nature. Un jeune a besoin d’environ 95 % d’humidité. Pour un adulte, ajoutez une cachette garnie de mousse humide.",
+    "quote": "They are usually found resting or hunting in low-lying branches, in bushes, or on the ground.",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Remove feces and dried urates every 24–72 hours and wash out the cage weekly.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "water dishes should be cleaned and disinfected every 24–72 hours",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le soir et la nuit, dans les branches basses ou au sol. S’il se sent menacé, il peut mordre ; parfois, il cache sa tête sous ses anneaux. Adulte, il mesure 1,5 à 2 m.",
+    "quote": "they are typically active in the evening and at night",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le soir et la nuit, dans les branches basses ou au sol. S’il se sent menacé, il peut mordre ; parfois, il cache sa tête sous ses anneaux. Adulte, il mesure 1,5 à 2 m.",
+    "quote": "They are usually found resting or hunting in low-lying branches, in bushes, or on the ground.",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le soir et la nuit, dans les branches basses ou au sol. S’il se sent menacé, il peut mordre ; parfois, il cache sa tête sous ses anneaux. Adulte, il mesure 1,5 à 2 m.",
+    "quote": "If they feel threatened, they will strike and bite.",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le soir et la nuit, dans les branches basses ou au sol. S’il se sent menacé, il peut mordre ; parfois, il cache sa tête sous ses anneaux. Adulte, il mesure 1,5 à 2 m.",
+    "quote": "heads buried underneath their coils",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le soir et la nuit, dans les branches basses ou au sol. S’il se sent menacé, il peut mordre ; parfois, il cache sa tête sous ses anneaux. Adulte, il mesure 1,5 à 2 m.",
+    "quote": "length ranges from 1.5 meters to 2.0 meters",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Rainbow boas are solitary and aggressive. They do not live in groups and are rarely seen.",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord s’il se sent menacé. Comme tout reptile, il peut porter des salmonelles : lavez-vous bien les mains après l’avoir touché ou avoir nettoyé son terrarium.",
+    "quote": "If they feel threatened, they will strike and bite.",
+    "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord s’il se sent menacé. Comme tout reptile, il peut porter des salmonelles : lavez-vous bien les mains après l’avoir touché ou avoir nettoyé son terrarium.",
+    "quote": "any reptile, including snakes, can carry these bacteria as part of their normal gastrointestinal bacterial flora",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord s’il se sent menacé. Comme tout reptile, il peut porter des salmonelles : lavez-vous bien les mains après l’avoir touché ou avoir nettoyé son terrarium.",
+    "quote": "thoroughly wash and disinfect your hands after handling or feeding your snake or cleaning its cage",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul serpent par terrarium : en groupe, les blessures au moment du repas sont fréquentes. Ne le logez pas avec un python, à qui un boa peut transmettre un virus mortel.",
+    "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul serpent par terrarium : en groupe, les blessures au moment du repas sont fréquentes. Ne le logez pas avec un python, à qui un boa peut transmettre un virus mortel.",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Inclusion body disease (IBD) is a serious viral disease of pythons and boas",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "This disease may affect the respiratory or digestive tract, but it is generally associated with the nervous system.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Affected snakes cannot right themselves when placed on their backs, may appear to be “star gazing”, or in severe cases, may be paralyzed. IBD is contagious from snake to snake and is typically fatal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "New animals must be strictly quarantined to avoid potential disease spread.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection respiratoire",
+    "quote": "Snakes with respiratory infections may have excess mucus in their mouths, nasal discharge, lethargy, loss of appetite, wheezing, and may make “gurgling” sounds or breathe with an open mouth.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection respiratoire",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "Always check the shed skin to ensure that the spectacles have come off with the rest of the skin. If they are not shed, consult your veterinarian about how best to treat your snake. In the long term, retained spectacles can result in permanent eye damage and blindness.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "If pieces of old skin are retained on the body after a shed, your veterinarian should check the snake",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "The common underlying factor is often husbandry, such as improper environmental temperatures or humidity levels and/or incomplete nutrition.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "It is helpful to provide a number of rough surfaces, such as logs or rocks, that the snake can rub against to initiate the shed.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "eyecaps should never be forced off because of the possibility of damaging the new one underneath",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Avoid cedar wood shavings as they are toxic to reptiles",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris et rats entiers, décongelés",
+    "quote": "A feeding schedule of every 5 days to once a week is suitable for baby BRBs, while adults can be fed once every 7 to 10 days.",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris et rats entiers, décongelés",
+    "quote": "They should be fed appropriately sized rats or mice, no larger than the largest part of the snake’s own girth.",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Gerbilles, hamsters ou petits oiseaux",
+    "quote": "A feeding schedule of every 5 days to once a week is suitable for baby BRBs, while adults can be fed once every 7 to 10 days.",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "A feeding schedule of every 5 days to once a week is suitable for baby BRBs, while adults can be fed once every 7 to 10 days.",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 24,
+    "quote": "Enclosure temperatures should allow a gradient of 75-83F",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/",
+    "converted": "75 °F = 23,9 °C"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 28,
+    "quote": "Enclosure temperatures should allow a gradient of 75-83F",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/",
+    "converted": "83 °F = 28,3 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Une zone plus chaude et une plus fraîche, sans dépasser 29 °C de façon prolongée : trop de chaleur peut le tuer rapidement. Chauffage réglé par thermostat, hors de portée, pas de pierre chauffante. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+    "quote": "should not exceed 85F for extended periods of time",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/",
+    "converted": "85 °F = 29,4 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Une zone plus chaude et une plus fraîche, sans dépasser 29 °C de façon prolongée : trop de chaleur peut le tuer rapidement. Chauffage réglé par thermostat, hors de portée, pas de pierre chauffante. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+    "quote": "excessive heat can quickly kill them",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Une zone plus chaude et une plus fraîche, sans dépasser 29 °C de façon prolongée : trop de chaleur peut le tuer rapidement. Chauffage réglé par thermostat, hors de portée, pas de pierre chauffante. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+    "quote": "“Hot rocks” should not be used, as they often lead to severe burns.",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette de chaque côté, chaud et frais, et des branches basses : c’est là qu’il se repose et chasse dans la nature. Un jeune a besoin d’environ 95 % d’humidité. Pour un adulte, ajoutez une cachette garnie de mousse humide.",
+    "quote": "Hiding spots large enough for the snake to curl up in completely should be provided in both the cool and warm ends of the enclosure.",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette de chaque côté, chaud et frais, et des branches basses : c’est là qu’il se repose et chasse dans la nature. Un jeune a besoin d’environ 95 % d’humidité. Pour un adulte, ajoutez une cachette garnie de mousse humide.",
+    "quote": "Neonates and sub-adult BRBs require a humidity of approximately 95%",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette de chaque côté, chaud et frais, et des branches basses : c’est là qu’il se repose et chasse dans la nature. Un jeune a besoin d’environ 95 % d’humidité. Pour un adulte, ajoutez une cachette garnie de mousse humide.",
+    "quote": "should be provided for adults. These hides should be covered with approximately 1-2 inches of damp sphagnum, peat, or green moss",
+    "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2464991,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Emerald tree boas are nocturnal predators of rodents, lizards, and marsupials.",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Proies vivantes",
+    "quote": "Living prey, such as rats or mice, can bite and scratch snakes and inflict serious injury. Living prey should not be offered to pet snakes.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "They can go for several weeks between meals.",
+    "url": "https://dwazoo.com/animal/emerald-tree-boa/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il chasse la nuit, tête vers le bas depuis une branche, surtout des rongeurs, des lézards et des marsupiaux. Ne le nourrissez pas trop : après deux ou trois repas, attendez qu’il ait fait ses besoins avant le suivant.",
+    "quote": "Emerald tree boas are nocturnal predators of rodents, lizards, and marsupials.",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il chasse la nuit, tête vers le bas depuis une branche, surtout des rongeurs, des lézards et des marsupiaux. Ne le nourrissez pas trop : après deux ou trois repas, attendez qu’il ait fait ses besoins avant le suivant.",
+    "quote": "emerald tree boas are ambush predators that hang near the ground and angle their heads downward to ambush passing rodents",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "Snakes up to 4 ft (1.2 m) in length can be maintained in at least a 20-gallon (75 L) aquarium or similar sized cage but ideally the habitat should be as long as the snakes.",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 29,
+    "quote": "Provide a daytime temperature gradient of 80-85°F (27-29°C).",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : environ 90 × 75 × 75 cm. Chez les serpents qui vivent dans les arbres, comptez 0,2 m³ par mètre de serpent, soit 0,4 m³ pour un adulte de 2 m.",
+    "quote": "Arboreal snakes 0.2 m 3 /meter of snake",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+    "converted": "0,2 m³ par mètre × 2 m = 0,4 m³"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : environ 90 × 75 × 75 cm. Chez les serpents qui vivent dans les arbres, comptez 0,2 m³ par mètre de serpent, soit 0,4 m³ pour un adulte de 2 m.",
+    "quote": "Emerald tree boas can grow to be over 2 m in length.",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Environ 29 °C le jour et 26 °C la nuit, avec un point chaud à 31-34 °C à une extrémité et un thermostat. Il supporte mal les variations : gardez chaleur, humidité et aération stables, sans gouttes sur les parois. Un éclairage à large spectre profite à tous les reptiles.",
+    "quote": "All reptiles, including nocturnal (active at night) and crepuscular (active at twilight) species, benefit from broad-spectrum lighting",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches horizontales bien fixées : il passe ses journées enroulé dessus et presque toute sa vie en hauteur.",
+    "quote": "Clean, secure branches are required for arboreal species.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches horizontales bien fixées : il passe ses journées enroulé dessus et presque toute sa vie en hauteur.",
+    "quote": "During the day they remain inactive, looped over a horizontal branch.",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches horizontales bien fixées : il passe ses journées enroulé dessus et presque toute sa vie en hauteur.",
+    "quote": "aboreal species that spend most of their time in the rainforest canopy foliage",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Remove feces and dried urates every 24–72 hours and wash out the cage weekly.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "water dishes should be cleaned and disinfected every 24–72 hours",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Immobile le jour, enroulé sur une branche, il chasse à l’affût la nuit. En captivité, il est réputé agressif. Ses dents de devant sont très longues, mais il n’a pas de venin.",
+    "quote": "During the day they remain inactive, looped over a horizontal branch.",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Immobile le jour, enroulé sur une branche, il chasse à l’affût la nuit. En captivité, il est réputé agressif. Ses dents de devant sont très longues, mais il n’a pas de venin.",
+    "quote": "Nocturnal ambush predators, they coil on branches by day",
+    "url": "https://www.zoonewengland.org/franklin-park-zoo/animals/reptiles-amphibians/emerald-tree-boa/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Immobile le jour, enroulé sur une branche, il chasse à l’affût la nuit. En captivité, il est réputé agressif. Ses dents de devant sont très longues, mais il n’a pas de venin.",
+    "quote": "they are generally regarded as aggressive",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Immobile le jour, enroulé sur une branche, il chasse à l’affût la nuit. En captivité, il est réputé agressif. Ses dents de devant sont très longues, mais il n’a pas de venin.",
+    "quote": "They have the largest front teeth (proportionally) of any non-venomous snake",
+    "url": "https://www.zoonewengland.org/franklin-park-zoo/animals/reptiles-amphibians/emerald-tree-boa/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Corallus caninus is a solitary species that interacts primarily with a mate and also with prey.",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il est réputé agressif et ses dents de devant sont très longues. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+    "quote": "they are generally regarded as aggressive",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il est réputé agressif et ses dents de devant sont très longues. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+    "quote": "They have the largest front teeth (proportionally) of any non-venomous snake",
+    "url": "https://www.zoonewengland.org/franklin-park-zoo/animals/reptiles-amphibians/emerald-tree-boa/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il est réputé agressif et ses dents de devant sont très longues. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+    "quote": "any reptile, including snakes, can carry these bacteria as part of their normal gastrointestinal bacterial flora",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il est réputé agressif et ses dents de devant sont très longues. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+    "quote": "thoroughly wash and disinfect your hands after handling or feeding your snake or cleaning its cage",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Logez-le seul. En captivité, on a vu des mâles se battre, et le mâle dominant attaquer la femelle. Jamais avec un python : un boa peut lui transmettre un virus mortel.",
+    "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Logez-le seul. En captivité, on a vu des mâles se battre, et le mâle dominant attaquer la femelle. Jamais avec un python : un boa peut lui transmettre un virus mortel.",
+    "quote": "Agnostic behavior has been observed between males housed together in captivity with a female.",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Logez-le seul. En captivité, on a vu des mâles se battre, et le mâle dominant attaquer la femelle. Jamais avec un python : un boa peut lui transmettre un virus mortel.",
+    "quote": "the dominant male was observed to attack and constrict the female",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Logez-le seul. En captivité, on a vu des mâles se battre, et le mâle dominant attaquer la femelle. Jamais avec un python : un boa peut lui transmettre un virus mortel.",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Cryptosporidiose (parasite digestif)",
+    "quote": "Captive emerald tree boas have also been infected by the parasite that causes cryptosporidiosis",
+    "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Cryptosporidiose (parasite digestif)",
+    "quote": "It causes thickening of the stomach muscles, which appears as a round, mid-body swelling, as well as impaired digestion, vomiting, and weight loss. Some snakes are infected but show no signs and shed this contagious parasite in their stool",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Cryptosporidiose (parasite digestif)",
+    "quote": "Your new snake should be kept separate from other pet snakes for one month, to observe for signs of illness.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Cryptosporidiose (parasite digestif)",
+    "quote": "Some parasite problems, such as cryptosporidiosis, may be difficult or impossible to treat.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Cryptosporidiose (parasite digestif)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Inclusion body disease (IBD) is a serious viral disease of pythons and boas",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "This disease may affect the respiratory or digestive tract, but it is generally associated with the nervous system.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Affected snakes cannot right themselves when placed on their backs, may appear to be “star gazing”, or in severe cases, may be paralyzed. IBD is contagious from snake to snake and is typically fatal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "New animals must be strictly quarantined to avoid potential disease spread.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection respiratoire",
+    "quote": "Snakes with respiratory infections may have excess mucus in their mouths, nasal discharge, lethargy, loss of appetite, wheezing, and may make “gurgling” sounds or breathe with an open mouth.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection respiratoire",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Avoid cedar wood shavings as they are toxic to reptiles",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Rats entiers, décongelés",
+    "quote": "Adult emerald tree boas typically feed once every three weeks",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Rats entiers, décongelés",
+    "quote": "Juveniles are fed every two to three weeks and neonates every 10 days or so.",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Rats entiers, décongelés",
+    "quote": "Rats are the ideal prey for emerald tree boas",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Rats entiers, décongelés",
+    "quote": "adult males get one small (75g to 125g) F/T rat every month or so",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Souris entières, décongelées",
+    "quote": "Boas and pythons feed on rodents of appropriate size, primarily mice and rats",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Souris entières, décongelées",
+    "quote": "Offer your snake freshly killed prey or thawed prey that was previously frozen.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Souris entières, décongelées",
+    "quote": "Juveniles are fed every two to three weeks",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Souris entières, décongelées",
+    "quote": "adult mouse is insufficient for any adult emerald",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "Adult emerald tree boas typically feed once every three weeks",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il chasse la nuit, tête vers le bas depuis une branche, surtout des rongeurs, des lézards et des marsupiaux. Ne le nourrissez pas trop : après deux ou trois repas, attendez qu’il ait fait ses besoins avant le suivant.",
+    "quote": "The usual pattern is two to three meals, followed by defecation. We usually will not feed a fourth meal until the snake defecates.",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 26,
+    "quote": "with a nighttime low of 78 degrees",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/",
+    "converted": "78 °F = 25,6 °C"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 29,
+    "quote": "a daytime ambient high temperature of 84 degrees Fahrenheit",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/",
+    "converted": "84 °F = 28,9 °C"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 65,
+    "quote": "Humidity needs to be non-condensing (in other words, there should be no water dripping down the sides of the enclosure) and in the 65- to 75-percent range.",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 75,
+    "quote": "Humidity needs to be non-condensing (in other words, there should be no water dripping down the sides of the enclosure) and in the 65- to 75-percent range.",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : environ 90 × 75 × 75 cm. Chez les serpents qui vivent dans les arbres, comptez 0,2 m³ par mètre de serpent, soit 0,4 m³ pour un adulte de 2 m.",
+    "quote": "A display enclosure for a single adult emerald tree boa should be about 3 feet long",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/",
+    "converted": "3 pieds = 91 cm ; 2 pieds et demi = 76 cm"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Environ 29 °C le jour et 26 °C la nuit, avec un point chaud à 31-34 °C à une extrémité et un thermostat. Il supporte mal les variations : gardez chaleur, humidité et aération stables, sans gouttes sur les parois. Un éclairage à large spectre profite à tous les reptiles.",
+    "quote": "a daytime ambient high temperature of 84 degrees Fahrenheit, with a nighttime low of 78 degrees",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/",
+    "converted": "84 °F = 28,9 °C ; 78 °F = 25,6 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Environ 29 °C le jour et 26 °C la nuit, avec un point chaud à 31-34 °C à une extrémité et un thermostat. Il supporte mal les variations : gardez chaleur, humidité et aération stables, sans gouttes sur les parois. Un éclairage à large spectre profite à tous les reptiles.",
+    "quote": "the basking site at the hotter end of the enclosure will be in the 88- to 93-degrees range",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/",
+    "converted": "88-93 °F = 31,1-33,9 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Environ 29 °C le jour et 26 °C la nuit, avec un point chaud à 31-34 °C à une extrémité et un thermostat. Il supporte mal les variations : gardez chaleur, humidité et aération stables, sans gouttes sur les parois. Un éclairage à large spectre profite à tous les reptiles.",
+    "quote": "They need a stable environment in terms of humidity, temperature and ventilation.",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Environ 29 °C le jour et 26 °C la nuit, avec un point chaud à 31-34 °C à une extrémité et un thermostat. Il supporte mal les variations : gardez chaleur, humidité et aération stables, sans gouttes sur les parois. Un éclairage à large spectre profite à tous les reptiles.",
+    "quote": "Humidity needs to be non-condensing (in other words, there should be no water dripping down the sides of the enclosure) and in the 65- to 75-percent range.",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Environ 29 °C le jour et 26 °C la nuit, avec un point chaud à 31-34 °C à une extrémité et un thermostat. Il supporte mal les variations : gardez chaleur, humidité et aération stables, sans gouttes sur les parois. Un éclairage à large spectre profite à tous les reptiles.",
+    "quote": "Place a thermostat sensor in the cooler side",
+    "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Cryptosporidiose (parasite digestif)",
+    "quote": "Most reptile veterinarians now recommend a quarantine period of at least 6 months for newly acquired snakes. Quarantined animals should be kept in a separate room",
+    "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5223725,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "In the wild, western hognose snakes feed predominately on small amphibians and lizards. Occasionally, they may also eat rodents.",
+    "url": "https://cosleyzoo.org/western-dusky-hognose-snake/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris entières, décongelées",
+    "quote": "The hognose snake at Cosley Zoo is fed weekly, alternating between mice and Reptilinks (a commercially prepared reptile diet).",
+    "url": "https://cosleyzoo.org/western-dusky-hognose-snake/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris entières, décongelées",
+    "quote": "Offer your snake freshly killed prey or thawed prey that was previously frozen.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Aliment préparé pour reptiles",
+    "quote": "The hognose snake at Cosley Zoo is fed weekly, alternating between mice and Reptilinks (a commercially prepared reptile diet).",
+    "url": "https://cosleyzoo.org/western-dusky-hognose-snake/"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Proies vivantes",
+    "quote": "Living prey, such as rats or mice, can bite and scratch snakes and inflict serious injury. Living prey should not be offered to pet snakes.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "weekly",
+    "quote": "The hognose snake at Cosley Zoo is fed weekly",
+    "url": "https://cosleyzoo.org/western-dusky-hognose-snake/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il déterre surtout des crapauds, jusqu’à 80 % de son régime dans certaines régions. Donnez les proies avec une pince : l’odeur de nourriture sur les mains l’incite à mordre.",
+    "quote": "Toads are the main food item of H. nasicus , and can make up nearly 80 percent of its diet in certain regions.",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il déterre surtout des crapauds, jusqu’à 80 % de son régime dans certaines régions. Donnez les proies avec une pince : l’odeur de nourriture sur les mains l’incite à mordre.",
+    "quote": "often by using its upturned nose to dig holes in the ground while looking for toads burrowed into the sand",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il déterre surtout des crapauds, jusqu’à 80 % de son régime dans certaines régions. Donnez les proies avec une pince : l’odeur de nourriture sur les mains l’incite à mordre.",
+    "quote": "hognose snakes are most often encouraged to bite by feeding without the use of tweezers or the presence of food odors (mice, amphibians) on the hands",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "one of the most frequently described circumstances of Heterodon bites is the performance of daily activities in the terrarium",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 21,
+    "quote": "Generally, the cooler end of the cage should be about 70ºF–75ºF (21ºC–24ºC)",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 32,
+    "quote": "the warmer end should be 90ºF–95ºF",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "90 °F = 32,2 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+    "quote": "the warmer end should be 90ºF–95ºF",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "90-95 °F = 32,2-35 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+    "quote": "the cooler end of the cage should be about 70ºF–75ºF (21ºC–24ºC)",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+    "quote": "Heaters of an appropriate size should be thermostat controlled, screened from the animals, and positioned toward one end of the enclosure to provide a thermal gradient.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Au moins 10 cm de sol meuble où creuser : dans la nature, il fouille le sable avec son museau retroussé. Ajoutez un abri : au repos, il se réfugie dans des terriers.",
+    "quote": "it is a snake that likes to burrow into the soil, mainly to search for food",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Au moins 10 cm de sol meuble où creuser : dans la nature, il fouille le sable avec son museau retroussé. Ajoutez un abri : au repos, il se réfugie dans des terriers.",
+    "quote": "often by using its upturned nose to dig holes in the ground while looking for toads burrowed into the sand",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Au moins 10 cm de sol meuble où creuser : dans la nature, il fouille le sable avec son museau retroussé. Ajoutez un abri : au repos, il se réfugie dans des terriers.",
+    "quote": "When not active, these snakes attempt to find a burrow created by a small mammal to retreat into.",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Au moins 10 cm de sol meuble où creuser : dans la nature, il fouille le sable avec son museau retroussé. Ajoutez un abri : au repos, il se réfugie dans des terriers.",
+    "quote": "a safe and secure hiding place is appreciated by all reptiles",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Remove feces and dried urates every 24–72 hours and wash out the cage weekly.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "water dishes should be cleaned and disinfected every 24–72 hours",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit serpent docile, actif tôt le matin et tard le soir. Inquiet, il aplatit le cou, souffle fort et fait semblant d’attaquer, bouche fermée. Si cela ne suffit pas, il se retourne et fait le mort.",
+    "quote": "H. nasicus is small to medium in size",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit serpent docile, actif tôt le matin et tard le soir. Inquiet, il aplatit le cou, souffle fort et fait semblant d’attaquer, bouche fermée. Si cela ne suffit pas, il se retourne et fait le mort.",
+    "quote": "it is extremely docile and rarely bites",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit serpent docile, actif tôt le matin et tard le soir. Inquiet, il aplatit le cou, souffle fort et fait semblant d’attaquer, bouche fermée. Si cela ne suffit pas, il se retourne et fait le mort.",
+    "quote": "most active in the early morning and in the late evening",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit serpent docile, actif tôt le matin et tard le soir. Inquiet, il aplatit le cou, souffle fort et fait semblant d’attaquer, bouche fermée. Si cela ne suffit pas, il se retourne et fait le mort.",
+    "quote": "They rear back, flattening their heads, take deep breaths which inflate their size, and make very loud hissing sounds. They will strike at objects, but typically have their mouths closed.",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit serpent docile, actif tôt le matin et tard le soir. Inquiet, il aplatit le cou, souffle fort et fait semblant d’attaquer, bouche fermée. Si cela ne suffit pas, il se retourne et fait le mort.",
+    "quote": "In this case, the snake turns belly up.",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit serpent docile, actif tôt le matin et tard le soir. Inquiet, il aplatit le cou, souffle fort et fait semblant d’attaquer, bouche fermée. Si cela ne suffit pas, il se retourne et fait le mort.",
+    "quote": "hognose snakes may flatten their necks (like a cobra), hiss, and make bluff strikes",
+    "url": "https://cosleyzoo.org/western-dusky-hognose-snake/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "These snakes are solitary except for the duration of the mating season.",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord rarement, mais sa salive est toxique. Une morsure peut causer gonflement, rougeur, cloques et bleus, de quelques jours à plusieurs mois. Ne le touchez pas avec des mains qui sentent la nourriture.",
+    "quote": "they rarely bite humans when threatened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord rarement, mais sa salive est toxique. Une morsure peut causer gonflement, rougeur, cloques et bleus, de quelques jours à plusieurs mois. Ne le touchez pas avec des mains qui sentent la nourriture.",
+    "quote": "deliver toxic saliva via modified dentition",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord rarement, mais sa salive est toxique. Une morsure peut causer gonflement, rougeur, cloques et bleus, de quelques jours à plusieurs mois. Ne le touchez pas avec des mains qui sentent la nourriture.",
+    "quote": "the chief symptoms are edema, erythema, blister formation, and ecchymoses. The time to resolution of symptoms ranges from a few days to several months",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord rarement, mais sa salive est toxique. Une morsure peut causer gonflement, rougeur, cloques et bleus, de quelques jours à plusieurs mois. Ne le touchez pas avec des mains qui sentent la nourriture.",
+    "quote": "the presence of food odors (mice, amphibians) on the hands",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il vit seul, sauf à la saison des amours. Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes.",
+    "quote": "These snakes are solitary except for the duration of the mating season.",
+    "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il vit seul, sauf à la saison des amours. Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes.",
+    "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire",
+    "quote": "Snakes with respiratory infections may have excess mucus in their mouths, nasal discharge, lethargy, loss of appetite, wheezing, and may make “gurgling” sounds or breathe with an open mouth.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection de la peau (dermatite)",
+    "quote": "Snakes may have red, inflamed skin with numerous small, blister-like lesions on the underside of the snake, making them easy to miss.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection de la peau (dermatite)",
+    "quote": "is often seen in snakes and other reptiles kept in environments that are too moist and/or dirty",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection de la peau (dermatite)",
+    "quote": "if not treated promptly, may progress to severe skin damage, septicemia (a bacterial invasion of the bloodstream), and death",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection de la peau (dermatite)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "Both mites and ticks suck blood from your snake and, if present in high enough numbers, can cause severe anemia.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "Mites can cause reduced energy",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "The skin of affected reptiles appears coarse",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "Affected reptiles often spend a great deal of time soaking in water to drown the mites.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "Your new snake should be kept separate from other pet snakes for one month, to observe for signs of illness.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "mites, which look like tiny black dots that move when touched",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "Check around the snakes’ eyes and under its scales for mites",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "Mite and tick infestations require treatment by a veterinarian familiar with snake parasites.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Avoid cedar wood shavings as they are toxic to reptiles",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : 90 × 45 × 40 cm au moins. Plus grand, c’est encore mieux, avec assez de cachettes.",
+    "quote": "For Easterns and adult female Westerns , 40 gallons (36″x18″16″ or 90x45x40 cm) is a more appropriate minimum.",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : 90 × 45 × 40 cm au moins. Plus grand, c’est encore mieux, avec assez de cachettes.",
+    "quote": "Note that the above specifications are minimums only",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : 90 × 45 × 40 cm au moins. Plus grand, c’est encore mieux, avec assez de cachettes.",
+    "quote": "as long as they have sufficient places to hide and feel secure",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 30,
+    "quote": "Western hognoses need relatively dry conditions — 30-50% is a comfortable range.",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 50,
+    "quote": "Western hognoses need relatively dry conditions — 30-50% is a comfortable range.",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+    "quote": "Western hognoses — Basking zone: 90-95°F (32-35°C)",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+    "quote": "Nighttime temps: no colder than 60°F (16°C)",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+    "quote": "heat rocks are notoriously unreliable",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+    "quote": "For these reasons ReptiFiles recommends providing UVB as part of your hognose snake’s setup.",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+    "quote": "Standard practice is to create a day/night cycle of 12 hours on, 12 off.",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Au moins 10 cm de sol meuble où creuser : dans la nature, il fouille le sable avec son museau retroussé. Ajoutez un abri : au repos, il se réfugie dans des terriers.",
+    "quote": "(10-13 cm) is an acceptable minimum for large adult females.",
+    "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens",
+    "quote": "Most reptile veterinarians now recommend a quarantine period of at least 6 months for newly acquired snakes. Quarantined animals should be kept in a separate room",
+    "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2455644,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Rodents are the main prey item of Great Plains rat snakes.",
+    "url": "https://animaldiversity.org/accounts/Pantherophis_emoryi/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris entières, décongelées",
+    "quote": "The adult diet consists mostly of small rodents",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---colubrid"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris entières, décongelées",
+    "quote": "Smaller or younger snakes usually eat twice each week, while larger, more mature snakes typically eat once every week or two.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris entières, décongelées",
+    "quote": "Offer your snake freshly killed prey or thawed prey that was previously frozen.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Rats entiers, décongelés",
+    "quote": "Whole prey, such as mice and rats, compose a balanced diet for a snake.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Rats entiers, décongelés",
+    "quote": "Smaller or younger snakes usually eat twice each week, while larger, more mature snakes typically eat once every week or two.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Rats entiers, décongelés",
+    "quote": "Offer your snake freshly killed prey or thawed prey that was previously frozen.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Proies vivantes",
+    "quote": "Living prey, such as rats or mice, can bite and scratch snakes and inflict serious injury. Living prey should not be offered to pet snakes.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "Smaller or younger snakes usually eat twice each week, while larger, more mature snakes typically eat once every week or two.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il chasse la nuit des rongeurs, des chauves-souris et de petits oiseaux. De l’eau fraîche toujours disponible, dans un grand bac lourd.",
+    "quote": "Great Plains ratsnakes hunt in the night for rodents, bats, and small birds.",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/great-plains-ratsnake"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il chasse la nuit des rongeurs, des chauves-souris et de petits oiseaux. De l’eau fraîche toujours disponible, dans un grand bac lourd.",
+    "quote": "Fresh, clean water should always be available.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Dans la nature, il chasse la nuit des rongeurs, des chauves-souris et de petits oiseaux. De l’eau fraîche toujours disponible, dans un grand bac lourd.",
+    "quote": "Provide it in a large, heavy, ceramic bowl that cannot be tipped over easily.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "Corn/rat snake Terrestrial, scrubland 25–30 (77–86) 30–70",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 25,
+    "quote": "Corn/rat snake Terrestrial, scrubland 25–30 (77–86) 30–70",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 30,
+    "quote": "Corn/rat snake Terrestrial, scrubland 25–30 (77–86) 30–70",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 30,
+    "quote": "Corn/rat snake Terrestrial, scrubland 25–30 (77–86) 30–70",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 70,
+    "quote": "Corn/rat snake Terrestrial, scrubland 25–30 (77–86) 30–70",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Chez les serpents ratiers : au moins 0,6 m² de sol par mètre de serpent, soit 0,75 m² pour un serpent de 1,25 m.",
+    "quote": "Kingsnakes and rat snakes 0.6 m 2 /meter of snake",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+    "converted": "0,6 m² par mètre × 1,25 m = 0,75 m²"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Chez les serpents ratiers : au moins 0,6 m² de sol par mètre de serpent, soit 0,75 m² pour un serpent de 1,25 m.",
+    "quote": "generally less than 49 inches (125 cm)",
+    "url": "https://cpw.state.co.us/species/great-plains-ratsnake"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud : environ 5 °C de plus que le reste du terrarium, soit 30 à 35 °C ; la nuit, 5 °C de moins. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+    "quote": "In general, basking temperatures should be 5°C warmer, whereas at night these temperatures should fall by 5°C.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+    "converted": "25-30 °C + 5 °C = 30-35 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud : environ 5 °C de plus que le reste du terrarium, soit 30 à 35 °C ; la nuit, 5 °C de moins. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+    "quote": "All reptiles, including nocturnal (active at night) and crepuscular (active at twilight) species, benefit from broad-spectrum lighting",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches pour grimper et se reposer, et des cachettes : le jour, il se glisse sous les pierres, les bûches ou dans des terriers.",
+    "quote": "Being arboreal (living in trees), they require branches on which to climb and rest.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---colubrid"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches pour grimper et se reposer, et des cachettes : le jour, il se glisse sous les pierres, les bûches ou dans des terriers.",
+    "quote": "spending daylight hours under rocks, logs, and boards, or in small mammal burrows and rock crevices below ground",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/great-plains-ratsnake"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Remove feces and dried urates every 24–72 hours and wash out the cage weekly.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "water dishes should be cleaned and disinfected every 24–72 hours",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Discret et plutôt calme, il est surtout actif la nuit et grimpe bien. Dérangé, il fait vibrer sa queue : dans les feuilles sèches, on croirait un serpent à sonnette. Il n’est pas venimeux.",
+    "quote": "this species is generally nocturnal",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/great-plains-ratsnake"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Discret et plutôt calme, il est surtout actif la nuit et grimpe bien. Dérangé, il fait vibrer sa queue : dans les feuilles sèches, on croirait un serpent à sonnette. Il n’est pas venimeux.",
+    "quote": "also a good climber in shrubs, trees, rocky crevices, and buildings",
+    "url": "https://cpw.state.co.us/species/great-plains-ratsnake"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Discret et plutôt calme, il est surtout actif la nuit et grimpe bien. Dérangé, il fait vibrer sa queue : dans les feuilles sèches, on croirait un serpent à sonnette. Il n’est pas venimeux.",
+    "quote": "They are generally calm and are non-venomous.",
+    "url": "https://cpw.state.co.us/species/great-plains-ratsnake"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Discret et plutôt calme, il est surtout actif la nuit et grimpe bien. Dérangé, il fait vibrer sa queue : dans les feuilles sèches, on croirait un serpent à sonnette. Il n’est pas venimeux.",
+    "quote": "While their tail does not emit noise, if it shakes against dry leaves, it sounds amazing like a rattlesnake.",
+    "url": "https://cpw.state.co.us/species/great-plains-ratsnake"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Discret et plutôt calme, il est surtout actif la nuit et grimpe bien. Dérangé, il fait vibrer sa queue : dans les feuilles sèches, on croirait un serpent à sonnette. Il n’est pas venimeux.",
+    "quote": "because of its secretive and nocturnal habits",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/great-plains-ratsnake"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Great Plains rat snakes are solitary.",
+    "url": "https://animaldiversity.org/accounts/Pantherophis_emoryi/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il peut mordre pour se défendre, mais sa morsure est sans gravité. Comme tout reptile, il peut porter des salmonelles : lavez-vous bien les mains après l’avoir touché.",
+    "quote": "will bite to defend themselves, but the bite is harmless",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/great-plains-ratsnake"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il peut mordre pour se défendre, mais sa morsure est sans gravité. Comme tout reptile, il peut porter des salmonelles : lavez-vous bien les mains après l’avoir touché.",
+    "quote": "any reptile, including snakes, can carry these bacteria as part of their normal gastrointestinal bacterial flora",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il peut mordre pour se défendre, mais sa morsure est sans gravité. Comme tout reptile, il peut porter des salmonelles : lavez-vous bien les mains après l’avoir touché.",
+    "quote": "thoroughly wash and disinfect your hands after handling or feeding your snake or cleaning its cage",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes. Les mâles se battent à la saison des amours.",
+    "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes. Les mâles se battent à la saison des amours.",
+    "quote": "Males become combative during mating season.",
+    "url": "https://animaldiversity.org/accounts/Pantherophis_emoryi/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "Both mites and ticks suck blood from your snake and, if present in high enough numbers, can cause severe anemia.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "Mites can cause reduced energy",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "The skin of affected reptiles appears coarse",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "Affected reptiles often spend a great deal of time soaking in water to drown the mites.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "Your new snake should be kept separate from other pet snakes for one month, to observe for signs of illness.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "mites, which look like tiny black dots that move when touched",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "Check around the snakes’ eyes and under its scales for mites",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "Mite and tick infestations require treatment by a veterinarian familiar with snake parasites.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "Great Plains rat snakes are hosts to parasites such as snake mites",
+    "url": "https://animaldiversity.org/accounts/Pantherophis_emoryi/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Mue incomplète",
+    "quote": "Always check the shed skin to ensure that the spectacles have come off with the rest of the skin. If they are not shed, consult your veterinarian about how best to treat your snake. In the long term, retained spectacles can result in permanent eye damage and blindness.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Mue incomplète",
+    "quote": "If pieces of old skin are retained on the body after a shed, your veterinarian should check the snake",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Mue incomplète",
+    "quote": "The common underlying factor is often husbandry, such as improper environmental temperatures or humidity levels and/or incomplete nutrition.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Mue incomplète",
+    "quote": "It is helpful to provide a number of rough surfaces, such as logs or rocks, that the snake can rub against to initiate the shed.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Mue incomplète",
+    "quote": "eyecaps should never be forced off because of the possibility of damaging the new one underneath",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection de la bouche (stomatite)",
+    "quote": "is an infection of the mouth that appears as pinpoints to patches of hemorrhage on the gums, or as an excessive amount of thick mucus that often contains blood and/or cheesy accumulations of pus",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection de la bouche (stomatite)",
+    "quote": "There will often be a very sour odor noticeable",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection de la bouche (stomatite)",
+    "quote": "In severe cases, the snake has a severely swollen mouth, is open-mouth breathing, and is not eating.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection de la bouche (stomatite)",
+    "quote": "issues such as poor nutrition, inadequate cage cleaning, overcrowding, or improper environmental temperature or humidity",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection de la bouche (stomatite)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Avoid cedar wood shavings as they are toxic to reptiles",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens",
+    "quote": "Most reptile veterinarians now recommend a quarantine period of at least 6 months for newly acquired snakes. Quarantined animals should be kept in a separate room",
+    "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2465346,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "African rock pythons are carnivores and feed primarily on terrestrial vertebrates.",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "From hatchling to 4 feet in length, feed 1 to 2 appropriately sized mice every 3 to 4 days.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python",
+    "converted": "4 pieds = 1,2 m"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "At 4 feet you can switch to medium rats before eventually graduating to large rats.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "From 4 feet to sexual maturity, feed your Afrock 1 to 2 prey animals every 5 to 10 days or so.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "should be no greater than the greatest width of the snake’s mid-body",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Lapins",
+    "quote": "After sexual maturity, feed one to two rabbits every week to two weeks, depending on the snake’s appetite and overall appearance.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Lapins",
+    "quote": "when your snake reaches 6 to 7 feet in length, you may need to switch from rats to rabbits, increasing the rabbits’ size as the snake grows",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python",
+    "converted": "6-7 pieds = 1,8-2,1 m"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Proies vivantes",
+    "quote": "Living prey, such as rats or mice, can bite and scratch snakes and inflict serious injury. Living prey should not be offered to pet snakes.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "After sexual maturity, feed one to two rabbits every week to two weeks",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Assurez-vous une source durable de proies avant de l’accueillir : elles grossissent avec lui. Espacez les repas après la maturité, vers trois ans, pour éviter l’obésité.",
+    "quote": "secure a permanent food source before bringing your new snake home. As they grow larger, they will require prey animals of appropriate size.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Assurez-vous une source durable de proies avant de l’accueillir : elles grossissent avec lui. Espacez les repas après la maturité, vers trois ans, pour éviter l’obésité.",
+    "quote": "tapering your snake’s feeding regimen after it reaches sexual maturity (usually around three years) to prevent obesity",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "They need an enclosure that’s large enough for growth, a heat gradient",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 31,
+    "quote": "The air should have a daytime temperature gradient between 86 and 88 degrees Fahrenheit, dropping to 80 degrees at night.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python",
+    "converted": "88 °F = 31,1 °C"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un très grand espace, fermé par un verrou solide. Chez les boas et les pythons : au moins 0,6 m² de sol par mètre de serpent, soit 3 m² pour un adulte de 5 m.",
+    "quote": "Boas and pythons 0.6 m 2 /meter of snake",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+    "converted": "0,6 m² par mètre × 5 m = 3 m²"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un très grand espace, fermé par un verrou solide. Chez les boas et les pythons : au moins 0,6 m² de sol par mètre de serpent, soit 3 m² pour un adulte de 5 m.",
+    "quote": "You’ll need to ensure your snake enclosure has a sturdy locking mechanism and adequate ventilation.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Le jour, l’air est à 30-31 °C, avec un point chaud à 31-33 °C ; la nuit, il descend à 27 °C. Gardez un côté moins chaud pour qu’il règle sa température. Aucun chauffage ni ampoule sans protection à sa portée, pas de pierre chauffante : il s’enroule autour et se brûle.",
+    "quote": "There should also be a hot spot in the enclosure that’s a constant 88-92 degrees Fahrenheit.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python",
+    "converted": "88-92 °F = 31,1-33,3 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Le jour, l’air est à 30-31 °C, avec un point chaud à 31-33 °C ; la nuit, il descend à 27 °C. Gardez un côté moins chaud pour qu’il règle sa température. Aucun chauffage ni ampoule sans protection à sa portée, pas de pierre chauffante : il s’enroule autour et se brûle.",
+    "quote": "dropping to 80 degrees at night",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python",
+    "converted": "80 °F = 26,7 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Le jour, l’air est à 30-31 °C, avec un point chaud à 31-33 °C ; la nuit, il descend à 27 °C. Gardez un côté moins chaud pour qu’il règle sa température. Aucun chauffage ni ampoule sans protection à sa portée, pas de pierre chauffante : il s’enroule autour et se brûle.",
+    "quote": "Take care that no heating element is placed directly in the enclosure, like light bulbs that don’t have protective wiring. Do not use heat rocks for your snake’s hot spot because snakes like to wrap around them and will burn their skin.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des cachettes et un grand bac d’eau : dans la nature, il se cache dans les rochers et vit souvent près de l’eau.",
+    "quote": "some interesting places to hide out",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des cachettes et un grand bac d’eau : dans la nature, il se cache dans les rochers et vit souvent près de l’eau.",
+    "quote": "These snakes often frequent rocky outcrops that can be utilized for hiding purposes",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des cachettes et un grand bac d’eau : dans la nature, il se cache dans les rochers et vit souvent près de l’eau.",
+    "quote": "often are found near rivers and lakes",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des cachettes et un grand bac d’eau : dans la nature, il se cache dans les rochers et vit souvent près de l’eau.",
+    "quote": "a water bowl (large enough for the reptile to bathe in)",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de pin ni de cèdre : ils irritent la peau et les voies respiratoires.",
+    "quote": "Remove feces and dried urates every 24–72 hours and wash out the cage weekly.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de pin ni de cèdre : ils irritent la peau et les voies respiratoires.",
+    "quote": "water dishes should be cleaned and disinfected every 24–72 hours",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Le plus grand serpent d’Afrique : adulte, il mesure en moyenne 3 à 5 m et pèse 44 à 55 kg ; un spécimen de 7,5 m est connu. Surtout nocturne, il a la réputation d’être agressif. Menacé et sans issue, il mord et serre avec une grande force.",
+    "quote": "The largest snake in Africa, Python sebae averages 3 to 5 m in length.",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Le plus grand serpent d’Afrique : adulte, il mesure en moyenne 3 à 5 m et pèse 44 à 55 kg ; un spécimen de 7,5 m est connu. Surtout nocturne, il a la réputation d’être agressif. Menacé et sans issue, il mord et serre avec une grande force.",
+    "quote": "As adults, African rock pythons average 44 to 55 kg in weight",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Le plus grand serpent d’Afrique : adulte, il mesure en moyenne 3 à 5 m et pèse 44 à 55 kg ; un spécimen de 7,5 m est connu. Surtout nocturne, il a la réputation d’être agressif. Menacé et sans issue, il mord et serre avec une grande force.",
+    "quote": "Although primarily nocturnal as adults",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Le plus grand serpent d’Afrique : adulte, il mesure en moyenne 3 à 5 m et pèse 44 à 55 kg ; un spécimen de 7,5 m est connu. Surtout nocturne, il a la réputation d’être agressif. Menacé et sans issue, il mord et serre avec une grande force.",
+    "quote": "African rock pythons have a reputation for being particularly aggressive snakes",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Le plus grand serpent d’Afrique : adulte, il mesure en moyenne 3 à 5 m et pèse 44 à 55 kg ; un spécimen de 7,5 m est connu. Surtout nocturne, il a la réputation d’être agressif. Menacé et sans issue, il mord et serre avec une grande force.",
+    "quote": "If unable to escape when threatened, an African rock python will bite and constrict with great ferocity.",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "African rock pythons are fairly solitary snakes, seeking out their own kind only during the breeding season",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "expert",
+    "quote": "African Rock Pythons are best left to advanced herpetoculturists",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Dangereux : il ne convient pas à un foyer avec des enfants, ni à la plupart des particuliers. Sa morsure est très douloureuse et risque de s’infecter sans prise en charge rapide. Ne le manipulez jamais seul : comptez une personne par mètre de serpent.",
+    "quote": "are not suitable as pets for most people, especially in households with children, as they can be dangerous",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Dangereux : il ne convient pas à un foyer avec des enfants, ni à la plupart des particuliers. Sa morsure est très douloureuse et risque de s’infecter sans prise en charge rapide. Ne le manipulez jamais seul : comptez une personne par mètre de serpent.",
+    "quote": "bites are excruciatingly painful and can become easily infected if not treated promptly",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il peut manger des animaux de compagnie : gardez les vôtres hors de portée. Logez-le seul, et jamais avec un boa, à cause du risque de maladie virale.",
+    "quote": "If African rock pythons live near humans, family pets and livestock may be eaten.",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il peut manger des animaux de compagnie : gardez les vôtres hors de portée. Logez-le seul, et jamais avec un boa, à cause du risque de maladie virale.",
+    "quote": "Always house your African Rock Pythons separately and never place them in the same enclosure as a boa.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire (pneumonie)",
+    "quote": "A snake suffering from a respiratory disease could hold its head upright to breathe, and in some cases will wheeze. If this is the case, take your snake to a vet and make sure that there is a proper heat gradient in its enclosure.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire (pneumonie)",
+    "quote": "In more advanced stages of the respiratory disease, snakes may ooze a cheesy foamy substance from their mouths or vents.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Inclusion body disease (IBD) is a serious viral disease of pythons and boas",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "This disease may affect the respiratory or digestive tract, but it is generally associated with the nervous system.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Affected snakes cannot right themselves when placed on their backs, may appear to be “star gazing”, or in severe cases, may be paralyzed. IBD is contagious from snake to snake and is typically fatal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "New animals must be strictly quarantined to avoid potential disease spread.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Affected pythons can die within a few days of exposure or linger on for months or years.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens et tiques",
+    "quote": "especially if a new snake has been introduced, so keep any eye out for little white, red, or black spots that move. If you suspect a parasite problem, take your pet to a herp vet.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens et tiques",
+    "quote": "Your new snake should be kept separate from other pet snakes for one month, to observe for signs of illness.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 27,
+    "quote": "dropping to 80 degrees at night",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python",
+    "converted": "80 °F = 26,7 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Le jour, l’air est à 30-31 °C, avec un point chaud à 31-33 °C ; la nuit, il descend à 27 °C. Gardez un côté moins chaud pour qu’il règle sa température. Aucun chauffage ni ampoule sans protection à sa portée, pas de pierre chauffante : il s’enroule autour et se brûle.",
+    "quote": "The air should have a daytime temperature gradient between 86 and 88 degrees Fahrenheit",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python",
+    "converted": "86-88 °F = 30-31,1 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Le jour, l’air est à 30-31 °C, avec un point chaud à 31-33 °C ; la nuit, il descend à 27 °C. Gardez un côté moins chaud pour qu’il règle sa température. Aucun chauffage ni ampoule sans protection à sa portée, pas de pierre chauffante : il s’enroule autour et se brûle.",
+    "quote": "a heat gradient that allows the snake to selfregulate",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de pin ni de cèdre : ils irritent la peau et les voies respiratoires.",
+    "quote": "Just don’t use cedar or pine shavings! The oil in these trees can irritate a snake’s skin and cause respiratory illnesses.",
+    "url": "https://www.petmd.com/reptile/species/african-rock-python"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Le plus grand serpent d’Afrique : adulte, il mesure en moyenne 3 à 5 m et pèse 44 à 55 kg ; un spécimen de 7,5 m est connu. Surtout nocturne, il a la réputation d’être agressif. Menacé et sans issue, il mord et serre avec une grande force.",
+    "quote": "including a record from the Ivory Coast of a 7.5 m specimen",
+    "url": "https://animaldiversity.org/accounts/Python_sebae/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Dangereux : il ne convient pas à un foyer avec des enfants, ni à la plupart des particuliers. Sa morsure est très douloureuse et risque de s’infecter sans prise en charge rapide. Ne le manipulez jamais seul : comptez une personne par mètre de serpent.",
+    "quote": "utilize one handler per 3-4 ft (0.9-1.2 m) of snake. Giant constrictors require special precautions to ensure safety of its handlers.",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "Offer your snake freshly killed prey or thawed prey that was previously frozen.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Acariens et tiques",
+    "quote": "Most reptile veterinarians now recommend a quarantine period of at least 6 months for newly acquired snakes. Quarantined animals should be kept in a separate room",
+    "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/"
+   }
+  ]
+ },
+ {
+  "speciesId": 9260388,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "The reticulated python feeds on birds, mammals, and other reptile species found within its range.",
+    "url": "https://www.columbuszoo.org/animals/reticulated-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "From hatchling to 4 feet (1.2 m): Feed one or two appropriately sized mice every 3-4 days.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "At 4 feet (1.2 m) you can switch to medium rats before graduating to larger rats.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "From 4 feet (1.2 m) to sexual maturity (10 feet [3 m] in females, 8 feet [2.4 m] in males): Feed one or two prey animals every 7 days.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Lapins",
+    "quote": "From sexual maturity (appx. 18 months) to three years old: Feed one or two rabbits or equally sized prey animals once every week.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Lapins",
+    "quote": "From three years on: Feed one to two rabbits or prey animals every ten to fourteen days, adjusting your schedule depending on the snake’s overall appearance.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Lapins",
+    "quote": "By 6 – 7 feet (1.8 – 2.1 m) switch to 3-pound (1.4-kg) rabbits",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Proies vivantes",
+    "quote": "Living prey, such as rats or mice, can bite and scratch snakes and inflict serious injury. Living prey should not be offered to pet snakes.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Poulet, sauf en dernier recours",
+    "quote": "it’s best to reserve chicken as a last resort. Chicken is best used for fattening a retic that doesn’t want to eat",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "Feed one to two rabbits or prey animals every ten to fourteen days",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Ne nourrissez jamais seul un géant : un autre adulte doit être présent. Au zoo de Columbus, les grands pythons mangent environ 4,5 kg de lapin toutes les 3 à 4 semaines. Espacez les repas avec l’âge pour éviter l’obésité.",
+    "quote": "Whenever dealing with a giant snake it’s recommended that another adult be present to help you and to keep a watchful eye.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Ne nourrissez jamais seul un géant : un autre adulte doit être présent. Au zoo de Columbus, les grands pythons mangent environ 4,5 kg de lapin toutes les 3 à 4 semaines. Espacez les repas avec l’âge pour éviter l’obésité.",
+    "quote": "At the Zoo, large pythons eat about 10 pounds of rabbits every 3 to 4 weeks.",
+    "url": "https://www.columbuszoo.org/animals/reticulated-python",
+    "converted": "10 livres = 4,5 kg"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Ne nourrissez jamais seul un géant : un autre adulte doit être présent. Au zoo de Columbus, les grands pythons mangent environ 4,5 kg de lapin toutes les 3 à 4 semaines. Espacez les repas avec l’âge pour éviter l’obésité.",
+    "quote": "To prevent obesity, don’t power feed your retic for the first 3 or so years. As your snake gets older, cut back the feeding regimen as its growth naturally slows.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "Hatchling and baby retics can live quite comfortably in a 10 or 20-gallon glass terrarium before moving to their permanent enclosure.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 27,
+    "quote": "with a daytime air temperature between 80 and 88 degrees Fahrenheit",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python",
+    "converted": "80 °F = 26,7 °C"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 31,
+    "quote": "with a daytime air temperature between 80 and 88 degrees Fahrenheit",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python",
+    "converted": "88 °F = 31,1 °C"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : un enclos conçu pour serpent géant, long d’une fois et demie le serpent, avec un verrou solide.",
+    "quote": "The enclosure of an adult reticulated python should be one and a half times the length of the snake.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : un enclos conçu pour serpent géant, long d’une fois et demie le serpent, avec un verrou solide.",
+    "quote": "should be specifically designed to house giant snakes and must have a strong locking mechanism to prevent escape",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 31-33 °C ; la nuit, l’air peut descendre à 27-29 °C. Pas de pierre chauffante : il s’enroule autour et peut se brûler.",
+    "quote": "at least one hot spot that achieves a temperature between 88 – 92 degrees Fahrenheit",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python",
+    "converted": "88-92 °F = 31,1-33,3 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 31-33 °C ; la nuit, l’air peut descendre à 27-29 °C. Pas de pierre chauffante : il s’enroule autour et peut se brûler.",
+    "quote": "allow the temperature to drop down between 80 and 84 degrees Fahrenheit",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python",
+    "converted": "80-84 °F = 26,7-28,9 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Point chaud à 31-33 °C ; la nuit, l’air peut descendre à 27-29 °C. Pas de pierre chauffante : il s’enroule autour et peut se brûler.",
+    "quote": "Snakes have the tendency to curl around hot rocks and can burn themselves.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette assez grande pour tout son corps : sans abri, il stresse et se blesse en cherchant à sortir. Évitez les décors fragiles et les plantes, il les détruit.",
+    "quote": "Make sure that the hiding spot is large enough for the snake to fit its body within. Retics that feel exposed and vulnerable will become stressed, will start roaming and pushing",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette assez grande pour tout son corps : sans abri, il stresse et se blesse en cherchant à sortir. Évitez les décors fragiles et les plantes, il les détruit.",
+    "quote": "reticulated pythons are giant snakes and will destroy any fragile decorations or living plants you include in their enclosures",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette assez grande pour tout son corps : sans abri, il stresse et se blesse en cherchant à sortir. Évitez les décors fragiles et les plantes, il les détruit.",
+    "quote": "too much pushing can cause your snake’s face to swell slightly",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Remove feces and dried urates every 24–72 hours and wash out the cage weekly.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "water dishes should be cleaned and disinfected every 24–72 hours",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+    "converted": "24 à 72 heures = 1 à 3 jours"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "L’un des plus longs serpents du monde. Un mâle atteint en général 3 à 4,2 m ; une femelle, au moins 4,8 m et parfois plus de 6 m, et peut peser plus de 112 kg. Il bouge surtout au crépuscule et la nuit, et peut mordre quand on le manipule.",
+    "quote": "On average, males reach between 10 and 14 feet (3-4.2 m). Females grow to at least 16 feet (4.8 m) and can exceed 20 feet (6 m) in length",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "L’un des plus longs serpents du monde. Un mâle atteint en général 3 à 4,2 m ; une femelle, au moins 4,8 m et parfois plus de 6 m, et peut peser plus de 112 kg. Il bouge surtout au crépuscule et la nuit, et peut mordre quand on le manipule.",
+    "quote": "Fully-grown female retics can weigh 250 pounds (more than 112 kg) or more.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "L’un des plus longs serpents du monde. Un mâle atteint en général 3 à 4,2 m ; une femelle, au moins 4,8 m et parfois plus de 6 m, et peut peser plus de 112 kg. Il bouge surtout au crépuscule et la nuit, et peut mordre quand on le manipule.",
+    "quote": "The reticulated python is the world's longest reptile",
+    "url": "https://www.columbuszoo.org/animals/reticulated-python"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "L’un des plus longs serpents du monde. Un mâle atteint en général 3 à 4,2 m ; une femelle, au moins 4,8 m et parfois plus de 6 m, et peut peser plus de 112 kg. Il bouge surtout au crépuscule et la nuit, et peut mordre quand on le manipule.",
+    "quote": "They are generally more active at dusk and throughout the night.",
+    "url": "https://www.columbuszoo.org/animals/reticulated-python"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "L’un des plus longs serpents du monde. Un mâle atteint en général 3 à 4,2 m ; une femelle, au moins 4,8 m et parfois plus de 6 m, et peut peser plus de 112 kg. Il bouge surtout au crépuscule et la nuit, et peut mordre quand on le manipule.",
+    "quote": "Retics can be bite-prone, however, especially when being handled",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Boas and pythons are solitary.",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "expert",
+    "quote": "they should only be kept by a skilled and experienced reptile keeper, as they can be unpredictable and may strike unexpectedly",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Dangereux : des attaques contre des personnes, dont des propriétaires, sont connues. Ne le laissez jamais circuler dans un logement où vivent des enfants. Même un adulte expérimenté peut être blessé.",
+    "quote": "because of the numerous attacks on people in the wild and attacks on owners by reticulated pythons",
+    "url": "https://animaldiversity.org/accounts/Python_reticulatus/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Dangereux : des attaques contre des personnes, dont des propriétaires, sont connues. Ne le laissez jamais circuler dans un logement où vivent des enfants. Même un adulte expérimenté peut être blessé.",
+    "quote": "It is not recommended to allow them to have free access in a home in which there are children or animals, especially, but even experienced adults can be harmed by a free roaming snake.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Dans la nature, il lui arrive de manger chats, chiens et volailles : gardez vos animaux hors de portée. Ne le logez jamais avec un boa, qui peut lui transmettre un virus mortel.",
+    "quote": "reticulated pythons were regularly known for eating birds, cats, dogs, chickens, sheep, pigs, and other domestic animals",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Dans la nature, il lui arrive de manger chats, chiens et volailles : gardez vos animaux hors de portée. Ne le logez jamais avec un boa, qui peut lui transmettre un virus mortel.",
+    "quote": "it’s a good rule to never keep boa constrictors in the same cages as pythons",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Dans la nature, il lui arrive de manger chats, chiens et volailles : gardez vos animaux hors de portée. Ne le logez jamais avec un boa, qui peut lui transmettre un virus mortel.",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire (pneumonie)",
+    "quote": "Respiratory diseases, particularly pneumonia, in snakes are common but can be prevented in most cases by ensuring the python’s habitat has proper heat gradients. A reticulated python suffering from early stages of pneumonia may wheeze when it breathes and tends to keep its head elevated.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire (pneumonie)",
+    "quote": "will secrete a cheesy substance from their mouth and lower throat. If you see this foamy secretion you should contact your exotic species veterinarian as soon as possible.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Inclusion body disease (IBD) is a serious viral disease of pythons and boas",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "This disease may affect the respiratory or digestive tract, but it is generally associated with the nervous system.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Affected snakes cannot right themselves when placed on their backs, may appear to be “star gazing”, or in severe cases, may be paralyzed. IBD is contagious from snake to snake and is typically fatal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "New animals must be strictly quarantined to avoid potential disease spread.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Exposure happens when infected snakes share enclosures with non-infected snakes, during breeding, and if an infected snake has mites",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Blessures du museau",
+    "quote": "behaviors that can signal an enclosure that’s too hot, humid, wet, or maybe that the snake is just feeling exposed",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Blessures du museau",
+    "quote": "too much pushing can cause your snake’s face to swell slightly or, worse case scenario, can cause permanent damage to its face, mouth, and head. It can even lead to mouth rot or an abscess.",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Blessures du museau",
+    "quote": "One thing that is important for a python is a secure hiding place",
+    "url": "https://www.petmd.com/reptile/species/reticulated-python"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Blessures du museau",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+    "quote": "Avoid cedar wood shavings as they are toxic to reptiles",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---housing"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris, puis rats, décongelés",
+    "quote": "Offer your snake freshly killed prey or thawed prey that was previously frozen.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   }
+  ]
+ },
+ {
+  "speciesId": 104101845,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Morelia viridis is exclusively carnivorous",
+    "url": "https://animaldiversity.org/accounts/Morelia_viridis/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris et rats entiers, décongelés",
+    "quote": "Mice, rats chicks; hatchlings may need tease-feeding.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris et rats entiers, décongelés",
+    "quote": "Snakes should be fed every 1-4 weeks depending on the size of the individual. Smaller snakes should be fed more frequently, and larger snakes less frequently.",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris et rats entiers, décongelés",
+    "quote": "Offer your snake freshly killed prey or thawed prey that was previously frozen.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Poussins",
+    "quote": "Mice, rats chicks; hatchlings may need tease-feeding.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Poussins",
+    "quote": "Snakes should be fed every 1-4 weeks depending on the size of the individual. Smaller snakes should be fed more frequently, and larger snakes less frequently.",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Poussins",
+    "quote": "In adulthood, green tree pythons eat mainly mammals and birds.",
+    "url": "https://animaldiversity.org/accounts/Morelia_viridis/"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Proies vivantes",
+    "quote": "Living prey, such as rats or mice, can bite and scratch snakes and inflict serious injury. Living prey should not be offered to pet snakes.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "Snakes should be fed every 1-4 weeks depending on the size of the individual. Smaller snakes should be fed more frequently, and larger snakes less frequently.",
+    "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "green tree pythons have efficient digestive systems and do not require frequent feeding",
+    "url": "https://animaldiversity.org/accounts/Morelia_viridis/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Il digère très bien et n’a pas besoin de repas fréquents. Il boit l’eau de la brumisation. Un nouveau-né refuse parfois de manger : une odeur de plume sur la souris peut l’aider.",
+    "quote": "green tree pythons have efficient digestive systems and do not require frequent feeding",
+    "url": "https://animaldiversity.org/accounts/Morelia_viridis/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Il digère très bien et n’a pas besoin de repas fréquents. Il boit l’eau de la brumisation. Un nouveau-né refuse parfois de manger : une odeur de plume sur la souris peut l’aider.",
+    "quote": "Require high humidity and misting so will drink.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Il digère très bien et n’a pas besoin de repas fréquents. Il boit l’eau de la brumisation. Un nouveau-né refuse parfois de manger : une odeur de plume sur la souris peut l’aider.",
+    "quote": "Hatchlings can be problem feeders, scenting mice with bird feathers may help with problem feeders.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit presque toujours dans les arbres. Adulte, il chasse la nuit à l’affût et se repose enroulé sur une branche. Certains mordent volontiers, d’autres s’habituent à des manipulations douces et régulières. Ne l’arrachez jamais à sa branche : sa colonne vertébrale est fragile.",
+    "quote": "Morelia viridis is the most arboreal python species, though it may be found on the ground occasionally. As adults, they are nocturnal and hunt primarily at night",
+    "url": "https://animaldiversity.org/accounts/Morelia_viridis/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit presque toujours dans les arbres. Adulte, il chasse la nuit à l’affût et se repose enroulé sur une branche. Certains mordent volontiers, d’autres s’habituent à des manipulations douces et régulières. Ne l’arrachez jamais à sa branche : sa colonne vertébrale est fragile.",
+    "quote": "They are obligate ambush predators",
+    "url": "https://animaldiversity.org/accounts/Morelia_viridis/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit presque toujours dans les arbres. Adulte, il chasse la nuit à l’affût et se repose enroulé sur une branche. Certains mordent volontiers, d’autres s’habituent à des manipulations douces et régulières. Ne l’arrachez jamais à sa branche : sa colonne vertébrale est fragile.",
+    "quote": "Typically rests coiled on branch like cinnamon bun.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit presque toujours dans les arbres. Adulte, il chasse la nuit à l’affût et se repose enroulé sur une branche. Certains mordent volontiers, d’autres s’habituent à des manipulations douces et régulières. Ne l’arrachez jamais à sa branche : sa colonne vertébrale est fragile.",
+    "quote": "Can be nippy, some are high strung and irascible, some will tame nicely with regular gently handling",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit presque toujours dans les arbres. Adulte, il chasse la nuit à l’affût et se repose enroulé sur une branche. Certains mordent volontiers, d’autres s’habituent à des manipulations douces et régulières. Ne l’arrachez jamais à sa branche : sa colonne vertébrale est fragile.",
+    "quote": "Spine easily damaged if removed from branch roughly.",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Green tree pythons are solitary snakes",
+    "url": "https://animaldiversity.org/accounts/Morelia_viridis/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il est de nature agressive et peut mordre. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+    "quote": "have a naturally aggressive nature, such as reticulated pythons and green tree pythons",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-owning"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il est de nature agressive et peut mordre. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+    "quote": "Can be nippy, some are high strung and irascible",
+    "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il est de nature agressive et peut mordre. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+    "quote": "any reptile, including snakes, can carry these bacteria as part of their normal gastrointestinal bacterial flora",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il est de nature agressive et peut mordre. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+    "quote": "thoroughly wash and disinfect your hands after handling or feeding your snake or cleaning its cage",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-problems"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes. Jamais avec un boa, qui peut lui transmettre un virus mortel.",
+    "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes. Jamais avec un boa, qui peut lui transmettre un virus mortel.",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Pneumonie à nidovirus",
+    "quote": "Nidoviruses cause sudden outbreaks with high rates of mortality in breeding collections, and most affected snakes die without prior clinical signs.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5640870/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Pneumonie à nidovirus",
+    "quote": "had exhibited respiratory distress and expulsion of mucus for a period of a few hours to more than 1 week before death",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5640870/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Pneumonie à nidovirus",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection de la peau (dermatite)",
+    "quote": "Snakes may have red, inflamed skin with numerous small, blister-like lesions on the underside of the snake, making them easy to miss.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection de la peau (dermatite)",
+    "quote": "is often seen in snakes and other reptiles kept in environments that are too moist and/or dirty",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection de la peau (dermatite)",
+    "quote": "if not treated promptly, may progress to severe skin damage, septicemia (a bacterial invasion of the bloodstream), and death",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection de la peau (dermatite)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Inclusion body disease (IBD) is a serious viral disease of pythons and boas",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "This disease may affect the respiratory or digestive tract, but it is generally associated with the nervous system.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Affected snakes cannot right themselves when placed on their backs, may appear to be “star gazing”, or in severe cases, may be paralyzed. IBD is contagious from snake to snake and is typically fatal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "New animals must be strictly quarantined to avoid potential disease spread.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Boas and pythons should be housed separately, as seemingly normal boas may carry this potentially fatal infection and may spread it to more susceptible pythons.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie à inclusions (virale)",
+    "quote": "Seek immediate veterinary care if your pet snake shows any deviation from normal.",
+    "url": "https://vcahospitals.com/know-your-pet/snakes-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Pneumonie à nidovirus",
+    "quote": "Most reptile veterinarians now recommend a quarantine period of at least 6 months for newly acquired snakes. Quarantined animals should be kept in a separate room",
+    "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Pneumonie à nidovirus",
+    "quote": "prolonged quarantine practices with multiple negative test results prior to the introduction of new snakes into the collection",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6786048/"
+   }
+  ]
+ }
+]

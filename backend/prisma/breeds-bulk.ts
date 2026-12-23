@@ -2,14 +2,11 @@
  * BREEDS BULK — Import idempotent des 1 379 races/fiches de breeds-data.json,
  * appelé à la fin du seed (`seed-prod.ts`).
  *
- * Contrairement à `import-breeds.ts` (upsert ligne à ligne, écrase les fiches
- * existantes), ce module utilise `createMany({ skipDuplicates })` par lots :
- *  - quelques dizaines de requêtes au lieu de ~10 000 ;
+ * `createMany({ skipDuplicates })` par lots :
  *  - ne modifie JAMAIS une fiche déjà présente (les fiches espèces curatées
  *    par seed-prod restent intactes) ; seul `sourceUrl` est complété s'il est
  *    encore vide ;
  *  - relançable à volonté (clés uniques speciesId / locale / country).
- * Pour forcer la mise à jour de fiches existantes : `npm run seed:breeds`.
  *
  * B1 — les sections (alimentation, santé…) d'une race sont facultatives : null = la race hérite,
  * dans l'API, des sections sourcées de son espèce parente. Une section présente doit passer
@@ -19,6 +16,8 @@
 import { Prisma, PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
+import { catalogProfile } from './catalog-profile';
+import { RETIRED_SPECIES } from '../src/species/retired-species';
 import { BREED_ID_MIN, scientificNameVariants } from '../src/species/species-parent';
 import { BreedEntryLike, ParentInfo, validateBreedEntry } from './validation';
 
@@ -81,7 +80,7 @@ export async function importBreedsBulk(prisma: PrismaClient): Promise<BreedsBulk
 
   const breeds = all.filter((b) => {
     const label = `[${b.speciesId}] ${b.commonNameFr}`;
-    if (excluded.has(b.speciesId)) return false;
+    if (excluded.has(b.speciesId) || b.speciesId in RETIRED_SPECIES) return false;
     if (!VALID_CATEGORIES.includes(b.category)) errors.push(`${label}: catégorie invalide "${b.category}"`);
     else if (!VALID_DOMESTICATION.includes(b.domesticationType))
       errors.push(`${label}: domesticationType invalide "${b.domesticationType}"`);
@@ -107,12 +106,10 @@ export async function importBreedsBulk(prisma: PrismaClient): Promise<BreedsBulk
       skipDuplicates: true,
       data: batch.map((b) => ({
         speciesId: b.speciesId,
-        commonNameFr: b.commonNameFr,
-        scientificName: b.scientificName,
+        ...catalogProfile(b as Breed & { speciesId: number; commonNameFr: string; scientificName: string }),
         category: b.category,
         subcategory: b.subcategory,
         domesticationType: b.domesticationType,
-        description: b.description,
         sourceUrl: b.sourceUrl,
       })),
     });
@@ -204,11 +201,11 @@ export async function importBreedsBulk(prisma: PrismaClient): Promise<BreedsBulk
     });
   }
 
-  // Fiches espèces préexistantes : compléter sourceUrl uniquement s'il est vide.
+  // Fiches préexistantes : source ajoutée si elle manque, jamais à côté d'un texte venu d'ailleurs.
   for (const b of breeds) {
     if (b.sourceUrl) {
       await prisma.speciesProfile.updateMany({
-        where: { speciesId: b.speciesId, sourceUrl: null },
+        where: { speciesId: b.speciesId, sourceUrl: null, OR: [{ description: null }, { description: b.description ?? '' }] },
         data: { sourceUrl: b.sourceUrl },
       });
     }

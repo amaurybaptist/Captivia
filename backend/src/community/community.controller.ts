@@ -21,11 +21,13 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { CommunityActivityService } from './community-activity.service';
 import { CommunityEnabledGuard } from './community-enabled.guard';
 import { CommunityModerationService } from './community-moderation.service';
 import { CommunityPostsService } from './community-posts.service';
 import { CommunityProfileService } from './community-profile.service';
 import { COMMUNITY_RULES_VERSION } from './community.constants';
+import type { MediaViewer } from './media/community-media.service';
 import {
   ActivateProfileDto,
   AppealDto,
@@ -33,11 +35,15 @@ import {
   CreatePostDto,
   CursorQueryDto,
   FeedQueryDto,
+  MarkReadDto,
   ReportDto,
+  UpdateCommentDto,
+  UpdatePostDto,
   UpdateProfileDto,
 } from './dto/community.dto';
 
-type AuthedRequest = { user: { id: string } };
+/** `role` et `emailVerified` : posés par la stratégie JWT, relus en base à chaque requête. */
+type AuthedRequest = { user: MediaViewer };
 
 /**
  * Communauté (volet social) — routes des membres. Toutes exigent une session ; derrière
@@ -53,6 +59,7 @@ export class CommunityController {
     private readonly profiles: CommunityProfileService,
     private readonly posts: CommunityPostsService,
     private readonly moderation: CommunityModerationService,
+    private readonly activity: CommunityActivityService,
   ) {}
 
   // ---------------------------------------------------------------- Profil
@@ -87,7 +94,10 @@ export class CommunityController {
   }
 
   @Patch('profile')
-  @ApiOperation({ summary: 'Change handle / avatar, or accept new rules' })
+  @ApiOperation({
+    summary:
+      'Change handle, avatar or activity preferences, or accept new rules',
+  })
   update(@Request() req: AuthedRequest, @Body() dto: UpdateProfileDto) {
     return this.profiles.update(req.user.id, dto);
   }
@@ -121,6 +131,42 @@ export class CommunityController {
     return this.posts.userFeed(req.user.id, handle, q);
   }
 
+  @Post('users/:handle/report')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Report a member (handle, avatar, behaviour)' })
+  reportMember(
+    @Request() req: AuthedRequest,
+    @Param('handle') handle: string,
+    @Body() dto: ReportDto,
+  ) {
+    return this.moderation.reportMember(req.user.id, handle, dto);
+  }
+
+  // -------------------------------------------------------------- Activité
+
+  @Get('me/notifications')
+  @ApiOperation({
+    summary: 'My activity: replies, likes, helpful answers, decisions (cursor)',
+  })
+  notifications(@Request() req: AuthedRequest, @Query() q: CursorQueryDto) {
+    return this.activity.list(req.user.id, q.cursor, q.limit);
+  }
+
+  @Get('me/notifications/unread')
+  @ApiOperation({ summary: 'Number of unread activity rows' })
+  unread(@Request() req: AuthedRequest) {
+    return this.activity.unread(req.user.id);
+  }
+
+  @Post('me/notifications/read')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Mark activity as read: given rows, one post, or everything',
+  })
+  markRead(@Request() req: AuthedRequest, @Body() dto: MarkReadDto) {
+    return this.activity.markRead(req.user.id, dto);
+  }
+
   // -------------------------------------------------------------- Blocages
 
   @Get('blocks')
@@ -147,7 +193,7 @@ export class CommunityController {
 
   @Get('posts')
   @ApiOperation({
-    summary: 'Recent feed (cursor; optional category and type filters)',
+    summary: 'Recent feed (cursor; optional category, type and text filters)',
   })
   feed(@Request() req: AuthedRequest, @Query() q: FeedQueryDto) {
     return this.posts.feed(req.user.id, q);
@@ -166,7 +212,18 @@ export class CommunityController {
     @Request() req: AuthedRequest,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return this.posts.getPost(req.user.id, id);
+    return this.posts.getPost(req.user, id);
+  }
+
+  @Patch('posts/:id')
+  @ApiOperation({ summary: 'Edit the text or image descriptions of my post' })
+  @ApiResponse({ status: 409, description: 'COMMUNITY_EDIT_LOCKED' })
+  updatePost(
+    @Request() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdatePostDto,
+  ) {
+    return this.posts.updatePost(req.user.id, id, dto);
   }
 
   @Delete('posts/:id')
@@ -186,7 +243,7 @@ export class CommunityController {
     @Param('id', ParseUUIDPipe) id: string,
     @Query() q: CursorQueryDto,
   ) {
-    return this.posts.listComments(req.user.id, id, q.cursor, q.limit);
+    return this.posts.listComments(req.user, id, q.cursor, q.limit);
   }
 
   @Post('posts/:id/comments')
@@ -228,6 +285,17 @@ export class CommunityController {
   }
 
   // ----------------------------------------------------------- Commentaires
+
+  @Patch('comments/:id')
+  @ApiOperation({ summary: 'Edit my comment' })
+  @ApiResponse({ status: 409, description: 'COMMUNITY_EDIT_LOCKED' })
+  updateComment(
+    @Request() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateCommentDto,
+  ) {
+    return this.posts.updateComment(req.user.id, id, dto);
+  }
 
   @Delete('comments/:id')
   @HttpCode(HttpStatus.NO_CONTENT)

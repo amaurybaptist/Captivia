@@ -11,7 +11,7 @@ function jsxTag(element: ts.JsxElement | ts.JsxSelfClosingElement): string {
 }
 
 describe('LocaleLayout theme bootstrap', () => {
-  it('leaves <head> to Next and puts beforeInteractive Script first in <body>', () => {
+  it('leaves <head> to Next and runs the theme script before anything is painted', () => {
     const elements: Array<ts.JsxElement | ts.JsxSelfClosingElement> = [];
     const visit = (node: ts.Node) => {
       if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) elements.push(node);
@@ -34,7 +34,8 @@ describe('LocaleLayout theme bootstrap', () => {
     const bodyChildren = body.children.filter((child): child is ts.JsxElement | ts.JsxSelfClosingElement =>
       ts.isJsxElement(child) || ts.isJsxSelfClosingElement(child),
     );
-    expect(bodyChildren.slice(0, 2).map(jsxTag)).toEqual(['Script', 'NextIntlClientProvider']);
+    // Second script : invitation d'installation captée tôt et démarrage de l'app installée.
+    expect(bodyChildren.slice(0, 3).map(jsxTag)).toEqual(['script', 'Script', 'IntlProvider']);
 
     const script = bodyChildren[0];
     const attributes = ts.isJsxSelfClosingElement(script) ? script.attributes.properties : script.openingElement.attributes.properties;
@@ -42,7 +43,9 @@ describe('LocaleLayout theme bootstrap', () => {
       ts.isJsxAttribute(property) && property.name.getText(sourceFile) === name,
     );
     expect(attribute('src')?.initializer?.getText(sourceFile)).toBe('"/theme-init.js"');
-    expect(attribute('strategy')?.initializer?.getText(sourceFile)).toBe('"beforeInteractive"');
+    // Bloquant : ni différé, ni asynchrone, ni confié à la file d'attente de Next.
+    expect(attribute('async')?.initializer?.getText(sourceFile)).toBe('{false}');
+    expect(attribute('defer')).toBeUndefined();
 
     const htmlAttributes = html.openingElement.attributes.properties.map((property) => property.getText(sourceFile));
     expect(htmlAttributes).toContain('suppressHydrationWarning');

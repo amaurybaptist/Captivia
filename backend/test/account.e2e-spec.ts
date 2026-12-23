@@ -19,6 +19,7 @@ interface ExportAnimal {
   routines: unknown[];
   healthRecords: unknown[];
   vaccinations: unknown[];
+  environmentReadings: unknown[];
   measurements: unknown[];
   actionLogs: unknown[];
   medications: unknown[];
@@ -36,6 +37,7 @@ interface ExportBody {
   };
   gamification: unknown;
   animals: ExportAnimal[];
+  expenses: unknown[];
   notificationPreferences: { types: unknown }[];
   notificationEvents: unknown[];
   pushSubscriptions: unknown[];
@@ -110,6 +112,16 @@ describe('Account E2E — suppression et export RGPD', () => {
       data: { animalId, weightKg: 0.12, measuredAt: new Date() },
     });
     await prisma.actionLog.create({ data: { animalId, type: 'feed' } });
+    await prisma.environmentReading.create({
+      data: { animalId, takenAt: new Date(), temperatureC: 31.5 },
+    });
+    // Une dépense sans animal : rien ne la relie au compte hormis `userId`.
+    await prisma.expense.createMany({
+      data: [
+        { userId, animalId, category: 'food', amountCents: 1250 },
+        { userId, category: 'equipment', amountCents: 4990 },
+      ].map((row) => ({ ...row, currency: 'EUR', spentAt: new Date() })),
+    });
     await prisma.pushSubscription.create({
       data: {
         userId,
@@ -224,6 +236,8 @@ describe('Account E2E — suppression et export RGPD', () => {
       expect(await prisma.vaccination.count(byAnimal)).toBe(0);
       expect(await prisma.animalMeasurement.count(byAnimal)).toBe(0);
       expect(await prisma.actionLog.count(byAnimal)).toBe(0);
+      expect(await prisma.environmentReading.count(byAnimal)).toBe(0);
+      expect(await prisma.expense.count(byUser)).toBe(0);
       expect(await prisma.pushSubscription.count(byUser)).toBe(0);
       expect(await prisma.notificationPreference.count(byUser)).toBe(0);
       expect(await prisma.notificationEvent.count(byUser)).toBe(0);
@@ -295,6 +309,20 @@ describe('Account E2E — suppression et export RGPD', () => {
       expect(animal.medications).toEqual([]);
       expect(animal.vetAppointments).toEqual([]);
       expect(animal.breedingRecords).toEqual([]);
+      expect(animal.environmentReadings).toMatchObject([
+        { temperatureC: 31.5, humidity: null },
+      ]);
+      expect(body.expenses).toHaveLength(2);
+      expect(body.expenses).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            animalId: null,
+            category: 'equipment',
+            amountCents: 4990,
+            currency: 'EUR',
+          }),
+        ]),
+      );
 
       expect(body.notificationPreferences[0].types).toEqual({
         Nourrissage: true,
@@ -303,7 +331,7 @@ describe('Account E2E — suppression et export RGPD', () => {
       expect(body.pushSubscriptions).toHaveLength(1);
 
       // Revue de sécurité, constat 10 : export complété (format v2).
-      expect(body.exportVersion).toBe(4);
+      expect(body.exportVersion).toBe(5);
       expect(body.appInstallations).toEqual([]);
       expect(body.community).toMatchObject({ profile: null, posts: [] });
       expect(body.profile).toHaveProperty('emailVerifiedAt', null);

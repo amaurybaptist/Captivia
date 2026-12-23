@@ -9,11 +9,21 @@
 export const FILTERED = '[Filtered]';
 
 const TOKEN_PARAM = /([?&#;]|^)(token=)[^&#\s"']*/gi;
+/** Lien d'une page publique d'animal (site et app) : il vaut accès, les noms de route sont gardés. */
+const PUBLIC_SLUG = /((?:public\/animal|animal-public)(?:\/|\/?\?slug=))(?![[:])[^/?#&\s"'<>]+/gi;
+/** Lien de garde : le jeton est le fragment de `/garde#…` (site et app), et il vaut accès. */
+const CARE_SHARE_PAGE = /(\/garde\/?(?:index\.html)?(?:\?[^#\s"'<>]*)?#)(?![[])[^\s"'<>&]+/gi;
+/** Le même jeton cité sans sa page (adresse relative, `location.hash`) : sa forme exacte suffit. */
+const CARE_SHARE_HASH = /#[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])/g;
 const MAX_DEPTH = 8;
 
-/** Remplace la valeur de tout paramètre `token` dans une chaîne contenant une URL ou une query. */
+/** Masque tout paramètre `token`, lien public d'animal et jeton de garde dans une chaîne. */
 export function scrubTokenInString(value: string): string {
-  return value.replace(TOKEN_PARAM, `$1$2${FILTERED}`);
+  return value
+    .replace(TOKEN_PARAM, `$1$2${FILTERED}`)
+    .replace(PUBLIC_SLUG, `$1${FILTERED}`)
+    .replace(CARE_SHARE_PAGE, `$1${FILTERED}`)
+    .replace(CARE_SHARE_HASH, `#${FILTERED}`);
 }
 
 function scrubValue(value: unknown, depth: number): unknown {

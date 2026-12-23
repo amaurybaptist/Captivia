@@ -43,7 +43,7 @@ const SENSITIVE_KEYS = new Set(
     'calendarToken',
   ].map((k) => k.toLowerCase()),
 );
-/** Dans le corps et la query d'une requête, `code` est aussi masqué. */
+/** Dans la query d'une requête, `code` est aussi masqué. */
 const SENSITIVE_REQUEST_KEYS = new Set([...SENSITIVE_KEYS, 'code']);
 
 /**
@@ -77,10 +77,25 @@ const JSON_FIELD_RE = new RegExp(
 /** Route du flux iCalendar : jamais tracée. */
 const CALENDAR_FEED_RE = /\/agenda\.ics(?:$|[?#/])/i;
 
+/** Adresse d'une page publique d'animal : le lien vaut accès (les noms de route sont gardés). */
+const PUBLIC_SLUG_RE =
+  /((?:public\/animal|animal-public)(?:\/|\/?\?slug=))(?![[:])[^/?#&\s"'<>]+/gi;
+
+/** Erreur Prisma : l'extrait d'appel recopie les valeurs enregistrées, seule la raison est gardée. */
+const PRISMA_CALL_RE = /^\s*(Invalid `[^`]*` invocation)[\s\S]*\n\n([\s\S]*)$/;
+
+/** Détails de PostgreSQL : la ligne refusée ou la clé en double, valeurs comprises. */
+const PG_ROW_RE = /Failing row contains \([\s\S]*/g;
+const PG_KEY_RE = /Key \(([^)\n]*)\)=\([^\n]*/g;
+
 /** Masque les valeurs des paramètres sensibles dans un texte (URL, query string, message…). */
 export function scrubText(text: string): string {
   if (!text) return text;
   return text
+    .replace(PRISMA_CALL_RE, '$1: $2')
+    .replace(PG_ROW_RE, `Failing row contains (${FILTERED})`)
+    .replace(PG_KEY_RE, `Key ($1)=(${FILTERED})`)
+    .replace(PUBLIC_SLUG_RE, `$1${FILTERED}`)
     .replace(
       PARAM_RE,
       (_m, sep: string, key: string) => `${sep}${key}=${FILTERED}`,
@@ -137,6 +152,8 @@ function scrubCommon<T extends AnyEvent>(event: T): T {
   if (event.request) {
     const request = { ...event.request };
     delete request.cookies;
+    // Le corps porte ce que les gens écrivent (carnet, avis, messages) : jamais utile au diagnostic.
+    delete request.data;
     if (request.headers) {
       request.headers = Object.fromEntries(
         Object.entries(request.headers).filter(
@@ -144,7 +161,7 @@ function scrubCommon<T extends AnyEvent>(event: T): T {
         ),
       );
     }
-    // url, query_string (texte, objet ou paires), data (corps), en-têtes restants (Referer…).
+    // url, query_string (texte, objet ou paires), en-têtes restants (Referer…).
     event.request = scrubDeep(request, SENSITIVE_REQUEST_KEYS);
   }
   if (typeof event.transaction === 'string') {

@@ -1,11 +1,21 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { AuthProvider, useAuth } from '../AuthContext';
-import { unsubscribeFromPush } from '@/lib/web-push';
+import { takeFlash } from '@/lib/flash';
+import { hardRestart } from '@/lib/hard-navigate';
+import { forgetOfflineData } from '@/lib/offline/reads';
+import { readParkedGuests } from '@/lib/parked-guests';
+import { readSessionEnd } from '@/lib/session-end';
+import { releaseForeignSubscription, unsubscribeFromPush } from '@/lib/web-push';
+
+jest.mock('@/lib/hard-navigate', () => ({ ...jest.requireActual('@/lib/hard-navigate'), hardRestart: jest.fn() }));
+jest.mock('@/lib/offline/reads', () => ({ ...jest.requireActual('@/lib/offline/reads'), forgetOfflineData: jest.fn(async () => undefined), forgetLeftovers: jest.fn(async () => undefined) }));
 
 jest.mock('@/lib/web-push', () => ({
   unsubscribeFromPush: jest.fn(() => Promise.resolve(true)),
+  releaseForeignSubscription: jest.fn(() => Promise.resolve()),
 }));
 const unsubscribeMock = unsubscribeFromPush as jest.Mock;
+const releaseMock = releaseForeignSubscription as jest.Mock;
 
 describe('AuthContext', () => {
   beforeEach(() => {
@@ -316,11 +326,57 @@ describe('AuthContext', () => {
       expect(localStorage.getItem('token')).toBeNull();
     });
 
+    it('changer de compte : ce navigateur ne reçoit plus les rappels du précédent', () => {
+      const { result } = renderHook(() => useAuth(), { wrapper });
+      const login = (token: string, id: string) =>
+        act(() => result.current.login(token, { id, email: null, locale: 'fr', isPremium: false }));
+      unsubscribeMock.mockClear();
+      releaseMock.mockClear();
+
+      // Session précédente inconnue (expirée, vidée) : l'abonnement resté là est vérifié.
+      login('guest-token', 'guest');
+      expect(releaseMock).toHaveBeenCalledWith('guest-token');
+      expect(unsubscribeMock).not.toHaveBeenCalled();
+
+      // Même compte, nouveau jeton : rien à libérer.
+      login('guest-token-2', 'guest');
+      expect(releaseMock).toHaveBeenCalledTimes(1);
+
+      // Essai sans compte → compte existant : l'ancien compte se désabonne lui-même.
+      login('user-token', 'u1');
+      expect(unsubscribeMock).toHaveBeenCalledWith('guest-token-2');
+      expect(releaseMock).toHaveBeenCalledTimes(1);
+      expect(result.current.token).toBe('user-token');
+    });
+
     it('logout sans session : aucun désabonnement tenté', () => {
       unsubscribeMock.mockClear();
       const { result } = renderHook(() => useAuth(), { wrapper });
       act(() => result.current.logout());
       expect(unsubscribeMock).not.toHaveBeenCalled();
+    });
+
+    it('renouvellement lent : la session connue est affichée sans attendre la réponse du serveur', async () => {
+      localStorage.setItem('token', makeJwt(Math.floor(Date.now() / 1000) - 60));
+      localStorage.setItem('refreshToken', 'refresh-1');
+      localStorage.setItem('user', JSON.stringify(user));
+      let answer: (r: Response) => void = () => undefined;
+      global.fetch = jest.fn(() => new Promise<Response>((resolve) => (answer = resolve)));
+      jest.useFakeTimers();
+      try {
+        const { result } = renderHook(() => useAuth(), { wrapper });
+        expect(result.current.isLoading).toBe(true);
+        await act(async () => void jest.advanceTimersByTime(3_100));
+        expect(result.current.isLoading).toBe(false);
+        expect(result.current.user).toEqual(user);
+        // La session s'avère révoquée : l'écran suit.
+        await act(async () => answer({ ok: false, status: 401, json: async () => ({}) } as Response));
+        await act(async () => void jest.advanceTimersByTime(1));
+        expect(result.current.user).toBeNull();
+        expect(localStorage.getItem('token')).toBeNull();
+      } finally {
+        jest.useRealTimers();
+      }
     });
 
     it('W1-01 : JWT expiré + refresh token → rotation au démarrage au lieu de déconnecter', async () => {
@@ -517,5 +573,200 @@ describe('AuthContext — revue frontend', () => {
     });
     expect(fresh).toBeNull();
     expect(result.current.user).toEqual(user);
+  });
+
+  describe('données gardées sur l’appareil', () => {
+    const tokenOf = (sub: string) => `x.${Buffer.from(JSON.stringify({ sub, exp: 4102444800 })).toString('base64url')}.y`;
+    const forgetMock = forgetOfflineData as jest.Mock;
+    beforeEach(() => {
+      forgetMock.mockClear();
+      (hardRestart as jest.Mock).mockClear();
+    });
+    const signedIn = () => {
+      const { result } = renderHook(() => useAuth(), { wrapper });
+      act(() => result.current.login(tokenOf('u1'), user, 'refresh-1'));
+      localStorage.setItem('captivia.brouillon', 'plan de u1');
+      forgetMock.mockClear();
+      return result;
+    };
+
+    it('fin de session par l’API : tout part', () => {
+      const result = signedIn();
+      act(() => void window.dispatchEvent(new Event('auth:logout')));
+      expect(result.current.user).toBeNull();
+      expect(forgetMock).toHaveBeenCalledWith();
+      expect(localStorage).toHaveLength(0);
+    });
+
+    it('connexion d’un autre compte par-dessus : tout part ; du même compte : tout reste', () => {
+      const result = signedIn();
+      act(() => result.current.login(tokenOf('u1'), user, 'refresh-2'));
+      expect(localStorage.getItem('captivia.brouillon')).toBe('plan de u1');
+      expect(forgetMock).not.toHaveBeenCalledWith();
+      act(() => result.current.login(tokenOf('u2'), { ...user, id: 'u2' }, 'refresh-3'));
+      expect(localStorage.getItem('captivia.brouillon')).toBeNull();
+      expect(forgetMock).toHaveBeenCalledWith();
+    });
+
+    const fullStorage = () =>
+      jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new Error('QuotaExceededError');
+      });
+
+    it('stockage plein : l’ancien compte ne rouvre pas après une connexion ; le même compte n’est pas déconnecté', () => {
+      const result = signedIn();
+      let full = fullStorage();
+      act(() => result.current.login(tokenOf('u1'), { ...user, isPremium: true }, 'refresh-2'));
+      full.mockRestore();
+      expect(localStorage.getItem('user')).toBe(JSON.stringify(user));
+      full = fullStorage();
+      act(() => result.current.login(tokenOf('u2'), { ...user, id: 'u2' }, 'refresh-3'));
+      full.mockRestore();
+      expect(localStorage.getItem('user')).toBeNull();
+      expect(localStorage.getItem('refreshToken')).toBeNull();
+    });
+
+    describe('lancement avec un jeton expiré et une API lente', () => {
+      const expired = `x.${Buffer.from(JSON.stringify({ sub: 'u1', exp: 1 })).toString('base64url')}.y`;
+      let answer: (value: unknown) => void;
+      beforeEach(() => {
+        jest.useFakeTimers();
+        localStorage.setItem('token', expired);
+        localStorage.setItem('refreshToken', 'refresh-1');
+        localStorage.setItem('user', JSON.stringify(user));
+        fetchMock().mockReturnValue(new Promise((resolve) => (answer = resolve)));
+      });
+      afterEach(() => jest.useRealTimers());
+
+      it('l’app s’ouvre après 3 s, puis reçoit le jeton renouvelé', async () => {
+        const { result } = renderHook(() => useAuth(), { wrapper });
+        expect(result.current.isLoading).toBe(true);
+        await act(async () => jest.advanceTimersByTime(3_000));
+        expect(result.current).toMatchObject({ isLoading: false, user });
+        fetchMock().mockResolvedValue(json(200, user));
+        await act(async () => answer(json(200, { accessToken: tokenOf('u1'), refreshToken: 'refresh-2' })));
+        await act(async () => jest.advanceTimersByTimeAsync(0));
+        expect(result.current.token).toBe(tokenOf('u1'));
+      });
+
+      it('session refusée ensuite : tout se ferme', async () => {
+        const { result } = renderHook(() => useAuth(), { wrapper });
+        await act(async () => jest.advanceTimersByTime(3_000));
+        await act(async () => answer(json(401, {})));
+        await act(async () => jest.advanceTimersByTimeAsync(0));
+        expect(result.current).toMatchObject({ user: null, token: null });
+        expect(localStorage.getItem('user')).toBeNull();
+      });
+    });
+
+    it('autre compte connecté dans un autre onglet : cet onglet repart de l’accueil', () => {
+      const result = signedIn();
+      act(() => void window.dispatchEvent(new StorageEvent('storage', { key: 'token', newValue: tokenOf('u2') })));
+      expect(hardRestart).toHaveBeenCalledTimes(1);
+      expect(result.current.token).toBe(tokenOf('u1'));
+    });
+
+    it('page rendue par « Précédent » après une déconnexion : plus de session', () => {
+      const result = signedIn();
+      localStorage.clear();
+      act(() => void window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true })));
+      expect(result.current.user).toBeNull();
+      expect(result.current.token).toBeNull();
+    });
+  });
+});
+
+describe('AuthContext — carnet sans compte, sessions terminées et autres onglets', () => {
+  const wrapper = ({ children }: { children: React.ReactNode }) => <AuthProvider>{children}</AuthProvider>;
+  const guest = { id: 'g1', email: null, isGuest: true, locale: 'fr', isPremium: false, guestRetentionDays: 30 };
+  const account = { id: 'u1', email: 'marie@example.com', locale: 'fr', isPremium: false };
+  const storage = (key: string, newValue: string | null) =>
+    act(() => {
+      if (newValue === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, newValue);
+      window.dispatchEvent(new StorageEvent('storage', { key, newValue }));
+    });
+
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    (global.fetch as jest.Mock).mockReset().mockResolvedValue({ ok: false, status: 500, json: async () => ({}) });
+  });
+
+  it('ouvrir un compte par-dessus un carnet sans compte ne le perd pas', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('g-token', guest, 'g-refresh'));
+    act(() => result.current.login('token', account, 'refresh'));
+
+    const [parked] = readParkedGuests();
+    expect(parked.refreshToken).toBe('g-refresh');
+    const days = (Date.parse(parked.expiresAt) - Date.now()) / 86_400_000;
+    expect(Math.round(days)).toBe(30);
+  });
+
+  it('rien n’est mis de côté quand son sort est réglé, ni quand l’invité crée son compte', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('g-token', guest, 'g-refresh'));
+    act(() => result.current.login('t', account, 'r', { guestSettled: true }));
+    expect(readParkedGuests()).toEqual([]);
+
+    act(() => result.current.login('g-token', guest, 'g-refresh'));
+    act(() => result.current.login('t2', { ...account, id: 'g1' }, 'r2'));
+    expect(readParkedGuests()).toEqual([]);
+  });
+
+  it('une session révoquée ailleurs laisse un mot ; une déconnexion voulue, non', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('t', account, 'r'));
+    act(() => {
+      window.dispatchEvent(new Event('auth:logout'));
+    });
+    expect(result.current.user).toBeNull();
+    expect(readSessionEnd()).toEqual({ reason: 'ended', email: 'm•••@example.com', guest: false });
+
+    act(() => result.current.login('t', account, 'r'));
+    expect(readSessionEnd()).toBeNull();
+    act(() => result.current.logout());
+    expect(readSessionEnd()).toBeNull();
+  });
+
+  it('un autre onglet renouvelle le jeton du même compte : rien ne bouge à l’écran', () => {
+    (hardRestart as jest.Mock).mockClear();
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('t', account, 'r'));
+    storage('token', 't2');
+    expect(result.current.token).toBe('t2');
+    expect(result.current.user).toEqual(account);
+    expect(hardRestart).not.toHaveBeenCalled();
+    expect(takeFlash('/mes-animaux')).toBeNull();
+  });
+
+  it('un autre onglet ouvre un autre compte : cet onglet repart de l’accueil et dit pourquoi', () => {
+    const tokenOf = (sub: string) => `x.${Buffer.from(JSON.stringify({ sub, exp: 4102444800 })).toString('base64url')}.y`;
+    (hardRestart as jest.Mock).mockClear();
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login(tokenOf('u1'), account, 'r'));
+    storage('token', tokenOf('u2'));
+    expect(hardRestart).toHaveBeenCalledTimes(1);
+    expect(takeFlash('/mes-animaux')).toMatchObject({ key: 'account.switchedElsewhere' });
+  });
+
+  it('« Précédent » après une déconnexion voulue : aucun mot sur une session terminée', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('t', account, 'r'));
+    localStorage.clear();
+    act(() => void window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true })));
+    expect(result.current.user).toBeNull();
+    expect(readSessionEnd()).toBeNull();
+  });
+
+  it('saveUser ignore la réponse d’un autre compte', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('t', account, 'r'));
+    act(() => result.current.saveUser({ ...account, id: 'u9', locale: 'de' }));
+    expect(result.current.user?.locale).toBe('fr');
+    act(() => result.current.saveUser({ ...account, locale: 'de' }));
+    expect(result.current.user?.locale).toBe('de');
+    expect(JSON.parse(localStorage.getItem('user')!).locale).toBe('de');
   });
 });

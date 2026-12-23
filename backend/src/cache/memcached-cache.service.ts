@@ -118,13 +118,6 @@ export class MemcachedCacheService {
     return 0;
   }
 
-  getCacheStats(): { size: number; ttl: number } {
-    return {
-      size: this.getCacheSize(),
-      ttl: this.defaultTTL,
-    };
-  }
-
   disconnect(): void {
     if (this.client) {
       this.client.end();

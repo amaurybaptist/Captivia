@@ -40,7 +40,7 @@ class ErrorBoundaryInner extends Component<InnerProps, State> {
 
       // Message technique jamais affiché (même règle que `[locale]/error.tsx`) : constat, une action.
       return (
-        <div role="alert" className="mx-auto my-8 grid max-w-xl gap-3 rounded-card border border-dashed border-line-strong px-6 py-8 shadow-[inset_3px_0_0_var(--danger)]">
+        <div role="alert" className="mx-auto my-8 grid max-w-xl gap-3 rounded-card bg-sunken px-6 py-8 shadow-[inset_3px_0_0_var(--danger)]">
           <h2 className="m-0 text-h3 text-ink">{this.props.title}</h2>
           <p className="m-0 text-body text-ink-2">{this.props.unexpectedMessage}</p>
           <div className="pt-1">

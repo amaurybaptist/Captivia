@@ -29,10 +29,13 @@ const config: Config = {
   // Évite les warnings « jest-haste-map: duplicate manual mock / Haste module naming
   // collision » causés par les package.json copiés dans .next/ après un build.
   modulePathIgnorePatterns: ['<rootDir>/.next/'],
-  transformIgnorePatterns: [
-    'node_modules/(?!(next-intl)/)',
-  ],
 };
 
-// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
-export default createJestConfig(config);
+// `next/jest` place ses propres motifs avant les nôtres : on les remplace après coup, pour qu'un test
+// puisse charger le vrai `next-intl` (paquets ESM) au lieu du remplaçant de `jest.setup.ts`.
+const jestConfig = async (): Promise<Config> => ({
+  ...(await createJestConfig(config)()),
+  transformIgnorePatterns: ['/node_modules/(?!(next-intl|use-intl|intl-messageformat|@formatjs|icu-minify|@revenuecat)/)', '^.+\\.module\\.(css|sass|scss)$'],
+});
+
+export default jestConfig;

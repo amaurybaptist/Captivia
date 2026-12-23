@@ -55,23 +55,9 @@ describe('PushDispatcher', () => {
       () => Promise.reject(new Error('boom')),
       () => Promise.resolve(result({ sent: 1 })),
     );
-    await expect(dispatcher.sendToUser('u1', payload)).resolves.toBe(true);
-  });
-
-  it('sendToUser : vrai si un appareil est atteint OU a déjà le rappel en local', async () => {
-    const covered = build(
-      () => Promise.resolve(result({})),
-      () => Promise.resolve(result({ covered: 1 })),
-    );
-    await expect(covered.dispatcher.sendToUser('u1', payload)).resolves.toBe(
-      true,
-    );
-    const none = build(
-      () => Promise.resolve(result({ failed: 1 })),
-      () => Promise.resolve(result({})),
-    );
-    await expect(none.dispatcher.sendToUser('u1', payload)).resolves.toBe(
-      false,
+    // L'échec du canal est compté : le rappel repassera pour lui.
+    await expect(dispatcher.deliver('u1', payload)).resolves.toEqual(
+      result({ sent: 1, failed: 1 }),
     );
   });
 });

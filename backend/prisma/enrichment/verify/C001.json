@@ -1,0 +1,1224 @@
+[
+ {
+  "speciesId": 5283399,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "herbivore",
+    "quote": "A rabbit diet should consist mostly of fresh hay and grass (85%), with some leafy greens (10%) and a few pellets or nuggets (5%).",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Foin de graminées et herbe",
+    "quote": "Rabbits should always have unlimited access to good-quality hay or grass.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et herbes fraîches",
+    "quote": "Rabbits need a large handful of safe, washed leafy green vegetables, herbs and weeds daily",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Granulés pour lapin",
+    "quote": "a smaller amount of pellets containing 15–20% crude fiber",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/diet-for-rabbits"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Luzerne (foin ou granulés), chez l’adulte",
+    "quote": "should not be fed alfalfa hay or alfalfa-based pellets because these pellets contain too much calcium",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/diet-for-rabbits"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Tontes de gazon",
+    "quote": "feed them lawnmower clippings, as these can make them ill",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Offer their daily pellets and fresh greens during their most active hours (early morning and late afternoon)",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Toujours de l’eau fraîche. Changez les aliments peu à peu : un changement brusque dérègle sa digestion.",
+    "quote": "Rabbits drink a lot for their size and should always have fresh water.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/providing-a-home-for-a-rabbit"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "enclos",
+    "quote": "Rabbits should have constant access to an exercise area.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 10,
+    "quote": "The ideal temperature is between 10°C and 20°C.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 20,
+    "quote": "The ideal temperature is between 10°C and 20°C.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour deux lapins de taille moyenne : 3 m × 2 m × 1 m au moins, abri et espace d’exercice compris.",
+    "quote": "A living space for two medium-sized rabbits should be no smaller than 3m x 2m x 1m",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Cartons et tunnels pour se cacher, blocs de bois non traité et foin à ronger, sortie surveillée chaque jour.",
+    "quote": "Rabbits need enrichment, like cardboard boxes and tunnels to hide in, and safe toys, like untreated wooden blocks to chew on.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/providing-a-home-for-a-rabbit"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Un sol grillagé garde la cage propre, mais il lui faut aussi une zone de repos lisse : sinon ses pattes se blessent.",
+    "quote": "rabbits also need a smooth resting area on the cage bottom made of plastic or another washable material",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/providing-a-home-for-a-rabbit"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal actif et grand rongeur, surtout tôt le matin et en fin d’après-midi. C’est une proie : il a besoin de cachettes où se réfugier.",
+    "quote": "As a prey species, rabbits need to be able to hide somewhere secure",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Rabbits are a highly social species",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il souffre souvent de vivre seul. Le duo le plus stable : un mâle et une femelle, tous deux stérilisés. Des adultes qui ne se connaissent pas peuvent se battre gravement.",
+    "quote": "As the ideal coupling is a male and female rabbit together",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il souffre souvent de vivre seul. Le duo le plus stable : un mâle et une femelle, tous deux stérilisés. Des adultes qui ne se connaissent pas peuvent se battre gravement.",
+    "quote": "ensure both rabbits are neutered",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/company"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Arrêt du transit (stase digestive)",
+    "quote": "If your rabbit stops eating or shows signs of digestive upset, such as diarrhea or fewer droppings, seek veterinary care promptly.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/digestive-disorders-of-rabbits"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Arrêt du transit (stase digestive)",
+    "quote": "Both hairball blockage and GI stasis can become life-threatening if not treated.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/digestive-disorders-of-rabbits"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Malocclusion dentaire",
+    "quote": "Rabbits with malocclusion can have very long incisors, unevenly worn teeth, drooling, or trouble closing the mouth, eating, and drinking.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/dental-care-of-rabbits"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Malocclusion dentaire",
+    "quote": "Eating plenty of hay helps wear the teeth down and lowers the risk of developing dental problems.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/dental-care-of-rabbits"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Coup de chaleur",
+    "quote": "Long exposure to temperatures above 80°F (27°C) can make rabbits sick.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/providing-a-home-for-a-rabbit"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Coup de chaleur",
+    "quote": "If you suspect heatstroke, wet your rabbit's ears with cool water, place it near a fan, and call a veterinarian or emergency clinic immediately.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/disorders-affecting-multiple-body-systems-of-rabbits"
+   }
+  ]
+ },
+ {
+  "speciesId": 5281775,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "herbivore",
+    "quote": "Offer good-quality grass hay (such as timothy or orchard grass) as the main food in your guinea pig’s diet.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Foin de graminées",
+    "quote": "Unlimited, good-quality grass hay (such as timothy or orchard grass)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Granulés pour cochon d’Inde",
+    "quote": "Feed about 2 tablespoons (1/8 cup) of good-quality guinea pig pellets daily.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Légumes et fruits riches en vitamine C",
+    "quote": "supplement them with vitamin C–rich fresh vegetables and fruits",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Légumes et fruits riches en vitamine C",
+    "quote": "Remove uneaten fresh food after a few hours to prevent spoilage.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Granulés pour lapin",
+    "quote": "Don't substitute rabbit pellets, because they don't have enough vitamin C for guinea pigs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Laitue iceberg",
+    "quote": "Avoid iceberg lettuce (it’s mostly water).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Feed about 2 tablespoons (1/8 cup) of good-quality guinea pig pellets daily.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Son corps ne fabrique pas de vitamine C : il lui en faut au moins 10 mg par kilo et par jour, 30 mg pour une femelle gestante.",
+    "quote": "Guinea pigs need at least 10 milligrams (mg) of vitamin C per kilogram (kg) of body weight per day (pregnant females need 30 mg per kg per day).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/nutritional-problems-of-guinea-pigs"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "avoid wire-mesh floors—provide a smooth bottom",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 18,
+    "quote": "Place the cage where the temperature is 65–75°F, out of direct sunlight and drafts.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 24,
+    "quote": "Place the cage where the temperature is 65–75°F, out of direct sunlight and drafts.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un seul animal : au moins 106 × 61 cm au sol, à agrandir pour un duo.",
+    "quote": "at least 7 square feet (about 42 x 24 inches, or 106 x 61 cm)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une boîte en bois ou en carton pour dormir, des tunnels, une sortie surveillée chaque jour. Pas de roue : elle peut le blesser.",
+    "quote": "Put a small wood or cardboard box inside the cage as a hiding place for security and sleeping.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une boîte en bois ou en carton pour dormir, des tunnels, une sortie surveillée chaque jour. Pas de roue : elle peut le blesser.",
+    "quote": "Do not use exercise wheels, which can injure guinea pigs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Litière sèche, en papier ou en pin séché au four. Évitez le cèdre, le pin brut et la sciure, irritants pour les poumons.",
+    "quote": "Avoid cedar and raw pine (they contain oils that can irritate lungs).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Litière sèche, en papier ou en pin séché au four. Évitez le cèdre, le pin brut et la sciure, irritants pour les poumons.",
+    "quote": "Preferred bedding includes paper-based products or kiln-dried pine.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout le jour, contrairement à beaucoup de rongeurs : on peut s’en occuper sans déranger son sommeil.",
+    "quote": "guinea pigs are mostly diurnal (awake during the day)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/unique-needs-of-guinea-pigs"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Guinea pigs are social animals that often do well in pairs or small groups.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/unique-needs-of-guinea-pigs"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "À deux ou en petit groupe. Pas de lapin dans la même cage : certaines maladies passent de l’un à l’autre.",
+    "quote": "Do not keep guinea pigs and rabbits in the same cage, because some diseases can spread between species.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Carence en vitamine C (scorbut)",
+    "quote": "Signs include rough coat, lameness, weight loss, diarrhea, and sudden illness.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/nutritional-problems-of-guinea-pigs"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Carence en vitamine C (scorbut)",
+    "quote": "Prevention is best, by feeding guinea pig–specific, vitamin C–fortified pellets and vitamin C–rich vegetables and fruits.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/nutritional-problems-of-guinea-pigs"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Problèmes dentaires",
+    "quote": "Dental disease can lead to drooling (“slobbers”), weight loss, mouth bleeding",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/common-health-problems-of-guinea-pigs"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Problèmes dentaires",
+    "quote": "insufficient chewing (not enough hay), or vitamin C deficiency",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/common-health-problems-of-guinea-pigs"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Problèmes dentaires",
+    "quote": "Often the molars at the back of the mouth cause problems even when the front teeth look normal.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/common-health-problems-of-guinea-pigs"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection respiratoire",
+    "quote": "Signs include nasal or eye discharge or redness, sneezing, difficulty breathing, weight loss, weakness, and loss of appetite.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/common-health-problems-of-guinea-pigs"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection respiratoire",
+    "quote": "Pneumonia is a leading cause of death, especially in young guinea pigs",
+    "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/common-health-problems-of-guinea-pigs"
+   }
+  ]
+ },
+ {
+  "speciesId": 5289046,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "In the wild, hamsters naturally eat a mixture of seeds, cereals, insect larvae and larger insects such as crickets.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés complets pour rongeurs",
+    "quote": "A commercial rat or mouse pellet containing 15–20% protein meets their needs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Légumes et fruits",
+    "quote": "treats should make up no more than 10% of the diet",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Clean the water bottle or bowl often, usually every day",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Il stocke sa nourriture dans ses bajoues ou la cache dans la cage : c’est normal.",
+    "quote": "Hamsters often store food in their cheek pouches or hide it in the cage.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "A hamster needs a safe home with a solid floor, deep bedding, and nesting material.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 18,
+    "quote": "stay at about 64–79°F (18–26°C)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 26,
+    "quote": "stay at about 64–79°F (18–26°C)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Assez de place pour nicher, manger et courir, sur un sol plein ; 20 cm de haut ou plus, pour une litière épaisse.",
+    "quote": "8 inches (20 centimeters) or more is better because it allows deeper bedding",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une roue à surface pleine, jamais en grille, et une petite boîte pour dormir. Ne le laissez pas seul dans une boule d’exercice.",
+    "quote": "it should have a solid (not wire) running surface",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une roue à surface pleine, jamais en grille, et une petite boîte pour dormir. Ne le laissez pas seul dans une boule d’exercice.",
+    "quote": "Never leave a hamster in an exercise ball unsupervised.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Litière en papier, propre et peu poussiéreuse. Pas de cèdre ni de pin, qui peuvent l’intoxiquer.",
+    "quote": "Avoid cedar and pine because they can be poisonous.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Litière en papier, propre et peu poussiéreuse. Pas de cèdre ni de pin, qui peuvent l’intoxiquer.",
+    "quote": "Paper bedding and shredded paper are good choices.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal nocturne : il dort le jour et s’active la nuit.",
+    "quote": "Because hamsters are nocturnal, they usually are awake at night and sleep during the day.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "They should not be kept in groups because adults can become aggressive, even if they grew up together.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Son rythme nocturne et sa petite taille en font un animal peu adapté aux jeunes enfants.",
+    "quote": "hamsters might not be the best pets for young children",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/selecting-a-hamster"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul par cage : les adultes deviennent agressifs, même élevés ensemble.",
+    "quote": "They should not be kept in groups because adults can become aggressive, even if they grew up together.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Diarrhée (« queue mouillée »)",
+    "quote": "Signs include wet fur around the tail, low energy, poor appetite, and weight loss.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Diarrhée (« queue mouillée »)",
+    "quote": "Stress from travel, crowding, surgery, illness, or diet changes can make diarrhea more likely.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Diarrhée (« queue mouillée »)",
+    "quote": "Never give antibiotics unless a veterinarian prescribes them.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection respiratoire",
+    "quote": "Signs include secretions from the nose or eyes, trouble breathing, loss of appetite, and low activity.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Abcès",
+    "quote": "Abscesses are pockets of pus under the skin.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Abcès",
+    "quote": "They usually form after bites, fighting, or cuts from sharp cage items.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   }
+  ]
+ },
+ {
+  "speciesId": 5289028,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "La gerbille est un végétarien à tendance omnivore (graines, végétaux, insectes).",
+    "url": "https://fr.wikipedia.org/wiki/Gerbille_de_Mongolie"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour gerbille",
+    "quote": "An adequate amount of food to avoid obesity and diabetes is 5 g of pellets per day.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Eau fraîche",
+    "quote": "plenty of fresh, clean water should be supplied daily",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Mélanges de graines et de granulés",
+    "quote": "the animals will often pick out the seeds and leave the pellets",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "5 g of pellets per day",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Elle enterre sa nourriture dans la litière : c’est normal.",
+    "quote": "It is normal for gerbils to hoard their food, burying it in their bedding and around their cage.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "Gerbils must be kept in a cage with a solid (non-mesh) bottom",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 16,
+    "quote": "Living quarters should be 60°F to 70°F and relatively dry (below 50% humidity).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 21,
+    "quote": "Living quarters should be 60°F to 70°F and relatively dry (below 50% humidity).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 50,
+    "quote": "relatively dry (below 50% humidity)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Une cage à fond plein, remplie de litière sur un tiers de sa hauteur pour qu’elle creuse.",
+    "quote": "The cage should be filled about one-third deep with bedding materials to provide gerbils with a place to dig",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une roue à surface pleine, et une cage réaménagée de temps en temps. Elle ronge tout : évitez les petites pièces.",
+    "quote": "Rearranging the contents of the cage periodically will help keep your gerbil stimulated.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une roue à surface pleine, et une cage réaménagée de temps en temps. Elle ronge tout : évitez les petites pièces.",
+    "quote": "gerbils chew everything",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Litière en papier. Nettoyage et désinfection toutes les 2 à 3 semaines au moins.",
+    "quote": "at minimum, once every 2 to 3 weeks",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Vive et curieuse, elle creuse, ronge et fait des réserves.",
+    "quote": "a place to dig and hoard their food",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Gerbils are highly social animals that live in family groups in the wild.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Trop petite pour des manipulations brusques : déconseillée avec de très jeunes enfants.",
+    "quote": "gerbils cannot withstand rough handling and are not recommended as pets for very young children",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/special-considerations-for-gerbils"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "À deux, de préférence deux individus du même sexe et de la même portée. Surveillez toute nouvelle rencontre.",
+    "quote": "Keeping gerbils in pairs, especially same-sex pairs from the same litter, is recommended.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Peau de la queue arrachée",
+    "quote": "Picking up a gerbil by the tail can result in fur loss or cause the skin on the tail to slip off.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/disorders-and-diseases-of-gerbils"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Peau de la queue arrachée",
+    "quote": "This problem can be prevented by never picking a gerbil up by the tail.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/disorders-and-diseases-of-gerbils"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Crises convulsives",
+    "quote": "Seizures last several minutes and can range from mildly trance-like behavior with twitching ears and whiskers to severe muscle convulsions and stiffness.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/disorders-and-diseases-of-gerbils"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Crises convulsives",
+    "quote": "Death from seizures is rare and there is no permanent damage.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/disorders-and-diseases-of-gerbils"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Irritation du nez",
+    "quote": "Accumulation of this reddish-brown compound can cause skin irritation, which leads the gerbil to scratch its nose on the cage, further injuring the skin.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/disorders-and-diseases-of-gerbils"
+   }
+  ]
+ },
+ {
+  "speciesId": 5282447,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Because ferrets are carnivores, their diet should be meat based.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Croquettes pour furet",
+    "quote": "A diet of dry food (that is, kibble) is recommended.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Croquettes pour furet",
+    "quote": "Food and fresh water should be available at all times.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Viande, œuf, abats lyophilisés",
+    "quote": "Good choices include meat, eggs, and freeze-dried muscle or organ meat",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Viande, œuf, abats lyophilisés",
+    "quote": "no more than 5% of a ferret’s daily caloric intake",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Miel, raisins secs, fruits et sucreries",
+    "quote": "Ferrets should not be fed sugary foods such as honey, raisins, fruits, or other high-carbohydrate treats",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Aliments riches en protéines végétales",
+    "quote": "A diet high in plant proteins and ash (found in low-quality foods) can cause bladder stones.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Food and fresh water should be available at all times.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "appropriate housing must be provided for times when ferrets are alone or unsupervised",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 18,
+    "quote": "A temperature range of 65°F to 75°F (18°C to 23°C) is usually comfortable.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 23,
+    "quote": "A temperature range of 65°F to 75°F (18°C to 23°C) is usually comfortable.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour les moments sans surveillance : une cage d’au moins 90 × 90 cm et 60 cm de haut.",
+    "quote": "A wire cage at least 3 feet wide by 3 feet deep by 2 feet high is sufficient",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Au moins 2 à 4 heures par jour hors de la cage, avec du jeu et de l’attention.",
+    "quote": "At a minimum, ferrets need 2 to 4 hours every day outside their cage to remain healthy.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Un bac à litière loin du coin repas et du couchage. Pas de litière agglomérante : elle gêne sa respiration.",
+    "quote": "avoid using the clumping types of cat litter as these may cause respiratory problems in ferrets",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Joueur, curieux et très actif quand il est éveillé, il dort jusqu’à 18 heures par jour.",
+    "quote": "They are playful, curious, highly active, and sociable, even as adults.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Joueur, curieux et très actif quand il est éveillé, il dort jusqu’à 18 heures par jour.",
+    "quote": "Ferrets will sleep up to 18 hours a day.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Ferrets are energetic, social animals that require a great deal of play and interaction.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord et griffe en jouant, ou s’il est tenu brusquement : restez présent avec de jeunes enfants.",
+    "quote": "Special consideration should be given to households with young children.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/special-considerations-for-ferrets"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il mord et griffe en jouant, ou s’il est tenu brusquement : restez présent avec de jeunes enfants.",
+    "quote": "Ferrets bite and scratch as a part of play and to protect themselves if handled roughly",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/special-considerations-for-ferrets"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Carré",
+    "quote": "Canine distemper is fatal in ferrets.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/infectious-diseases-of-ferrets"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Carré",
+    "quote": "Signs are seen 7 to 10 days after infection, starting with fever and a rash on the chin and groin area.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/infectious-diseases-of-ferrets"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Carré",
+    "quote": "Ferrets should be vaccinated annually against rabies and canine distemper.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/routine-health-care-for-ferrets"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Insulinome (tumeur du pancréas)",
+    "quote": "An insulinoma is a tumor of the pancreas.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/hormonal-disorders-of-ferrets"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Insulinome (tumeur du pancréas)",
+    "quote": "Ferrets with signs of hypoglycemia should be seen by a veterinarian immediately.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/hormonal-disorders-of-ferrets"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Insulinome (tumeur du pancréas)",
+    "quote": "may worsen the signs of insulinomas",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Grippe humaine",
+    "quote": "Human influenza virus causes fever, lethargy, lack of appetite, nasal discharge, and sneezing in ferrets.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/infectious-diseases-of-ferrets"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Grippe humaine",
+    "quote": "Ferret owners who have the flu should be careful not to handle their ferrets, because they can transmit the virus to their pets.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/infectious-diseases-of-ferrets"
+   }
+  ]
+ },
+ {
+  "speciesId": 5289003,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "rats are omnivores, so you can supplement their diet with small amounts of fruit, vegetables, cooked egg, grains and seeds",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés complets pour rat",
+    "quote": "provides pellets that are hard enough to wear down the constantly growing incisor teeth of the rat",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Légumes frais, fruits, graines de tournesol",
+    "quote": "Fresh vegetables, sunflower seeds, and fruit can be given in limited amounts as treats.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Mélanges de graines et de granulés",
+    "quote": "rats will often pick out the seeds and leave the pellets",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Friandises grasses",
+    "quote": "Fatty treats should be avoided because older rats are prone to obesity.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Domesticated rats need a balanced diet including carbohydrates, protein, and fat",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "a cage should have good ventilation, be easy to clean, and be escape proof",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 18,
+    "quote": "a cage temperature of 64–79°F (18–26°C)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 26,
+    "quote": "a cage temperature of 64–79°F (18–26°C)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 30,
+    "quote": "providing a humidity level of 30–70%",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 70,
+    "quote": "providing a humidity level of 30–70%",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Une cage en métal à plusieurs étages, au sol plein : un sol grillagé abîme ses pattes.",
+    "quote": "wire mesh or grid flooring can damage rats' feet and legs",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Une cage en métal à plusieurs étages, au sol plein : un sol grillagé abîme ses pattes.",
+    "quote": "rats seem to enjoy climbing on the various levels",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "De l’exercice et du temps passé avec vous.",
+    "quote": "the opportunity for exercise and socialization with you",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Litière en papier changée deux fois par semaine, cage lavée à l’eau chaude une fois par semaine.",
+    "quote": "The cages should be cleaned with hot water and a pet-safe disinfectant at least once a week, and the bedding should be changed at least twice weekly.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Curieux et très attaché à ses compagnons et à vous. Il s’active la nuit, à l’aube et au crépuscule.",
+    "quote": "Rats are highly intelligent and sociable animals that form close bonds with their cage-mates and owners",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Curieux et très attaché à ses compagnons et à vous. Il s’active la nuit, à l’aube et au crépuscule.",
+    "quote": "Rats are nocturnal, which means they’re active throughout the night, and at dusk and dawn.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "They’re creatures of community, so should never be kept alone.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Il peut mordre s’il a peur : restez près de l’enfant et montrez-lui les gestes doux.",
+    "quote": "rats can bite when frightened, like all small animals do, so you’ll need to supervise children when they’re handling rats",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Jamais seul : deux ou trois rats du même sexe, ou stérilisés.",
+    "quote": "We recommend adopting a pair, or a trio, of bonded rats in same-sex groupings, or spayed and neutered if they’re different sexes.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Mycoplasmose respiratoire",
+    "quote": "Signs of MRM include sneezing, sniffling, rough fur, tiredness, difficulty breathing, weight loss, head tilt, and reddish-brown staining around the eyes and nose.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/lung-and-airway-disorders-of-rats"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Mycoplasmose respiratoire",
+    "quote": "There is no cure for MRM, but antibiotics can lessen the signs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/lung-and-airway-disorders-of-rats"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Mycoplasmose respiratoire",
+    "quote": "Rats with signs of respiratory disease should be kept away from other rats.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/lung-and-airway-disorders-of-rats"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Acariens",
+    "quote": "cause severe itching and scabs, especially on the shoulders, neck, and face",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Acariens",
+    "quote": "Rat fur mites do not infect people or other animals.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Queue annelée",
+    "quote": "Young rats can develop a condition called ringtail syndrome when the air in the room is too dry or the cage is too hot or drafty.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Queue annelée",
+    "quote": "Ringtail syndrome can be prevented by providing a humidity level of 30–70%, a cage temperature of 64–79°F (18–26°C), and a nutritionally balanced diet.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats"
+   }
+  ]
+ },
+ {
+  "speciesId": 5289002,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "Mice are opportunistic omnivores and will eat both plant and animal-based food.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/mice/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés complets pour souris",
+    "quote": "Commercial mouse diets contain all the vitamins and minerals mice need and are also hard enough to wear down their constantly growing incisor teeth.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Légumes frais",
+    "quote": "supplemented with small amounts of fresh vegetables and occasional sunflower seeds and fruit as treats",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Mice need a balanced diet that includes carbohydrates, fat, and protein.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "The cage floor should be solid; wire mesh or grid flooring can damage the feet and legs of mice.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Une cage bien aérée, au sol plein, avec du foin ou du papier déchiqueté pour le nid.",
+    "quote": "Hay or shredded paper may be added on top of bedding, because mice like to create nests in bedding for sleeping.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Roue à surface lisse, tubes, échelles, blocs à grimper.",
+    "quote": "Access to exercise wheels, tubes, ladders, and climbing blocks will fulfill this need.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Roue à surface lisse, tubes, échelles, blocs à grimper.",
+    "quote": "exercise wheels should be smooth inside, rather than perforated",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Litière en papier, changée au moins deux fois par semaine.",
+    "quote": "Bedding should be changed at least twice weekly.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle dort le jour et s’active la nuit. Effrayée, elle peut mordre ou s’échapper.",
+    "quote": "They are nocturnal by nature and usually spend most of the day sleeping; at night they are very active.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/special-considerations-for-mice"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle dort le jour et s’active la nuit. Effrayée, elle peut mordre ou s’échapper.",
+    "quote": "Mice may bite or try to escape if they become scared",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/special-considerations-for-mice"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Mice are very social animals, and they appreciate being in a group.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "À manipuler doucement ; peu adaptée aux très jeunes enfants.",
+    "quote": "mice should be handled gently and may not be the best pet for very young children",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/special-considerations-for-mice"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Des femelles vivent bien ensemble. Les mâles se battent souvent, sauf s’ils ont grandi ensemble.",
+    "quote": "male mice tend to fight unless they grew up together",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Des femelles vivent bien ensemble. Les mâles se battent souvent, sauf s’ils ont grandi ensemble.",
+    "quote": "Unrelated female mice can normally be placed in the same cage without any problems.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire",
+    "quote": "Signs common in these infections include sneezing, sniffling, labored breathing, rough hair coat, inactivity, weight loss, lack of appetite",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/diseases-and-disorders-of-mice"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire",
+    "quote": "Mice with respiratory disease also tend to make a noise called chattering.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/diseases-and-disorders-of-mice"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire",
+    "quote": "high ammonia levels and poor-quality bedding materials, can increase the risk of bacterial or viral infections in mice",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Peau irritée et perte de poils",
+    "quote": "Skin inflammation and fur loss may be caused be infection, infestation with mites or other parasites, or barbering from incompatible cage mates.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/diseases-and-disorders-of-mice"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Diarrhée",
+    "quote": "Signs of illness may include loss of appetite, dehydration, watery diarrhea, ruffled fur, lethargy, and hunched posture.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/mice/diseases-and-disorders-of-mice"
+   }
+  ]
+ },
+ {
+  "speciesId": 5285159,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "herbivore",
+    "quote": "Hay, especially hay from long-strand grasses like timothy, is very important in a chinchilla’s diet.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Foin de fléole",
+    "quote": "They should also have unlimited timothy hay",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Foin de fléole",
+    "quote": "feed chinchillas fresh hay every day",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Granulés pour chinchilla",
+    "quote": "a small amount (1–2 tablespoons) of pellets each day",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Pomme ou poire fraîche",
+    "quote": "fruits should make up less than 10% of their diet",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Fruits secs, céréales, graines et noix",
+    "quote": "Avoid dried fruits, grains, seeds, and nuts because they can upset a chinchilla’s stomach.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Chou kale, persil, pissenlit, foin de luzerne",
+    "quote": "Avoid high-calcium vegetables (kale, parsley, dandelion greens) and alfalfa hay because they can cause bladder stones in chinchillas.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "feed chinchillas fresh hay every day",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "Chinchillas need large cages with multiple levels, ramps, and places to climb because they are very active.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Une grande cage à plusieurs étages, avec rampes, cachettes et une zone de repos pleine.",
+    "quote": "Chinchillas need large cages with multiple levels, ramps, and places to climb because they are very active.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Une grande cage à plusieurs étages, avec rampes, cachettes et une zone de repos pleine.",
+    "quote": "Chinchillas like to be able to hide in their cages.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Jouets en bois à ronger et sortie surveillée chaque jour. Au calme dans la journée, pour qu’il se repose.",
+    "quote": "Let your chinchilla out of the cage every day for supervised playtime in a safe, chinchilla-proof room.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Jouets en bois à ronger et sortie surveillée chaque jour. Au calme dans la journée, pour qu’il se repose.",
+    "quote": "Keep your chinchilla's cage in a quiet place during the day so that it can rest.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Un bain de sable spécial, 5 à 10 cm d’épaisseur, une dizaine de minutes par jour, puis retirez-le.",
+    "quote": "let your chinchilla roll in it for about 10 minutes every day",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le soir et la nuit, il saute à plus d’un mètre. Il communique par de petits cris, des couinements et des aboiements.",
+    "quote": "Chinchillas are nocturnal, meaning they're most active in the evening and at night.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le soir et la nuit, il saute à plus d’un mètre. Il communique par de petits cris, des couinements et des aboiements.",
+    "quote": "They can jump over six feet (1.8m) in height",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le soir et la nuit, il saute à plus d’un mètre. Il communique par de petits cris, des couinements et des aboiements.",
+    "quote": "They produce hiccupping noises, chirps, squeals and barks which act as social messages to other chinchillas.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Chinchillas are naturally sociable animals and live in groups in the wild.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "En couple ou entre animaux du même sexe, présentés peu à peu. S’il vit seul, passez du temps avec lui chaque jour.",
+    "quote": "Chinchillas can be kept as male/female pairs or in single-sex groups.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "En couple ou entre animaux du même sexe, présentés peu à peu. S’il vit seul, passez du temps avec lui chaque jour.",
+    "quote": "Introduce new chinchillas to the group gradually and keep a close eye on them.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "En couple ou entre animaux du même sexe, présentés peu à peu. S’il vit seul, passez du temps avec lui chaque jour.",
+    "quote": "you'll need to give them companionship by interacting with them every day",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/company"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Dents trop longues",
+    "quote": "A chinchilla with a dental problem might drool, have wet fur under its chin, have unevenly worn teeth, or have problems closing its mouth.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/routine-health-care-for-chinchillas"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Dents trop longues",
+    "quote": "Chinchillas need unlimited hay and wooden blocks to chew on to keep their teeth healthy.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/routine-health-care-for-chinchillas"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Coup de chaleur",
+    "quote": "Chinchillas can get heat stroke at temperatures above 80°F (27°C).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/routine-health-care-for-chinchillas"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Déshydratation",
+    "quote": "Signs of dehydration in a chinchilla include dry droppings, dark urine, and skin that stays up when pinched.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/routine-health-care-for-chinchillas"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Déshydratation",
+    "quote": "If you see any signs of dehydration or illness in your chinchilla, contact a vet immediately.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/routine-health-care-for-chinchillas"
+   }
+  ]
+ }
+]

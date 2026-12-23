@@ -1,0 +1,4390 @@
+[
+  {
+    "id": "companions-001",
+    "animal": "Chien",
+    "prompt": "On serre un chien dans ses bras. Il tourne la tête, aplatit les oreilles et bâille. Que montre-t-il ?",
+    "options": [
+      "Que ce câlin le met mal à l’aise",
+      "Qu’il voudrait un câlin plus long",
+      "Qu’il s’endort de bien-être",
+      "Qu’il réclame son repas"
+    ],
+    "answer": 0,
+    "explanation": "Serré dans des bras, un chien ne peut plus s’éloigner, et beaucoup n’aiment pas cela. Tourner la tête et aplatir les oreilles le disent ; le bâillement sert plus souvent à relâcher une tension qu’à montrer la fatigue. Ouvrez les bras et proposez plutôt une caresse ou un jeu.",
+    "didYouKnow": "Se lécher la truffe peut aussi être un signe de stress : le chien essaie peut-être de se calmer, un peu comme un enfant qui suce son pouce.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-002",
+    "animal": "Chien",
+    "prompt": "Un chien que vous ne connaissez pas remue la queue. Que peut-on en déduire ?",
+    "options": [
+      "Qu’il est content et qu’il veut jouer",
+      "Qu’il accepte d’être caressé",
+      "Qu’il est peut-être content, ou inquiet",
+      "Qu’il vous a déjà rencontré"
+    ],
+    "answer": 2,
+    "explanation": "Un chien remue la queue quand il est excité, mais aussi quand il est inquiet. La queue seule ne suffit donc pas : regardez le corps entier, le visage et ce qui se passe autour. Un corps souple et un visage détendu sont rassurants ; une queue basse qui remue un peu traduit en général de l’inquiétude.",
+    "didYouKnow": "Une queue qui tourne en rond comme une hélice est en général réservée aux personnes et aux chiens que l’animal connaît bien.",
+    "difficulty": "easy",
+    "topic": "myth",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-003",
+    "animal": "Chien",
+    "prompt": "Votre chien grogne quand on s’approche de son panier. Quelle est la bonne réaction ?",
+    "options": [
+      "Le gronder pour qu’il n’ose plus",
+      "Continuer d’avancer pour l’habituer",
+      "Le fixer jusqu’à ce qu’il se taise",
+      "S’arrêter et lui laisser de la place"
+    ],
+    "answer": 3,
+    "explanation": "Le grognement est un avertissement : le chien est mal à l’aise ou a peur, et demande de l’espace. Le punir risque de lui apprendre à ne plus prévenir et à passer directement à la morsure. Éloignez-vous, cherchez ce qui l’a gêné, puis parlez-en à un vétérinaire si cela se répète.",
+    "didYouKnow": "Entre chiens, un regard direct et fixe est une menace ou un défi. Mieux vaut éviter de fixer un chien dans les yeux.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-004",
+    "animal": "Chien",
+    "prompt": "En rentrant, vous trouvez un coussin déchiré et haussez le ton. Votre chien baisse la tête, oreilles en arrière. Pourquoi ?",
+    "options": [
+      "Il regrette d’avoir abîmé le coussin",
+      "Il réagit à votre contrariété",
+      "Il fait semblant pour être pardonné",
+      "Il vous avoue sa bêtise"
+    ],
+    "answer": 1,
+    "explanation": "Cet air « coupable » est une façon d’apaiser une personne qui semble fâchée. Le chien ne relie pas votre colère à ce qu’il a fait plus tôt : le gronder à votre retour le rend seulement plus anxieux la fois suivante. Rangez sans commentaire et cherchez la cause.",
+    "didYouKnow": "Dans une étude sur 14 chiens, l’air coupable apparaissait davantage quand le maître grondait, et cet effet était plus marqué chez les chiens qui avaient obéi.",
+    "difficulty": "medium",
+    "topic": "myth",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-005",
+    "animal": "Chien",
+    "prompt": "Il fait 22 °C et vous partez faire une course en voiture. Où votre chien sera-t-il en sécurité ?",
+    "options": [
+      "En voiture, garée à l’ombre",
+      "En voiture, vitres entrouvertes",
+      "À la maison, dans un endroit frais",
+      "En voiture, climatisation allumée"
+    ],
+    "answer": 2,
+    "explanation": "Même par 22 °C dehors, l’intérieur d’une voiture peut atteindre 47 °C en une heure. Ni l’ombre ni les vitres ouvertes ne suffisent, et la climatisation peut tomber en panne sans que vous le sachiez. Par temps doux ou chaud, ne laissez jamais votre chien seul en voiture, même quelques minutes.",
+    "didYouKnow": "La voiture n’est pas le seul piège : une véranda, une caravane, un abri de jardin ou une tente chauffent vite eux aussi.",
+    "difficulty": "easy",
+    "topic": "danger",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-006",
+    "animal": "Chien",
+    "prompt": "Dans quelle situation surviennent la plupart des coups de chaleur chez le chien ?",
+    "options": [
+      "Dans une voiture fermée",
+      "Pendant une sieste au soleil",
+      "Pendant un effort ou un jeu",
+      "Dans une pièce mal aérée"
+    ],
+    "answer": 2,
+    "explanation": "On pense d’abord à la voiture, mais au Royaume-Uni près de trois coups de chaleur sur quatre se déclarent pendant le jeu ou l’exercice. Un chien transpire très peu et peut continuer à courir alors qu’il a trop chaud. Les jours chauds, sortez tôt le matin ou le soir, et arrêtez le jeu avant lui.",
+    "didYouKnow": "Les chiens au museau aplati, comme le carlin ou le bouledogue, risquent davantage le coup de chaleur : haleter les rafraîchit moins bien.",
+    "difficulty": "hard",
+    "topic": "danger",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-007",
+    "animal": "Chien",
+    "prompt": "Votre chien a un coup de chaleur. Vous l’avez mis à l’ombre. Quel geste faire ensuite ?",
+    "options": [
+      "L’envelopper d’une serviette mouillée",
+      "Partir en voiture sans le refroidir",
+      "Verser de l’eau froide sur son corps",
+      "Le forcer à boire beaucoup d’eau"
+    ],
+    "answer": 2,
+    "explanation": "Plus un chien reste trop chaud, plus le danger grandit : refroidissez-le d’abord, appelez le vétérinaire, puis emmenez-le sans tarder. L’eau du robinet convient ; évitez le nez et la bouche. Une serviette mouillée posée sur lui garderait la chaleur. Proposez à boire, sans forcer.",
+    "didYouKnow": "La température normale d’un chien se situe en général entre 38 et 39 °C. Au-dessus de 40 °C, il risque le coup de chaleur.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-008",
+    "animal": "Chien",
+    "prompt": "Votre chien a avalé quelques raisins secs et semble en pleine forme. Que faire ?",
+    "options": [
+      "Attendre de voir s’il tombe malade",
+      "Appeler aussitôt le vétérinaire",
+      "Le faire vomir soi-même",
+      "Lui donner un gros repas"
+    ],
+    "answer": 1,
+    "explanation": "Raisins frais et raisins secs peuvent abîmer les reins d’un chien, parfois en très petite quantité. Certains chiens ont peu de signes, d’autres tombent gravement malades, et on ne peut pas le prévoir. Appelez avant tout symptôme : c’est au vétérinaire de décider s’il faut faire vomir.",
+    "didYouKnow": "Avoir déjà mangé du raisin sans souci ne protège pas : un chien peut être gravement malade la fois suivante.",
+    "difficulty": "medium",
+    "topic": "food",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-009",
+    "animal": "Chien",
+    "prompt": "Lequel de ces produits peut contenir du xylitol, très toxique pour le chien ?",
+    "options": [
+      "Le riz blanc cuit à l’eau",
+      "Le blanc de poulet cuit",
+      "Le chewing-gum sans sucre",
+      "La carotte crue en morceaux"
+    ],
+    "answer": 2,
+    "explanation": "Le xylitol remplace le sucre dans des chewing-gums, bonbons, gâteaux ou dentifrices. Chez le chien, même une petite quantité peut faire chuter le sucre dans le sang et abîmer le foie. Rangez sacs et paquets hors de portée ; s’il en avale, appelez aussitôt un vétérinaire ou un centre antipoison.",
+    "didYouKnow": "Sur certaines étiquettes, le xylitol porte un autre nom : « sucre de bouleau ».",
+    "difficulty": "medium",
+    "topic": "food",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-010",
+    "animal": "Chien",
+    "prompt": "À quantité égale, quel chocolat est en général le plus dangereux pour un chien ?",
+    "options": [
+      "Le chocolat au lait",
+      "Le chocolat blanc",
+      "Le chocolat au lait praliné",
+      "Le chocolat noir"
+    ],
+    "answer": 3,
+    "explanation": "Le danger vient surtout de la théobromine, une substance du cacao que le chien supporte mal. Le chocolat noir, le chocolat à cuire et la poudre de cacao en contiennent en général plus que le chocolat au lait. Aucun chocolat n’est pour lui : s’il en mange, même peu, appelez votre vétérinaire.",
+    "didYouKnow": "À Noël, un chien peut déchirer un papier cadeau pour atteindre les chocolats : gardez ces paquets hors de sa portée.",
+    "difficulty": "medium",
+    "topic": "food",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-011",
+    "animal": "Chien",
+    "prompt": "Un chien a mangé un plat à l’oignon. Quand les signes d’intoxication se voient-ils en général ?",
+    "options": [
+      "Au bout de quelques jours",
+      "Dans les dix minutes",
+      "Dans la première heure",
+      "Au bout de plusieurs mois"
+    ],
+    "answer": 0,
+    "explanation": "L’oignon, l’ail, la ciboulette et le poireau peuvent abîmer les globules rouges, qui transportent l’oxygène. Des signes sont possibles dès le premier jour, mais ils mettent souvent quelques jours à venir. Un chien en forme ce soir n’est donc pas hors de danger : appelez le vétérinaire sans attendre.",
+    "didYouKnow": "Une fatigue inhabituelle, des gencives pâles ou une respiration difficile peuvent révéler ce manque de globules rouges, appelé anémie.",
+    "difficulty": "hard",
+    "topic": "food",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-012",
+    "animal": "Chien",
+    "prompt": "En votre absence, votre chien n’aboie pas et ne détruit rien. Qu’est-ce que cela prouve ?",
+    "options": [
+      "Rien : il peut être mal sans le montrer",
+      "Qu’il dort jusqu’à votre retour",
+      "Qu’il s’est bien habitué à la solitude",
+      "Qu’il est assez vieux pour rester seul"
+    ],
+    "answer": 0,
+    "explanation": "D’après une grande association britannique, la RSPCA, huit chiens sur dix vivent mal la solitude et la moitié n’en montre aucun signe évident. Filmez-le de temps en temps pendant une absence. S’il tourne en rond, halète ou boude une friandise qu’il aime, il a besoin d’aide pour apprendre à rester seul.",
+    "didYouKnow": "La RSPCA recommande de ne pas laisser un chien seul plus de quatre heures, et bien moins longtemps un chiot.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-013",
+    "animal": "Chien",
+    "prompt": "Un chien mâche un os. Vous tendez la main : il se fige, tout raide, et vous fixe. Que comprendre ?",
+    "options": [
+      "Il se sent menacé et peut mordre",
+      "Il est obéissant et attend un ordre",
+      "Il vous propose de partager son os",
+      "Il se détend à votre approche"
+    ],
+    "answer": 0,
+    "explanation": "Un corps figé et un regard fixe traduisent un stress très fort. Si la menace reste là, le chien peut grogner, claquer des dents ou mordre. Retirez la main calmement, éloignez-vous et laissez-le finir. Apprenez aux enfants à ne pas déranger un chien qui mange.",
+    "didYouKnow": "Avant d’en arriver là, un chien donne souvent des signaux discrets : il détourne la tête, montre le blanc de l’œil ou s’en va.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-014",
+    "animal": "Chien",
+    "prompt": "Selon les associations de protection animale, de combien de sommeil la plupart des chiens ont-ils besoin par 24 heures ?",
+    "options": [
+      "Environ 4 heures",
+      "Environ 6 heures",
+      "Environ 8 heures",
+      "Au moins 12 heures"
+    ],
+    "answer": 3,
+    "explanation": "Ces associations parlent de 12 à 16 heures par jour, et de plus encore pour les chiots et les chiens âgés. Une étude en a mesuré un peu moins, environ 10 heures. Offrez à votre chien plusieurs coins calmes et ne le dérangez pas quand il s’y repose. Si son sommeil change, parlez-en au vétérinaire.",
+    "didYouKnow": "D’après une enquête britannique, les chiens qui dorment moins de dix heures par jour pourraient grogner ou mordre plus souvent.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-015",
+    "animal": "Chien",
+    "prompt": "En promenade, votre chien s’arrête longtemps pour renifler un buisson. Que fait-il ?",
+    "options": [
+      "Il vous désobéit exprès",
+      "Il montre qu’il a faim",
+      "Il signale qu’il veut rentrer",
+      "Il s’informe sur ce qui l’entoure"
+    ],
+    "answer": 3,
+    "explanation": "Renifler est un comportement naturel, et l’un des principaux moyens pour un chien de connaître son environnement. Le tirer à chaque arrêt peut être très frustrant pour lui. Laissez-lui du temps, variez les trajets et prévoyez régulièrement une promenade où c’est lui qui choisit les odeurs.",
+    "didYouKnow": "Flairer fait aussi travailler la tête : une balade où le chien renifle à son rythme est une bonne stimulation mentale.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-016",
+    "animal": "Chien",
+    "prompt": "Quel signe chez un grand chien fait craindre un estomac dilaté et tordu, une urgence vitale ?",
+    "options": [
+      "Des haut-le-cœur sans rien vomir",
+      "Un hoquet bref juste après le repas",
+      "Un rot après avoir bu",
+      "Un ronflement pendant la sieste"
+    ],
+    "answer": 0,
+    "explanation": "Dans cette maladie, l’estomac se remplit de gaz puis se tord. Le chien est agité, a des haut-le-cœur et ne rejette rien, ou un peu de mousse. Son ventre peut gonfler, mais cela ne se voit pas toujours. N’attendez pas une amélioration : appelez immédiatement un vétérinaire, de jour comme de nuit.",
+    "didYouKnow": "Tout chien peut être touché, mais surtout les races géantes ou à poitrine profonde, comme le dogue allemand ou le berger allemand.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-017",
+    "animal": "Chien",
+    "prompt": "Votre vieux chien ralentit et se lève tout raide. Quelle est la meilleure décision ?",
+    "options": [
+      "Le faire courir plus longtemps",
+      "Le montrer au vétérinaire",
+      "Mettre cela sur le compte de l’âge",
+      "Supprimer toutes ses sorties"
+    ],
+    "answer": 1,
+    "explanation": "On croit souvent qu’un chien ralentit parce qu’il vieillit. C’est parfois vrai, mais une douleur peut se cacher derrière, comme celle de l’arthrose, une usure des articulations. Un examen permet de le savoir et de l’aider. En attendant, évitez les efforts brusques.",
+    "didYouKnow": "Certains chiens cachent très bien leur douleur : une raideur qui paraît légère mérite aussi une visite.",
+    "difficulty": "easy",
+    "topic": "warning",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-018",
+    "animal": "Chien",
+    "prompt": "Votre chien mange avec appétit. Que peut-on dire de l’état de ses dents ?",
+    "options": [
+      "Elles sont saines, sinon il jeûnerait",
+      "Elles n’ont pas besoin d’être vérifiées",
+      "Elles se nettoient toutes seules",
+      "Elles peuvent quand même lui faire mal"
+    ],
+    "answer": 3,
+    "explanation": "La plupart des chiens qui ont un problème de dents continuent à manger, même quand ils ont mal. L’appétit ne prouve donc rien. Regardez sa bouche régulièrement, faites-la contrôler au moins une fois par an, et brossez ses dents chaque jour si possible, avec un dentifrice pour chien.",
+    "didYouKnow": "Le dentifrice pour humains peut être toxique pour un chien. Il en existe pour lui, au goût de poulet ou de foie.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Canis familiaris"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "dogRiver"
+  },
+  {
+    "id": "companions-019",
+    "animal": "Chat",
+    "prompt": "Un chat vient vers vous, la queue dressée à la verticale et le corps détendu. Que veut-il dire ?",
+    "options": [
+      "Qu’il s’apprête à attaquer",
+      "Qu’il a peur de vous",
+      "Qu’il vous salue amicalement",
+      "Qu’il défend son territoire"
+    ],
+    "answer": 2,
+    "explanation": "Une queue tenue droite en l’air annonce en général des intentions amicales, envers un humain comme envers un autre chat. Laissez-le venir et tendez doucement la main pour qu’il choisisse le contact. Ne confondez pas avec une queue gonflée, poils hérissés : là, il lui faut de l’espace.",
+    "didYouKnow": "Quand un chat frotte sa tête ou sa joue contre vous, il y dépose son odeur : il vous marque comme une personne sûre.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-020",
+    "animal": "Chat",
+    "prompt": "Votre chat vous regarde, puis ferme et rouvre lentement les yeux. Comment lui répondre ?",
+    "options": [
+      "Cligner lentement des yeux à son tour",
+      "Le fixer sans bouger les paupières",
+      "Lui souffler doucement sur le nez",
+      "Faire « pss pss » tout près de lui"
+    ],
+    "answer": 0,
+    "explanation": "Ce clignement lent montre que le chat est détendu en votre présence. Vous pouvez lui dire la même chose : clignez lentement et tournez un peu la tête. Évitez de le fixer, il peut y voir une menace, et les sons en « sss », qui ressemblent à un feulement.",
+    "didYouKnow": "Dans une étude, des chats approchaient plus volontiers une personne inconnue après un échange de clignements lents qu’après un visage neutre.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-021",
+    "animal": "Chat",
+    "prompt": "Votre chat roule sur le dos devant vous et montre son ventre. Quel est le plus souvent le message ?",
+    "options": [
+      "« Je te fais confiance, bonjour »",
+      "« Caresse-moi le ventre »",
+      "« Je me soumets, tu commandes »",
+      "« J’ai mal au ventre »"
+    ],
+    "answer": 0,
+    "explanation": "Le ventre est une zone très fragile. Le montrer est souvent un signe de confiance et un salut, rarement une demande de caresses à cet endroit. Répondez par une caresse sur la tête. S’il attrape votre main quand vous touchez son ventre, il ne vous trahit pas : il se protège.",
+    "didYouKnow": "Une chatte non stérilisée peut aussi se rouler par terre pendant la période des amours.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-022",
+    "animal": "Chat",
+    "prompt": "Chez le vétérinaire, votre chat est crispé et ronronne. Que faut-il en penser ?",
+    "options": [
+      "Il est heureux, puisqu’il ronronne",
+      "Il a faim et réclame à manger",
+      "Il s’endort dans sa caisse",
+      "Il est peut-être stressé ou souffrant"
+    ],
+    "answer": 3,
+    "explanation": "Un chat ronronne souvent de bien-être, mais il peut aussi le faire quand il est stressé ou quand il a mal. C’est le reste du corps qui aide à trancher : muscles, oreilles, posture, et la situation. Un chat qui ronronne tout en se cachant ou en mangeant moins doit voir un vétérinaire.",
+    "didYouKnow": "La mère peut ronronner pour rassurer ses petits, et les chatons ronronnent parfois pendant la tétée.",
+    "difficulty": "medium",
+    "topic": "myth",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-023",
+    "animal": "Chat",
+    "prompt": "Selon l’association iCatCare, combien de bacs à litière faut-il au minimum pour deux chats ?",
+    "options": [
+      "Trois bacs",
+      "Un seul bac",
+      "Deux bacs",
+      "Cinq bacs"
+    ],
+    "answer": 0,
+    "explanation": "iCatCare conseille un bac par chat, plus un. Avec deux chats, cela fait trois. Un bac sale, occupé ou surveillé par l’autre chat peut pousser l’un d’eux à faire ses besoins ailleurs. Retirez les saletés au moins une fois par jour, et mieux encore deux.",
+    "didYouKnow": "Beaucoup de bacs du commerce sont trop petits. L’idéal : une fois et demie la longueur du chat, du nez à la base de la queue.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-024",
+    "animal": "Chat",
+    "prompt": "Tous les bacs à litière de vos chats sont alignés côte à côte. Quel est le problème ?",
+    "options": [
+      "Les chats se trompent de bac",
+      "Les chats salissent plus de litière",
+      "Les chats y jouent au lieu d’y aller",
+      "Les chats y voient un seul grand bac"
+    ],
+    "answer": 3,
+    "explanation": "Des bacs collés les uns aux autres comptent comme un seul : un chat peut en barrer l’accès à l’autre sans que vous le remarquiez. Répartissez-les dans plusieurs endroits calmes, loin des gamelles, du passage et d’une machine à laver bruyante.",
+    "didYouKnow": "Un bac placé près d’une chatière ou d’une baie vitrée est souvent boudé : le chat s’y sent exposé à ce qui se passe dehors.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-025",
+    "animal": "Chat",
+    "prompt": "Votre chat mâle va sans cesse au bac, force, et presque rien ne sort. Que faire ?",
+    "options": [
+      "Appeler vite un vétérinaire",
+      "Attendre demain pour voir",
+      "Changer la marque de litière",
+      "Lui donner plus de croquettes"
+    ],
+    "answer": 0,
+    "explanation": "Sa vessie est peut-être bouchée. L’urine s’accumule, et le chat peut en mourir s’il n’est pas pris en charge à temps. N’attendez pas de voir si cela passe : appelez immédiatement, même la nuit. Regarder le bac chaque jour aide à repérer ce changement très tôt.",
+    "didYouKnow": "Les mâles sont bien plus touchés que les femelles : leur urètre, le tube qui évacue l’urine, est plus long et plus étroit.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-026",
+    "animal": "Chat",
+    "prompt": "Quelle boisson suffit à un chat adulte en bonne santé ?",
+    "options": [
+      "Du lait de vache",
+      "De la crème diluée",
+      "Du lait sans lactose",
+      "De l’eau fraîche"
+    ],
+    "answer": 3,
+    "explanation": "Le chat au bol de lait est une image de dessin animé. La plupart des chats adultes digèrent mal le lactose, le sucre du lait, qui peut leur donner la diarrhée. Le lait sans lactose évite ce souci, mais il est très calorique. Laissez de l’eau propre à disposition, jour et nuit.",
+    "didYouKnow": "Les chatons digèrent bien le lait de leur mère grâce à une substance, la lactase, que leur corps produit souvent moins en grandissant.",
+    "difficulty": "easy",
+    "topic": "myth",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-027",
+    "animal": "Chat",
+    "prompt": "Quelle partie d’un vrai lys est dangereuse pour un chat ?",
+    "options": [
+      "Seulement le bulbe caché en terre",
+      "Toute la plante, et l’eau du vase",
+      "Seulement les fleurs fanées",
+      "Seulement les tiges coupées"
+    ],
+    "answer": 1,
+    "explanation": "Tige, feuilles, fleurs, pollen, eau du vase : tout est toxique. Quelques grains de pollen léchés sur le poil peuvent causer une panne mortelle des reins en moins de trois jours. N’ayez ni lys ni hémérocalle (« lys d’un jour ») si vous vivez avec un chat. Au moindre contact, appelez aussitôt un vétérinaire.",
+    "didYouKnow": "Le muguet n’est pas un vrai lys, mais il est lui aussi très dangereux pour les chats et les chiens : il dérègle les battements du cœur.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-028",
+    "animal": "Chat",
+    "prompt": "Un chat adulte ne mange plus rien. Au bout de combien de temps appeler le vétérinaire, au plus tard ?",
+    "options": [
+      "Au bout d’une journée",
+      "Au bout de trois jours",
+      "Au bout d’une semaine",
+      "Au bout de deux semaines"
+    ],
+    "answer": 0,
+    "explanation": "Un chat ne cesse pas de manger sans raison. Après quelques jours de jeûne, la graisse de son corps peut envahir le foie et le bloquer, ce qui peut être mortel. Appelez au bout de 24 heures, et plus tôt s’il vomit, semble abattu, ou s’il s’agit d’un chaton.",
+    "didYouKnow": "Les chats en surpoids sont plus exposés à cette maladie du foie : leurs réserves de graisse ne les protègent pas du jeûne.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-029",
+    "animal": "Chat",
+    "prompt": "Un feu d’artifice éclate et votre chat file sous le lit. Que faire ?",
+    "options": [
+      "Le laisser dans sa cachette",
+      "Le sortir de là pour le rassurer",
+      "Boucher sa cachette pour la suite",
+      "L’appeler jusqu’à ce qu’il sorte"
+    ],
+    "answer": 0,
+    "explanation": "Se cacher aide un chat à se sentir en sécurité. Le déloger ajouterait une peur à la première. Laissez-le sortir quand il sera prêt, et gardez toujours plusieurs refuges disponibles : un carton posé sur le côté ou une armoire entrouverte conviennent très bien.",
+    "didYouKnow": "Un chat qui se cache plus que d’habitude, sans raison visible, a peut-être mal : c’est un signe à montrer au vétérinaire.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-030",
+    "animal": "Chat",
+    "prompt": "Pourquoi un chat aime-t-il s’installer en haut d’une armoire ?",
+    "options": [
+      "Il veut vous dominer",
+      "Il boude après une dispute",
+      "Il surveille l’heure du repas",
+      "Il s’y sent plus en sécurité"
+    ],
+    "answer": 3,
+    "explanation": "De là-haut, un chat observe ce qui l’entoure, et cela le rassure, surtout s’il est inquiet. Offrez-lui une étagère solide, un rebord de fenêtre ou le dessus d’une armoire avec une couverture. Un tabouret placé à côté l’aide à monter, en particulier s’il est âgé.",
+    "didYouKnow": "Un chat qui hésite à sauter, alors qu’il le faisait sans mal, a peut-être une douleur : parlez-en à votre vétérinaire.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-031",
+    "animal": "Chat",
+    "prompt": "Quel griffoir vertical convient à la plupart des chats adultes ?",
+    "options": [
+      "Un modèle haut et bien stable",
+      "Un modèle bas et bien stable",
+      "Un modèle haut mais qui vacille",
+      "Un modèle bas, prévu pour chaton"
+    ],
+    "answer": 0,
+    "explanation": "Un chat s’étire de tout son long et s’appuie de tout son poids quand il griffe. Il lui faut un poteau assez haut, environ 60 cm pour un chat moyen, et qui ne bouge pas. Placez-le près de son lieu de sommeil ou du meuble qu’il griffe. S’il préfère les tapis, essayez un griffoir à plat.",
+    "didYouKnow": "Griffer entretient les griffes et laisse aussi un message : des glandes situées entre les doigts déposent l’odeur du chat.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-032",
+    "animal": "Chat",
+    "prompt": "Vos deux chats ne se battent jamais. Quel signe montre qu’ils s’entendent vraiment ?",
+    "options": [
+      "Ils se lèchent l’un l’autre",
+      "Ils vivent à des étages différents",
+      "Ils passent au salon à tour de rôle",
+      "Ils mangent sans se regarder"
+    ],
+    "answer": 0,
+    "explanation": "L’absence de bagarre ne prouve pas l’amitié. Des chats liés dorment l’un contre l’autre, se frottent et se toilettent mutuellement. Ceux qui se partagent les pièces ou les horaires se tolèrent, parfois avec du stress. Donnez à chacun ses gamelles, bacs et couchages, dans des endroits séparés.",
+    "didYouKnow": "Même des chats de la même famille peuvent s’éloigner en devenant adultes, entre 18 mois et 4 ans, ou après un déménagement.",
+    "difficulty": "hard",
+    "topic": "behaviour",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-033",
+    "animal": "Chat",
+    "prompt": "Votre chat dort plus, joue moins et ne saute plus sur le canapé, sans boiter. Que penser ?",
+    "options": [
+      "Il n’a pas mal, puisqu’il ne boite pas",
+      "Il boude, cela passera tout seul",
+      "Il est devenu paresseux avec l’âge",
+      "Il a peut-être mal, il faut consulter"
+    ],
+    "answer": 3,
+    "explanation": "Un chat cache sa douleur. Plutôt que de boiter, il change souvent ses habitudes : il saute moins, joue moins, dort davantage ou se laisse moins toucher. Notez ce qui a changé, filmez-le si vous le pouvez et montrez-le au vétérinaire. Soulager la douleur peut transformer son quotidien.",
+    "didYouKnow": "Un pelage négligé ou emmêlé, surtout aux endroits difficiles à atteindre, peut aussi signaler une douleur.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-034",
+    "animal": "Chat",
+    "prompt": "Où placer de préférence le bol d’eau d’un chat ?",
+    "options": [
+      "Collé à sa gamelle",
+      "Juste à côté de sa litière",
+      "À l’écart de sa gamelle",
+      "Entre sa gamelle et sa litière"
+    ],
+    "answer": 2,
+    "explanation": "Les chats préfèrent en général ne pas boire là où ils mangent. Installez l’eau à un autre endroit de la maison, loin aussi de la litière, et renouvelez-la souvent. C’est encore plus utile s’il mange des croquettes, bien plus sèches que la pâtée. Une gamelle double n’est donc pas idéale.",
+    "didYouKnow": "Les chats aiment manger peu et souvent : mieux vaut plusieurs petits repas dans la journée qu’un seul gros.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-035",
+    "animal": "Chat",
+    "prompt": "Votre chien vient de recevoir un antipuces à la perméthrine. Que faire pour votre chat ?",
+    "options": [
+      "Lui donner une demi-dose du produit",
+      "Éviter tout contact entre eux",
+      "Rien, seul le chien est traité",
+      "Les laisser dormir ensemble"
+    ],
+    "answer": 1,
+    "explanation": "La perméthrine, présente dans certains antipuces pour chien, est très toxique pour le chat, même en très petite quantité. Se frotter au chien ou partager son canapé peut suffire. L’association iCatCare conseille de les séparer 72 heures. En cas de contact, appelez tout de suite un vétérinaire.",
+    "didYouKnow": "Le foie du chat ne sait pas rendre certaines substances inoffensives : un produit sans danger pour un chien peut donc l’empoisonner.",
+    "difficulty": "hard",
+    "topic": "danger",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-036",
+    "animal": "Chat",
+    "prompt": "Vous accueillez un second chat. Une fois qu’il est installé dans sa pièce, quelle est l’étape suivante ?",
+    "options": [
+      "Les enfermer ensemble une heure",
+      "Échanger une couverture entre eux",
+      "Les nourrir dans la même gamelle",
+      "Les présenter nez à nez, tenus aux bras"
+    ],
+    "answer": 1,
+    "explanation": "Les chats se reconnaissent d’abord à l’odeur. En échangeant une couverture, chacun s’habitue à l’autre avant de le voir. Si l’un feule contre le tissu ou l’évite, ralentissez. Des chats mis face à face trop vite peuvent rester en conflit toute leur vie.",
+    "didYouKnow": "Le chat est solitaire par nature et beaucoup préfèrent être le seul animal de la maison : un second chat n’est pas toujours un cadeau.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Felis catus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "catStraw"
+  },
+  {
+    "id": "companions-037",
+    "animal": "Lapin",
+    "prompt": "Que doit manger surtout un lapin, tous les jours ?",
+    "options": [
+      "Du foin et de l’herbe",
+      "Des granulés",
+      "Des carottes et des fruits",
+      "Un mélange de graines"
+    ],
+    "answer": 0,
+    "explanation": "Le foin et l’herbe devraient former environ 85 % de ce que mange un lapin. En mâcher longtemps use ses dents, qui poussent toute sa vie. Laissez-lui du foin propre et parfumé à volonté, et gardez les granulés en petite ration.",
+    "didYouKnow": "Pour savoir quelle quantité de foin donner, comptez chaque jour une botte au moins aussi grosse que le lapin lui-même.",
+    "difficulty": "easy",
+    "topic": "food",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-038",
+    "animal": "Lapin",
+    "prompt": "Dans les dessins animés, le lapin ne vit que de carottes. Quelle place leur donner en vrai ?",
+    "options": [
+      "Une carotte entière chaque jour",
+      "Un petit bout, de temps en temps",
+      "Des carottes tous les jours, sans foin",
+      "Des carottes cuites seulement"
+    ],
+    "answer": 1,
+    "explanation": "La carotte est très sucrée : en grande quantité, elle abîme les dents du lapin et le fait grossir. Un petit morceau reste une friandise occasionnelle. Au quotidien, misez sur le foin et la verdure fraîche.",
+    "didYouKnow": "Les fanes de carotte, elles, font une bien meilleure friandise que la racine.",
+    "difficulty": "easy",
+    "topic": "myth",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-039",
+    "animal": "Lapin",
+    "prompt": "Votre lapin bondit, se tortille en l’air et retombe sur ses pattes. Que ressent-il ?",
+    "options": [
+      "De la joie",
+      "De la peur",
+      "De la colère",
+      "De la douleur"
+    ],
+    "answer": 0,
+    "explanation": "Ce saut avec une vrille s’appelle un « binky » : c’est le signe d’un lapin très heureux. Il lui faut de la place et un sol qui ne glisse pas pour s’élancer. Laissez-le faire à son rythme, sans chercher à provoquer le saut.",
+    "didYouKnow": "Un lapin content peut aussi grincer très doucement des dents, avec un petit bruit qui rappelle le ronronnement du chat.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-040",
+    "animal": "Lapin",
+    "prompt": "Votre lapin se fige, puis frappe le sol avec ses pattes arrière. Que dit-il ?",
+    "options": [
+      "« Je voudrais une longue caresse »",
+      "« Je suis tout content »",
+      "« Quelque chose m’inquiète »",
+      "« J’ai envie de dormir »"
+    ],
+    "answer": 2,
+    "explanation": "Taper du pied sert à prévenir les autres d’un danger possible. Le lapin peut aussi montrer ainsi sa peur ou son agacement. Cherchez ce qui le dérange, un bruit, une odeur, un geste, et laissez-lui un abri où se réfugier.",
+    "didYouKnow": "Un lapin dont le museau frétille sans arrêt est en général bien dans ses pattes. S’il reste immobile, menton rentré et nez arrêté, c’est souvent qu’il est mal à l’aise.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-041",
+    "animal": "Lapin",
+    "prompt": "Quelle est la meilleure compagnie pour un lapin ?",
+    "options": [
+      "Un cochon d’Inde",
+      "Un autre lapin",
+      "Un chat calme",
+      "Un rat apprivoisé"
+    ],
+    "answer": 1,
+    "explanation": "Le lapin est un animal très social, et même beaucoup d’attention de votre part ne remplace pas un congénère. Un mâle et une femelle stérilisés s’entendent souvent bien. La rencontre se prépare petit à petit, avec les conseils d’un vétérinaire.",
+    "didYouKnow": "Seul, un lapin peut souffrir au point de développer des comportements anormaux. Au Royaume-Uni, 42 % des lapins de compagnie vivaient pourtant sans congénère en 2024.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-042",
+    "animal": "Lapin",
+    "prompt": "Votre lapin frotte son menton contre un pied de table. Pourquoi ?",
+    "options": [
+      "Il se gratte une dent",
+      "Il réclame sa ration du soir",
+      "Il y dépose son odeur",
+      "Il a trop chaud"
+    ],
+    "answer": 2,
+    "explanation": "Le lapin a sous le menton de petites glandes qui laissent son odeur. En se frottant aux objets, il les marque comme siens, et l’endroit lui devient familier et rassurant. Après le ménage, remettez un peu de litière déjà utilisée pour qu’il retrouve ses repères.",
+    "didYouKnow": "Le lapin marque aussi son territoire en laissant des crottes et de l’urine.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-043",
+    "animal": "Lapin",
+    "prompt": "Votre lapin est tapi au sol, muscles tendus, oreilles plaquées, pupilles dilatées. Que faire ?",
+    "options": [
+      "Le prendre pour le rassurer",
+      "Le caresser plus longtemps",
+      "Lui laisser de l’espace",
+      "Le retourner sur le dos"
+    ],
+    "answer": 2,
+    "explanation": "Cette posture montre un lapin très inquiet, qui ne veut pas qu’on l’approche. Reculez, baissez le bruit et laissez-lui une cachette. S’il reste ainsi ou change de comportement, demandez l’avis du vétérinaire. Le mettre sur le dos l’effraierait davantage.",
+    "didYouKnow": "Un lapin détendu peut lui aussi s’allonger de tout son long. La différence : son corps est souple et ses yeux sont parfois mi-clos.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-044",
+    "animal": "Lapin",
+    "prompt": "Votre lapin ne touche plus à son foin depuis ce matin et ne fait plus de crottes. Que faire ?",
+    "options": [
+      "Attendre demain que son appétit revienne",
+      "Appeler le vétérinaire sans attendre",
+      "Lui proposer une carotte entière",
+      "Lui retirer son foin jusqu’au soir"
+    ],
+    "answer": 1,
+    "explanation": "Chez le lapin, ne plus manger est une urgence. Au-delà de six heures sans nourriture, son transit peut se bloquer, ce qui peut être mortel. Appelez aussitôt le vétérinaire, même si votre lapin paraît seulement un peu calme.",
+    "didYouKnow": "Le lapin est une proie : il cache souvent sa douleur pour ne pas paraître faible. Un changement d’appétit ou de crottes est donc un indice précieux.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-045",
+    "animal": "Lapin",
+    "prompt": "Selon la RSPCA, quel espace au sol faut-il au moins à deux lapins moyens, jour et nuit ?",
+    "options": [
+      "2 m sur 1 m",
+      "1,5 m sur 60 cm",
+      "3 m sur 2 m",
+      "1 m sur 50 cm"
+    ],
+    "answer": 2,
+    "explanation": "La RSPCA, une association britannique de protection animale, demande au moins 3 m sur 2 m, et 1 m de haut, abri compris. Les lapins doivent pouvoir courir, sauter et se dresser sans toucher le toit. Un clapier seul est trop petit : reliez-le en permanence à un enclos.",
+    "didYouKnow": "Les lapins sont surtout actifs tôt le matin, en fin d’après-midi et la nuit : c’est là qu’ils ont le plus besoin de leur enclos.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-046",
+    "animal": "Lapin",
+    "prompt": "Par temps chaud, que faut-il vérifier deux fois par jour chez un lapin ?",
+    "options": [
+      "Son arrière-train",
+      "Ses moustaches",
+      "Ses pattes",
+      "Ses griffes"
+    ],
+    "answer": 0,
+    "explanation": "De l’urine ou des crottes collées attirent les mouches. Elles y pondent, et les asticots peuvent abîmer gravement la peau en une seule journée. Gardez la litière propre et, si vous voyez des œufs ou des asticots, joignez immédiatement un vétérinaire.",
+    "didYouKnow": "N’utilisez pas de répulsif ordinaire contre les insectes : beaucoup ne conviennent pas au lapin et peuvent le tuer. Le vétérinaire connaît les produits adaptés.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-047",
+    "animal": "Lapin",
+    "prompt": "Quel signe doit faire craindre un coup de chaleur chez un lapin, un jour d’été ?",
+    "options": [
+      "Des oreilles rouges et brûlantes",
+      "Des oreilles froides et pâles",
+      "Des pattes couvertes de sueur",
+      "Des bonds répétés, avec une vrille"
+    ],
+    "answer": 0,
+    "explanation": "Le lapin évacue sa chaleur surtout par la peau et les oreilles. Des oreilles rouges et brûlantes, un souffle rapide ou un lapin sans force doivent alerter. Mettez-le aussitôt à l’ombre, mouillez ses oreilles à l’eau froide, puis appelez tout de suite le vétérinaire.",
+    "didYouKnow": "Les lapins sauvages se protègent de la chaleur en restant dans leur terrier. Chez vous, l’idéal est de 10 à 20 °C.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-048",
+    "animal": "Lapin",
+    "prompt": "Posé sur le dos, un lapin ne bouge plus. Que lui arrive-t-il en réalité ?",
+    "options": [
+      "Il fait le mort, par peur",
+      "Il se détend enfin, en confiance",
+      "Il s’endort aussitôt",
+      "Il demande des caresses"
+    ],
+    "answer": 0,
+    "explanation": "Cette immobilité est un réflexe de proie saisie par un prédateur. Le lapin paraît calme, mais il reste en alerte et son corps est stressé. Ne le retournez pas : s’il faut le porter, soutenez sa poitrine et son arrière-train, tout près de vous.",
+    "didYouKnow": "Il ne faut jamais soulever un lapin par les oreilles ni par la peau du cou : c’est très stressant et cela peut le blesser.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-049",
+    "animal": "Lapin",
+    "prompt": "Votre lapin reste recroquevillé, sans bouger, et grince fort des dents. Que faut-il comprendre ?",
+    "options": [
+      "Il ronronne de plaisir",
+      "Il use ses dents",
+      "Il appelle un ami",
+      "Il a peut-être mal"
+    ],
+    "answer": 3,
+    "explanation": "Un grincement fort peut être un signe de douleur et demande l’avis d’un vétérinaire, sans tarder. À ne pas confondre avec le petit grincement très doux du lapin détendu. Regardez aussi s’il mange, s’il bouge et s’il fait ses crottes.",
+    "didYouKnow": "Les dents de devant d’un lapin poussent de 2 à 3 mm par semaine. C’est le foin mâché à longueur de journée qui aide à les user.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-050",
+    "animal": "Lapin",
+    "prompt": "Votre lapin mange des crottes molles et brillantes, prises directement sous lui. Que faire ?",
+    "options": [
+      "L’en empêcher",
+      "Rien, il en a besoin",
+      "Changer sa litière",
+      "Réduire son foin"
+    ],
+    "answer": 1,
+    "explanation": "Le lapin produit deux sortes de crottes : des billes sèches, et d’autres molles et brillantes, riches en nutriments. Il mange ces dernières, et c’est une part normale de son alimentation. Si elles restent collées à son poil, parlez-en au vétérinaire.",
+    "didYouKnow": "Le cochon d’Inde fait de même : lui aussi mange une partie de ses crottes, les plus molles, pour en tirer tous les nutriments.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-051",
+    "animal": "Lapin",
+    "prompt": "Pourquoi éviter les mélanges colorés, façon muesli, pour un lapin ?",
+    "options": [
+      "Il n’en perçoit ni l’odeur ni le goût",
+      "Ils contiennent trop de foin",
+      "Ils usent trop vite ses dents",
+      "Il trie et garde le plus sucré"
+    ],
+    "answer": 3,
+    "explanation": "Devant un mélange, le lapin choisit souvent les morceaux sucrés et laisse le reste. À la longue, il risque de grossir et d’avoir des soucis de dents et de ventre. Préférez des granulés tous identiques, et passez de l’un à l’autre petit à petit.",
+    "didYouKnow": "Même de bons granulés se donnent en petite quantité : quand la gamelle est toujours pleine, le lapin peut délaisser le foin.",
+    "difficulty": "hard",
+    "topic": "food",
+    "species": [
+      "Oryctolagus cuniculus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "rabbitStraw"
+  },
+  {
+    "id": "companions-052",
+    "animal": "Cochon d’Inde",
+    "prompt": "Votre cochon d’Inde pousse de grands « ouic, ouic » quand la porte du frigo s’ouvre. Pourquoi ?",
+    "options": [
+      "Il espère à manger",
+      "Il a très peur",
+      "Il est en colère",
+      "Il veut dormir"
+    ],
+    "answer": 0,
+    "explanation": "Ce cri aigu accompagne souvent un bruit qui annonce le repas ou le jeu. Profitez-en pour lui donner sa verdure du jour. Un cri plus court et plus perçant peut au contraire dire la peur ou la douleur : allez alors voir ce qui se passe.",
+    "didYouKnow": "Ce cri semble surtout destiné aux humains : on ne l’a que rarement entendu chez les cochons d’Inde sauvages.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-053",
+    "animal": "Cochon d’Inde",
+    "prompt": "Votre cochon d’Inde vit seul. Quel compagnon lui conviendrait le mieux ?",
+    "options": [
+      "Un lapin nain",
+      "Un hamster",
+      "Un cochon d’Inde",
+      "Un furet"
+    ],
+    "answer": 2,
+    "explanation": "Le cochon d’Inde préfère la compagnie de ses semblables, qui parlent la même langue que lui. Un lapin peut le bousculer ou le blesser, même sans le vouloir. Présentez les deux cochons d’Inde petit à petit, avec assez de cachettes pour chacun.",
+    "didYouKnow": "Un lapin en bonne santé peut porter une bactérie sans danger pour lui, mais capable de donner une maladie respiratoire grave au cochon d’Inde.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-054",
+    "animal": "Cochon d’Inde",
+    "prompt": "Votre cochon d’Inde saute soudain sur place comme un grain de pop-corn. Que se passe-t-il ?",
+    "options": [
+      "Il est tout excité et joyeux",
+      "Il essaie de vous mordre",
+      "Il a froid et cherche à se réchauffer",
+      "Il cherche à se gratter"
+    ],
+    "answer": 0,
+    "explanation": "Ces petits bonds, parfois avec une vrille, sont un comportement normal de cochon d’Inde content. Offrez-lui assez de place et de hauteur pour s’y livrer. Si les sauts ne s’arrêtent plus ou s’il semble ne plus se maîtriser, appelez le vétérinaire.",
+    "didYouKnow": "Chez ses ancêtres sauvages, ce saut servait peut-être à dérouter un prédateur pendant la fuite.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-055",
+    "animal": "Cochon d’Inde",
+    "prompt": "Comment approcher un cochon d’Inde sans l’effrayer ?",
+    "options": [
+      "Par-dessus, d’un geste vif",
+      "Par-derrière, sans bruit",
+      "De face, la main près du sol",
+      "En tapant sur sa cage"
+    ],
+    "answer": 2,
+    "explanation": "Beaucoup de ses prédateurs naturels sont des oiseaux : une main qui descend du ciel l’inquiète vite. Arrivez de face et bas, sans geste brusque. Pour le porter, soutenez sa poitrine et son arrière-train, et restez près du sol.",
+    "didYouKnow": "Les yeux du cochon d’Inde, placés sur les côtés, surveillent un large horizon, mais il peut mal voir ce qui est juste devant son nez : avancez la main lentement.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-056",
+    "animal": "Cochon d’Inde",
+    "prompt": "Votre cochon d’Inde claque des dents face à son compagnon. Que lui dit-il ?",
+    "options": [
+      "« Recule »",
+      "« Viens jouer »",
+      "« J’ai froid »",
+      "« J’ai faim »"
+    ],
+    "answer": 0,
+    "explanation": "Ce claquement est un avertissement : il est contrarié et veut de la distance. Vérifiez que chacun a son abri, son eau et son coin repas. Si le bruit revient souvent ou si les poils se hérissent, un contrôle chez le vétérinaire permet d’écarter un souci de santé.",
+    "didYouKnow": "Le cochon d’Inde peut vous adresser le même message : s’il claque des dents pendant une caresse, arrêtez-vous.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-057",
+    "animal": "Cochon d’Inde",
+    "prompt": "Un bruit retentit et votre cochon d’Inde devient raide comme une statue. Pourquoi ?",
+    "options": [
+      "Il vient de s’endormir",
+      "Il sent un danger",
+      "Il boude dans son coin",
+      "Il écoute avec plaisir"
+    ],
+    "answer": 1,
+    "explanation": "Face à un danger, le cochon d’Inde se fige ou détale d’un coup. Ne le prenez pas à ce moment-là : baissez le bruit et attendez qu’il reparte. Une cachette pour chaque cochon d’Inde, et même une de plus, l’aide à se sentir en sécurité.",
+    "didYouKnow": "La nouveauté suffit parfois : devant une odeur ou un objet inconnu, son premier réflexe est aussi de s’immobiliser.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-058",
+    "animal": "Cochon d’Inde",
+    "prompt": "Pourquoi donner chaque jour au cochon d’Inde de la verdure riche en vitamine C ?",
+    "options": [
+      "Son corps n’en fabrique pas",
+      "Elle remplace le foin du matin",
+      "Elle lui évite de boire",
+      "Elle freine ses dents"
+    ],
+    "answer": 0,
+    "explanation": "La plupart des mammifères fabriquent leur vitamine C, mais pas le cochon d’Inde : elle doit venir de sa nourriture. S’il en manque, il peut être fatigué, maigrir ou avoir les articulations gonflées. Donnez-lui verdure et granulés adaptés, et consultez au moindre doute.",
+    "didYouKnow": "Poivron et persil sont riches en vitamine C et peuvent revenir souvent au menu. Le brocoli en contient aussi, mais il se donne en petite quantité, quelques fois par semaine.",
+    "difficulty": "medium",
+    "topic": "food",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-059",
+    "animal": "Cochon d’Inde",
+    "prompt": "À partir de quelle température un cochon d’Inde risque-t-il un coup de chaleur ?",
+    "options": [
+      "Au-dessus de 32 °C",
+      "Au-dessus de 36 °C",
+      "Au-dessus de 26 °C",
+      "Au-dessus de 40 °C"
+    ],
+    "answer": 2,
+    "explanation": "Dès que l’air dépasse 26 °C, le cochon d’Inde peut avoir un coup de chaleur. Gardez-le à l’ombre, dans un lieu aéré, loin des fenêtres ensoleillées et des radiateurs. S’il paraît abattu par forte chaleur, mettez-le au frais et appelez aussitôt un vétérinaire.",
+    "didYouKnow": "Le froid lui pèse aussi : en dessous de 15 °C, mieux vaut le rentrer. Une pièce entre 17 et 20 °C lui convient très bien.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-060",
+    "animal": "Cochon d’Inde",
+    "prompt": "Pourquoi faut-il vider la gamelle de granulés du cochon d’Inde avant d’en remettre ?",
+    "options": [
+      "Leur sucre augmente à l’air",
+      "Leurs fibres deviennent trop dures à l’air",
+      "Leur vitamine C disparaît à l’air",
+      "Leur sel remonte en surface"
+    ],
+    "answer": 2,
+    "explanation": "La vitamine C des granulés se détruit avec le temps, et plus vite au contact de l’air. Servez donc une portion fraîche chaque jour après avoir retiré les restes. Regardez aussi la date inscrite sur le paquet.",
+    "didYouKnow": "Mettre de la vitamine C dans son eau n’est pas une bonne idée : elle s’y dégrade vite et le goût peut lui couper l’envie de boire.",
+    "difficulty": "hard",
+    "topic": "food",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-061",
+    "animal": "Cochon d’Inde",
+    "prompt": "Votre cochon d’Inde ondule des hanches en grondant tout bas devant un nouveau venu. Que fait-il ?",
+    "options": [
+      "Il l’appelle à table",
+      "Il cherche à s’imposer",
+      "Il tremble de froid",
+      "Il est sur le point de dormir"
+    ],
+    "answer": 1,
+    "explanation": "Ce grondement sourd, avec une démarche chaloupée, sert à fixer la place de chacun ou à séduire. On le voit souvent quand deux cochons d’Inde font connaissance. Restez présent, et gardez de l’espace et plusieurs cachettes pour que chacun puisse s’éloigner.",
+    "didYouKnow": "Les femelles grondent aussi, notamment pour signaler qu’elles sont en chaleur.",
+    "difficulty": "hard",
+    "topic": "behaviour",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-062",
+    "animal": "Cochon d’Inde",
+    "prompt": "Vous caressez votre cochon d’Inde : il se raidit et émet un ronron bref et aigu. Que faire ?",
+    "options": [
+      "Continuer, il adore",
+      "Le serrer contre vous",
+      "Le caresser plus fort",
+      "Arrêter, il est gêné"
+    ],
+    "answer": 3,
+    "explanation": "Chez le cochon d’Inde, tout ronron n’est pas un merci. Grave, doux et avec un corps souple, il dit en général le bien-être. Bref, aigu et avec un corps tendu, il peut dire l’agacement : arrêtez, ou changez d’endroit.",
+    "didYouKnow": "Le petit bruit doux et répété qu’il fait en se promenant est, lui, le plus souvent un signe de contentement.",
+    "difficulty": "hard",
+    "topic": "behaviour",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-063",
+    "animal": "Cochon d’Inde",
+    "prompt": "Votre cochon d’Inde respire avec de petits craquements. Que faut-il en penser ?",
+    "options": [
+      "Il ronronne de plaisir",
+      "Il appelle son voisin",
+      "Il digère son repas",
+      "Il est peut-être malade"
+    ],
+    "answer": 3,
+    "explanation": "Une respiration bruyante n’est pas une façon de parler. Sifflements, craquements, éternuements ou nez qui coule peuvent signaler une infection respiratoire. Appelez rapidement le vétérinaire, sans attendre de voir si cela passe.",
+    "didYouKnow": "Le cochon d’Inde est doué pour cacher qu’il va mal. Écouter ses bruits habituels, au repos et au repas, aide à repérer vite un changement.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Cavia porcellus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "guineaPig"
+  },
+  {
+    "id": "companions-064",
+    "animal": "Furet",
+    "prompt": "Votre furet sautille en tous sens, le dos rond, en gloussant. Que fait-il ?",
+    "options": [
+      "Il va vous attaquer",
+      "Il a mal au ventre",
+      "Il cherche à dormir",
+      "Il joue, tout excité"
+    ],
+    "answer": 3,
+    "explanation": "Cette « danse de guerre » porte mal son nom : c’est un jeu, et le gloussement est le bruit d’un furet excité. Il peut se cogner aux meubles dans son élan. Dégagez l’espace, puis jouez avec lui.",
+    "didYouKnow": "Un cri aigu et continu n’a rien d’un gloussement : il indique un furet en alerte face à un danger.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-065",
+    "animal": "Furet",
+    "prompt": "De quoi doit se composer surtout le repas d’un furet ?",
+    "options": [
+      "De viande",
+      "De légumes",
+      "De céréales",
+      "De fruits"
+    ],
+    "answer": 0,
+    "explanation": "Le furet est un carnivore strict : son repas doit être à base de viande. Il digère mal les fibres, le pain et les céréales. Un aliment complet pour furet, choisi avec votre vétérinaire, est la voie la plus sûre.",
+    "didYouKnow": "Le furet dépense vite son énergie et mange peu à la fois, mais souvent. Il lui faut de la nourriture à disposition toute la journée.",
+    "difficulty": "easy",
+    "topic": "food",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-066",
+    "animal": "Furet",
+    "prompt": "Quel compagnon convient le mieux à un furet ?",
+    "options": [
+      "Un lapin",
+      "Un cochon d’Inde",
+      "Une perruche",
+      "Un autre furet"
+    ],
+    "answer": 3,
+    "explanation": "La plupart des furets sont sociables et apprécient un ami de leur espèce. Prévoyez pour chacun de quoi manger, boire et se cacher. Un furet qui vit seul a besoin que vous jouiez avec lui tous les jours.",
+    "didYouKnow": "L’odeur d’un furet peut suffire à stresser un lapin ou un rongeur : la Blue Cross, une association britannique, déconseille de les faire vivre dans la même maison.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-067",
+    "animal": "Furet",
+    "prompt": "Votre furet dort si profondément qu’il ne réagit pas. Quel signe vous rassure ?",
+    "options": [
+      "Il est chaud et respire régulièrement",
+      "Il est froid et respire à peine",
+      "Il a la gueule pâle et sèche",
+      "Il respire vite, la gueule grande ouverte"
+    ],
+    "answer": 0,
+    "explanation": "Un furet, surtout jeune, peut dormir si profondément qu’on le croit évanoui. S’il est chaud, la gueule rose et humide, avec un souffle lent et régulier, il dort. S’il est froid, pâle ou respire mal, appelez aussitôt un vétérinaire.",
+    "didYouKnow": "Au réveil, un furet peut trembler un moment : c’est habituel chez lui et sans gravité.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-068",
+    "animal": "Furet",
+    "prompt": "Quels objets faut-il surtout mettre hors de portée d’un furet ?",
+    "options": [
+      "Ceux en carton bien épais",
+      "Ceux en caoutchouc mou",
+      "Ceux en métal lourd",
+      "Ceux en verre épais"
+    ],
+    "answer": 1,
+    "explanation": "Le furet explore avec sa gueule et avale souvent de petits morceaux de caoutchouc, de mousse ou de plastique, qui peuvent boucher son intestin. Rangez gommes, bouchons, écouteurs et jouets mous. S’il en a avalé un, appelez le vétérinaire sans attendre les signes.",
+    "didYouKnow": "Avant de lancer une machine, regardez dedans : le furet aime dormir dans les endroits sombres et fermés, lave-linge et sèche-linge compris.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-069",
+    "animal": "Furet",
+    "prompt": "Pourquoi un furet souffre-t-il vite quand il fait très chaud ?",
+    "options": [
+      "Il ne peut pas transpirer",
+      "Il refuse de boire quand il a chaud",
+      "Il dort trop peu l’été",
+      "Il perd tout son poil"
+    ],
+    "answer": 0,
+    "explanation": "Le furet ne transpire pas pour se rafraîchir : il supporte mal plus de 26 °C et peut mourir à partir de 30 °C. Offrez-lui de l’ombre, de l’eau et un coin frais. S’il halète ou s’effondre, appelez immédiatement le vétérinaire.",
+    "didYouKnow": "Un furet qui a trop chaud s’aplatit souvent de tout son long sur une surface fraîche.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-070",
+    "animal": "Furet",
+    "prompt": "Votre furet stérilisé sent encore un peu fort. Quel geste aide le plus ?",
+    "options": [
+      "Le baigner chaque semaine",
+      "Parfumer son pelage",
+      "Laver souvent sa literie",
+      "Lui donner moins d’eau"
+    ],
+    "answer": 2,
+    "explanation": "L’odeur vient le plus souvent des couvertures et des hamacs. Lavez-les chaque semaine et nettoyez son bac tous les jours. Les bains fréquents, eux, dessèchent la peau et la font démanger ; et l’eau doit rester à volonté.",
+    "didYouKnow": "L’odeur est surtout forte chez le mâle non stérilisé. La stérilisation ou un implant hormonal, à voir avec le vétérinaire, l’atténue.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-071",
+    "animal": "Furet",
+    "prompt": "Une furette non stérilisée reste en chaleur, sans accouplement. Quel est le risque ?",
+    "options": [
+      "Une prise de poids",
+      "Une anémie grave",
+      "Une vue qui baisse",
+      "Des dents trop longues"
+    ],
+    "answer": 1,
+    "explanation": "Chez la furette, les chaleurs peuvent durer tant qu’il n’y a pas d’accouplement. Les hormones produites peuvent alors causer une anémie, un manque de globules rouges parfois mortel. Parlez-en au vétérinaire avant la saison : il existe plusieurs solutions, à choisir avec lui.",
+    "didYouKnow": "Chez la furette en chaleur, la vulve est gonflée. Ce signe visible mérite un appel au vétérinaire.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-072",
+    "animal": "Furet",
+    "prompt": "Votre furet est très abattu, mange peu et fait peu de crottes, sans vomir. Que craindre ?",
+    "options": [
+      "Un objet bloqué dans le ventre",
+      "Un simple coup de paresse",
+      "Un manque de fruits et de légumes",
+      "Un début de mue d’été"
+    ],
+    "answer": 0,
+    "explanation": "Chez le furet, un objet avalé peut boucher l’intestin sans provoquer de vomissements. Un grand abattement, peu d’appétit et peu de crottes doivent donc alerter. Joignez un vétérinaire sans délai : opérés tôt, la plupart des furets se remettent bien.",
+    "didYouKnow": "Un furet en bonne santé peut dormir de 18 à 20 heures par jour. C’est donc son entrain une fois réveillé qu’il faut observer.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Mustela putorius furo"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "ferret"
+  },
+  {
+    "id": "companions-073",
+    "animal": "Rat",
+    "prompt": "De quelle compagnie un rat domestique a-t-il besoin chaque jour ?",
+    "options": [
+      "Celle d’un hamster",
+      "Celle d’un lapin nain",
+      "Celle d’un humain seulement",
+      "Celle d’autres rats"
+    ],
+    "answer": 3,
+    "explanation": "Le rat vit en groupe. Seul, il peut devenir abattu et adopter des comportements anormaux, même si vous passez beaucoup de temps avec lui. Prévoyez une paire ou un petit groupe du même sexe : des rats qui vivent ensemble restent aussi proches des humains.",
+    "didYouKnow": "Un rat se souvient d’avoir été aidé par un autre, et il aide ensuite davantage ses semblables.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-074",
+    "animal": "Rat",
+    "prompt": "Votre rat, au calme sur vos genoux, grince des dents à petits coups rapides et ses yeux semblent vibrer. Que vous dit-il le plus souvent ?",
+    "options": [
+      "Il va mordre sous peu",
+      "Il a faim et vous réclame à manger",
+      "Il est détendu et content",
+      "Il a trop chaud contre vous"
+    ],
+    "answer": 2,
+    "explanation": "Ce grincement accompagne souvent le bien-être, un peu comme le ronronnement du chat. Les yeux bougent parce qu’un muscle de la mâchoire passe derrière eux. Mais le stress ou la douleur peuvent aussi faire grincer des dents : si votre rat ne mange plus ou se comporte de façon inhabituelle, joignez un vétérinaire.",
+    "didYouKnow": "Un claquement de dents plus fort, avec des craquements, signale plutôt l’agacement ou une dispute proche avec un autre rat. Il accompagne aussi certaines maladies.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-075",
+    "animal": "Rat",
+    "prompt": "Des traces rouges reviennent autour des yeux et du nez de votre rat. Que peuvent-elles révéler ?",
+    "options": [
+      "Un pelage qui déteint",
+      "Une mue de printemps",
+      "Un stress ou une maladie",
+      "Un repas aux aliments colorés"
+    ],
+    "answer": 2,
+    "explanation": "Ces traces colorées apparaissent quand un rat est stressé, par son environnement ou par un problème de santé. Une petite trace isolée se surveille. Si elle revient, ou si elle est abondante, consultez vite un vétérinaire : elle peut révéler un problème grave.",
+    "didYouKnow": "Ces larmes rouges ressemblent à du sang séché, mais leur couleur vient d’un pigment, la porphyrine.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-076",
+    "animal": "Rat",
+    "prompt": "Des chercheurs ont chatouillé des rats pour savoir s’ils aimaient cela. Quel indice donnait la meilleure réponse ?",
+    "options": [
+      "Des cris trop aigus pour nous",
+      "Leur vitesse pour venir à la main",
+      "Leur silence pendant le jeu",
+      "Leur poil dressé sur le dos"
+    ],
+    "answer": 0,
+    "explanation": "Plus les rats émettaient de cris ultrasonores pendant les chatouilles, plus l’expérience leur était agréable. La rapidité à venir vers la main, elle, ne montrait pas de lien net. Chaque rat réagit à sa façon : proposez un jeu de main bref, et arrêtez si le vôtre s’éloigne.",
+    "didYouKnow": "Les chatouilles des chercheurs imitent les jeux de bagarre des jeunes rats.",
+    "difficulty": "hard",
+    "topic": "behaviour",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-077",
+    "animal": "Rat",
+    "prompt": "Les dents de devant de votre rat adulte sont jaune orangé. Qu’en penser ?",
+    "options": [
+      "C’est leur couleur normale",
+      "Elles sont cariées",
+      "Elles manquent de brossage",
+      "Il mange trop sucré"
+    ],
+    "answer": 0,
+    "explanation": "Chez le rat, des incisives jaune orangé sont normales, et elles peuvent foncer avec l’âge. Regardez plutôt leur forme : elles doivent s’user l’une contre l’autre, sans pousser de travers. Si elles semblent trop longues, voyez un vétérinaire et ne les coupez pas vous-même : la dent peut se fendre.",
+    "didYouKnow": "Les dents de devant de la souris sont jaunes, elles aussi.",
+    "difficulty": "medium",
+    "topic": "myth",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-078",
+    "animal": "Rat",
+    "prompt": "Pourquoi même une petite quantité d’un produit toxique est-elle si grave pour un rat ?",
+    "options": [
+      "Il ne sent aucune odeur",
+      "Il digère en une minute",
+      "Il ne peut pas vomir",
+      "Il ne boit jamais d’eau"
+    ],
+    "answer": 2,
+    "explanation": "Un rat ne peut pas rejeter ce qu’il a avalé : une petite dose suffit parfois à le tuer. Avant chaque sortie de cage, éloignez plantes, produits ménagers et médicaments. S’il a touché ou mangé quelque chose de dangereux, appelez un vétérinaire sans attendre.",
+    "didYouKnow": "Oignon, agrumes, noix, rhubarbe, raisin et chocolat font partie des aliments à ne pas donner aux rats.",
+    "difficulty": "hard",
+    "topic": "danger",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "dangers",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-079",
+    "animal": "Rat",
+    "prompt": "À quels moments vaut-il mieux nourrir vos rats et jouer avec eux ?",
+    "options": [
+      "Seulement à midi",
+      "Toutes les heures du jour",
+      "L’après-midi, une seule fois",
+      "Le matin et le soir"
+    ],
+    "answer": 3,
+    "explanation": "Les rats dorment surtout le jour et s’activent la nuit, à l’aube et au crépuscule. Repas, ménage et jeux se placent donc le matin ou le soir. Gardez leur cage à l’écart de l’agitation en journée, pour les laisser se reposer.",
+    "didYouKnow": "Les rats boivent surtout la nuit : regardez leurs biberons matin et soir.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-080",
+    "animal": "Rat",
+    "prompt": "Comment soulever votre rat sans lui faire mal ?",
+    "options": [
+      "Par la queue, d’un geste rapide",
+      "Par la peau du cou, bien serrée",
+      "Une main sous le corps, l’autre sur le dos",
+      "Par les pattes avant, bras tendu"
+    ],
+    "answer": 2,
+    "explanation": "Laissez-le d’abord sentir votre main, puis soutenez tout son corps. Attraper un rat par la queue ou par la peau du cou le stresse et peut le blesser. Restez près d’une surface stable : une chute de haut est dangereuse.",
+    "didYouKnow": "La queue du rat l’aide à garder l’équilibre et à régler la température de son corps.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-081",
+    "animal": "Rat",
+    "prompt": "Pourquoi préférer une gamelle en céramique à une gamelle en métal pour des rats ?",
+    "options": [
+      "Le métal attire les puces",
+      "Le métal émet des ultrasons",
+      "La céramique use leurs dents",
+      "La céramique garde l’eau tiède"
+    ],
+    "answer": 1,
+    "explanation": "Une gamelle en métal peut produire des sons trop aigus pour nos oreilles, mais que les rats entendent. Écartez aussi leur cage des haut-parleurs, des aspirateurs et des éviers où l’eau tombe sur du métal.",
+    "didYouKnow": "Pour se nourrir correctement, un rat a besoin de manger une partie de ses crottes fraîches : ce comportement est naturel.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Rattus norvegicus domesticus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-082",
+    "animal": "Hamster doré",
+    "prompt": "Combien de hamsters dorés peuvent vivre dans une même cage ?",
+    "options": [
+      "Deux sœurs",
+      "Un couple",
+      "Un seul",
+      "Trois jeunes"
+    ],
+    "answer": 2,
+    "explanation": "Le hamster doré, aussi appelé hamster syrien, vit seul dans la nature. S’il en rencontre un autre, une bagarre éclate, avec des blessures parfois mortelles. Un hamster par cage n’est pas une punition : il ne souffre pas de solitude.",
+    "didYouKnow": "Même dans deux cages séparées, des hamsters qui ne se connaissent pas peuvent être stressés d’être voisins.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Mesocricetus auratus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "habitat",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-083",
+    "animal": "Hamster",
+    "prompt": "Votre hamster dort en plein après-midi et vous aimeriez jouer. Que faire ?",
+    "options": [
+      "Le réveiller d’une caresse légère",
+      "Attendre qu’il se réveille seul",
+      "Le soulever avec son nid",
+      "Secouer son sachet de graines"
+    ],
+    "answer": 1,
+    "explanation": "Un hamster dort une grande partie de la journée et s’active surtout la nuit. Réveillé, il peut prendre peur et mordre. Attendez le soir, quand il sort de lui-même, et ne glissez jamais la main dans son nid.",
+    "didYouKnow": "Dans la nature, un hamster peut parcourir jusqu’à huit kilomètres par jour, surtout au crépuscule et la nuit.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-084",
+    "animal": "Hamster",
+    "prompt": "À quoi servent surtout les grosses joues d’un hamster ?",
+    "options": [
+      "À garder de l’eau pour la nuit",
+      "À transporter sa nourriture",
+      "À souffler sur un rival",
+      "À mâcher plus vite"
+    ],
+    "answer": 1,
+    "explanation": "Ses joues cachent deux poches, les abajoues. Il les remplit, rentre au nid, puis les vide pour manger à l’abri ou faire des réserves. Si une joue reste gonflée en permanence, de la nourriture est peut-être coincée : faites-la examiner par un vétérinaire.",
+    "didYouKnow": "Pleines, les abajoues peuvent plus que doubler la largeur de la tête et des épaules du hamster.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-085",
+    "animal": "Hamster",
+    "prompt": "Un hamster aime creuser. Quelle épaisseur de litière lui faut-il au minimum, selon l’association PDSA ?",
+    "options": [
+      "Environ 3 cm",
+      "Environ 25 cm",
+      "Environ 6 cm",
+      "Environ 10 cm"
+    ],
+    "answer": 1,
+    "explanation": "Avec 25 cm au moins, il peut creuser un terrier pour dormir, se cacher et ranger ses réserves. Choisissez une litière de papier qui tient bien en place. Pour un hamster doré, le manuel vétérinaire Merck conseille même 40 à 80 cm.",
+    "didYouKnow": "Les copeaux de bois et la sciure ordinaires sont à éviter : très poussiéreux, ils peuvent gêner la respiration du hamster.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "habitat",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-086",
+    "animal": "Hamster",
+    "prompt": "Votre hamster court dans sa roue. À quoi voit-on qu’elle est assez grande ?",
+    "options": [
+      "Elle tourne sans aucun bruit",
+      "Il tient dedans en boule",
+      "Il en sort sans sauter",
+      "Son dos reste bien droit"
+    ],
+    "answer": 3,
+    "explanation": "Dans une roue trop petite, le hamster court le dos courbé, ce qui peut le faire souffrir à la longue. Il l’utilisera pourtant : c’est à vous de regarder sa posture. Choisissez une surface pleine, sans barreaux où une patte pourrait se coincer.",
+    "didYouKnow": "La roue ne suffit pas à l’occuper : il lui faut aussi de quoi creuser, fouiller, ronger et se cacher.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "habitat",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-087",
+    "animal": "Hamster",
+    "prompt": "Parmi ces matières de nid, laquelle met votre hamster en danger ?",
+    "options": [
+      "Le papier toilette fin",
+      "Le foin de bonne qualité",
+      "La ouate de coton",
+      "Le papier blanc déchiré"
+    ],
+    "answer": 2,
+    "explanation": "Les fibres fines de la ouate s’enroulent autour des pattes et peuvent couper la circulation du sang. Avalées, elles peuvent bloquer l’intestin. Même vendue pour hamsters, laissez-la en magasin : du papier sans parfum ni encre, à déchirer, suffit.",
+    "didYouKnow": "Une litière parfumée peut irriter le nez et les bronches d’un hamster.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "habitat",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-088",
+    "animal": "Hamster doré",
+    "prompt": "Un matin d’hiver, votre hamster est froid et mou, mais respire très lentement. Que faire ?",
+    "options": [
+      "Le réchauffer peu à peu et appeler le vétérinaire",
+      "Le laisser dormir ainsi jusqu’au printemps",
+      "Le plonger dans un bain d’eau tiède",
+      "Le poser directement sur un radiateur"
+    ],
+    "answer": 0,
+    "explanation": "Trop de froid peut plonger un hamster dans la torpeur, un engourdissement qui peut lui être fatal. Installez-le dans une pièce plus chaude, sans contact direct avec une source de chaleur, et jamais dans l’eau. Faites-le voir par un vétérinaire dès que possible, même s’il se réveille.",
+    "didYouKnow": "Un hamster en torpeur peut ne respirer qu’une fois toutes les deux minutes : on le croit parfois mort.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Mesocricetus auratus"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "species",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-089",
+    "animal": "Hamster",
+    "prompt": "Vous nettoyez toute la cage. Pourquoi y remettre un peu de l’ancienne litière propre ?",
+    "options": [
+      "Pour lui servir de repas",
+      "Pour tenir la cage au chaud",
+      "Pour garder son odeur familière",
+      "Pour lui éviter les parasites"
+    ],
+    "answer": 2,
+    "explanation": "Un hamster se repère à l’odorat et se sent en sécurité parmi des odeurs connues. Gardez environ un tiers de la litière, à condition qu’elle ne soit pas souillée. Nettoyez quand il est réveillé, jamais pendant son sommeil de la journée.",
+    "didYouKnow": "Un grand nettoyage une ou deux fois par mois suffit le plus souvent, si vous retirez les salissures tous les quelques jours.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "habitat",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-090",
+    "animal": "Hamster",
+    "prompt": "Pourquoi une cage basse et vaste convient-elle mieux au hamster qu’une cage haute à étages ?",
+    "options": [
+      "Il a peur de grimper",
+      "Il voit mal et peut tomber",
+      "Il respire mal en hauteur",
+      "Il dort mieux à la lumière"
+    ],
+    "answer": 1,
+    "explanation": "Le hamster a une mauvaise vue et juge mal les distances : d’un étage élevé, il peut tomber et se blesser. Offrez-lui plutôt une grande surface au sol. Le même risque existe sur une table ou dans vos mains : restez toujours tout près d’une surface stable.",
+    "didYouKnow": "Une association vétérinaire allemande fixe la taille minimale d’une cage de hamster à 100 × 50 cm au sol.",
+    "difficulty": "hard",
+    "topic": "danger",
+    "species": [
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii"
+    ],
+    "group": "mammal",
+    "scope": null,
+    "page": "habitat",
+    "photo": "syrianHamster"
+  },
+  {
+    "id": "companions-091",
+    "animal": "Perruche ondulée",
+    "prompt": "Avec qui une perruche ondulée aime-t-elle vivre ?",
+    "options": [
+      "Seule devant un miroir",
+      "Avec un grand perroquet",
+      "Avec un hamster",
+      "Avec d’autres perruches"
+    ],
+    "answer": 3,
+    "explanation": "La perruche ondulée vit en grands groupes : une ou deux compagnes de son espèce lui conviennent bien. Prévoyez alors une cage plus grande, où toutes peuvent voler et s’éloigner les unes des autres. Votre présence compte aussi, avec des jeux chaque jour.",
+    "didYouKnow": "Un miroir n’est pas toujours un ami : certains oiseaux l’apprécient, d’autres s’en trouvent contrariés ou agressifs.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Melopsittacus undulatus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-092",
+    "animal": "Perruche ondulée",
+    "prompt": "Une perruche ondulée ne mange que des graines. Quel est le problème ?",
+    "options": [
+      "Elle manque de graisses",
+      "Elle manque de vitamines",
+      "Elle avale trop de vitamines",
+      "Elle mange trop de légumes"
+    ],
+    "answer": 1,
+    "explanation": "Les mélanges de graines sont gras et pauvres en vitamines et en minéraux, et l’oiseau trie ses préférées. Des granulés pour petits oiseaux, des légumes frais et un peu de graines forment un meilleur menu. Changez peu à peu, avec l’avis d’un vétérinaire : un oiseau peut refuser l’aliment nouveau.",
+    "didYouKnow": "Les bâtonnets au miel sont des graines collées avec du sucre : ils ne complètent pas le repas.",
+    "difficulty": "easy",
+    "topic": "food",
+    "species": [
+      "Melopsittacus undulatus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-093",
+    "animal": "Perroquets et perruches",
+    "prompt": "Pourquoi installer des perchoirs de plusieurs épaisseurs dans la cage d’un perroquet ?",
+    "options": [
+      "Pour remplacer ses sorties de cage",
+      "Pour lui éviter de faire sa mue",
+      "Pour lui faire perdre du poids",
+      "Pour reposer et exercer ses pieds"
+    ],
+    "answer": 3,
+    "explanation": "Sur des perchoirs tous identiques, l’oiseau appuie toujours aux mêmes endroits et peut avoir des plaies sous les pieds. Variez les diamètres, avec des branches de bois non toxique, lavées et désinfectées. Ses doigts doivent faire environ les trois quarts du tour.",
+    "didYouKnow": "Les housses de perchoir en papier de verre irritent les pieds et n’usent pas vraiment les griffes.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus"
+    ],
+    "group": "bird",
+    "scope": "parrot",
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-094",
+    "animal": "Perruche ondulée",
+    "prompt": "Le soir, votre perruche somnole et fait crisser doucement son bec. Qu’est-ce que cela indique ?",
+    "options": [
+      "Elle est à l’aise, prête à dormir",
+      "Son bec trop long la gêne beaucoup",
+      "Elle réclame des graines",
+      "Elle menace sa voisine"
+    ],
+    "answer": 0,
+    "explanation": "Beaucoup d’oiseaux en bonne santé frottent les deux parties de leur bec juste avant de s’endormir. C’est un signe de confort. Baissez la lumière et le bruit, et laissez-la se reposer.",
+    "didYouKnow": "De petites siestes en journée sont normales, surtout si l’oiseau dort perché sur une patte. Sur deux pattes et les plumes gonflées, il a peut-être froid, ou il est malade.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-095",
+    "animal": "Perruche ondulée",
+    "prompt": "Votre perruche vit au salon, éclairé tard chaque soir. Quel effet ces longues journées peuvent-elles avoir ?",
+    "options": [
+      "Une vue plus perçante",
+      "Des griffes plus courtes",
+      "Un appétit coupé",
+      "Une mue excessive"
+    ],
+    "answer": 3,
+    "explanation": "Une lumière trop longue peut déclencher une mue excessive et stimuler la reproduction. Suivez la durée naturelle du jour : au coucher du soleil, couvrez la cage et placez-la dans une pièce sombre et calme.",
+    "didYouKnow": "Les oiseaux dorment souvent en même temps que nous, mais ils ont aussi besoin de siestes.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Melopsittacus undulatus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-096",
+    "animal": "Perruche ondulée",
+    "prompt": "Votre perruche boite d’une patte sans s’être cognée. Pourquoi consulter un vétérinaire ?",
+    "options": [
+      "Une tumeur interne peut presser un nerf",
+      "Une patte pousse moins vite que l’autre",
+      "Une griffe se décroche à chaque mue",
+      "Ses pattes s’usent sur les perchoirs"
+    ],
+    "answer": 0,
+    "explanation": "Chez la perruche ondulée, une tumeur du rein ou des organes reproducteurs peut appuyer sur un nerf et faire boiter d’un seul côté. On croit souvent à une patte blessée. Seul un examen permet de savoir : prenez rendez-vous sans tarder.",
+    "didYouKnow": "Une perruche ondulée peut pondre sans mâle, et même en vivant seule.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Melopsittacus undulatus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-097",
+    "animal": "Perroquet",
+    "prompt": "Les pupilles de votre perroquet rétrécissent et s’agrandissent très vite. Que faire ?",
+    "options": [
+      "Lui gratter la tête",
+      "Éteindre la lumière",
+      "Garder les doigts à distance",
+      "Lui mettre des gouttes aux yeux"
+    ],
+    "answer": 2,
+    "explanation": "Ce va-et-vient des pupilles signale une forte excitation, joyeuse ou non. Un perroquet dans cet état peut pincer, même sans colère. Laissez-le se calmer, puis regardez le reste : queue en éventail, plumes dressées, bec ouvert.",
+    "didYouKnow": "La queue ouverte en éventail est un avertissement sérieux, même si elle fait parfois partie d’une parade.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Psittacus erithacus",
+      "Ara ararauna",
+      "Ara macao",
+      "Poicephalus senegalus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "africanGrey"
+  },
+  {
+    "id": "companions-098",
+    "animal": "Perroquet",
+    "prompt": "Votre perroquet, en pleine forme, hoche la tête puis régurgite un peu de nourriture devant vous. Que montre-t-il ?",
+    "options": [
+      "Un dégoût de son dernier repas",
+      "Un fort attachement à vous",
+      "Une envie d’être seul",
+      "Une peur de votre main"
+    ],
+    "answer": 1,
+    "explanation": "Un oiseau adulte nourrit ainsi son partenaire ou ses petits. S’il vous a choisi, éloignez-vous calmement plutôt que d’encourager ce geste. À ne pas confondre avec un vomissement, qui colle aux plumes de la tête : l’oiseau est alors malade et doit voir un vétérinaire.",
+    "didYouKnow": "Caresser le dos d’un perroquet peut éveiller un comportement de reproduction et le frustrer.",
+    "difficulty": "hard",
+    "topic": "behaviour",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-099",
+    "animal": "Perroquets et perruches",
+    "prompt": "Votre perruche reste en boule, plumes gonflées, toute la journée. Que faut-il craindre ?",
+    "options": [
+      "Un excès de sommeil",
+      "Un trop-plein de jeu",
+      "Une maladie",
+      "Une crise de colère"
+    ],
+    "answer": 2,
+    "explanation": "Un oiseau gonfle ses plumes un instant après sa toilette ou quand il a froid. S’il reste gonflé, il est peut-être malade et cherche à garder sa chaleur. Joignez vite un vétérinaire, surtout s’il est abattu.",
+    "didYouKnow": "Un oiseau qui ne lisse plus ses plumes est peut-être malade, ou très mal à l’aise dans son lieu de vie.",
+    "difficulty": "easy",
+    "topic": "warning",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-100",
+    "animal": "Perroquets et perruches",
+    "prompt": "Votre perroquet s’arrache les plumes. Par quoi commencer ?",
+    "options": [
+      "Un « non » ferme à chaque fois",
+      "Un second oiseau dans la cage",
+      "Un examen chez un vétérinaire",
+      "Un spray amer sur ses plumes"
+    ],
+    "answer": 2,
+    "explanation": "L’ennui et la solitude peuvent l’expliquer, mais aussi une maladie ou une mauvaise alimentation. Il faut donc d’abord écarter une cause physique. Ensuite, aidez-le avec des jeux, de la compagnie et un bon sommeil. Ne le grondez pas : votre attention peut renforcer l’habitude.",
+    "didYouKnow": "Une plume tombée à la mue est entière ; une plume arrachée peut être déchirée ou mâchonnée.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus"
+    ],
+    "group": "bird",
+    "scope": "parrot",
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-101",
+    "animal": "Perroquets et perruches",
+    "prompt": "Au repos, la queue de votre oiseau monte et descend à chaque respiration. Que faire ?",
+    "options": [
+      "Attendre la fin de la mue",
+      "Le faire voler pour muscler son souffle",
+      "Lui donner davantage de graines",
+      "Joindre un vétérinaire tout de suite"
+    ],
+    "answer": 3,
+    "explanation": "Cette queue qui bat au rythme du souffle montre qu’il peine à respirer. N’attendez pas : un vétérinaire doit le voir immédiatement. Pendant ce temps, évitez de le manipuler ou de le faire voler, et éloignez-le des fumées et des aérosols.",
+    "didYouKnow": "Selon les vétérinaires de VCA, un réseau de cliniques américain, un simple courant d’air ne suffit pas à rendre un oiseau malade. Évitez quand même de placer sa cage juste sous une bouche d’aération.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus"
+    ],
+    "group": "bird",
+    "scope": "parrot",
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-102",
+    "animal": "Perroquets et perruches",
+    "prompt": "Quel fruit ne faut-il jamais donner à un perroquet ou à une perruche ?",
+    "options": [
+      "La mangue",
+      "La banane",
+      "L’avocat",
+      "La fraise"
+    ],
+    "answer": 2,
+    "explanation": "L’avocat est très toxique pour ces oiseaux : il peut abîmer leur cœur. Toute la plante est en cause : le fruit, même écrasé en guacamole, le noyau, les tiges et les feuilles. Si votre oiseau en a mangé, appelez sans attendre un vétérinaire ou un centre antipoison.",
+    "didYouKnow": "Dans l’avocatier, ce sont les feuilles qui sont les plus toxiques.",
+    "difficulty": "easy",
+    "topic": "danger",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus"
+    ],
+    "group": "bird",
+    "scope": "parrot",
+    "page": "dangers",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-103",
+    "animal": "Calopsitte élégante",
+    "prompt": "Votre calopsitte dresse d’un coup sa huppe. Que veut-elle dire ?",
+    "options": [
+      "Elle s’endort",
+      "Elle va commencer sa mue",
+      "Quelque chose l’excite",
+      "Elle a soif"
+    ],
+    "answer": 2,
+    "explanation": "La huppe se dresse sous l’effet d’une émotion vive, agréable ou non : un jouet, votre retour, un bruit soudain. Regardez ce qui vient de se passer et le reste de son corps avant d’approcher la main.",
+    "didYouKnow": "Un oiseau effrayé s’étire tout droit et plaque ses plumes contre son corps : il paraît soudain très mince.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Nymphicus hollandicus",
+      "Cacatua galerita",
+      "Eolophus roseicapilla"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "cockatiels"
+  },
+  {
+    "id": "companions-104",
+    "animal": "Perruche ondulée",
+    "prompt": "Une perruche ondulée a-t-elle besoin de petits cailloux pour digérer ses graines ?",
+    "options": [
+      "Oui, comme un pigeon",
+      "Non, sauf pendant la mue",
+      "Non, elle décortique ses graines",
+      "Oui, si elle vit en cage"
+    ],
+    "answer": 2,
+    "explanation": "Le gravier aide les oiseaux qui avalent leurs graines entières, comme les pigeons. La perruche ondulée, elle, retire l’enveloppe avant de manger. Certaines avalent trop de gravier, ce qui peut bloquer l’intestin. On lit encore le conseil contraire : parlez-en à un vétérinaire avant d’en proposer.",
+    "didYouKnow": "Dans la nature, la perruche ondulée mange au sol ou tout près : répandre ses granulés sur une surface plate peut lui plaire.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Melopsittacus undulatus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-105",
+    "animal": "Poule",
+    "prompt": "Votre poule se roule dans la terre sèche et s’en couvre les plumes. Que fait-elle ?",
+    "options": [
+      "Un malaise",
+      "Un nid pour pondre",
+      "Une cachette à graines",
+      "Sa toilette"
+    ],
+    "answer": 3,
+    "explanation": "Ce bain de poussière l’aide à se débarrasser des parasites et garde sa peau et ses plumes en bon état. Offrez-lui toute l’année un coin de terre sèche ou de copeaux, à l’abri de la pluie.",
+    "didYouKnow": "Une poule privée de poussière fait quand même les gestes du bain, dans le vide.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-106",
+    "animal": "Poule",
+    "prompt": "Où une poule préfère-t-elle passer la nuit ?",
+    "options": [
+      "Perchée, avec les autres",
+      "Seule, dans l’herbe",
+      "Couchée au sol, près de l’eau",
+      "Dans un trou creusé"
+    ],
+    "answer": 0,
+    "explanation": "Dans la nature, se percher la nuit protège des prédateurs et aide à garder la chaleur. Installez des perchoirs aux bords arrondis, larges de 3 à 5 cm, avec assez de place pour que toutes les poules s’y tiennent en même temps.",
+    "didYouKnow": "Les poules gagnent leur perchoir environ une demi-heure avant le crépuscule, plus tôt quand le ciel est gris.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-107",
+    "animal": "Poule",
+    "prompt": "Vous voulez adopter des poules. Combien au minimum pour qu’elles vivent bien ?",
+    "options": [
+      "Une seule",
+      "Trois",
+      "Une et un canard",
+      "Une et un lapin"
+    ],
+    "answer": 1,
+    "explanation": "Les poules cherchent leur nourriture, se perchent et prennent leurs bains de poussière ensemble. Avec trois poules, aucune ne reste seule si l’une d’elles meurt. Choisissez, si possible, des poules qui s’entendent déjà.",
+    "didYouKnow": "Avant de pondre, certaines poules visitent plusieurs nids avant de choisir le leur.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-108",
+    "animal": "Poule",
+    "prompt": "Une nouvelle poule, en bonne santé, arrive et reçoit des coups de bec. Pourquoi, le plus souvent ?",
+    "options": [
+      "Les autres la trouvent malade",
+      "Les autres la prennent pour un coq",
+      "Le groupe manque d’eau",
+      "Le groupe établit son rang"
+    ],
+    "answer": 3,
+    "explanation": "Les poules ont un ordre social : chaque arrivée oblige le groupe à refaire les rangs. Laissez-les d’abord se voir sans se toucher, puis se côtoyer un peu chaque jour. Si les attaques durent et que la peau saigne, séparez-les.",
+    "didYouKnow": "Les poules se reconnaissent entre elles : c’est ce qui leur permet de savoir qui passe avant qui.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-109",
+    "animal": "Poule",
+    "prompt": "Après presque un an de ponte, votre poule en forme perd ses plumes et ne pond plus. Que se passe-t-il, le plus souvent ?",
+    "options": [
+      "Elle ne pondra plus jamais",
+      "Elle fait sa mue",
+      "Elle couve en cachette",
+      "Elle a trop chaud"
+    ],
+    "answer": 1,
+    "explanation": "À la fin d’un cycle de ponte, la poule change ses plumes et fait une pause avant de recommencer. Laissez-la tranquille, avec un aliment complet. Si elle est abattue, mange moins ou perd ses plumes à un autre moment, demandez l’avis d’un vétérinaire.",
+    "didYouKnow": "Quand les jours raccourcissent, beaucoup de poules cessent aussi de pondre en automne et en hiver.",
+    "difficulty": "medium",
+    "topic": "myth",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-110",
+    "animal": "Poule",
+    "prompt": "Une jeune poule s’agite et passe la tête dans chaque nid du poulailler. Que cherche-t-elle ?",
+    "options": [
+      "Un reste de grain",
+      "Une rivale à chasser du nid",
+      "Un endroit où pondre",
+      "Un coin pour muer"
+    ],
+    "answer": 2,
+    "explanation": "Avant de pondre, une poule devient agitée et inspecte les nids, souvent une heure ou deux à l’avance. Offrez-lui un nid fermé, calme et garni de paille ou de copeaux. Comptez une case pour cinq poules, et deux au minimum.",
+    "didYouKnow": "Si une poule dominante bloque l’entrée des nids, une autre peut finir par pondre par terre.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-111",
+    "animal": "Poule",
+    "prompt": "Pourquoi limiter le maïs et le blé jetés aux poules, en plus de leur aliment complet ?",
+    "options": [
+      "Ils rendent les œufs toxiques",
+      "Ils déséquilibrent leur ration",
+      "Ils épaississent trop la coquille",
+      "Ils contiennent trop de protéines"
+    ],
+    "answer": 1,
+    "explanation": "Ces grains apportent beaucoup d’énergie, mais peu de protéines. Une poule qui s’en remplit mange moins de son aliment complet. Une petite poignée à chercher au sol reste un bon jeu : elle l’invite à gratter.",
+    "didYouKnow": "Dans l’Union européenne et au Royaume-Uni, donner des restes de cuisine aux poules est interdit, même à des poules de compagnie : ils peuvent transmettre des maladies.",
+    "difficulty": "hard",
+    "topic": "food",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-112",
+    "animal": "Poule",
+    "prompt": "Quelle clôture protège le mieux vos poules d’un renard ?",
+    "options": [
+      "Un grillage à poules, bien tendu",
+      "Une haie épaisse, taillée chaque mois",
+      "Un filet souple, posé sur des piquets",
+      "Un treillis soudé, enfoncé dans le sol"
+    ],
+    "answer": 3,
+    "explanation": "Malgré son nom, le grillage à poules ne résiste pas : un renard peut le percer avec ses dents. Un treillis métallique soudé, enterré d’environ 30 cm et haut d’au moins 1,80 m, l’empêche de mordre, de creuser et de grimper. Enfermez aussi vos poules chaque soir.",
+    "didYouKnow": "Le danger peut venir du ciel comme du sol : des arbustes ou un abri couvert rassurent les poules.",
+    "difficulty": "hard",
+    "topic": "danger",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-113",
+    "animal": "Poule",
+    "prompt": "Vous craignez des poux rouges au poulailler. Où les chercher en plein jour ?",
+    "options": [
+      "Dans la terre du parc",
+      "Dans l’eau de boisson",
+      "Au fond de la mangeoire",
+      "Dans les fentes du bois"
+    ],
+    "answer": 3,
+    "explanation": "Ces petits acariens piquent les poules la nuit, puis se cachent le jour dans le poulailler. Inspectez les fentes et les bouts des perchoirs : une poudre blanchâtre peut les trahir. Une crête pâle ou une poule fatiguée doit vous faire appeler un vétérinaire, car ils peuvent causer une anémie, un manque de globules rouges.",
+    "didYouKnow": "Le pou rouge peut survivre six mois sans manger : un poulailler resté vide n’est pas forcément débarrassé.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": null,
+    "page": "species",
+    "photo": "hen"
+  },
+  {
+    "id": "companions-114",
+    "animal": "Rongeurs",
+    "prompt": "Pourquoi un rongeur a-t-il besoin de ronger tous les jours ?",
+    "options": [
+      "Ses dents poussent sans arrêt",
+      "Ses dents tombent chaque hiver",
+      "Il doit aiguiser ses griffes",
+      "Il cherche surtout à boire"
+    ],
+    "answer": 0,
+    "explanation": "Les incisives, ses dents de devant, poussent toute sa vie et s’usent quand il ronge. Trop longues, elles l’empêchent de manger. Donnez-lui du bois non traité ou d’autres objets sûrs à ronger, et faites voir ses dents à un vétérinaire si elles semblent longues ou de travers.",
+    "didYouKnow": "En rongeant, les incisives se taillent toutes seules : l’arrière, plus tendre, s’use avant l’avant.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Rattus norvegicus domesticus",
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii",
+      "Mus musculus domesticus",
+      "Meriones unguiculatus",
+      "Cavia porcellus",
+      "Chinchilla lanigera",
+      "Octodon degus"
+    ],
+    "group": "mammal",
+    "scope": "rodent",
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-115",
+    "animal": "Rongeurs",
+    "prompt": "On vous offre une boule d’exercice fermée pour votre petit rongeur. Qu’en faire ?",
+    "options": [
+      "L’utiliser le soir",
+      "L’utiliser dans l’escalier",
+      "Ne pas l’utiliser",
+      "L’utiliser dix minutes"
+    ],
+    "answer": 2,
+    "explanation": "Enfermé dans la boule, il ne peut plus toucher ni explorer ce qui l’entoure, et le stress peut être très fort. Préférez une sortie surveillée dans une pièce sûre ou un enclos, avec des tunnels, des cachettes et de la nourriture à chercher.",
+    "didYouKnow": "Proies dans la nature, les rongeurs ne montrent une douleur ou une maladie que très tard : notez tout petit changement.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Rattus norvegicus domesticus",
+      "Mesocricetus auratus",
+      "Phodopus sungorus",
+      "Phodopus roborovskii",
+      "Mus musculus domesticus",
+      "Meriones unguiculatus",
+      "Cavia porcellus",
+      "Chinchilla lanigera",
+      "Octodon degus"
+    ],
+    "group": "mammal",
+    "scope": "rodent",
+    "page": "species",
+    "photo": "domesticRat"
+  },
+  {
+    "id": "companions-116",
+    "animal": "Oiseaux",
+    "prompt": "Une poêle antiadhésive chauffe à vide. Pourquoi est-ce grave pour un oiseau à la maison ?",
+    "options": [
+      "Elle fait un bruit strident",
+      "Elle assèche ses plumes",
+      "Elle dégage un gaz toxique",
+      "Elle attire des insectes"
+    ],
+    "answer": 2,
+    "explanation": "Trop chauffé, le revêtement appelé PTFE libère des gaz sans odeur ni couleur, qui peuvent tuer un oiseau d’un coup, même dans une autre pièce. Le plus sûr est de ne pas en avoir chez soi. En cas de doute, sortez l’oiseau à l’air frais et appelez aussitôt un vétérinaire ou un centre antipoison.",
+    "didYouKnow": "Fers à repasser, gaufriers et lampes chauffantes peuvent aussi contenir du PTFE.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus",
+      "Serinus canaria domesticus",
+      "Taeniopygia guttata",
+      "Chloebia gouldiae",
+      "Lonchura oryzivora",
+      "Geopelia cuneata"
+    ],
+    "group": "bird",
+    "scope": "bird",
+    "page": "dangers",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-117",
+    "animal": "Oiseaux",
+    "prompt": "Votre oiseau semble aller bien dès que vous approchez. Pourquoi l’observer aussi de loin ?",
+    "options": [
+      "Il cache ses signes de maladie",
+      "Il ne vous entend pas venir",
+      "Il voit mal ce qui est tout près",
+      "Il ne respire bien que s’il est seul"
+    ],
+    "answer": 0,
+    "explanation": "Dans la nature, un oiseau affaibli attire les prédateurs : il fait donc semblant d’aller bien, même devant vous. La plupart ne tiennent pas plus de quelques minutes. Regardez-le au calme, sans le déranger, et joignez un vétérinaire dès le premier signe inhabituel.",
+    "didYouKnow": "Peser régulièrement son oiseau est un bon moyen de repérer un problème avant qu’il ne se voie.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Melopsittacus undulatus",
+      "Nymphicus hollandicus",
+      "Psittacus erithacus",
+      "Agapornis fischeri",
+      "Agapornis roseicollis",
+      "Psittacula krameri",
+      "Ara ararauna",
+      "Ara macao",
+      "Eolophus roseicapilla",
+      "Pyrrhura molinae",
+      "Cacatua galerita",
+      "Poicephalus senegalus",
+      "Serinus canaria domesticus",
+      "Taeniopygia guttata",
+      "Chloebia gouldiae",
+      "Lonchura oryzivora",
+      "Geopelia cuneata",
+      "Gallus gallus domesticus"
+    ],
+    "group": "bird",
+    "scope": "bird",
+    "page": "species",
+    "photo": "budgerigars"
+  },
+  {
+    "id": "companions-118",
+    "animal": "Tortue d’Hermann",
+    "prompt": "Une tortue terrestre sent-elle quelque chose à travers sa carapace ?",
+    "options": [
+      "Non, sa carapace est une matière morte",
+      "Non, seules ses pattes ont des nerfs",
+      "Oui, mais seulement quand elle mue",
+      "Oui, sa carapace perçoit des vibrations"
+    ],
+    "answer": 3,
+    "explanation": "La carapace est reliée au système nerveux : des chercheurs y ont mesuré des réactions aux vibrations. Sous sa couche dure se trouve de l’os vivant. Par prudence, évitez de la peindre, de la percer ou de tapoter dessus.",
+    "didYouKnow": "La carapace fait partie du squelette et elle est attachée à la colonne vertébrale : une tortue ne peut pas en sortir.",
+    "difficulty": "medium",
+    "topic": "myth",
+    "species": [
+      "Testudo hermanni"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "hermannTortoise"
+  },
+  {
+    "id": "companions-119",
+    "animal": "Tortue d’Hermann",
+    "prompt": "Que donner surtout à manger à une tortue d’Hermann ?",
+    "options": [
+      "De la salade laitue tous les jours",
+      "Des petits pois et des haricots verts",
+      "Des croquettes pour chat ramollies",
+      "Des pissenlits et du trèfle bien lavés"
+    ],
+    "answer": 3,
+    "explanation": "Son alimentation doit être pauvre en graisses et en protéines, mais riche en fibres et en minéraux. Variez les plantes sauvages sans danger et lavez-les pour retirer engrais et pesticides. La laitue contient surtout de l’eau, les pois trop de protéines.",
+    "didYouKnow": "Un os de seiche râpé sur les plantes apporte du calcium à la tortue.",
+    "difficulty": "easy",
+    "topic": "food",
+    "species": [
+      "Testudo hermanni"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "hermannTortoise"
+  },
+  {
+    "id": "companions-120",
+    "animal": "Tortue d’Hermann",
+    "prompt": "Pourquoi une tortue doit-elle avoir fini de digérer avant d’hiberner ?",
+    "options": [
+      "Son ventre plein l’empêcherait de s’endormir",
+      "Ses aliments pourraient fermenter",
+      "Elle serait trop lourde pour s’enterrer",
+      "Sa carapace grandirait trop vite au froid"
+    ],
+    "answer": 1,
+    "explanation": "Au froid, des aliments non digérés peuvent fermenter dans son estomac et la rendre très malade. La durée du jeûne dépend de sa taille : demandez-la au vétérinaire, qui vérifiera aussi que la tortue est en état d’hiberner.",
+    "didYouKnow": "Pendant l’hibernation, une tortue se pèse au moins une fois par mois : une perte de plus de 1 % de son poids en un mois est un motif pour la réveiller plus tôt.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Testudo hermanni"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "hermannTortoise"
+  },
+  {
+    "id": "companions-121",
+    "animal": "Tortue d’Hermann",
+    "prompt": "Toutes les tortues terrestres hibernent-elles ?",
+    "options": [
+      "Non, cela dépend de l’espèce",
+      "Oui, toutes, chaque hiver",
+      "Non, aucune en captivité",
+      "Oui, dès qu’il fait nuit tôt"
+    ],
+    "answer": 0,
+    "explanation": "Certaines espèces n’hibernent jamais. Et même chez celles qui le font, une tortue malade ou trop maigre ne doit pas hiberner. Vérifiez l’espèce de la vôtre, puis demandez un bilan au vétérinaire avant de décider.",
+    "didYouKnow": "Même une très grande tortue ne devrait pas hiberner plus de 16 semaines, et une petite plutôt 8 à 10 semaines.",
+    "difficulty": "medium",
+    "topic": "myth",
+    "species": [
+      "Testudo hermanni"
+    ],
+    "group": "reptile",
+    "scope": "tortoise",
+    "page": "species",
+    "photo": "hermannTortoise"
+  },
+  {
+    "id": "companions-122",
+    "animal": "Tortue d’Hermann",
+    "prompt": "Une tortue peut-elle rester seule au jardin avec le chien de la maison ?",
+    "options": [
+      "Oui, sa carapace résiste bien aux crocs",
+      "Non, il pourrait ronger la tortue",
+      "Oui, si le chien la connaît bien",
+      "Non, l’odeur de la tortue le rend malade"
+    ],
+    "answer": 1,
+    "explanation": "Les blessures de la carapace viennent le plus souvent d’un chien de la maison : il la mâchonne, la perce ou en casse des morceaux. Séparez-les dès que vous ne regardez pas. Toute blessure de la carapace demande un vétérinaire sans attendre.",
+    "didYouKnow": "Une tortue sait grimper et creuser : la barrière de son enclos doit aussi s’enfoncer dans le sol.",
+    "difficulty": "easy",
+    "topic": "danger",
+    "species": [
+      "Testudo hermanni"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "hermannTortoise"
+  },
+  {
+    "id": "companions-123",
+    "animal": "Tortue d’Hermann",
+    "prompt": "La lampe UVB d’une tortue éclaire encore très bien. Quand faut-il la changer ?",
+    "options": [
+      "Quand elle cesse d’éclairer",
+      "Quand sa lumière devient jaune",
+      "À la date conseillée par le fabricant",
+      "Quand la tortue commence à moins manger"
+    ],
+    "answer": 2,
+    "explanation": "Les UVB sont invisibles et diminuent avec l’âge de l’ampoule, même si elle éclaire toujours. Selon les lampes, les vétérinaires parlent d’un changement tous les 6 à 12 mois. Notez la date d’installation dans votre agenda.",
+    "didYouKnow": "Grâce aux UVB, la peau du reptile fabrique la vitamine D3, nécessaire pour absorber le calcium des aliments.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Testudo hermanni"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "hermannTortoise"
+  },
+  {
+    "id": "companions-124",
+    "animal": "Tortue de Floride",
+    "prompt": "Pourquoi une tortue de Floride a-t-elle besoin d’une plage sèche sous une lampe ?",
+    "options": [
+      "Pour y avaler ses repas au sec",
+      "Pour s’y réfugier quand elle a peur",
+      "Pour y boire de l’eau plus propre",
+      "Pour se réchauffer hors de l’eau"
+    ],
+    "answer": 3,
+    "explanation": "Une tortue de Floride passe de longues heures à se chauffer hors de l’eau. Sortir souvent aide aussi sa peau et sa carapace à muer, et évite des infections dues à des champignons. La plage doit porter tout son corps, avec une rampe pour y monter.",
+    "didYouKnow": "Une tortue aquatique avale ses aliments la tête sous l’eau : elle ne mange pas à terre.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Trachemys scripta elegans"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "trachemys-scripta-elegans"
+  },
+  {
+    "id": "companions-125",
+    "animal": "Tortue de Floride",
+    "prompt": "Les yeux de votre tortue de Floride sont gonflés et restent fermés. Que faire ?",
+    "options": [
+      "Attendre la fin de sa mue",
+      "Lui donner de la vitamine A",
+      "Consulter un vétérinaire pour reptiles",
+      "Baisser la lumière du bac"
+    ],
+    "answer": 2,
+    "explanation": "Des yeux gonflés et fermés indiquent souvent une déshydratation, un manque de nourriture ou de vitamine A. L’eau sale peut aussi être en cause. Seul un examen permet de trancher. Ne donnez pas de vitamine A sans avis : un excès est possible.",
+    "didYouKnow": "La patate douce contient du bêta-carotène, utile à la tortue de Floride pour éviter de manquer de vitamine A.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Trachemys scripta elegans"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "trachemys-scripta-elegans"
+  },
+  {
+    "id": "companions-126",
+    "animal": "Tortue de Floride",
+    "prompt": "L’eau du bac d’une tortue de Floride se salit vite. Quelle est la cause principale ?",
+    "options": [
+      "Trop de nourriture distribuée",
+      "Trop peu de lumière",
+      "Une eau trop profonde",
+      "Trop de plantes vivantes"
+    ],
+    "answer": 0,
+    "explanation": "Les restes de repas pourrissent dans l’eau et la polluent. Donnez ce que la tortue mange en cinq minutes, puis retirez le surplus avec une épuisette. Un bon filtre et des changements d’eau réguliers restent nécessaires, car elle salit beaucoup.",
+    "didYouKnow": "Rincez l’éponge du filtre dans un peu d’eau du bac : vous garderez ainsi les bactéries utiles qui dégradent les déchets.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Trachemys scripta elegans"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "trachemys-scripta-elegans"
+  },
+  {
+    "id": "companions-127",
+    "animal": "Tortue de Floride",
+    "prompt": "Des lambeaux blanchâtres flottent sur la peau intacte d’une tortue de Floride active. Qu’est-ce, le plus souvent ?",
+    "options": [
+      "Du calcaire de l’eau",
+      "Un début de moisissure",
+      "De la peau qui mue",
+      "Des restes de nourriture"
+    ],
+    "answer": 2,
+    "explanation": "La peau d’une tortue se renouvelle par petits morceaux, et sous l’eau ils paraissent blancs et cotonneux. On les confond parfois avec un champignon. En revanche, une peau à vif ou qui saigne n’est pas normale : montrez-la à un vétérinaire.",
+    "didYouKnow": "Les plaques de la carapace se détachent elles aussi, une par une, quand la tortue grandit.",
+    "difficulty": "hard",
+    "topic": "behaviour",
+    "species": [
+      "Trachemys scripta elegans"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "trachemys-scripta-elegans"
+  },
+  {
+    "id": "companions-128",
+    "animal": "Tortue de Floride",
+    "prompt": "Pourquoi se laver les mains après avoir touché un reptile qui a l’air propre et en forme ?",
+    "options": [
+      "Sa peau contient un venin léger",
+      "Ses écailles donnent des verrues",
+      "Il peut transmettre des puces",
+      "Il peut porter des salmonelles"
+    ],
+    "answer": 3,
+    "explanation": "Un reptile peut porter ces bactéries sans être malade, et elles peuvent donner aux gens de fortes diarrhées. Lavez-vous les mains au savon juste après l’avoir touché, ou après avoir touché son bac. Les enfants de moins de cinq ans ne devraient pas le manipuler.",
+    "didYouKnow": "L’évier de la cuisine et la baignoire ne conviennent pas pour laver un reptile ou son bac : mieux vaut une bassine réservée à cet usage.",
+    "difficulty": "easy",
+    "topic": "danger",
+    "species": [
+      "Trachemys scripta elegans",
+      "Testudo hermanni",
+      "Eublepharis macularius",
+      "Correlophus ciliatus",
+      "Pogona vitticeps",
+      "Python regius",
+      "Pantherophis guttatus"
+    ],
+    "group": "reptile",
+    "scope": "reptile",
+    "page": "species",
+    "photo": "trachemys-scripta-elegans"
+  },
+  {
+    "id": "companions-129",
+    "animal": "Gecko léopard",
+    "prompt": "Que montre la queue bien épaisse d’un gecko léopard ?",
+    "options": [
+      "Il digère mal son dernier repas",
+      "Il se prépare à changer de peau",
+      "Il a de bonnes réserves de graisse",
+      "Il a peur et la gonfle"
+    ],
+    "answer": 2,
+    "explanation": "Le gecko léopard stocke de la graisse dans sa queue. Une queue épaisse est donc le signe d’un animal bien nourri. Si elle s’amincit, pesez-le et demandez l’avis d’un vétérinaire pour reptiles.",
+    "didYouKnow": "Un gecko léopard en bonne santé ne laisse pas traîner son ventre au sol, sauf quand il se repose.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Eublepharis macularius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "leopardGecko"
+  },
+  {
+    "id": "companions-130",
+    "animal": "Gecko léopard",
+    "prompt": "Pourquoi ne faut-il jamais attraper un lézard par la queue ?",
+    "options": [
+      "Elle lui sert à respirer quand il se cache",
+      "Elle est couverte d’un produit irritant",
+      "Elle deviendrait raide pour toujours",
+      "Chez beaucoup d’espèces, elle peut se casser"
+    ],
+    "answer": 3,
+    "explanation": "Chez de nombreux lézards, la queue se détache quand on la saisit : cela permet d’échapper à un prédateur. Glissez plutôt vos deux mains sous le corps, en soutenant les quatre pattes.",
+    "didYouKnow": "Quand la queue d’un lézard repousse, elle peut être différente de celle d’origine.",
+    "difficulty": "easy",
+    "topic": "danger",
+    "species": [
+      "Eublepharis macularius",
+      "Correlophus ciliatus",
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": "lizard",
+    "page": "species",
+    "photo": "leopardGecko"
+  },
+  {
+    "id": "companions-131",
+    "animal": "Gecko à crête",
+    "prompt": "Un gecko à crête a perdu sa queue. Que va-t-il se passer ?",
+    "options": [
+      "Elle repoussera plus courte",
+      "Elle repoussera en un mois",
+      "Elle ne repoussera pas",
+      "Elle repoussera à la mue"
+    ],
+    "answer": 2,
+    "explanation": "Contrairement à d’autres geckos, le gecko à crête ne refait pas sa queue. En la perdant, il perd aussi une réserve de graisse utile. Évitez de la toucher et laissez-le monter de lui-même sur votre main.",
+    "didYouKnow": "Un gecko à crête qui dort souvent tête en bas contre la vitre peut abîmer sa queue : il manque alors de place pour grimper.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Correlophus ciliatus"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "correlophus-ciliatus"
+  },
+  {
+    "id": "companions-132",
+    "animal": "Gecko léopard",
+    "prompt": "À quoi sert surtout la cachette humide d’un gecko léopard ?",
+    "options": [
+      "À remplacer son bol d’eau",
+      "À humidifier tout le terrarium",
+      "À ramollir sa peau avant la mue",
+      "À garder ses insectes au frais"
+    ],
+    "answer": 2,
+    "explanation": "Avant de muer, il s’y installe pour assouplir sa vieille peau, qui se détache alors plus aisément. Placez-y de la mousse humide et vaporisez-la tous les quelques jours. Le reste du terrarium doit rester plutôt sec.",
+    "didYouKnow": "Après l’avoir retirée, le gecko léopard mange normalement sa vieille peau : ce n’est pas un signe de faim.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Eublepharis macularius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "habitat",
+    "photo": "leopardGecko"
+  },
+  {
+    "id": "companions-133",
+    "animal": "Gecko léopard",
+    "prompt": "Un anneau de peau morte reste autour d’un doigt du gecko léopard. Quel est le risque ?",
+    "options": [
+      "Que le sang n’arrive plus au doigt",
+      "Que le doigt colle à la vitre",
+      "Que la peau change de couleur",
+      "Que le gecko cesse de grandir"
+    ],
+    "answer": 0,
+    "explanation": "Cette peau peut serrer le doigt au point de couper la circulation, et le gecko peut le perdre. Regardez ses pattes après chaque mue. Ne tirez pas dessus : la peau neuve se déchirerait. Demandez conseil à un vétérinaire pour reptiles.",
+    "didYouKnow": "Un jeune gecko en pleine croissance mue plus souvent qu’un adulte.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Eublepharis macularius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "leopardGecko"
+  },
+  {
+    "id": "companions-134",
+    "animal": "Gecko léopard",
+    "prompt": "Un gecko léopard a-t-il besoin d’un compagnon pour être heureux ?",
+    "options": [
+      "Oui, sinon il s’ennuie",
+      "Non, il vit bien seul",
+      "Oui, pour se tenir au chaud",
+      "Non, sauf pendant la nuit"
+    ],
+    "answer": 1,
+    "explanation": "Le gecko léopard n’a pas besoin de compagnie et peut même attaquer un autre gecko. Gardez-le seul, et rendez son terrarium intéressant : plusieurs cachettes, des branches basses et des pierres stables où grimper.",
+    "didYouKnow": "Un gecko léopard est surtout actif à l’aube et au crépuscule : s’il reste caché dans la journée, c’est normal.",
+    "difficulty": "easy",
+    "topic": "myth",
+    "species": [
+      "Eublepharis macularius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "leopardGecko"
+  },
+  {
+    "id": "companions-135",
+    "animal": "Gecko léopard",
+    "prompt": "Le gecko léopard se cache le jour. Une faible lumière UVB lui est-elle utile ?",
+    "options": [
+      "Non, les UVB traversent mal sa peau",
+      "Non, elle ne sert qu’aux lézards actifs le jour",
+      "Oui, elle l’aide à fabriquer de la vitamine D",
+      "Oui, elle remplace sa source de chaleur"
+    ],
+    "answer": 2,
+    "explanation": "Même un reptile actif au crépuscule augmente sa vitamine D quand il reçoit des UVB. Choisissez une lampe faible, prévue pour lui, et gardez des coins d’ombre. Pour un gecko aux yeux rouges, demandez l’avis du vétérinaire : la lumière vive peut lui nuire.",
+    "didYouKnow": "Un autre rayon ultraviolet, l’UVA, permet aux reptiles de voir davantage de couleurs.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Eublepharis macularius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "habitat",
+    "photo": "leopardGecko"
+  },
+  {
+    "id": "companions-136",
+    "animal": "Gecko à crête",
+    "prompt": "Quel fruit ne faut-il pas donner à un gecko à crête ?",
+    "options": [
+      "La papaye",
+      "L’orange",
+      "La mangue",
+      "La poire"
+    ],
+    "answer": 1,
+    "explanation": "Selon la RSPCA, une association britannique de protection animale, les agrumes comme l’orange et le citron gênent l’absorption du calcium. Elle déconseille aussi la banane, que d’autres guides acceptent. Papaye, mangue ou poire conviennent, écrasées, avec des insectes vivants et des compléments adaptés.",
+    "didYouKnow": "Si l’air est trop sec, les doigts du gecko à crête peuvent perdre leur pouvoir de coller aux parois.",
+    "difficulty": "medium",
+    "topic": "food",
+    "species": [
+      "Correlophus ciliatus"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "correlophus-ciliatus"
+  },
+  {
+    "id": "companions-137",
+    "animal": "Pogona",
+    "prompt": "Face à un pogona dominant, un autre lève une patte avant et l’agite lentement. Que dit-il ?",
+    "options": [
+      "« Éloigne-toi de mon territoire »",
+      "« Viens partager mon repas »",
+      "« J’ai mal à cette patte »",
+      "« Je ne cherche pas la bagarre »"
+    ],
+    "answer": 3,
+    "explanation": "Ce geste du bras est un signal de soumission, qui calme souvent la dispute. Si vous le voyez entre deux pogonas, l’un cède la place à l’autre : mieux vaut les loger séparément, car ils peuvent se blesser.",
+    "didYouKnow": "Une femelle peut aussi agiter le bras pour répondre à un mâle, en hochant lentement la tête.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "beardedDragon"
+  },
+  {
+    "id": "companions-138",
+    "animal": "Pogona",
+    "prompt": "Vous approchez la main : le pogona gonfle sa gorge, qui devient noire. Que ressent-il ?",
+    "options": [
+      "Il a envie de jouer",
+      "Il réclame à manger",
+      "Il se sent menacé",
+      "Il a trop chaud"
+    ],
+    "answer": 2,
+    "explanation": "Sa « barbe » gonflée et noire le fait paraître plus impressionnant quand il s’inquiète. Retirez votre main et réessayez plus tard. Si elle reste souvent noire sans raison visible, parlez-en au vétérinaire : la maladie peut aussi la noircir.",
+    "didYouKnow": "Un pogona en bonne santé prend des couleurs plus vives après s’être chauffé.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "beardedDragon"
+  },
+  {
+    "id": "companions-139",
+    "animal": "Pogona",
+    "prompt": "Sous sa lampe, un pogona calme garde la bouche ouverte, sans bruit ni bulles. Que fait-il, le plus souvent ?",
+    "options": [
+      "Il attend qu’on le nourrisse",
+      "Il évacue un trop-plein de chaleur",
+      "Il menace son reflet dans la vitre",
+      "Il a une dent qui le gêne"
+    ],
+    "answer": 1,
+    "explanation": "Un lézard ne transpire pas : ouvrir la bouche lui permet de perdre de la chaleur une fois bien réchauffé. Vérifiez qu’il peut rejoindre un coin plus frais. Bouche ouverte loin de la lampe, bulles ou souffle rapide : appelez le vétérinaire.",
+    "didYouKnow": "Sur sa pierre chaude, le dos du pogona ne devrait pas se trouver à moins de 25 à 30 cm de la lampe.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "habitat",
+    "photo": "beardedDragon"
+  },
+  {
+    "id": "companions-140",
+    "animal": "Pogona",
+    "prompt": "Quel insecte ne faut-il jamais laisser manger à un pogona ?",
+    "options": [
+      "La luciole",
+      "Le grillon",
+      "Le criquet",
+      "Le ver à soie"
+    ],
+    "answer": 0,
+    "explanation": "Des lucioles d’Amérique du Nord ont déjà tué des pogonas : une seule peut suffire. Par prudence, n’en donnez d’aucune sorte. Ne lui donnez pas d’insectes attrapés dehors et surveillez ses sorties au jardin. S’il en avale une, appelez un vétérinaire sans attendre.",
+    "didYouKnow": "Les grillons non mangés se retirent du terrarium : certains insectes peuvent mordre le pogona.",
+    "difficulty": "hard",
+    "topic": "danger",
+    "species": [
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "dangers",
+    "photo": "beardedDragon"
+  },
+  {
+    "id": "companions-141",
+    "animal": "Pogona",
+    "prompt": "Un terrarium placé près d’une fenêtre fermée reçoit du soleil. L’animal profite-t-il des UVB ?",
+    "options": [
+      "Oui, si le soleil brille à midi",
+      "Oui, la vitre les rend plus doux",
+      "Non, la vitre les arrête presque tous",
+      "Non, le soleil n’en contient pas"
+    ],
+    "answer": 2,
+    "explanation": "Le verre laisse passer la lumière visible, mais presque pas les UVB. Pour l’espèce qui en a besoin, il faut une lampe adaptée, sans vitre ni plastique devant l’animal. De plus, le soleil derrière une vitre peut faire surchauffer le terrarium.",
+    "didYouKnow": "Quelques degrés de trop suffisent : dépasser d’environ 6 °C la température maximale peut être mortel pour certains reptiles.",
+    "difficulty": "medium",
+    "topic": "myth",
+    "species": [
+      "Pogona vitticeps",
+      "Testudo hermanni",
+      "Trachemys scripta elegans",
+      "Eublepharis macularius",
+      "Correlophus ciliatus",
+      "Python regius",
+      "Pantherophis guttatus"
+    ],
+    "group": "reptile",
+    "scope": "reptile",
+    "page": "habitat",
+    "photo": "beardedDragon"
+  },
+  {
+    "id": "companions-142",
+    "animal": "Pogona",
+    "prompt": "Comment change le repas d’un pogona quand il devient adulte ?",
+    "options": [
+      "Plus d’insectes et moins de verdure",
+      "Plus de verdure et moins d’insectes",
+      "Seulement des insectes",
+      "Seulement des fruits"
+    ],
+    "answer": 1,
+    "explanation": "Un jeune a besoin de beaucoup d’insectes, puis la part de verdure augmente avec l’âge. Proposez chaque jour des feuilles variées, comme la roquette, le cresson ou le pissenlit, et retirez les restes.",
+    "didYouKnow": "Mieux vaut nourrir un pogona le matin : il a ensuite toute la journée, bien au chaud, pour digérer.",
+    "difficulty": "easy",
+    "topic": "food",
+    "species": [
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "beardedDragon"
+  },
+  {
+    "id": "companions-143",
+    "animal": "Pogona",
+    "prompt": "À la saison froide, un pogona dort plus et mange moins. Quel signe doit inquiéter ?",
+    "options": [
+      "Il perd du poids",
+      "Il bouge moins vite",
+      "Il se lève plus tard",
+      "Il reste plus au frais"
+    ],
+    "answer": 0,
+    "explanation": "Ralentir à la saison froide peut être normal chez le pogona : ce repos s’appelle la brumation. Mais il ne devrait pas maigrir. Pesez-le régulièrement, et appelez le vétérinaire si son poids baisse ou s’il ne mange plus du tout : une maladie peut ressembler à ce repos.",
+    "didYouKnow": "Un pogona bien nourri a la base de la queue épaisse, et les os de ses hanches ne ressortent pas.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "beardedDragon"
+  },
+  {
+    "id": "companions-144",
+    "animal": "Pogona",
+    "prompt": "Les pattes d’un pogona tremblent quand il marche et sa mâchoire gonfle. Que peut-il lui manquer ?",
+    "options": [
+      "Du sable pour creuser",
+      "Des protéines animales",
+      "De l’humidité dans son terrarium",
+      "Du calcium ou des UVB"
+    ],
+    "answer": 3,
+    "explanation": "Sans assez d’UVB ou de calcium, les os s’affaiblissent : c’est la maladie osseuse métabolique, fréquente chez les reptiles de compagnie. Prenez rendez-vous en urgence chez un vétérinaire pour reptiles, et notez l’âge de la lampe UVB.",
+    "didYouKnow": "Les épinards sont à éviter pour un pogona : ils empêchent le calcium d’être bien absorbé.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "habitat",
+    "photo": "beardedDragon"
+  },
+  {
+    "id": "companions-145",
+    "animal": "Python royal",
+    "prompt": "Pourquoi le terrarium d’un reptile a-t-il un côté chaud et un côté plus frais ?",
+    "options": [
+      "Pour qu’il règle lui-même sa chaleur",
+      "Pour séparer son repas de son lit",
+      "Pour que son eau reste toujours tiède",
+      "Pour qu’il dorme toute la journée"
+    ],
+    "answer": 0,
+    "explanation": "Un reptile ne produit pas sa chaleur comme nous : il se réchauffe ou se rafraîchit en changeant de place. Mettez la source de chaleur d’un seul côté, avec un thermomètre à chaque bout, et vérifiez-les tous les jours.",
+    "didYouKnow": "Une bonne plage de températures aide aussi le reptile à digérer et à se défendre contre les maladies.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Python regius",
+      "Pantherophis guttatus",
+      "Testudo hermanni",
+      "Trachemys scripta elegans",
+      "Eublepharis macularius",
+      "Correlophus ciliatus",
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": "reptile",
+    "page": "habitat",
+    "photo": "ballPython"
+  },
+  {
+    "id": "companions-146",
+    "animal": "Python royal",
+    "prompt": "Pourquoi les vétérinaires déconseillent-ils les pierres chauffantes électriques pour un reptile ?",
+    "options": [
+      "Elles donnent trop d’UVB",
+      "Leur chaleur peut le brûler",
+      "Elles attirent des acariens",
+      "Elles assèchent trop la peau"
+    ],
+    "answer": 1,
+    "explanation": "Leur température n’est pas régulière, et un reptile qui cherche la chaleur peut y rester trop longtemps. Préférez une source de chaleur protégée par une grille et réglée par un thermostat. En cas de brûlure, consultez un vétérinaire.",
+    "didYouKnow": "Un serpent échappé peut aussi se brûler en s’enroulant contre un radiateur ou une ampoule.",
+    "difficulty": "hard",
+    "topic": "danger",
+    "species": [
+      "Python regius",
+      "Pantherophis guttatus",
+      "Eublepharis macularius",
+      "Pogona vitticeps"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "habitat",
+    "photo": "ballPython"
+  },
+  {
+    "id": "companions-147",
+    "animal": "Python royal",
+    "prompt": "Votre python royal mangeait bien et refuse soudain ses proies. Quelle réaction est la bonne ?",
+    "options": [
+      "Attendre le printemps, il jeûne toujours l’hiver",
+      "Vérifier le terrarium et appeler un vétérinaire",
+      "Lui proposer une souris vivante pour le tenter",
+      "Le manipuler davantage pour lui ouvrir l’appétit"
+    ],
+    "answer": 1,
+    "explanation": "Le python royal est connu pour ses jeûnes, parfois liés à la saison. Mais un terrarium mal réglé, le stress ou une maladie peuvent aussi en être la cause. Pesez-le, contrôlez la chaleur et les cachettes, et demandez un avis. Une proie vivante pourrait le mordre.",
+    "didYouKnow": "Un python royal dépense peu d’énergie : il peut manger moins souvent que d’autres serpents.",
+    "difficulty": "hard",
+    "topic": "food",
+    "species": [
+      "Python regius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "ballPython"
+  },
+  {
+    "id": "companions-148",
+    "animal": "Serpent des blés",
+    "prompt": "La peau de votre serpent est terne et ses yeux sont bleutés. Que se passe-t-il, en général ?",
+    "options": [
+      "Il va bientôt muer",
+      "Il devient aveugle",
+      "Il a trop mangé",
+      "Il manque de lumière"
+    ],
+    "answer": 0,
+    "explanation": "Avant la mue, la peau pâlit, puis les yeux se voilent de bleu-gris. Ils redeviennent clairs ensuite. Pendant ces jours-là, évitez de le manipuler, car il peut se montrer défensif. Laissez-lui une cachette humide.",
+    "didYouKnow": "Après la mue, vérifiez que la peau des yeux est partie aussi. Si elle est restée, un vétérinaire pour reptiles saura la retirer sans danger.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Pantherophis guttatus",
+      "Python regius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "cornSnake"
+  },
+  {
+    "id": "companions-149",
+    "animal": "Serpent des blés",
+    "prompt": "Pourquoi donner à un serpent une proie déjà morte plutôt que vivante ?",
+    "options": [
+      "Une proie vivante le nourrit moins",
+      "Une proie vivante peut le blesser",
+      "Une proie vivante est trop chaude",
+      "Il ne sait pas tuer sa proie"
+    ],
+    "answer": 1,
+    "explanation": "Même une petite souris apeurée peut mordre le serpent, et la plaie peut s’infecter gravement. La proie souffre aussi. Proposez une proie décongelée, avec une pince. Une morsure demande un vétérinaire sans attendre.",
+    "didYouKnow": "Après avoir touché une proie, lavez-vous les mains : le serpent pourrait sentir l’odeur de nourriture et essayer de mordre.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Pantherophis guttatus",
+      "Python regius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "cornSnake"
+  },
+  {
+    "id": "companions-150",
+    "animal": "Serpent des blés",
+    "prompt": "Votre serpent vient de manger. Combien de temps attendre, au moins, avant de le prendre en main ?",
+    "options": [
+      "Dix minutes",
+      "Deux jours",
+      "Une heure",
+      "Trois heures"
+    ],
+    "answer": 1,
+    "explanation": "Pris en main trop tôt, un serpent peut rejeter son repas. Laissez-le digérer au calme et au chaud pendant 48 heures. Ensuite, une séance de 10 à 15 minutes suffit, pour que son corps ne se refroidisse pas.",
+    "didYouKnow": "Pour porter un serpent, placez une main près de la tête et l’autre vers la queue, afin de soutenir tout son corps.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Pantherophis guttatus",
+      "Python regius"
+    ],
+    "group": "reptile",
+    "scope": "snake",
+    "page": "species",
+    "photo": "cornSnake"
+  },
+  {
+    "id": "companions-151",
+    "animal": "Python royal",
+    "prompt": "Au repos, sans être dérangé, un serpent siffle en respirant et garde la bouche ouverte. À quoi penser ?",
+    "options": [
+      "À une mue qui commence bientôt",
+      "À un souci respiratoire",
+      "À une digestion normale",
+      "À un sommeil profond"
+    ],
+    "answer": 1,
+    "explanation": "Un souffle sifflant, la bouche ouverte ou des mucosités sont des signes possibles d’infection respiratoire. Joignez rapidement un vétérinaire pour reptiles. Vérifiez aussi l’air du terrarium : trop d’humidité et trop peu d’aération favorisent ces infections.",
+    "didYouKnow": "Un serpent n’a pas de diaphragme : ce sont les muscles de ses côtes et de son corps qui font entrer et sortir l’air.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Python regius",
+      "Pantherophis guttatus"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "habitat",
+    "photo": "ballPython"
+  },
+  {
+    "id": "companions-152",
+    "animal": "Serpent des blés",
+    "prompt": "Vous ouvrez le terrarium : le serpent recule la tête et plie son cou en S. Que faire ?",
+    "options": [
+      "Le saisir vite derrière la tête",
+      "Lui caresser le dessus du cou",
+      "Lui présenter votre main ouverte",
+      "Le laisser et réessayer plus tard"
+    ],
+    "answer": 3,
+    "explanation": "Ce cou en S montre qu’il se sent menacé : il pourrait mordre. Refermez doucement et revenez à un autre moment. Le saisir brusquement ne ferait qu’augmenter son stress et le risque de morsure.",
+    "didYouKnow": "Un python royal inquiet a une autre défense : il se roule en boule. D’où son nom anglais, « ball python ».",
+    "difficulty": "hard",
+    "topic": "behaviour",
+    "species": [
+      "Pantherophis guttatus",
+      "Python regius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "cornSnake"
+  },
+  {
+    "id": "companions-153",
+    "animal": "Serpent des blés",
+    "prompt": "Un serpent se met à rester très longtemps dans son bac d’eau. Que chercher sur ses écailles ?",
+    "options": [
+      "Des reflets argentés",
+      "De petits points noirs",
+      "Des taches plus claires",
+      "Des gouttes de graisse"
+    ],
+    "answer": 1,
+    "explanation": "Ces points peuvent être des acariens, de minuscules parasites qui se logent sous les écailles et boivent le sang. Le bain prolongé en est parfois un indice. Regardez aussi autour du bac d’eau, et faites confirmer par un vétérinaire pour reptiles.",
+    "didYouKnow": "Certains serpents aiment aussi se baigner : leur bac doit être assez grand pour cela, avec une eau changée au moins une fois par jour.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Pantherophis guttatus",
+      "Python regius"
+    ],
+    "group": "reptile",
+    "scope": null,
+    "page": "species",
+    "photo": "cornSnake"
+  },
+  {
+    "id": "companions-154",
+    "animal": "Poisson rouge",
+    "prompt": "Pourquoi un bocal ne convient-il pas à un poisson rouge ?",
+    "options": [
+      "Le verre arrondi le rend aveugle",
+      "L’eau y contient trop d’oxygène",
+      "Il y grandit beaucoup trop vite",
+      "Il est trop petit pour lui"
+    ],
+    "answer": 3,
+    "explanation": "Un poisson rouge salit beaucoup son eau. Dans un petit volume, les déchets s’accumulent, la température change vite et l’oxygène manque. Il lui faut un vrai aquarium avec un filtre : la RSPCA, une association britannique de protection animale, compte au moins 60 litres par poisson.",
+    "didYouKnow": "Bien logé, un poisson rouge vit en moyenne 10 à 15 ans, et certaines variétés jusqu’à 30 ans.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Carassius auratus"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "habitat",
+    "photo": "goldfish"
+  },
+  {
+    "id": "companions-155",
+    "animal": "Poisson rouge",
+    "prompt": "Combien de temps un poisson rouge peut-il garder un souvenir ?",
+    "options": [
+      "Trois secondes environ",
+      "Une heure au maximum",
+      "Plusieurs mois",
+      "Jusqu’au soir même"
+    ],
+    "answer": 2,
+    "explanation": "La « mémoire de trois secondes » est une légende. Un poisson rouge peut retenir une information jusqu’à cinq mois et il connaît l’heure de ses repas. Offrez-lui de l’espace, des plantes et des habitudes régulières : il en tient compte.",
+    "didYouKnow": "Un poisson rouge peut apprendre à reconnaître les humains qui s’occupent de lui.",
+    "difficulty": "easy",
+    "topic": "myth",
+    "species": [
+      "Carassius auratus"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "species",
+    "photo": "goldfish"
+  },
+  {
+    "id": "companions-156",
+    "animal": "Poisson rouge",
+    "prompt": "Quelle est l’erreur la plus fréquente quand on nourrit un poisson rouge ?",
+    "options": [
+      "Lui proposer des aliments variés",
+      "Le nourrir à heures régulières",
+      "Lui donner trop à manger",
+      "Retirer les restes trop tôt"
+    ],
+    "answer": 2,
+    "explanation": "Trop nourri, il peut devenir obèse, et les restes se décomposent dans son eau. Donnez une petite portion, avalée en deux minutes environ, même s’il réclame. Le nombre de repas conseillé varie selon les sources : suivez l’avis d’un vétérinaire qui connaît les poissons.",
+    "didYouKnow": "Pour un poisson, une ration un peu trop petite est moins risquée qu’une ration trop grosse : il supporte moins bien une eau sale qu’un léger manque de nourriture.",
+    "difficulty": "easy",
+    "topic": "food",
+    "species": [
+      "Carassius auratus"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "species",
+    "photo": "goldfish"
+  },
+  {
+    "id": "companions-157",
+    "animal": "Poisson rouge",
+    "prompt": "Vous ne pouvez plus garder votre poisson rouge. Quelle est la bonne solution ?",
+    "options": [
+      "Lui trouver un nouveau foyer",
+      "Le relâcher dans un grand lac",
+      "Le déposer dans une rivière calme",
+      "Le mettre dans la mare d’un parc"
+    ],
+    "answer": 0,
+    "explanation": "Même un seul poisson rouge relâché peut grossir, abîmer le milieu et transmettre des maladies aux poissons sauvages. Dans certains pays, le relâcher est aussi interdit. Demandez à une animalerie, à un club d’aquariophiles ou à une association s’ils peuvent le reprendre.",
+    "didYouKnow": "En fouillant la vase, un poisson rouge relâché trouble l’eau et déracine des plantes dont d’autres animaux ont besoin.",
+    "difficulty": "easy",
+    "topic": "danger",
+    "species": [
+      "Carassius auratus"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "species",
+    "photo": "goldfish"
+  },
+  {
+    "id": "companions-158",
+    "animal": "Combattant",
+    "prompt": "Un combattant actif monte de temps en temps avaler de l’air, puis repart nager. Comment l’interpréter ?",
+    "options": [
+      "Il réclame un repas de plus",
+      "Il respire ainsi, c’est normal",
+      "Il cherche à fuir une eau trop chaude",
+      "Il a avalé de l’air par erreur"
+    ],
+    "answer": 1,
+    "explanation": "Le combattant possède un organe, le labyrinthe, qui lui permet de respirer aussi l’air de la surface. Gardez une partie de la surface dégagée et laissez un peu d’air sous le couvercle. En revanche, s’il est abattu ou nage mal, testez l’eau et demandez conseil à un vétérinaire.",
+    "didYouKnow": "Le combattant est un excellent sauteur : son aquarium a besoin d’un couvercle.",
+    "difficulty": "medium",
+    "topic": "behaviour",
+    "species": [
+      "Betta splendens"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "habitat",
+    "photo": "betta-splendens"
+  },
+  {
+    "id": "companions-159",
+    "animal": "Combattant",
+    "prompt": "Peut-on loger deux combattants mâles dans le même aquarium ?",
+    "options": [
+      "Non, ils risquent de se battre",
+      "Oui, s’ils ont le même âge",
+      "Oui, pour éviter la solitude",
+      "Non, ils mangeraient trop vite"
+    ],
+    "answer": 0,
+    "explanation": "Les combattants défendent leur territoire. Deux mâles réunis se battent et se blessent, souvent jusqu’à la mort. Un mâle vit très bien seul de son espèce : offrez-lui plutôt de l’espace, des plantes et des cachettes.",
+    "didYouKnow": "Dans un aquarium assez grand et bien filtré, un combattant peut parfois côtoyer des escargots ou certains petits poissons paisibles.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Betta splendens"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "habitat",
+    "photo": "betta-splendens"
+  },
+  {
+    "id": "companions-160",
+    "animal": "Combattant",
+    "prompt": "En hiver, votre salon est à 19 °C. Quelle eau faut-il à votre combattant ?",
+    "options": [
+      "Une eau chauffée, de 24 à 27 °C",
+      "Une eau à 19 °C, comme la pièce",
+      "Une eau fraîche, de 14 à 16 °C",
+      "Une eau très chaude, de 33 à 35 °C"
+    ],
+    "answer": 0,
+    "explanation": "Le combattant est un poisson tropical, ce que beaucoup de gens ignorent. La plupart des logements sont trop frais pour lui : un chauffage d’aquarium est donc nécessaire. Vérifiez chaque jour la température avec un thermomètre, car un appareil peut tomber en panne.",
+    "didYouKnow": "Les variations de température stressent beaucoup les poissons : une chaleur stable compte autant que le bon chiffre.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Betta splendens"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "habitat",
+    "photo": "betta-splendens"
+  },
+  {
+    "id": "companions-161",
+    "animal": "Combattant",
+    "prompt": "Un combattant vit dans un vase, sous une plante verte. De quoi a-t-il besoin pour se nourrir ?",
+    "options": [
+      "Des racines de la plante",
+      "Des algues sur le verre",
+      "D’insectes et de larves",
+      "De feuilles tombées dans l’eau"
+    ],
+    "answer": 2,
+    "explanation": "Le combattant est carnivore : aucune plante ne peut le nourrir. Donnez-lui chaque jour des granulés ou des flocons équilibrés, prévus pour lui, en petite quantité. Un vase est aussi bien trop petit : il lui faut un aquarium filtré et chauffé.",
+    "didYouKnow": "Les plantes lui restent utiles : elles lui offrent des cachettes et des lieux à explorer.",
+    "difficulty": "hard",
+    "topic": "food",
+    "species": [
+      "Betta splendens"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "species",
+    "photo": "betta-splendens"
+  },
+  {
+    "id": "companions-162",
+    "animal": "Néon bleu",
+    "prompt": "Avec qui un néon se sent-il en sécurité ?",
+    "options": [
+      "Avec un seul autre néon",
+      "Avec un gros poisson protecteur",
+      "Tout seul, sans aucun voisin",
+      "Avec au moins cinq autres néons"
+    ],
+    "answer": 3,
+    "explanation": "Le néon vit en banc. En groupe trop réduit, il peut être stressé et rester caché. Prévoyez au moins six néons, davantage si l’aquarium le permet : ils seront plus détendus et vous les verrez nager plus souvent.",
+    "didYouKnow": "Un site spécialisé conseille même des groupes d’au moins huit à dix néons, avec des mâles et des femelles.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Paracheirodon innesi"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "habitat",
+    "photo": "neonTetra"
+  },
+  {
+    "id": "companions-163",
+    "animal": "Néon bleu",
+    "prompt": "Un néon reste à la surface et happe l’air sans arrêt. Que signale-t-il ?",
+    "options": [
+      "Une eau pauvre en oxygène ou polluée",
+      "Une faim normale avant le repas",
+      "Une parade pour séduire",
+      "Un jeu avec les bulles du filtre"
+    ],
+    "answer": 0,
+    "explanation": "Un néon devrait respirer sous l’eau, avec ses branchies. S’il halète en surface, augmentez l’aération, testez l’eau et vérifiez sa température sans attendre. Si cela ne s’arrange pas vite, appelez un vétérinaire qui reçoit les poissons.",
+    "didYouKnow": "Plus l’eau est chaude, moins elle contient d’oxygène. C’est une raison de garder l’aquarium loin du soleil direct.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Paracheirodon innesi",
+      "Poecilia reticulata",
+      "Carassius auratus"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "species",
+    "photo": "neonTetra"
+  },
+  {
+    "id": "companions-164",
+    "animal": "Néon bleu",
+    "prompt": "De minuscules points blancs apparaissent sur la peau et les nageoires de vos néons. Que faire ?",
+    "options": [
+      "Attendre qu’ils tombent d’eux-mêmes",
+      "Les frotter doucement au coton",
+      "Donner un poisson atteint à un ami",
+      "Tester l’eau et joindre un vétérinaire"
+    ],
+    "answer": 3,
+    "explanation": "Ces points peuvent révéler la maladie des points blancs, due à un parasite très contagieux. Elle peut tuer vite, alors n’attendez pas. Testez l’eau, ne déplacez aucun poisson vers un autre bac et demandez un avis vétérinaire avant tout produit.",
+    "didYouKnow": "Ce parasite peut aussi voyager sur une épuisette : ne partagez pas le matériel entre deux aquariums.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Paracheirodon innesi",
+      "Poecilia reticulata",
+      "Betta splendens",
+      "Corydoras aeneus"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "species",
+    "photo": "neonTetra"
+  },
+  {
+    "id": "companions-165",
+    "animal": "Guppy",
+    "prompt": "Un aquarium neuf est rempli et son filtre tourne. Pourquoi attendre avant d’y mettre des poissons ?",
+    "options": [
+      "Les algues doivent d’abord verdir l’eau",
+      "Le filtre manque encore de bactéries utiles",
+      "L’eau neuve contient trop d’oxygène",
+      "Le sol du bac doit d’abord se dissoudre"
+    ],
+    "answer": 1,
+    "explanation": "Les poissons rejettent de l’ammoniac, un déchet toxique. Des bactéries du filtre le transforment, mais elles mettent du temps à s’installer : au moins deux semaines, souvent plus. Testez l’eau et n’ajoutez des poissons que lorsque l’ammoniac et les nitrites sont revenus à zéro.",
+    "didYouKnow": "Une eau bien transparente n’est pas forcément saine : seuls des tests révèlent l’ammoniac et les nitrites.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Poecilia reticulata",
+      "Carassius auratus",
+      "Paracheirodon innesi",
+      "Corydoras aeneus",
+      "Betta splendens",
+      "Amphiprion ocellaris"
+    ],
+    "group": "fish",
+    "scope": "fish",
+    "page": "habitat",
+    "photo": "guppy"
+  },
+  {
+    "id": "companions-166",
+    "animal": "Corydoras bronze",
+    "prompt": "Comment renouveler chaque semaine l’eau d’un aquarium d’eau douce ?",
+    "options": [
+      "Tout vider, puis remplir d’eau sans chlore",
+      "Ajouter de l’eau sans chlore, sans rien retirer",
+      "En remplacer une partie par de l’eau sans chlore",
+      "En remplacer une partie par de l’eau chlorée"
+    ],
+    "answer": 2,
+    "explanation": "Retirer une partie de l’eau, souvent 10 à 30 %, dilue les déchets sans bouleverser le bac. Le chlore du robinet est dangereux pour les poissons et pour les bactéries utiles : ajoutez un produit anti-chlore à l’eau neuve, puis versez-la à la température du bac.",
+    "didYouKnow": "Rincez la mousse du filtre dans l’eau retirée de l’aquarium, jamais sous le robinet : vous garderez ses bactéries utiles.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Corydoras aeneus",
+      "Carassius auratus",
+      "Betta splendens",
+      "Paracheirodon innesi",
+      "Poecilia reticulata"
+    ],
+    "group": "fish",
+    "scope": "freshwater-fish",
+    "page": "habitat",
+    "photo": "bronzeCorydoras"
+  },
+  {
+    "id": "companions-167",
+    "animal": "Guppy",
+    "prompt": "Un poisson d’eau douce garde toute la journée les nageoires serrées contre le corps. Qu’en penser ?",
+    "options": [
+      "Il est rassasié et détendu",
+      "Il montre qu’il est le chef",
+      "Il se prépare à pondre",
+      "Il est peut-être malade"
+    ],
+    "answer": 3,
+    "explanation": "Un poisson en forme tient ses nageoires écartées du corps. Si elles restent repliées, commencez par tester l’eau, car une eau de mauvaise qualité est souvent en cause. Joignez un vétérinaire s’il mange moins, s’isole ou présente des taches.",
+    "didYouKnow": "Un poisson de banc qui quitte son groupe peut lui aussi être malade. Quelques minutes d’observation par jour aident à le remarquer.",
+    "difficulty": "medium",
+    "topic": "warning",
+    "species": [
+      "Poecilia reticulata",
+      "Carassius auratus",
+      "Paracheirodon innesi",
+      "Corydoras aeneus",
+      "Betta splendens"
+    ],
+    "group": "fish",
+    "scope": "freshwater-fish",
+    "page": "species",
+    "photo": "guppy"
+  },
+  {
+    "id": "companions-168",
+    "animal": "Corydoras bronze",
+    "prompt": "Vous rapportez un poisson d’eau douce dans son sachet. Que faire avant de le libérer dans l’aquarium ?",
+    "options": [
+      "Rincer le poisson sous le robinet",
+      "Le laisser une nuit dans son sachet",
+      "Verser le sachet entier dans le bac",
+      "Poser le sachet dans l’eau une demi-heure"
+    ],
+    "answer": 3,
+    "explanation": "Le poisson supporte mal un changement brusque de température. Lumière éteinte, laissez flotter le sachet une demi-heure, puis transférez le poisson avec une épuisette. Jetez l’eau du sachet et gardez la lumière éteinte jusqu’au lendemain.",
+    "didYouKnow": "Pour le trajet, un bon sachet contient environ un tiers d’eau et deux tiers d’air.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Corydoras aeneus",
+      "Poecilia reticulata",
+      "Paracheirodon innesi",
+      "Carassius auratus",
+      "Betta splendens"
+    ],
+    "group": "fish",
+    "scope": "freshwater-fish",
+    "page": "habitat",
+    "photo": "bronzeCorydoras"
+  },
+  {
+    "id": "companions-169",
+    "animal": "Corydoras bronze",
+    "prompt": "Pourquoi préférer du sable fin à un gravier coupant pour un corydoras bronze ?",
+    "options": [
+      "Le gravier rend l’eau trop froide",
+      "Il pond ses œufs sous le sable",
+      "Le sable réchauffe l’eau du bac",
+      "Le gravier peut abîmer ses barbillons"
+    ],
+    "answer": 3,
+    "explanation": "Le corydoras fouille le fond avec ses barbillons, de petites moustaches qui l’aident à trouver sa nourriture. Dans le gravier, ils peuvent se blesser et s’infecter. Offrez-lui un sable fin et gardez-le propre. Il a aussi besoin de vivre en groupe.",
+    "didYouKnow": "Un corydoras monte parfois avaler une bulle d’air en surface, puis redescend. C’est un geste normal s’il reste occasionnel.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Corydoras aeneus"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "habitat",
+    "photo": "bronzeCorydoras"
+  },
+  {
+    "id": "companions-170",
+    "animal": "Poisson-clown",
+    "prompt": "Un poisson-clown d’élevage a-t-il besoin d’une anémone dans son aquarium ?",
+    "options": [
+      "Oui, c’est elle qui le nourrit",
+      "Oui, sans elle il cesse de respirer",
+      "Non, il peut très bien vivre sans",
+      "Non, toutes les anémones le tuent"
+    ],
+    "answer": 2,
+    "explanation": "Dans l’océan, l’anémone protège le poisson-clown et lui est indispensable. En aquarium, sans prédateur, il s’en passe. L’anémone, elle, est difficile à garder en vie, même pour des aquariophiles confirmés : mieux vaut consacrer vos efforts à la qualité de l’eau.",
+    "didYouKnow": "Dans un groupe de poissons-clowns, si la femelle meurt, le mâle reproducteur devient femelle.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Amphiprion ocellaris"
+    ],
+    "group": "fish",
+    "scope": null,
+    "page": "habitat",
+    "photo": "orangeClownfish"
+  },
+  {
+    "id": "companions-171",
+    "animal": "Axolotl",
+    "prompt": "Quelle eau convient à un axolotl ?",
+    "options": [
+      "Une eau glacée, de 1 à 3 °C",
+      "Une eau fraîche, de 16 à 18 °C",
+      "Une eau tiède, de 25 à 27 °C",
+      "Une eau chaude, de 30 à 32 °C"
+    ],
+    "answer": 1,
+    "explanation": "L’axolotl est un animal d’eau fraîche. Au-dessus de 24 °C, il risque fort de tomber malade : il peut perdre l’appétit ou flotter sans contrôle. Surveillez le thermomètre, surtout l’été, et joignez un vétérinaire si vous voyez ces signes.",
+    "didYouKnow": "L’axolotl préfère une lumière très douce. Offrez-lui des cachettes si son aquarium est éclairé.",
+    "difficulty": "easy",
+    "topic": "needs",
+    "species": [
+      "Ambystoma mexicanum"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "habitat",
+    "photo": "axolotl"
+  },
+  {
+    "id": "companions-172",
+    "animal": "Axolotl",
+    "prompt": "Les branchies d’un axolotl restent recourbées vers l’avant et il mange moins. Quelle cause vérifier d’abord ?",
+    "options": [
+      "Une eau trop calme",
+      "Un courant d’eau trop fort",
+      "Un aquarium trop grand",
+      "Une lumière trop faible"
+    ],
+    "answer": 1,
+    "explanation": "L’axolotl aime une eau calme ou très lente : un courant marqué le stresse et peut finir par le rendre malade. Orientez la sortie du filtre vers une paroi ou un décor. Contrôlez aussi la qualité et la température de l’eau, et joignez un vétérinaire s’il mange toujours moins le lendemain.",
+    "didYouKnow": "L’axolotl garde ses branchies plumeuses toute sa vie, alors que beaucoup d’autres salamandres se transforment en animaux terrestres.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Ambystoma mexicanum"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "habitat",
+    "photo": "axolotl"
+  },
+  {
+    "id": "companions-173",
+    "animal": "Axolotl",
+    "prompt": "Quel risque court un axolotl sur un fond de gravier ?",
+    "options": [
+      "Changer de couleur",
+      "Prendre froid aux pattes",
+      "Perdre ses branchies",
+      "Avaler les petits cailloux"
+    ],
+    "answer": 3,
+    "explanation": "L’axolotl aspire sa nourriture d’un coup, avec ce qui se trouve autour. Le gravier avalé peut bloquer son intestin et le tuer. Choisissez un fond nu, des pierres plus grosses que sa tête ou un sable fin pour aquarium, qui risque moins de le bloquer. S’il a avalé un caillou, appelez vite un vétérinaire.",
+    "didYouKnow": "Un adulte mange seulement deux à trois fois par semaine : trop nourri, il risque l’obésité.",
+    "difficulty": "medium",
+    "topic": "danger",
+    "species": [
+      "Ambystoma mexicanum"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "habitat",
+    "photo": "axolotl"
+  },
+  {
+    "id": "companions-174",
+    "animal": "Axolotl",
+    "prompt": "Votre axolotl vit seul dans son aquarium. Lui faut-il un compagnon ?",
+    "options": [
+      "Oui, un petit poisson",
+      "Non, il vit bien seul",
+      "Non, sauf pendant l’hiver",
+      "Oui, une tortue d’eau"
+    ],
+    "answer": 1,
+    "explanation": "L’axolotl n’est pas un animal social et un compagnon ne lui apporte rien. Un poisson peut lui abîmer les branchies ou finir mangé, et un axolotl plus petit risque d’être mordu. Offrez-lui plutôt de l’eau fraîche, du calme et des cachettes.",
+    "didYouKnow": "Les passages incessants devant l’aquarium peuvent le stresser : installez-le dans un endroit tranquille.",
+    "difficulty": "medium",
+    "topic": "myth",
+    "species": [
+      "Ambystoma mexicanum"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "habitat",
+    "photo": "axolotl"
+  },
+  {
+    "id": "companions-175",
+    "animal": "Axolotl",
+    "prompt": "Un axolotl a perdu une partie d’une patte. Que peut-il se passer ensuite ?",
+    "options": [
+      "Une nageoire prend sa place",
+      "La patte peut repousser",
+      "Il devient un animal terrestre",
+      "Ses branchies tombent à leur tour"
+    ],
+    "answer": 1,
+    "explanation": "L’axolotl sait refaire une patte entière, muscles et squelette compris. Cela n’empêche pas une plaie de s’infecter : gardez-le seul, dans une eau propre et fraîche, et montrez-le à un vétérinaire. Cherchez aussi la cause, souvent une morsure d’un autre axolotl.",
+    "didYouKnow": "Les produits pour poissons d’aquarium peuvent être toxiques pour un axolotl. N’en utilisez jamais sans avis vétérinaire.",
+    "difficulty": "easy",
+    "topic": "warning",
+    "species": [
+      "Ambystoma mexicanum"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "species",
+    "photo": "axolotl"
+  },
+  {
+    "id": "companions-176",
+    "animal": "Rainette de White",
+    "prompt": "Pourquoi éviter de prendre un amphibien à mains nues ?",
+    "options": [
+      "Nos mains sont trop froides pour lui",
+      "Sa peau est fragile et perméable",
+      "Il perd sa couleur pour toujours",
+      "Sa peau doit toujours rester sèche"
+    ],
+    "answer": 1,
+    "explanation": "La peau d’un amphibien laisse passer l’eau, mais aussi le savon, la crème ou d’autres produits présents sur vos mains. Manipulez-le le moins possible. Si c’est indispensable, portez des gants sans poudre, mouillés d’eau sans chlore, puis lavez-vous les mains.",
+    "didYouKnow": "Les gants vous protègent aussi : certains amphibiens libèrent par la peau des substances irritantes.",
+    "difficulty": "easy",
+    "topic": "danger",
+    "species": [
+      "Ranoidea caerulea",
+      "Dendrobates tinctorius",
+      "Xenopus laevis",
+      "Ambystoma mexicanum"
+    ],
+    "group": "amphibian",
+    "scope": "amphibian",
+    "page": "species",
+    "photo": "whitesTreeFrog"
+  },
+  {
+    "id": "companions-177",
+    "animal": "Xénope lisse",
+    "prompt": "Quelle eau donner à un amphibien, pour son bac ou sa coupelle ?",
+    "options": [
+      "De l’eau distillée, la plus pure possible",
+      "De l’eau du robinet, tout juste tirée",
+      "De l’eau légèrement salée, pour sa peau",
+      "De l’eau du robinet traitée contre le chlore"
+    ],
+    "answer": 3,
+    "explanation": "L’amphibien absorbe l’eau par la peau, avec les produits qu’elle contient. Utilisez un produit anti-chlore adapté aux amphibiens. Certaines eaux du robinet contiennent un autre désinfectant, la chloramine : il faut alors aussi filtrer l’eau. Demandez au service des eaux ou à un vétérinaire.",
+    "didYouKnow": "Même un amphibien qui vit sur la terre ferme a besoin d’une coupelle d’eau peu profonde.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Xenopus laevis",
+      "Ambystoma mexicanum",
+      "Ranoidea caerulea",
+      "Dendrobates tinctorius"
+    ],
+    "group": "amphibian",
+    "scope": "amphibian",
+    "page": "species",
+    "photo": null
+  },
+  {
+    "id": "companions-178",
+    "animal": "Rainette de White",
+    "prompt": "Une rainette de White dort toute la journée et s’active le soir. Que faut-il en conclure ?",
+    "options": [
+      "Elle vit surtout la nuit",
+      "Elle s’ennuie dans son terrarium",
+      "Elle est entrée en hibernation",
+      "Elle manque de lumière"
+    ],
+    "answer": 0,
+    "explanation": "Cette rainette se repose le jour et part chasser au coucher du soleil. Laissez-la dormir et nourrissez-la le soir, quand elle est active. Prévoyez aussi des cachettes et des perchoirs où elle se sent à l’abri.",
+    "didYouKnow": "En liberté en Australie, on la trouve jusque dans les jardins, les citernes et même les salles de bains.",
+    "difficulty": "easy",
+    "topic": "behaviour",
+    "species": [
+      "Ranoidea caerulea"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "species",
+    "photo": "whitesTreeFrog"
+  },
+  {
+    "id": "companions-179",
+    "animal": "Rainette de White",
+    "prompt": "Les bourrelets au-dessus des yeux d’une rainette de White gonflent au point de gêner sa vue. Que révèlent-ils ?",
+    "options": [
+      "Une mue imminente",
+      "Une grande soif",
+      "Un manque de sommeil",
+      "Un excès de poids"
+    ],
+    "answer": 3,
+    "explanation": "Un petit bourrelet est normal chez l’adulte. Mais une rainette trop nourrie y stocke de la graisse, parfois jusqu’à mal voir. Un adulte mange deux à trois fois par semaine, pas tous les jours. Faites confirmer son état par un vétérinaire et revoyez avec lui la ration.",
+    "didYouKnow": "La rainette de White se jette sur ses proies et les enfourne à deux mains. Son appétit n’indique donc pas ce dont elle a besoin.",
+    "difficulty": "hard",
+    "topic": "warning",
+    "species": [
+      "Ranoidea caerulea"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "species",
+    "photo": "whitesTreeFrog"
+  },
+  {
+    "id": "companions-180",
+    "animal": "Rainette de White",
+    "prompt": "À quoi sert une lampe UVB dans le terrarium d’une rainette de White ?",
+    "options": [
+      "À garder l’air du terrarium humide",
+      "À lui permettre de voir la nuit",
+      "À tuer les microbes de l’eau",
+      "À l’aider à garder des os solides"
+    ],
+    "answer": 3,
+    "explanation": "Les UVB aident l’animal à fabriquer la vitamine D3, nécessaire pour prévenir une maladie qui fragilise les os. Certains éleveurs s’en passent, mais les guides vétérinaires les conseillent. Demandez quel modèle choisir, et prévoyez des coins d’ombre.",
+    "didYouKnow": "Une lampe UVB s’use sans que cela se voie : elle éclaire encore, mais produit moins d’UVB. On la remplace en général tous les 6 à 12 mois.",
+    "difficulty": "hard",
+    "topic": "needs",
+    "species": [
+      "Ranoidea caerulea"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "habitat",
+    "photo": "whitesTreeFrog"
+  },
+  {
+    "id": "companions-181",
+    "animal": "Dendrobate à tapirer",
+    "prompt": "Une dendrobate née en captivité ne mange que des mouches à fruits et des grillons. Est-elle toxique ?",
+    "options": [
+      "Non, son poison vient de ses proies sauvages",
+      "Oui, elle fabrique elle-même son poison",
+      "Oui, dès qu’elle devient adulte",
+      "Non, son poison disparaît à chaque mue"
+    ],
+    "answer": 0,
+    "explanation": "La dendrobate ne fabrique pas ses toxines : dans la nature, elle les tire surtout des fourmis et d’autres petites proies. Avec des insectes d’élevage, elle n’en a pas. Sa peau reste fragile : évitez de la toucher, et prenez des précautions si vous ignorez d’où elle vient.",
+    "didYouKnow": "La dendrobate à tapirer est très active le jour : vous pouvez l’observer à travers la vitre, sans la toucher.",
+    "difficulty": "hard",
+    "topic": "myth",
+    "species": [
+      "Dendrobates tinctorius"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "species",
+    "photo": "dendrobates-tinctorius"
+  },
+  {
+    "id": "companions-182",
+    "animal": "Dendrobate à tapirer",
+    "prompt": "Pourquoi l’air du terrarium d’une dendrobate doit-il rester très humide ?",
+    "options": [
+      "Pour remplacer l’eau de sa coupelle",
+      "Pour que sa peau reste humide",
+      "Pour faire pousser les algues qu’elle mange",
+      "Pour réchauffer le terrarium"
+    ],
+    "answer": 1,
+    "explanation": "Les amphibiens respirent aussi par la peau, qui doit rester humide pour cela. Une dendrobate a besoin d’environ 80 à 100 % d’humidité. Brumisez chaque jour avec une eau adaptée, contrôlez avec un hygromètre, l’appareil qui mesure l’humidité, et gardez une bonne aération.",
+    "didYouKnow": "Un amphibien échappé de son terrarium peut se dessécher vite : un couvercle bien fermé lui évite ce danger.",
+    "difficulty": "medium",
+    "topic": "needs",
+    "species": [
+      "Dendrobates tinctorius"
+    ],
+    "group": "amphibian",
+    "scope": null,
+    "page": "habitat",
+    "photo": "dendrobates-tinctorius"
+  }
+]

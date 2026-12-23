@@ -9,8 +9,10 @@ import {
   resetCommunityAvailabilityForTests,
   communityErrorKey,
   formatPostTime,
+  formatRulesVersion,
   isAllowedMediaUrl,
   isValidHandleFormat,
+  lookupErrorKey,
   parseCommunityFlag,
   photoAlt,
   probeCommunity,
@@ -80,6 +82,7 @@ describe('codes d’erreur → messages', () => {
     [413, 'MEDIA_TOO_LARGE', 'mediaTooLarge'],
     [400, 'MEDIA_INVALID_IMAGE', 'mediaInvalid'],
     [400, 'COMMUNITY_CANNOT_REPORT_OWN', 'cannotReportOwn'],
+    [409, 'COMMUNITY_EDIT_LOCKED', 'editLocked'],
     [400, 'COMMUNITY_APPEAL_NOT_ALLOWED', 'appealNotAllowed'],
     [503, 'MEDIA_BUSY', 'mediaBusy'],
     [403, 'GUEST_ACCOUNT', 'guest'],
@@ -165,6 +168,22 @@ describe('dates relatives', () => {
     expect(formatPostTime('2026-09-01T09:00:00Z', 'fr', '', now)).toMatch(/1 sept/);
     expect(formatPostTime('2025-09-01T09:00:00Z', 'fr', '', now)).toMatch(/2025/);
     expect(formatPostTime('pas une date', 'fr', '', now)).toBe('—');
+  });
+});
+
+describe('ce que lit une personne plutôt qu’une machine', () => {
+  it('version des règles : un mois et une année, dans chaque langue', () => {
+    expect(formatRulesVersion('2026-10', 'fr')).toBe('octobre 2026');
+    expect(formatRulesVersion('2026-10', 'de')).toBe('Oktober 2026');
+    expect(formatRulesVersion('2026-13', 'fr')).toBe('2026-13');
+    expect(formatRulesVersion('v2', 'fr')).toBe('v2');
+  });
+
+  it('identifiant mal formé dans une adresse : introuvable ; ailleurs, un 400 reste une erreur', () => {
+    const malformed = new ApiError(400, 'Validation failed (uuid is expected)');
+    expect(lookupErrorKey(malformed)).toBe('notFound');
+    expect(communityErrorKey(malformed)).toBe('generic');
+    expect(lookupErrorKey(new ApiError(403, 'x'))).toBe('forbidden');
   });
 });
 

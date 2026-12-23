@@ -7,8 +7,10 @@
 # Produit : backups/captivia-YYYYMMDD-HHMMSS.dump (dossier ignoré par git)
 #
 # Stratégie :
-#   - pg_dump --format=custom --no-owner depuis DATABASE_URL (URL Neon DIRECTE, sans « -pooler ») ;
-#   - le paramètre ?schema=… (ajouté par Prisma, refusé par libpq) est retiré de l'URL ;
+#   - pg_dump --format=custom --no-owner --no-privileges depuis DATABASE_URL (URL Neon DIRECTE,
+#     sans « -pooler ») : les droits accordés aux rôles internes de Neon (neon_superuser…)
+#     empêcheraient toute restauration ailleurs ;
+#   - les paramètres propres à Prisma (schema, pgbouncer…), refusés par libpq, sont retirés de l'URL ;
 #     les autres paramètres (sslmode=require, channel_binding…) sont conservés ;
 #   - l'URL contient le mot de passe : elle n'est JAMAIS affichée, et le mot de passe est
 #     transmis à pg_dump par PGPASSWORD (environnement du processus, lisible par son seul
@@ -51,7 +53,7 @@ TEMP_DUMP="$OUT.tmp"
 # Ne jamais laisser de dump partiel (le dump final n'est créé qu'après vérification).
 trap 'rm -f "$TEMP_DUMP"' EXIT
 
-CLEAN_URL="$(strip_schema_param "$DATABASE_URL")"
+CLEAN_URL="$(strip_prisma_params "$DATABASE_URL")"
 # Mot de passe par l'environnement (PGPASSWORD), jamais en argument de commande.
 URL_PASSWORD="$(db_url_password "$CLEAN_URL")"
 if [ -n "$URL_PASSWORD" ]; then
@@ -61,8 +63,8 @@ unset URL_PASSWORD
 CLEAN_URL="$(strip_url_password "$CLEAN_URL")"
 
 echo "🗄️  Sauvegarde de la base → $OUT"
-echo "🐘 pg_dump en format custom (--no-owner), client : $(pg_dump --version)"
-pg_dump --format=custom --no-owner --dbname="$CLEAN_URL" --file="$TEMP_DUMP"
+echo "🐘 pg_dump en format custom (--no-owner --no-privileges), client : $(pg_dump --version)"
+pg_dump --format=custom --no-owner --no-privileges --dbname="$CLEAN_URL" --file="$TEMP_DUMP"
 
 echo "🔍 Vérification d'intégrité du dump…"
 if ! pg_restore --list "$TEMP_DUMP" >/dev/null; then

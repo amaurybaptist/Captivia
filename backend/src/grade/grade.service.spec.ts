@@ -1,8 +1,7 @@
 import { GradeService } from './grade.service';
 import { AgendaService } from '../agenda/agenda.service';
 import type { PrismaService } from '../prisma/prisma.service';
-import type { RoutinesService } from '../routines/routines.service';
-import { addDays } from '../common/timezone';
+import { addDays, localDayBounds } from '../common/timezone';
 
 /**
  * Rappels serveur des médicaments et routines (`NotificationEvent`) : mêmes instants que
@@ -14,7 +13,21 @@ const animal = { id: 'a1', name: 'Rex' };
 interface Fixtures {
   medications?: Record<string, unknown>[];
   routines?: Record<string, unknown>[];
+  vaccinations?: Record<string, unknown>[];
+  appointments?: Record<string, unknown>[];
+  preferences?: Record<string, unknown>;
 }
+
+/** Sources de soins simulées, communes au générateur de rappels et à l'agenda. */
+const sources = (f: Fixtures) => ({
+  routine: { findMany: () => Promise.resolve(f.routines ?? []) },
+  medication: { findMany: () => Promise.resolve(f.medications ?? []) },
+  vaccination: { findMany: () => Promise.resolve(f.vaccinations ?? []) },
+  vetAppointment: { findMany: () => Promise.resolve(f.appointments ?? []) },
+  notificationPreference: {
+    findUnique: () => Promise.resolve(f.preferences ?? null),
+  },
+});
 
 const medication = (id: string, over: Record<string, unknown>) => ({
   id,
@@ -29,6 +42,8 @@ const medication = (id: string, over: Record<string, unknown>) => ({
   startDate: new Date('2026-10-21T00:00:00Z'), // mercredi
   endDate: null,
   active: true,
+  createdAt: new Date('2026-10-01T10:00:00Z'),
+  updatedAt: new Date('2026-10-01T10:00:00Z'),
   ...over,
 });
 
@@ -42,6 +57,7 @@ const routine = (id: string, over: Record<string, unknown>) => ({
   active: true,
   schedule: { time: '08:00', recurrence: 'daily' },
   createdAt: new Date('2026-10-01T10:00:00Z'),
+  updatedAt: new Date('2026-10-01T10:00:00Z'),
   ...over,
 });
 
@@ -73,15 +89,9 @@ async function eventsOn(
       count: () => Promise.resolve(0),
       deleteMany: () => Promise.resolve({ count: 0 }),
     },
-    notificationPreference: { findUnique: () => Promise.resolve(null) },
-    medication: { findMany: () => Promise.resolve(f.medications ?? []) },
-    vetAppointment: { findMany: () => Promise.resolve([]) },
-    vaccination: { findMany: () => Promise.resolve([]) },
+    ...sources(f),
   } as unknown as PrismaService;
-  const routines = {
-    getActiveRoutines: () => Promise.resolve(f.routines ?? []),
-  } as unknown as RoutinesService;
-  await new GradeService(prisma, routines).getOrCreateTodayEvents('u1', day);
+  await new GradeService(prisma).getOrCreateTodayEvents('u1', day);
   return created;
 }
 
@@ -176,24 +186,27 @@ describe('GradeService — même source de vérité que l’Agenda', () => {
     ],
   };
 
+  const AGENDA_USER = {
+    id: 'u1',
+    locale: 'fr',
+    timezone: 'Europe/Paris',
+    notificationPreferences: [],
+  };
+  const agendaOf = (f: Fixtures) =>
+    new AgendaService({
+      user: { findUnique: () => Promise.resolve(AGENDA_USER) },
+      careShareEntry: { findMany: () => Promise.resolve([]) },
+      notificationEvent: { findMany: () => Promise.resolve([]) },
+      ...sources(f),
+    } as unknown as PrismaService);
+
   it.each([
     ['passage à l’heure d’hiver', '2026-10-15', '2026-11-08'],
     ['passage à l’heure d’été', '2027-03-20', '2027-04-05'],
   ])(
     '%s : instants des rappels serveur = instants de l’Agenda',
     async (_label, from, to) => {
-      const prisma = {
-        user: {
-          findUnique: () =>
-            Promise.resolve({ locale: 'fr', timezone: 'Europe/Paris' }),
-        },
-        routine: { findMany: () => Promise.resolve(fixtures.routines) },
-        medication: { findMany: () => Promise.resolve(fixtures.medications) },
-        vaccination: { findMany: () => Promise.resolve([]) },
-        vetAppointment: { findMany: () => Promise.resolve([]) },
-        notificationEvent: { findMany: () => Promise.resolve([]) },
-      } as unknown as PrismaService;
-      const agenda = await new AgendaService(prisma).getAgenda(
+      const agenda = await agendaOf(fixtures).getAgenda(
         'u1',
         from,
         to,
@@ -215,4 +228,145 @@ describe('GradeService — même source de vérité que l’Agenda', () => {
       }
     },
   );
+
+  /**
+   * Une année entière et ses deux changements d'heure : l'agenda, la liste programmée par l'app,
+   * les événements du serveur et le flux iCalendar décrivent les mêmes soins, au même instant.
+   */
+  it('400 jours, toutes les sources : agenda, rappels de l’app, événements et iCalendar concordent', async () => {
+    const createdAt = new Date('2026-10-01T10:00:00Z');
+    const dated = { animalId: animal.id, animal, createdAt, notes: null };
+    const f: Fixtures = {
+      medications: [
+        medication('jours', {
+          frequency: 'every_x_days',
+          intervalCount: 9,
+          times: ['07:45', '21:15'],
+        }),
+        medication('mois', {
+          frequency: 'every_x_months',
+          intervalCount: 1,
+          startDate: new Date('2026-10-31T00:00:00Z'),
+          kind: 'antiparasitic',
+        }),
+        medication('heures', {
+          frequency: 'every_x_hours',
+          intervalHours: 36,
+          times: ['06:20'],
+        }),
+      ],
+      routines: [
+        routine('nuit', { schedule: { time: '02:30', recurrence: 'daily' } }),
+        routine('grille', {
+          schedule: {
+            time: '07:35',
+            recurrence: 'every_3_days',
+          },
+        }),
+      ],
+      vaccinations: [
+        {
+          ...dated,
+          id: 'v',
+          name: 'Rage',
+          updatedAt: createdAt,
+          date: createdAt,
+          nextDueDate: new Date('2027-09-20T00:00:00Z'),
+        },
+      ],
+      appointments: [
+        {
+          ...dated,
+          id: 'rdv',
+          vetName: 'Dr M',
+          reason: null,
+          location: null,
+          status: 'scheduled',
+          updatedAt: createdAt,
+          date: new Date('2027-03-28T12:00:00Z'),
+          reminderDays: [7, 1],
+          reminderHours: 2,
+        },
+      ],
+      preferences: {
+        types: { Bain: true },
+        typeSchedules: {
+          Bain: { time: '18:10', recurrence: 'monthly', dayOfMonth: 31 },
+        },
+        schedule: {},
+        createdAt,
+        updatedAt: createdAt,
+      },
+    };
+    const from = '2026-10-02';
+    const to = addDays(from, 399);
+    const now = new Date('2026-10-01T22:00:00Z'); // minuit à Paris
+    const service = agendaOf(f);
+    const half = addDays(from, 199);
+    const pages = [
+      await service.getAgenda('u1', from, half, now, {
+        full: true,
+        reminders: true,
+      }),
+      await service.getAgenda('u1', addDays(half, 1), to, now, {
+        full: true,
+        reminders: true,
+      }),
+    ];
+    const reminders = pages.flatMap((p) => p.reminders ?? []);
+    const items = pages.flatMap((p) => p.items);
+
+    const events: string[] = [];
+    for (let d = from; d <= to; d = addDays(d, 1)) {
+      events.push(...keys(await eventsOn(f, d)));
+    }
+    const prefix: Record<string, string> = {
+      vet_appointment: 'appointment',
+      reminder: 'pref',
+    };
+    const appKeys = reminders
+      .map((r) => `${prefix[r.type] ?? r.type}:${r.sourceId}@${r.at}`)
+      // Le premier instant (00:00) est déjà passé quand l'app se synchronise.
+      .sort();
+    expect(events.sort()).toEqual(appKeys);
+    expect(reminders.filter((r) => r.type === 'vet_appointment')).toHaveLength(
+      4,
+    );
+    expect(reminders.filter((r) => r.type === 'vaccination')).toHaveLength(3);
+
+    // Soins ponctuels : un rappel à l'heure même de chaque élément d'agenda.
+    const timed = (type: string) =>
+      !['vet_appointment', 'vaccination'].includes(type);
+    expect(
+      items
+        .filter((i) => timed(i.type))
+        .map((i) => `${i.sourceId}@${i.date}`)
+        .sort(),
+    ).toEqual(
+      reminders
+        .filter((r) => timed(r.type))
+        .map((r) => `${r.sourceId}@${r.at}`)
+        .sort(),
+    );
+
+    // Flux : rendez-vous et vaccins sur 400 jours, le reste sur 84.
+    const ics = buildIcsStarts(await feedOf(f, now));
+    const feedEnd = localDayBounds(addDays(from, 84), 'Europe/Paris').end;
+    const expected = items
+      .filter((i) => !timed(i.type) || new Date(i.date) <= feedEnd)
+      .map((i) =>
+        i.allDay
+          ? i.day.replace(/-/g, '')
+          : i.date.replace(/[-:]|\.\d{3}/g, ''),
+      )
+      .sort();
+    expect(ics).toEqual(expected);
+  }, 60_000);
+
+  const feedOf = (f: Fixtures, now: Date) => {
+    const service = agendaOf(f);
+    return service.getFeedByToken('a'.repeat(43), now);
+  };
+  const buildIcsStarts = (ics: string): string[] =>
+    [...ics.matchAll(/^DTSTART[^:]*:(\S+)$/gm)].map((m) => m[1]).sort();
 });

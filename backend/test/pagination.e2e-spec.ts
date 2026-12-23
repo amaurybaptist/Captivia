@@ -178,18 +178,4 @@ describe('Pagination et tri stable E2E (W1-05)', () => {
       expect(ids(a.body)).toEqual(ids(b.body));
     });
   });
-
-  describe('GET /species/search/advanced (DTO validé)', () => {
-    it('limit=101 → 400', async () => {
-      await request(httpServer(app))
-        .get('/species/search/advanced?query=chat&limit=101')
-        .expect(400);
-    });
-
-    it('paramètre inconnu → 400', async () => {
-      await request(httpServer(app))
-        .get('/species/search/advanced?query=chat&evil=1')
-        .expect(400);
-    });
-  });
 });

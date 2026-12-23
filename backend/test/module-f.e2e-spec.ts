@@ -338,6 +338,48 @@ describe('Module F E2E — parenté (père/mère) & groupement', () => {
       );
     });
 
+    it('listes et parents : une seule photo par animal, la fiche garde les siennes', async () => {
+      const photos = ['https://example.com/1.jpg', 'https://example.com/2.jpg'];
+      const first = [photos[0]];
+      type WithPhotos = {
+        id: string;
+        photos: string[];
+        father?: { photos: string[] } | null;
+      };
+      const call = async (
+        method: 'get' | 'patch',
+        path: string,
+        body?: object,
+      ) =>
+        request(httpServer(app))
+          [method](`/users/me/animals${path}`)
+          .set('Authorization', `Bearer ${token}`)
+          .send(body)
+          .expect(200);
+
+      await call('patch', `/${maleId}`, { photos });
+      const updated = bodyOf<WithPhotos>(
+        await call('patch', `/${babyId}`, { photos }),
+      );
+      expect(updated.photos).toEqual(photos);
+      expect(updated.father?.photos).toEqual(first);
+
+      const sheet = bodyOf<WithPhotos>(await call('get', `/${babyId}`));
+      expect(sheet.photos).toEqual(photos);
+      expect(sheet.father?.photos).toEqual(first);
+
+      const listed = bodyOf<WithPhotos[]>(await call('get', '')).find(
+        (a) => a.id === babyId,
+      );
+      expect(listed?.photos).toEqual(first);
+      expect(listed?.father?.photos).toEqual(first);
+
+      const offspring = bodyOf<WithPhotos[]>(
+        await call('get', `/${maleId}/offspring`),
+      );
+      expect(offspring.map((a) => a.photos)).toEqual([first]);
+    });
+
     it('GET offspring animal sans petits → []', async () => {
       const res = await request(httpServer(app))
         .get(`/users/me/animals/${babyId}/offspring`)
@@ -420,6 +462,146 @@ describe('Module F E2E — parenté (père/mère) & groupement', () => {
         sex: 'female',
       });
       expect(bodyOf<ParentageBody>(res).groupName).toBe('Portée 1');
+    });
+  });
+
+  describe('4. Familles impossibles et correction de l’espèce (CRIT-06, CRIT-10)', () => {
+    const GECKO = 5221172;
+    let token: string;
+    let mammalId: number;
+    let otherReptileId: number;
+
+    const add = async (body: Record<string, unknown>): Promise<string> => {
+      const res = await request(httpServer(app))
+        .post('/users/me/animals')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ speciesId: GECKO, ...body })
+        .expect(201);
+      return bodyOf<IdBody>(res).id;
+    };
+    const change = (id: string, body: Record<string, unknown>) =>
+      request(httpServer(app))
+        .patch(`/users/me/animals/${id}`)
+        .set('Authorization', `Bearer ${token}`)
+        .send(body);
+    const refused = async (
+      call: ReturnType<typeof change>,
+      code: string,
+    ): Promise<void> => {
+      const res = await call.expect(400);
+      expect(bodyOf<{ code: string }>(res).code).toBe(code);
+    };
+
+    beforeAll(async () => {
+      token = (await createUser(makeEmail('lineage'), true)).token;
+      const species = (category: string) =>
+        prisma.speciesProfile.findFirstOrThrow({
+          where: { category, speciesId: { not: GECKO } },
+          select: { speciesId: true },
+        });
+      mammalId = (await species('mammifère')).speciesId;
+      otherReptileId = (await species('reptile')).speciesId;
+    });
+
+    it('une petite-fille ne peut pas devenir la mère de sa grand-mère', async () => {
+      const grandmother = await add({ name: 'L-GM', sex: 'female' });
+      const mother = await add({
+        name: 'L-M',
+        sex: 'female',
+        motherId: grandmother,
+      });
+      const daughter = await add({
+        name: 'L-F',
+        sex: 'female',
+        motherId: mother,
+      });
+      await refused(
+        change(grandmother, { motherId: mother }),
+        'PARENT_IS_DESCENDANT',
+      );
+      await refused(
+        change(grandmother, { motherId: daughter }),
+        'PARENT_IS_DESCENDANT',
+      );
+    });
+
+    it('une boucle déjà enregistrée n’empêche ni la vérification ni la correction', async () => {
+      const a = await add({ name: 'L-A', sex: 'female' });
+      const b = await add({ name: 'L-B', sex: 'female', motherId: a });
+      await prisma.animal.update({ where: { id: a }, data: { motherId: b } });
+      const c = await add({ name: 'L-C', sex: 'female' });
+      await change(c, { motherId: a }).expect(200);
+      await change(a, { name: 'L-A2', motherId: null }).expect(200);
+    });
+
+    it('un parent né après son petit est refusé, à la création comme à la correction', async () => {
+      const mother = await add({
+        name: 'L-Jeune',
+        sex: 'female',
+        birthDate: '2023-05-01',
+      });
+      const res = await request(httpServer(app))
+        .post('/users/me/animals')
+        .set('Authorization', `Bearer ${token}`)
+        .send({
+          speciesId: GECKO,
+          name: 'L-Vieux',
+          birthDate: '2020-01-01',
+          motherId: mother,
+        })
+        .expect(400);
+      expect(bodyOf<{ code: string }>(res).code).toBe(
+        'PARENT_BORN_AFTER_CHILD',
+      );
+
+      const child = await add({
+        name: 'L-Petit',
+        birthDate: '2024-01-01',
+        motherId: mother,
+      });
+      await refused(
+        change(child, { birthDate: '2022-01-01' }),
+        'PARENT_BORN_AFTER_CHILD',
+      );
+      await refused(
+        change(mother, { birthDate: '2024-06-01' }),
+        'PARENT_BORN_AFTER_CHILD',
+      );
+      await change(mother, { birthDate: null }).expect(200);
+    });
+
+    it('espèce corrigée : le carnet et la filiation restent, un croisement dans la classe est admis', async () => {
+      const mother = await add({ name: 'L-Mere', sex: 'female' });
+      const child = await add({ name: 'L-Enfant', motherId: mother });
+      await request(httpServer(app))
+        .post(`/users/me/animals/${child}/measurements`)
+        .set('Authorization', `Bearer ${token}`)
+        .send({ weightKg: 0.05, measuredAt: '2026-01-05' })
+        .expect(201);
+
+      const res = await change(child, { speciesId: otherReptileId }).expect(
+        200,
+      );
+      expect(
+        bodyOf<{ speciesId: number; motherId: string }>(res),
+      ).toMatchObject({ speciesId: otherReptileId, motherId: mother });
+      expect(
+        await prisma.animalMeasurement.count({ where: { animalId: child } }),
+      ).toBe(1);
+    });
+
+    it('espèce d’une autre classe : refusée tant que le lien existe, acceptée avec son retrait', async () => {
+      const mother = await add({ name: 'L-Mere2', sex: 'female' });
+      const child = await add({ name: 'L-Enfant2', motherId: mother });
+      await refused(
+        change(child, { speciesId: mammalId }),
+        'LINEAGE_SPECIES_MISMATCH',
+      );
+      await refused(
+        change(mother, { speciesId: mammalId }),
+        'LINEAGE_SPECIES_MISMATCH',
+      );
+      await change(child, { speciesId: mammalId, motherId: null }).expect(200);
     });
   });
 });

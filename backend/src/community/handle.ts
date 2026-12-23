@@ -59,6 +59,117 @@ export const RESERVED_FRAGMENTS: readonly string[] = [
   'captivia',
   'moderat',
   'operat',
+  // Titre de vétérinaire : aucun moyen de le vérifier, et un conseil de santé en tire son poids.
+  'veterinair',
+  'veterinar',
+  'tierarzt',
+  'tieraerzt',
+];
+
+/**
+ * Mots comparés à chaque morceau du pseudo (« _ », « . » et majuscules internes le découpent) :
+ * courts ou présents dans des mots ordinaires (« pute » dans « computer », « nique » dans
+ * « clinique »), ils ne sont jamais cherchés à l'intérieur d'un mot.
+ */
+const RESERVED_WORDS: readonly string[] = [
+  'veto',
+  'vet',
+  'vets',
+  'drvet',
+  'drveto',
+];
+
+const OFFENSIVE_WORDS: readonly string[] = [
+  // Français
+  'conne',
+  'fdp',
+  'gouine',
+  'merde',
+  'negre',
+  'negresse',
+  'nique',
+  'niquer',
+  'pute',
+  'putes',
+  'putain',
+  'salaud',
+  'salope',
+  'salopes',
+  'violeur',
+  // Anglais
+  'bitch',
+  'chink',
+  'cunt',
+  'fuck',
+  'fucker',
+  'gook',
+  'nigga',
+  'rapist',
+  'shit',
+  'slut',
+  'whore',
+  // Allemand
+  'arsch',
+  'fotze',
+  'heil',
+  'hure',
+  'schlampe',
+  'scheisse',
+  // Espagnol, italien, portugais
+  'buceta',
+  'cabron',
+  'cazzo',
+  'foda',
+  'fodase',
+  'frocio',
+  'maricon',
+  'merda',
+  'mierda',
+  'puta',
+  'putas',
+  'puto',
+  'viado',
+  // Haine et violence
+  'daesh',
+  'kkk',
+  'nazi',
+  'nazis',
+];
+
+/** Racines longues et sans ambiguïté : refusées où qu'elles apparaissent. */
+const OFFENSIVE_FRAGMENTS: readonly string[] = [
+  'arschloch',
+  'bougnoul',
+  'caralho',
+  'connard',
+  'connasse',
+  'encule',
+  'enculer',
+  'faggot',
+  'filsdepute',
+  'gilipollas',
+  'heilhitler',
+  'hijadeputa',
+  'hijodeputa',
+  'hitler',
+  'hurensohn',
+  'motherfuck',
+  'neonazi',
+  'nigger',
+  'niquetamere',
+  'niquetarace',
+  'pedofil',
+  'pedophil',
+  'porcodio',
+  'puttana',
+  'siegheil',
+  'stronzo',
+  'tafiole',
+  'tarlouze',
+  'vaffanculo',
+  'wichser',
+  'zoofil',
+  'zoophil',
 ];
 
 /**
@@ -94,26 +205,49 @@ const RESERVED_SKELETONS: ReadonlySet<string> = new Set(
 const RESERVED_FRAGMENT_SKELETONS: readonly string[] =
   RESERVED_FRAGMENTS.map(handleSkeleton);
 
+const RESERVED_WORD_SKELETONS = new Set(RESERVED_WORDS.map(handleSkeleton));
+const OFFENSIVE_WORD_SKELETONS = new Set(OFFENSIVE_WORDS.map(handleSkeleton));
+const OFFENSIVE_FRAGMENT_SKELETONS = OFFENSIVE_FRAGMENTS.map(handleSkeleton);
+
+/** Squelettes d'un texte, avec ses chiffres lus comme des lettres, puis sans eux. */
+function skeletons(value: string): string[] {
+  return [handleSkeleton(value), handleSkeleton(value.replace(/[0-9]/g, ''))];
+}
+
+/** Morceaux d'un pseudo : « NiqueTout_33 » → « Nique », « Tout », « 33 ». */
+function words(handle: string): string[] {
+  return handle.split(/[._]+|(?<=[a-z])(?=[A-Z])/).filter(Boolean);
+}
+
 /** Vrai si le pseudo imite un mot réservé (avec ou sans ses chiffres). */
-export function isReservedHandle(key: string): boolean {
-  const variants = new Set([
-    handleSkeleton(key),
-    handleSkeleton(key.replace(/[0-9]/g, '')),
-  ]);
-  for (const v of variants) {
-    if (
-      RESERVED_SKELETONS.has(v) ||
-      RESERVED_FRAGMENT_SKELETONS.some((f) => v.includes(f))
-    ) {
-      return true;
-    }
-  }
-  return false;
+export function isReservedHandle(handle: string): boolean {
+  return (
+    skeletons(handle).some(
+      (v) =>
+        RESERVED_SKELETONS.has(v) ||
+        RESERVED_FRAGMENT_SKELETONS.some((f) => v.includes(f)),
+    ) ||
+    words(handle).some((w) =>
+      skeletons(w).some((v) => RESERVED_WORD_SKELETONS.has(v)),
+    )
+  );
+}
+
+/** Vrai si le pseudo contient une insulte ou un appel à la haine (six langues de l'application). */
+export function isOffensiveHandle(handle: string): boolean {
+  return (
+    skeletons(handle).some((v) =>
+      OFFENSIVE_FRAGMENT_SKELETONS.some((f) => v.includes(f)),
+    ) ||
+    [handle.replace(/[._]/g, ''), ...words(handle)].some((w) =>
+      skeletons(w).some((v) => OFFENSIVE_WORD_SKELETONS.has(v)),
+    )
+  );
 }
 
 export type HandleCheck =
   | { ok: true; handle: string; key: string }
-  | { ok: false; reason: 'invalid' | 'reserved' };
+  | { ok: false; reason: 'invalid' | 'reserved' | 'offensive' };
 
 export function normalizeHandle(raw: string): string {
   return raw.normalize('NFKC').trim().replace(/^@/, '');
@@ -135,6 +269,7 @@ export function checkHandle(raw: unknown): HandleCheck {
     return { ok: false, reason: 'invalid' };
   }
   const key = handle.toLowerCase();
-  if (isReservedHandle(key)) return { ok: false, reason: 'reserved' };
+  if (isReservedHandle(handle)) return { ok: false, reason: 'reserved' };
+  if (isOffensiveHandle(handle)) return { ok: false, reason: 'offensive' };
   return { ok: true, handle, key };
 }

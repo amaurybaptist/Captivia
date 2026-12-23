@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { Place } from '@/lib/place';
 import { cx } from './cx';
 
 export interface MediaCardProps {
@@ -23,6 +24,8 @@ export interface MediaCardProps {
   /** Composant de lien (ex. `Link` de next-intl). Défaut : `<a>`. */
   linkAs?: React.ElementType;
   as?: 'article' | 'li' | 'div';
+  /** Milieu de l'animal : la carte prend sa teinte, sans filet. */
+  place?: Place;
   className?: string;
 }
 
@@ -42,14 +45,18 @@ export default function MediaCard({
   href,
   linkAs: LinkComponent = 'a',
   as: Element = 'article',
+  place,
   className,
 }: MediaCardProps) {
   const Heading = `h${headingLevel}` as const;
   return (
     <Element
+      data-place={place}
       className={cx(
-        'relative flex min-w-0 flex-col overflow-hidden rounded-card border border-line bg-surface text-ink',
-        href && 'transition-colors duration-150 hover:border-line-field focus-within:border-line-field',
+        'relative flex min-w-0 flex-col overflow-hidden rounded-card text-ink',
+        place ? 'bg-tint' : 'border border-line bg-surface',
+        href && !place && 'transition-colors duration-150 hover:border-line-field focus-within:border-line-field',
+        href && place && 'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-focus [&:hover_h2]:underline [&:hover_h3]:underline',
         className,
       )}
     >

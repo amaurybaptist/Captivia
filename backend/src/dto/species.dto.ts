@@ -1,29 +1,19 @@
 import {
+  IsIn,
   IsNotEmpty,
   IsOptional,
   IsInt,
   Min,
   Max,
   IsString,
-  IsArray,
-  IsEnum,
   Matches,
   MaxLength,
+  ValidateBy,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
-/** Statuts IUCN Red List (valeurs officielles) */
-export enum IucnStatus {
-  EX = 'EX',
-  EW = 'EW',
-  CR = 'CR',
-  EN = 'EN',
-  VU = 'VU',
-  NT = 'NT',
-  LC = 'LC',
-  DD = 'DD',
-  NE = 'NE',
-}
+/** Langues de l'interface. */
+export const CONTENT_LOCALES = ['fr', 'en', 'es', 'de', 'it', 'pt'] as const;
 
 export class SearchSpeciesDto {
   @IsOptional()
@@ -42,56 +32,26 @@ export class SearchSpeciesDto {
   @Type(() => Number)
   @IsInt()
   @Min(0)
+  @Max(10_000)
   offset?: number = 0;
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  kingdom?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  phylum?: string;
-
+  /** Classe GBIF du groupe choisi (Mammalia, Aves, Reptilia…). */
   @IsOptional()
   @IsString()
   @MaxLength(100)
   class?: string;
 
+  /** `catalog` : fiches Captivia (défaut) ; `gbif` : taxonomie mondiale, à la demande. */
   @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  order?: string;
+  @IsIn(['catalog', 'gbif'])
+  source?: 'catalog' | 'gbif';
+}
 
+export class SpeciesLocaleDto {
+  /** Langue préférée du contenu ; sans traduction, chaque section revient en français. */
   @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  family?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  genus?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  rank?: string;
-
-  @IsOptional()
-  @IsEnum(IucnStatus)
-  iucnStatus?: IucnStatus;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  country?: string;
-
-  @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  sources?: ('gbif' | 'wikipedia' | 'wikidata')[];
+  @IsIn(CONTENT_LOCALES)
+  locale?: string;
 }
 
 export class GetSpeciesDto {
@@ -102,48 +62,13 @@ export class GetSpeciesDto {
   @Matches(/^[1-9]\d*$/, {
     message: 'id must be a positive numeric string',
   })
+  // Au-delà d'un entier PostgreSQL, la lecture échouait en erreur 500.
+  @ValidateBy({
+    name: 'isSpeciesId',
+    validator: {
+      validate: (value: unknown) => Number(value) <= 2_147_483_647,
+      defaultMessage: () => 'id is out of range',
+    },
+  })
   id: string;
-}
-
-export class GetSpeciesWithSourcesDto {
-  @IsNotEmpty()
-  @IsString()
-  id: string;
-
-  @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  sources?: ('gbif' | 'wikipedia' | 'wikidata')[];
-}
-
-export class ConservationStatusDto {
-  @IsNotEmpty()
-  @IsString()
-  qid: string;
-
-  @IsOptional()
-  @IsEnum(['iucn', 'cites', 'berne', 'cms'])
-  statusType?: string;
-}
-
-export class GetVernacularNamesDto {
-  @IsNotEmpty()
-  @IsString()
-  id: string;
-
-  @IsOptional()
-  @IsString()
-  language?: string;
-}
-
-export class GetWikipediaDto {
-  @IsNotEmpty()
-  @IsString()
-  title: string;
-}
-
-export class GetWikidataDto {
-  @IsNotEmpty()
-  @IsString()
-  qid: string;
 }

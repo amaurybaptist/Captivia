@@ -1,0 +1,40 @@
+{
+  "title": "Who am I?",
+  "clues": {
+    "habitat": "Home",
+    "size": "Size",
+    "lifespan": "Lifespan",
+    "behaviour": "Behaviour",
+    "feature": "Telltale sign",
+    "latin": "Latin name",
+    "photo": "Photo"
+  },
+  "play": {
+    "prompt": "Your answer",
+    "guess": "Guess",
+    "next": "See the next clue",
+    "giveUp": "Show the answer",
+    "progress": "Clue {clues} of {total}"
+  },
+  "verdict": {
+    "correct": "That’s the one.",
+    "close": "You’re on the right track. Now find the exact species.",
+    "wrong": "Not this animal. Here’s another clue.",
+    "lost": "Not this animal."
+  },
+  "rank": {
+    "expert": "You know this one by heart.",
+    "sharp": "You spotted it early.",
+    "good": "Found before the photo.",
+    "photo": "Recognised from the photo.",
+    "missed": "Better luck next time."
+  },
+  "answer": "It was: {name}",
+  "share": {
+    "title": "Captivia · Who am I? No. {number}",
+    "freeTitle": "Captivia · Who am I?",
+    "found": "Found with {clues} clues out of {total}",
+    "foundOne": "Found on the very first clue",
+    "missed": "Not found this time"
+  }
+}

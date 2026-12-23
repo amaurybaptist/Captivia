@@ -67,6 +67,7 @@ model User {
   passwordResetTokens     PasswordResetToken[]
   refreshTokens           RefreshToken[]
   emailVerificationTokens EmailVerificationToken[]
+  emailChangeTokens       EmailChangeToken[]
   subscriptions           Subscription[]
   paymentEvents           PaymentEvent[]
 
@@ -83,11 +84,17 @@ model User {
   communityModerationTaken   CommunityModerationAction[] @relation("CommunityModerationOperator")
   communityHandleHolds       CommunityHandleHold[]
   communityUploadAttempts    CommunityUploadAttempt[]
+  communityNotifications       CommunityNotification[] @relation("CommunityNotificationRecipient")
+  communityNotificationsCaused CommunityNotification[] @relation("CommunityNotificationActor")
+  communityUserReportsMade     CommunityUserReport[]   @relation("CommunityUserReporter")
+  communityUserReportsReceived CommunityUserReport[]   @relation("CommunityUserReported")
 
   /// Purge des invités inactifs (GuestPurgeService).
   @@index([isGuest, lastActiveAt])
   habitatProjects         HabitatProject[]
   quizRuns                QuizRun[]
+  expenses                Expense[]
+  careShares              CareShare[]
 }
 
 // ============================================
@@ -235,6 +242,20 @@ model Animal {
   fatherId  String? // FK -> Animal.id (père, SetNull à la suppression)
   motherId  String? // FK -> Animal.id (mère, SetNull à la suppression)
   groupName String? // Enclos / groupe libre (max 100 chars, CHECK SQL)
+  // Identité (fiche imprimable, affiche « animal perdu »)
+  identificationNumber String? // puce, tatouage, bague (max 64, CHECK SQL)
+  identificationType   String? // microchip | tattoo | ring | other — CHECK SQL "Animal_identificationType_check"
+  sterilized           Boolean? // null = non renseigné
+  distinctiveMarks     String? // signes particuliers (max 500, CHECK SQL)
+  allergies            String? // allergies et intolérances (max 500, CHECK SQL)
+  // Animal qui n'est plus suivi : hors agenda, rappels, accueil et page publique ; le carnet reste lisible.
+  archivedAt           DateTime? @db.Timestamptz(3)
+  archiveReason        String? // deceased | rehomed | other — CHECK SQL "Animal_archiveReason_check"
+  // Avis de recherche : affiché sur la page publique seulement quand `lostSince` est posé par le propriétaire.
+  lostSince            DateTime? @db.Timestamptz(3)
+  lostPlace            String? // lieu de la disparition (max 200, CHECK SQL)
+  lostMessage          String? // consignes (max 500, CHECK SQL)
+  lostContact          String? // téléphone ou e-mail choisi par le propriétaire, rendu public (max 120, CHECK SQL)
   createdAt  DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt  DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -265,6 +286,10 @@ model Animal {
   @@index([motherId])
   @@index([groupName])
   habitatProjects HabitatProject[]
+  environmentReadings EnvironmentReading[]
+  expenses            Expense[]
+  careShares          CareShareAnimal[]
+  careShareEntries    CareShareEntry[]
 }
 
 // Carnet de santé : vaccin, opération, nourriture spécifique, antécédant médical, intervention chirurgicale
@@ -312,8 +337,11 @@ model Medication {
   name          String
   dose          String
   unit          String?
-  frequency     String // daily | every_x_hours | weekly
+  frequency     String // daily | every_x_hours | weekly | every_x_days | every_x_months
   intervalHours Int?      // requis si frequency = every_x_hours
+  intervalCount Int?      // nombre de jours ou de mois : requis si frequency = every_x_days | every_x_months
+  times         String[]  @default([]) // heures de prise "HH:mm" (vide : 08:00) ; `every_x_hours` part de la première
+  kind          String    @default("treatment") // treatment | dewormer | antiparasitic | supplement — CHECK SQL
   startDate     DateTime  @db.Timestamptz(3)
   endDate       DateTime? @db.Timestamptz(3)
   notes         String?
@@ -340,6 +368,7 @@ model VetAppointment {
   notes        String?
   status       String    @default("scheduled") // scheduled | done | cancelled
   reminderDays Int[]     @default([7, 1]) // jours avant le RDV pour les rappels (J-N)
+  reminderHours Int?     @default(2) // rappel le jour même, N heures avant (1 à 24) ; NULL = aucun
   createdAt    DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -413,7 +442,7 @@ model SpeciesRoutineTemplate {
 model BreedingRecord {
   id             String   @id @default(uuid())
   animalId       String
-  eventType      String   // heat | mating | pregnancy | birth | weaning
+  eventType      String   // heat | mating | pregnancy | birth | weaning | laying | incubation | hatching
   date           DateTime @db.Timestamptz(3) // date de l'événement
   partnerName    String?  // nom / identifiant du partenaire
   offspringCount Int?     // nombre de petits (requis si eventType = birth)
@@ -541,9 +570,11 @@ model NotificationEvent {
   @@index([medicationId])
   @@index([appointmentId])
   @@index([vaccinationId])
+  @@index([animalId])
   @@index([userId, status, scheduledAt])
   @@unique([userId, sourceKey, scheduledAt])
   occurrenceKey  String?  @unique
+  /// Index partiel SQL "NotificationEvent_snoozedUntil_partial_idx" (Prisma ne sait pas le décrire).
   snoozedUntil   DateTime? @db.Timestamptz(3)
   deliveryVersion Int     @default(0)
   deliveries   NotificationDelivery[]
@@ -567,6 +598,9 @@ model SpeciesProfile {
   domesticationType   String    // Type de domestication (domestique, semi-domestique, NAC)
   description         String?   // Description courte (max 500 chars)
   sourceUrl           String?   // URL de la source de la description (Wikipedia FR ou guide spécialisé)
+  /// Texte de recherche : noms, alias, nom latin et groupe, sans accent, tiret ni apostrophe, en minuscules.
+  /// Rempli par chaque import (seed, races, enrichissement) ; '' = pas encore calculé.
+  searchText          String    @default("")
   createdAt           DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt           DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -583,12 +617,14 @@ model SpeciesProfile {
   legislations     SpeciesLegislation[]
   reproductions    SpeciesReproduction[]
   routineTemplates SpeciesRoutineTemplate[]
+  names            SpeciesName[]
 
   @@index([category])
   @@index([domesticationType])
   /// W1-09 — recherche « contient » insensible à la casse (ILIKE '%x%') : index trigram (extension pg_trgm).
   @@index([commonNameFr(ops: raw("gin_trgm_ops"))], type: Gin, map: "SpeciesProfile_commonNameFr_trgm_idx")
   @@index([scientificName(ops: raw("gin_trgm_ops"))], type: Gin, map: "SpeciesProfile_scientificName_trgm_idx")
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin, map: "SpeciesProfile_searchText_trgm_idx")
 }
 
 model SpeciesFeeding {
@@ -839,6 +875,10 @@ model CommunityProfile {
   ageConfirmedAt  DateTime  @db.Timestamptz(3)
   /// Copie d'affichage de User.communitySuspendedUntil (source de vérité : le compte).
   suspendedUntil  DateTime? @db.Timestamptz(3)
+  /// Préférences d'activité (distinctes des rappels de soins) : réponses, réactions, envoi en push.
+  notifyReplies   Boolean   @default(true)
+  notifyReactions Boolean   @default(true)
+  notifyPush      Boolean   @default(false)
   createdAt       DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -890,6 +930,8 @@ model CommunityPost {
   reviewedAt       DateTime?                 @db.Timestamptz(3)
   /// Question : commentaire marqué « réponse utile » par l'auteur.
   helpfulCommentId String?                   @unique
+  /// Dernière modification par l'auteur (affichée « modifié »).
+  editedAt         DateTime?                 @db.Timestamptz(3)
   createdAt        DateTime                  @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime                  @updatedAt @db.Timestamptz(3)
 
@@ -900,6 +942,7 @@ model CommunityPost {
   comments       CommunityComment[]
   reactions      CommunityReaction[]
   reports        CommunityReport[]
+  notifications  CommunityNotification[]
 
   @@index([status, createdAt, id])
   @@index([speciesCategory, status, createdAt])
@@ -918,6 +961,7 @@ model CommunityComment {
   status     CommunityContentStatus @default(VISIBLE)
   hiddenAt   DateTime?              @db.Timestamptz(3)
   reviewedAt DateTime?              @db.Timestamptz(3)
+  editedAt   DateTime?              @db.Timestamptz(3)
   createdAt  DateTime               @default(now()) @db.Timestamptz(3)
   updatedAt  DateTime               @updatedAt @db.Timestamptz(3)
 
@@ -927,6 +971,7 @@ model CommunityComment {
   replies    CommunityComment[] @relation("CommunityReplies")
   helpfulFor CommunityPost?     @relation("CommunityHelpful")
   reports    CommunityReport[]
+  notifications CommunityNotification[]
 
   @@index([postId, createdAt])
   @@index([authorId, createdAt])
@@ -952,6 +997,9 @@ model CommunityReport {
   reporterId String
   postId     String?
   commentId  String?
+  /// Copie de la cible (type et identifiant) : le suivi du signalement survit à la suppression du contenu.
+  targetType CommunityModerationTarget?
+  targetId   String?
   reason     CommunityReason
   /// Précisions facultatives (≤ 500 caractères).
   details    String?
@@ -964,8 +1012,8 @@ model CommunityReport {
   createdAt  DateTime              @default(now()) @db.Timestamptz(3)
 
   reporter User                       @relation(fields: [reporterId], references: [id], onDelete: Cascade)
-  post     CommunityPost?             @relation(fields: [postId], references: [id], onDelete: Cascade)
-  comment  CommunityComment?          @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  post     CommunityPost?             @relation(fields: [postId], references: [id], onDelete: SetNull)
+  comment  CommunityComment?          @relation(fields: [commentId], references: [id], onDelete: SetNull)
   decision CommunityModerationAction? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
 
   @@unique([reporterId, postId])
@@ -1025,8 +1073,10 @@ model CommunityModerationAction {
   subject  User? @relation("CommunityModerationSubject", fields: [subjectId], references: [id], onDelete: SetNull)
   operator User? @relation("CommunityModerationOperator", fields: [operatorId], references: [id], onDelete: SetNull)
   reports  CommunityReport[]
+  userReports CommunityUserReport[]
 
   @@index([subjectId, createdAt])
+  @@index([operatorId])
   @@index([targetType, targetId])
   @@index([appealStatus, appealedAt])
   @@index([createdAt])
@@ -1125,4 +1175,196 @@ model HabitatProject {
 
   @@index([userId, updatedAt])
   @@index([animalId])
+}
+
+/// Relevé des conditions de vie (eau d'un aquarium, air d'un terrarium), saisi par le propriétaire.
+/// Au moins une mesure par relevé (CHECK SQL "EnvironmentReading_values_check").
+model EnvironmentReading {
+  id                 String   @id @default(uuid())
+  animalId           String
+  takenAt            DateTime @db.Timestamptz(3)
+  /// Eau de l'aquarium, ou zone fraîche / ambiante du terrarium (°C).
+  temperatureC       Float?
+  /// Point chaud du terrarium (°C).
+  hotspotC           Float?
+  humidity           Float? // %
+  ph                 Float?
+  ammonia            Float? // mg/l
+  nitrite            Float? // mg/l
+  nitrate            Float? // mg/l
+  gh                 Float? // °dGH
+  kh                 Float? // °dKH
+  salinity           Float? // densité (1.020 à 1.030 en marin)
+  waterChangePercent Int? // part d'eau renouvelée
+  notes              String?
+  createdAt          DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime @updatedAt @db.Timestamptz(3)
+
+  animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
+
+  @@index([animalId, takenAt])
+}
+
+/// Dépense notée par le propriétaire. Montant en centimes, jamais converti d'une devise à l'autre.
+model Expense {
+  id          String   @id @default(uuid())
+  userId      String
+  /// NULL : dépense commune à tous les animaux, ou animal supprimé depuis.
+  animalId    String?
+  category    String // food | vet | medication | equipment | grooming | insurance | boarding | other — CHECK SQL
+  amountCents Int // 1 à 100 000 000
+  currency    String // ISO 4217 en majuscules
+  spentAt     DateTime @db.Timestamptz(3) // date calendaire (minuit UTC)
+  label       String? // max 120
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animal Animal? @relation(fields: [animalId], references: [id], onDelete: SetNull)
+
+  @@index([userId, spentAt])
+  @@index([animalId])
+}
+
+/// Lien de garde : le propriétaire confie les soins du jour à un proche, pour une période bornée.
+model CareShare {
+  id           String    @id @default(uuid())
+  userId       String
+  /// sha256(jeton) en hexadécimal, JAMAIS le jeton en clair (affiché une seule fois).
+  tokenHash    String    @unique
+  label        String // « Week-end chez Léa » (max 80)
+  startsAt     DateTime  @db.Timestamptz(3)
+  endsAt       DateTime  @db.Timestamptz(3) // au plus 61 jours après le début (CHECK SQL)
+  instructions String? // max 3000
+  contactName  String?
+  contactPhone String?
+  vetName      String?
+  vetPhone     String?
+  /// Le gardien peut-il marquer un soin comme fait et laisser un mot ?
+  canCheck     Boolean   @default(true)
+  revokedAt    DateTime? @db.Timestamptz(3)
+  lastViewedAt DateTime? @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
+
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animals CareShareAnimal[]
+  entries CareShareEntry[]
+
+  @@index([userId, endsAt])
+  @@index([endsAt])
+}
+
+model CareShareAnimal {
+  shareId  String
+  animalId String
+
+  share  CareShare @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  animal Animal    @relation(fields: [animalId], references: [id], onDelete: Cascade)
+
+  @@id([shareId, animalId])
+  @@index([animalId])
+}
+
+/// Ce que le gardien a fait ou noté. `check` : un soin de l'agenda (sourceKey + scheduledAt) ; `note` : un mot.
+model CareShareEntry {
+  id          String    @id @default(uuid())
+  shareId     String
+  animalId    String?
+  kind        String // check | note — CHECK SQL
+  sourceKey   String?
+  scheduledAt DateTime? @db.Timestamptz(3)
+  note        String? // max 500
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  share  CareShare @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  animal Animal?   @relation(fields: [animalId], references: [id], onDelete: Cascade)
+
+  /// Un même soin ne se coche qu'une fois par lien.
+  @@unique([shareId, sourceKey, scheduledAt])
+  @@index([shareId, createdAt])
+  @@index([animalId])
+}
+
+/// Changement d'adresse e-mail en attente : la nouvelle adresse ne remplace l'ancienne qu'après confirmation.
+model EmailChangeToken {
+  id        String   @id @default(uuid())
+  userId    String
+  /// Nouvelle adresse, normalisée (minuscules, sans espaces) comme User.email.
+  newEmail  String
+  /// sha256(jeton) en hexadécimal, JAMAIS le jeton en clair.
+  tokenHash String   @unique
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Nom courant d'une espèce ou d'une race dans une langue, avec sa source. Jamais de nom traduit sans source.
+model SpeciesName {
+  speciesId Int
+  locale    String // en | es | de | it | pt — le français reste dans SpeciesProfile.commonNameFr
+  name      String // max 120
+  sourceUrl String
+
+  species SpeciesProfile @relation(fields: [speciesId], references: [speciesId], onDelete: Cascade)
+
+  @@id([speciesId, locale])
+  @@index([locale, name])
+}
+
+/// Activité de la communauté adressée à un membre (réponse, réaction, réponse utile). Regroupée par publication.
+model CommunityNotification {
+  id        String    @id @default(uuid())
+  userId    String
+  kind      String // comment | reply | like | helpful | moderation — CHECK SQL
+  /// Dernière personne à l'origine de l'activité ; NULL si son compte est supprimé.
+  actorId   String?
+  postId    String?
+  commentId String?
+  /// Nombre d'actions regroupées depuis la dernière lecture.
+  count     Int       @default(1)
+  /// Clé de regroupement : « like:<postId> », « comment:<postId> », « reply:<commentId> »…
+  groupKey  String
+  readAt    DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
+
+  user    User              @relation("CommunityNotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor   User?             @relation("CommunityNotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  post    CommunityPost?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment CommunityComment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupKey])
+  @@index([userId, readAt, updatedAt])
+  @@index([actorId])
+  @@index([postId])
+  @@index([commentId])
+  @@index([updatedAt])
+}
+
+/// Signalement d'un membre (pseudo, avatar, comportement), distinct du signalement d'un contenu.
+model CommunityUserReport {
+  id            String                @id @default(uuid())
+  reporterId    String
+  profileUserId String
+  reason        CommunityReason
+  details       String? // max 500
+  status        CommunityReportStatus @default(OPEN)
+  resolvedAt    DateTime?             @db.Timestamptz(3)
+  decisionId    String?
+  notifiedAt    DateTime?             @db.Timestamptz(3)
+  createdAt     DateTime              @default(now()) @db.Timestamptz(3)
+
+  reporter User                       @relation("CommunityUserReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  profile  User                       @relation("CommunityUserReported", fields: [profileUserId], references: [id], onDelete: Cascade)
+  decision CommunityModerationAction? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
+
+  @@unique([reporterId, profileUserId])
+  @@index([status, createdAt])
+  @@index([profileUserId, status])
+  @@index([decisionId])
 }

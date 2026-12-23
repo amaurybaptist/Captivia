@@ -8,7 +8,7 @@ export interface LockedSlotProps {
   title: ReactNode;
   /** Ce que débloque l'offre, concrètement (« Suivez jusqu'à 20 animaux, chacun avec son carnet. »). */
   value: ReactNode;
-  /** Une action (« Découvrir Premium » ou « Créer un compte » pour un invité). */
+  /** Une action (« Voir Premium » ou « Créer un compte » pour un invité). */
   action: ReactNode;
   /** Mention de l'offre (`<PremiumBadge>`). */
   badge?: ReactNode;
@@ -17,14 +17,13 @@ export interface LockedSlotProps {
 
 /**
  * Emplacement verrouillé, à la place de la carte « Ajouter un animal » quand la limite est
- * atteinte (invité et compte gratuit : 1 animal). Cadre en pointillés comme une case de carnet
- * encore libre, cadenas au trait, la valeur avant le prix. Jamais de flou ni de modale imposée.
+ * atteinte (invité et compte gratuit : 1 animal). Fond creusé, cadenas au trait, la valeur avant le prix. Jamais de flou ni de modale imposée.
  */
 export function LockedSlot({ title, value, action, badge, className }: LockedSlotProps) {
   return (
     <div
       className={cx(
-        'flex min-h-full flex-col justify-between gap-4 rounded-card border border-dashed border-line-strong p-5',
+        'flex min-h-full flex-col justify-between gap-4 rounded-card bg-sunken p-5',
         className,
       )}
     >
@@ -70,7 +69,8 @@ export function GuestBanner({ title, description, action, dismissLabel, onDismis
       aria-label={typeof title === 'string' ? title : undefined}
       className={cx('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-line bg-sunken px-4 py-3', className)}
     >
-      <div className="min-w-0 flex-1">
+      {/* Sous 14 rem de texte, les boutons passent à la ligne : pas de colonne étroite sur téléphone. */}
+      <div className="min-w-0 flex-[1_1_14rem]">
         <p className="m-0 font-medium text-ink">{title}</p>
         {description ? <p className="m-0 text-ui text-ink-2">{description}</p> : null}
       </div>
@@ -116,7 +116,7 @@ export function Steps({ steps, current, progressLabel, className, ...props }: St
   return (
     <div className={cx('grid gap-2', className)}>
       {progressLabel ? <p className="m-0 font-mono text-meta text-ink-2">{progressLabel}</p> : null}
-      <ol className="m-0 flex list-none gap-2 p-0" aria-label={props['aria-label']}>
+      <ol className="m-0 flex min-w-0 list-none gap-2 p-0" aria-label={props['aria-label']}>
         {steps.map((label, index) => {
           const state = index < current ? 'done' : index === current ? 'current' : 'todo';
           return (

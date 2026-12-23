@@ -1,0 +1,976 @@
+[
+ {
+  "speciesId": 2370102,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Bâtonnets pour cichlidés",
+     "frequency": "tous les jours",
+     "notes": "La base de la ration, de bonne qualité."
+    },
+    {
+     "name": "Vers de terre, crevettes et moules, vivants ou surgelés",
+     "frequency": "régulièrement, en complément",
+     "notes": "Laissez la carapace des crevettes : son carotène entretient la couleur orangée du poisson."
+    },
+    {
+     "name": "Petits pois et épinards",
+     "notes": "Les végétaux doivent tenir une bonne place dans la ration."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Cœur de bœuf et autres viandes rouges",
+     "reason": "Trop riches en protéines, ils peuvent perturber sa digestion."
+    },
+    {
+     "name": "Poissons vivants",
+     "reason": "Il en mange dans la nature, mais ils n’apportent presque rien de plus en aquarium."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Il essaie de manger presque tout ce qui passe devant lui. Donnez-lui ce qu’il avale en deux à cinq minutes, puis retirez les restes.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Amphilophus-citrinellus.html",
+     "title": "Amphilophus citrinellus — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/amphilophus-citrinellus/",
+     "title": "Amphilophus citrinellus — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "Fish diet — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 23,
+   "tempMax": 26,
+   "minSpaceSize": "Un seul poisson : un bac d’au moins 150 × 45 cm au sol. Pour un couple, comptez environ 180 cm de long. Avec d’autres espèces, il faut plus de 1 000 litres, et la cohabitation reste risquée.",
+   "lightNeeds": "Huit à dix heures de lumière par jour conviennent à la plupart des poissons. Éteignez la nuit et éloignez le bac des fenêtres : l’eau pourrait trop chauffer.",
+   "activityEnrichment": "Il creuse et retourne le fond chaque jour. Choisissez des roches, des racines et de grands pots trop lourds pour lui, plutôt que des plantes. Protégez le chauffage et les tuyaux, qu’il attaque, et fermez le bac avec un couvercle lourd : il peut sauter.",
+   "hygieneNotes": "Il salit beaucoup son eau. Il lui faut un filtre très puissant, une eau bien oxygénée et un changement d’eau important chaque semaine. Neutralisez le chlore de l’eau du robinet avant de la verser.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/amphilophus-citrinellus/",
+     "title": "Amphilophus citrinellus — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Amphilophus-citrinellus.html",
+     "title": "Amphilophus citrinellus — FishBase"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Cette fiche décrit le cichlidé de Midas, pas le « perroquet » vendu en aquariophilie, un hybride issu de croisements. Grand poisson querelleur (jusqu’à 35 cm sans la queue), très agressif et territorial quand il se reproduit. Il apprend vite à reconnaître la personne qui s’occupe de lui. Quand il garde ses œufs, il peut s’en prendre aux doigts plongés dans l’eau.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Cohabitation difficile, même avec ses semblables : un mâle tue souvent la femelle placée d’un coup dans son bac. Lors de la ponte, il tue presque toujours les autres poissons du bac.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/amphilophus-citrinellus/",
+     "title": "Amphilophus citrinellus — Seriously Fish"
+    },
+    {
+     "type": "official",
+     "url": "https://tnaqua.org/animal/midas-cichlid/",
+     "title": "Midas Cichlid — Tennessee Aquarium"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Parasites intestinaux des cichlidés (Spironucleus, Hexamita)",
+     "symptoms": "Chez les cichlidés : poisson amorphe, amaigri, avec des selles blanches et filamenteuses.",
+     "prevention": "Évitez le surpeuplement et les autres sources de stress, qui peuvent déclencher la maladie.",
+     "whenToConsult": "S’il maigrit ou si ses selles deviennent blanches, demandez l’avis d’un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Maladie des points blancs (ich)",
+     "symptoms": "De tout petits points blancs sur la peau, les branchies et les nageoires.",
+     "prevention": "Gardez tout nouveau poisson à part, au moins 30 à 60 jours, avant de l’ajouter au bac.",
+     "whenToConsult": "Dès les premiers points blancs, contrôlez l’eau et contactez un vétérinaire spécialisé en poissons : ce parasite se multiplie vite et peut tuer."
+    },
+    {
+     "name": "Intoxication à l’ammoniac et mauvaise qualité de l’eau",
+     "symptoms": "Un poisson qui aspire sans cesse l’air à la surface manque d’oxygène ou vit dans une eau de mauvaise qualité.",
+     "prevention": "Un filtre très puissant, car il produit beaucoup de déchets, et un changement d’eau important chaque semaine.",
+     "whenToConsult": "Testez l’eau tout de suite. Si le poisson reste mal, contactez un vétérinaire spécialisé en poissons."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/amphilophus-citrinellus/",
+     "title": "Amphilophus citrinellus — Seriously Fish"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5300178,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Paillettes ou granulés",
+     "frequency": "une à trois fois par jour",
+     "notes": "Ce que vos poissons mangent en une à deux minutes. Variez les produits d’un jour à l’autre."
+    },
+    {
+     "name": "Épinards blanchis ou paillettes végétales",
+     "notes": "Les végétaux doivent représenter une bonne part de la ration."
+    },
+    {
+     "name": "Algues (spiruline, feuilles ou pastilles)",
+     "frequency": "en petites quantités",
+     "notes": "En aquarium, il broute aussi les algues vertes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments encore congelés",
+     "reason": "Décongelez-les avant de les donner, sans micro-ondes, et jetez ce qui reste."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Variez les aliments : un même menu chaque jour ne lui convient pas. Retirez les restes tous les jours.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-sphenops/",
+     "title": "Poecilia sphenops — Seriously Fish"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/molly-fish-care-sheet",
+     "title": "Molly Fish Care Sheet — PetMD"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Poecilia-sphenops.html",
+     "title": "Poecilia sphenops — FishBase"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 21,
+   "tempMax": 28,
+   "minSpaceSize": "Un bac de 90 × 30 cm au sol, soit environ 81 litres. Prévoyez un groupe d’au moins quatre mollys.",
+   "lightNeeds": "Huit à dix heures de lumière par jour conviennent à la plupart des poissons. Éteignez la nuit et éloignez le bac des fenêtres : l’eau pourrait trop chauffer.",
+   "activityEnrichment": "Beaucoup de cachettes et de plantes, placées sur les bords pour laisser de l’espace de nage au centre. Les plantes vivantes lui servent aussi de nourriture. Un couvercle bien ajusté l’empêche de s’échapper.",
+   "hygieneNotes": "Il a besoin d’une eau dure, riche en calcium et en magnésium (dureté de 15 à 30 dH), avec un pH de 7 à 8,5. Un filtre est indispensable. Changez environ un quart de l’eau chaque semaine, jamais la totalité : vous perdriez les bonnes bactéries. Neutralisez le chlore de l’eau du robinet avant de la verser.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-sphenops/",
+     "title": "Poecilia sphenops — Seriously Fish"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/molly-fish-care-sheet",
+     "title": "Molly Fish Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Poisson paisible et sociable, qui nage surtout en surface et au milieu du bac. Les mâles poursuivent beaucoup les femelles. La forme noire est souvent fragile et sujette aux maladies : une eau dure et basique l’aide à rester en forme.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Gardez-le en groupe d’au moins quatre, avec environ trois femelles pour un mâle. Choisissez des voisins calmes qui aiment aussi l’eau dure. Évitez de le mêler au molly voile : les deux espèces se croisent.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-sphenops/",
+     "title": "Poecilia sphenops — Seriously Fish"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/molly-fish-care-sheet",
+     "title": "Molly Fish Care Sheet — PetMD"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 103944040,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Épinards blanchis ou paillettes végétales",
+     "notes": "À prévoir dans la ration : sans assez de végétaux, la grande nageoire dorsale du mâle peut mal se développer."
+    },
+    {
+     "name": "Paillettes ou granulés",
+     "frequency": "une à trois fois par jour",
+     "notes": "Ce que vos poissons mangent en une à deux minutes. Variez les produits d’un jour à l’autre."
+    },
+    {
+     "name": "Algues",
+     "notes": "Dans la nature, il se nourrit surtout d’algues. Laissez-en pousser un peu dans le bac."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments encore congelés",
+     "reason": "Décongelez-les avant de les donner, sans micro-ondes, et jetez ce qui reste."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Variez les aliments, avec toujours une part végétale. Retirez les restes tous les jours.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Poecilia-latipinna.html",
+     "title": "Poecilia latipinna — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-latipinna/",
+     "title": "Poecilia latipinna — Seriously Fish"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/molly-fish-care-sheet",
+     "title": "Molly Fish Care Sheet — PetMD"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 21,
+   "tempMax": 26,
+   "minSpaceSize": "Au moins 150 litres pour un groupe de quatre : comptez 38 à 57 litres par poisson, car il grandit plus que les autres mollys. La base du bac mesure au moins 76 × 38 cm.",
+   "lightNeeds": "Huit à dix heures de lumière par jour conviennent à la plupart des poissons. Éteignez la nuit et éloignez le bac des fenêtres : l’eau pourrait trop chauffer.",
+   "activityEnrichment": "Un bac très planté, avec un espace libre pour nager. Il grignote les plantes à feuilles tendres. Ajoutez des cachettes et un couvercle bien ajusté : il peut s’échapper.",
+   "hygieneNotes": "Il a besoin d’une eau dure, riche en calcium et en magnésium (dureté de 15 à 35 dH), avec un pH de 7 à 8,5. Un filtre est indispensable. Changez environ un quart de l’eau chaque semaine, jamais la totalité : vous perdriez les bonnes bactéries. Neutralisez le chlore de l’eau du robinet avant de la verser.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-latipinna/",
+     "title": "Poecilia latipinna — Seriously Fish"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/molly-fish-care-sheet",
+     "title": "Molly Fish Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Poisson sociable, qui nage surtout en surface et au milieu du bac. Le mâle porte une grande nageoire dorsale en forme de voile. Les mâles peuvent se battre entre eux, surtout en période de reproduction, et poursuivent beaucoup les femelles.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Gardez-le en groupe d’au moins quatre, avec deux ou trois femelles pour un mâle. Il cohabite avec des poissons calmes qui aiment l’eau dure, mais peut harceler les plus petits en grandissant. Une seule espèce de molly par bac : elles se croisent.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/molly-fish-care-sheet",
+     "title": "Molly Fish Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-latipinna/",
+     "title": "Poecilia latipinna — Seriously Fish"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Affaiblissement dû à une eau trop peu calcaire ou acide",
+     "symptoms": "Il s’affaiblit assez vite. Souvent, il tremble sur place, garde les nageoires collées au corps ou développe une mousse, due à un champignon.",
+     "prevention": "Une eau calcaire (dureté de 15 à 35 dH) au pH basique. Testez-la régulièrement.",
+     "whenToConsult": "S’il nage mollement ou si des dépôts blancs apparaissent, testez l’eau et contactez votre vétérinaire."
+    },
+    {
+     "name": "Maladie des points blancs (ich)",
+     "symptoms": "De tout petits points blancs sur la peau, les branchies et les nageoires.",
+     "prevention": "Gardez tout nouveau poisson à part, au moins 30 à 60 jours, avant de l’ajouter au bac.",
+     "whenToConsult": "Dès que des points blancs apparaissent, contactez votre vétérinaire : ce parasite se multiplie vite et peut tuer."
+    },
+    {
+     "name": "Hydropisie (ventre gonflé de liquide)",
+     "symptoms": "Le corps gonfle et les écailles se soulèvent.",
+     "prevention": "Une eau de bonne qualité et un bac qui n’est pas surpeuplé.",
+     "whenToConsult": "Dès que le ventre gonfle ou que les écailles se dressent, contactez votre vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-latipinna/",
+     "title": "Poecilia latipinna — Seriously Fish"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/molly-fish-care-sheet",
+     "title": "Molly Fish Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 103975114,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Paillettes ou granulés de bonne qualité",
+     "frequency": "une à deux fois par jour",
+     "notes": "Ce que vos poissons mangent en une à deux minutes."
+    },
+    {
+     "name": "Vers de vase et larves de moustique, vivants ou surgelés",
+     "frequency": "en complément",
+     "notes": "Il se porte mieux avec un menu varié qu’avec des aliments secs seuls."
+    },
+    {
+     "name": "Daphnies (petits crustacés d’eau douce), vivantes ou surgelées",
+     "frequency": "en complément"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments encore congelés",
+     "reason": "Décongelez-les toujours avant de les donner, sans micro-ondes."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Ne donnez pas trop : les restes dégradent la qualité de l’eau.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Hyphessobrycon-herbertaxelrodi.html",
+     "title": "Hyphessobrycon herbertaxelrodi — FishBase"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/tetra-fish-care-sheet",
+     "title": "Tetra Fish Care — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/",
+     "title": "Hyphessobrycon herbertaxelrodi — Seriously Fish"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 23,
+   "tempMax": 27,
+   "minSpaceSize": "Au moins 80 × 30 cm au sol, soit environ 72 litres, pour un groupe de huit à dix poissons au minimum.",
+   "lightNeeds": "Les tétras aiment les coins sombres et ombragés : quelques plantes flottantes adoucissent la lumière. Huit à dix heures d’éclairage par jour conviennent à la plupart des poissons, puis l’obscurité la nuit.",
+   "activityEnrichment": "Un fond de sable, des racines et des branches, ou un bac très planté. Des feuilles mortes séchées offrent des cachettes et un peu de nourriture. Gardez un espace libre pour nager.",
+   "hygieneNotes": "Il lui faut une eau douce à moyennement dure (1 à 12 dH). Un filtre est indispensable. Changez environ un quart de l’eau chaque semaine, jamais la totalité d’un coup, et neutralisez le chlore de l’eau du robinet. Gardez une température stable : plus de 1 °C d’écart en 24 heures peut stresser les tétras.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/",
+     "title": "Hyphessobrycon herbertaxelrodi — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Hyphessobrycon-herbertaxelrodi.html",
+     "title": "Hyphessobrycon herbertaxelrodi — FishBase"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/tetra-fish-care-sheet",
+     "title": "Tetra Fish Care — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit poisson de banc, très paisible, qui nage au milieu et en haut de l’aquarium. En groupe, et avec d’autres poissons de banc autour de lui, il se sent en sécurité et se montre plus naturel.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithOtherAnimals": "Gardez-le en groupe d’au moins huit à dix, mâles et femelles. Il s’entend avec d’autres poissons paisibles de sa taille, comme de petits poissons-chats. Évitez les espèces prédatrices.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/",
+     "title": "Hyphessobrycon herbertaxelrodi — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Hyphessobrycon-herbertaxelrodi.html",
+     "title": "Hyphessobrycon herbertaxelrodi — FishBase"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/tetra-fish-care-sheet",
+     "title": "Tetra Fish Care — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/company",
+     "title": "Fish company — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie des points blancs (ich)",
+     "symptoms": "De tout petits points blancs sur la peau, les branchies et les nageoires.",
+     "prevention": "Gardez tout nouveau poisson à part, au moins 30 à 60 jours. Évitez les écarts de température, qui stressent les tétras.",
+     "whenToConsult": "Dès que des points blancs apparaissent, contactez un vétérinaire : ce parasite se multiplie vite et peut tuer."
+    },
+    {
+     "name": "Maladie du néon (Pleistophora)",
+     "symptoms": "Ce parasite des muscles touche le néon et d’autres poissons de la même famille, les characidés. Taches décolorées, surtout sous la nageoire dorsale, amaigrissement, nageoires abîmées, nage désordonnée.",
+     "prevention": "Placez les nouveaux poissons en quarantaine. Retirez du bac tout poisson atteint pour protéger les autres.",
+     "whenToConsult": "Si sa couleur change ou s’il nage de façon anormale, contactez un vétérinaire. Seul un examen au microscope confirme la maladie, et il n’existe pas de traitement."
+    },
+    {
+     "name": "Hydropisie (ventre gonflé de liquide)",
+     "symptoms": "Le corps gonfle et les écailles se soulèvent.",
+     "prevention": "Une eau de bonne qualité et un bac qui n’est pas surpeuplé.",
+     "whenToConsult": "Dès que le poisson gonfle ou que ses écailles se dressent, contactez un vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/tetra-fish-care-sheet",
+     "title": "Tetra Fish Care — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "scientific",
+     "url": "https://fishpathogens.net/pathogen/pleistophora",
+     "title": "Pleistophora — Fish Pathogens, Oregon State University"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/",
+     "title": "Hyphessobrycon herbertaxelrodi — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/diseases/DiseasesSummary2.php?discode=80",
+     "title": "Plistophora Disease in neon fish — FishBase"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 103944455,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Paillettes ou granulés riches en algues",
+     "frequency": "une fois par jour",
+     "notes": "Ce que vos poissons mangent en quelques minutes."
+    },
+    {
+     "name": "Daphnies et petits vers de vase, vivants ou surgelés",
+     "frequency": "en complément",
+     "notes": "De toutes petites proies, qui varient le menu."
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "daily",
+   "specificNeeds": "Ne donnez pas trop : les restes se décomposent et rendent l’eau toxique.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+     "title": "How to look after platies and swordtails — OATA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 20,
+   "tempMax": 26,
+   "minSpaceSize": "Au moins 45 litres et 60 cm de long pour trois platys : un mâle et deux femelles. Mieux : 60 × 30 × 30 cm, soit environ 54 litres.",
+   "lightNeeds": "Un éclairage au-dessus du bac, pour marquer le jour et la nuit. Pas de soleil direct sur l’aquarium.",
+   "activityEnrichment": "Du sable ou du gravier, des plantes vivantes, des cachettes comme des pots ou de petites grottes, et un espace libre pour nager. Des zones très plantées aident à limiter le harcèlement des femelles par les mâles.",
+   "hygieneNotes": "Un filtre est indispensable. Changez environ 25 % de l’eau chaque semaine et traitez l’eau du robinet contre le chlore. Il lui faut une eau au moins moyennement dure (10 à 30 dH) et un pH de 7 à 8,2 : il dépérit dans une eau peu calcaire et acide.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/",
+     "title": "Xiphophorus maculatus — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+     "title": "How to look after platies and swordtails — OATA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Xiphophorus-maculatus.html",
+     "title": "Xiphophorus maculatus — FishBase"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit poisson très paisible, qui nage à toutes les hauteurs. Même les mâles se tolèrent entre eux, mais ils peuvent poursuivre les femelles sans relâche. Si vous gardez les deux sexes, attendez-vous à des naissances régulières. Beaucoup de platys du commerce sont fragiles et sujets aux maladies.",
+   "sociability": "semi-grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithOtherAnimals": "Il cohabite avec la plupart des poissons paisibles d’aquarium. Gardez-en au moins trois, avec deux femelles pour un mâle, afin de ménager les femelles.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/",
+     "title": "Xiphophorus maculatus — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+     "title": "Fish behaviour — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+     "title": "How to look after platies and swordtails — OATA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Intoxication à l’ammoniac ou aux nitrites",
+     "symptoms": "Des signes d’alerte communs à plusieurs problèmes de santé : il reste à la surface ou posé au fond, nage de façon désordonnée, ou respire plus vite ou plus lentement que d’habitude.",
+     "prevention": "Ajoutez les poissons peu à peu et testez l’eau au moins une fois par semaine : même de faibles taux le stressent.",
+     "whenToConsult": "Testez l’eau tout de suite. Si le poisson reste mal, demandez l’avis d’un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Maladie des points blancs (ich)",
+     "symptoms": "De tout petits points blancs sur la peau, les branchies et les nageoires.",
+     "prevention": "Gardez tout nouveau poisson à part, au moins 30 à 60 jours, avant de l’ajouter au bac.",
+     "whenToConsult": "Dès les premiers points blancs, contrôlez l’eau et contactez un vétérinaire spécialisé en poissons : ce parasite se multiplie vite et peut tuer."
+    },
+    {
+     "name": "Mousse (champignon Saprolegnia)",
+     "symptoms": "Des touffes blanc-gris, semblables à du coton, sur la peau, les branchies, les yeux ou les nageoires.",
+     "prevention": "Un bac propre : retirez les poissons morts, les restes et tout ce qui se décompose.",
+     "whenToConsult": "Dès que des touffes blanches apparaissent, contrôlez l’eau et contactez un vétérinaire spécialisé en poissons."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+     "title": "How to look after platies and swordtails — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5210786,
+  "behavior": {
+   "generalBehavior": "Animal sociable et intelligent, qui apprend à reconnaître la personne qui s’en occupe. Il passe du temps à fouiller le fond, surtout s’il est couvert de sable grossier. C’est une proie : sans plantes ni cachettes, il est stressé et moins actif. Pensez à la durée : il peut atteindre 25 cm en aquarium et vit en moyenne 10 à 15 ans.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithOtherAnimals": "Gardez-en de préférence au moins deux : la compagnie les rend plus actifs. Prévoyez 100 litres pour un adulte et 50 litres de plus par poisson adulte. Ne mélangez pas les variétés rapides, comme la comète, avec les variétés fantaisie, plus lentes, qui risquent de manquer de nourriture. Évitez les poissons assez petits pour tenir dans sa bouche, ceux qui mordillent les nageoires et l’aquarium tropical.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/categories/companion-animals/fish/how-should-i-care-for-my-goldfish",
+     "title": "How should I care for my goldfish? — RSPCA Knowledgebase"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.cambridge.org/core/journals/animal-welfare/article/goldfish-in-a-tank-the-effect-of-substrate-on-foraging-behaviour-in-aquarium-fish/61C7E3892450B1EC2AE7643877808210",
+     "title": "Goldfish in a tank: the effect of substrate on foraging behaviour in aquarium fish — Animal Welfare"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/goldfish-care-sheet",
+     "title": "Goldfish Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/",
+     "title": "How to look after goldfish in an aquarium — OATA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2354601,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Paillettes ou granulés de bonne qualité",
+     "frequency": "une à deux fois par jour",
+     "notes": "Ce que vos poissons mangent en une à deux minutes."
+    },
+    {
+     "name": "Vers de vase et larves de moustique, vivants ou surgelés",
+     "frequency": "en complément",
+     "notes": "Il se porte mieux avec un menu varié qu’avec des aliments secs seuls."
+    },
+    {
+     "name": "Daphnies (petits crustacés d’eau douce), vivantes ou surgelées",
+     "frequency": "en complément"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments encore congelés",
+     "reason": "Décongelez-les toujours avant de les donner, sans micro-ondes."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Ne donnez pas trop : les restes dégradent la qualité de l’eau.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Hyphessobrycon-pulchripinnis.html",
+     "title": "Hyphessobrycon pulchripinnis — FishBase"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/tetra-fish-care-sheet",
+     "title": "Tetra Fish Care — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-pulchripinnis/",
+     "title": "Hyphessobrycon pulchripinnis — Seriously Fish"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 23,
+   "tempMax": 28,
+   "minSpaceSize": "Au moins 80 × 30 cm au sol, soit environ 72 litres, pour un groupe de huit à dix poissons au minimum.",
+   "lightNeeds": "Les tétras aiment les coins sombres et ombragés : quelques plantes flottantes adoucissent la lumière. Huit à dix heures d’éclairage par jour conviennent à la plupart des poissons, puis l’obscurité la nuit.",
+   "activityEnrichment": "Un fond de sable, des racines et des branches, ou un bac très planté. Des feuilles mortes séchées offrent des cachettes et un peu de nourriture. Gardez un espace libre pour nager.",
+   "hygieneNotes": "Il lui faut une eau douce à moyennement dure (1 à 12 dH). Un filtre est indispensable. Changez environ un quart de l’eau chaque semaine, jamais la totalité d’un coup, et neutralisez le chlore de l’eau du robinet. Gardez une température stable : plus de 1 °C d’écart en 24 heures peut stresser les tétras.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-pulchripinnis/",
+     "title": "Hyphessobrycon pulchripinnis — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Hyphessobrycon-pulchripinnis.html",
+     "title": "Hyphessobrycon pulchripinnis — FishBase"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/tetra-fish-care-sheet",
+     "title": "Tetra Fish Care — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit poisson de banc très paisible. Dans un groupe, les mâles établissent des hiérarchies passagères pour attirer les femelles. En nombre suffisant, ils sont plus colorés et leur comportement est plus riche.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithOtherAnimals": "Gardez-le en groupe d’au moins huit à dix, mâles et femelles. Il s’entend avec d’autres poissons paisibles de sa taille, comme de petits poissons-chats. Évitez les espèces prédatrices.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-pulchripinnis/",
+     "title": "Hyphessobrycon pulchripinnis — Seriously Fish"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/tetra-fish-care-sheet",
+     "title": "Tetra Fish Care — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/company",
+     "title": "Fish company — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie des points blancs (ich)",
+     "symptoms": "De tout petits points blancs sur la peau, les branchies et les nageoires.",
+     "prevention": "Gardez tout nouveau poisson à part, au moins 30 à 60 jours. Évitez les écarts de température, qui stressent les tétras.",
+     "whenToConsult": "Dès que des points blancs apparaissent, contactez un vétérinaire : ce parasite se multiplie vite et peut tuer."
+    },
+    {
+     "name": "Maladie du néon (Pleistophora)",
+     "symptoms": "Ce parasite des muscles touche le néon et d’autres poissons de la même famille, les characidés. Taches décolorées, surtout sous la nageoire dorsale, amaigrissement, nageoires abîmées, nage désordonnée.",
+     "prevention": "Placez les nouveaux poissons en quarantaine. Retirez du bac tout poisson atteint pour protéger les autres.",
+     "whenToConsult": "Si sa couleur change ou s’il nage de façon anormale, contactez un vétérinaire. Seul un examen au microscope confirme la maladie, et il n’existe pas de traitement."
+    },
+    {
+     "name": "Hydropisie (ventre gonflé de liquide)",
+     "symptoms": "Le corps gonfle et les écailles se soulèvent.",
+     "prevention": "Une eau de bonne qualité et un bac qui n’est pas surpeuplé.",
+     "whenToConsult": "Dès que le poisson gonfle ou que ses écailles se dressent, contactez un vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/tetra-fish-care-sheet",
+     "title": "Tetra Fish Care — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "scientific",
+     "url": "https://fishpathogens.net/pathogen/pleistophora",
+     "title": "Pleistophora — Fish Pathogens, Oregon State University"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-pulchripinnis/",
+     "title": "Hyphessobrycon pulchripinnis — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/diseases/DiseasesSummary2.php?discode=80",
+     "title": "Plistophora Disease in neon fish — FishBase"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 103944444,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Paillettes ou granulés riches en algues",
+     "frequency": "une fois par jour",
+     "notes": "Ce que vos poissons mangent en quelques minutes."
+    },
+    {
+     "name": "Daphnies, artémias et vers de vase, vivants ou surgelés",
+     "frequency": "en complément",
+     "notes": "De petites proies, pour équilibrer les aliments secs."
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "daily",
+   "specificNeeds": "Ne donnez pas trop : les restes se décomposent et rendent l’eau toxique.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+     "title": "How to look after platies and swordtails — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/xiphophorus-hellerii/",
+     "title": "Xiphophorus hellerii — Seriously Fish"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 22,
+   "tempMax": 27,
+   "minSpaceSize": "Au moins 120 × 30 cm au sol, soit environ 108 litres, car il a besoin d’espace libre pour nager. Comptez au moins trois xiphos : un mâle et deux femelles.",
+   "lightNeeds": "Un éclairage au-dessus du bac, pour marquer le jour et la nuit, sans soleil direct. Des plantes flottantes ou des racines tamisent la lumière, ce qu’il semble apprécier.",
+   "activityEnrichment": "Du sable ou du gravier, des plantes, des cachettes et un grand espace libre pour nager. Un léger courant lui plaît. Un couvercle est recommandé.",
+   "hygieneNotes": "Un filtre est indispensable. Changez environ 25 % de l’eau chaque semaine et traitez l’eau du robinet contre le chlore. Testez l’eau au moins une fois par semaine. Il lui faut une eau moyennement dure (à partir de 10 dH) et un pH de 7 à 8.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/xiphophorus-hellerii/",
+     "title": "Xiphophorus hellerii — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+     "title": "How to look after platies and swordtails — OATA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Poisson généralement paisible, qui a besoin d’espace pour nager. Dans un espace réduit, les mâles établissent une hiérarchie et passent beaucoup de temps à défendre leur place. Si vous gardez les deux sexes, les naissances sont très probables.",
+   "sociability": "semi-grégaire",
+   "difficultyLevel": "intermédiaire",
+   "compatibilityWithOtherAnimals": "Il s’entend avec la plupart des autres poissons, mais un grand xipho peut poursuivre les plus timides. Les mâles sont agressifs entre eux. Gardez-en au moins trois, avec deux femelles pour un mâle.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+     "title": "How to look after platies and swordtails — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/xiphophorus-hellerii/",
+     "title": "Xiphophorus hellerii — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+     "title": "Fish behaviour — RSPCA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Xiphophorus-hellerii.html",
+     "title": "Xiphophorus hellerii — FishBase"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Intoxication à l’ammoniac ou aux nitrites",
+     "symptoms": "Des signes d’alerte communs à plusieurs problèmes de santé : il reste à la surface ou posé au fond, nage de façon désordonnée, ou respire plus vite ou plus lentement que d’habitude.",
+     "prevention": "Ajoutez les poissons peu à peu et testez l’eau au moins une fois par semaine : même de faibles taux le stressent.",
+     "whenToConsult": "Testez l’eau tout de suite. Si le poisson reste mal, demandez l’avis d’un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Maladie des points blancs (ich)",
+     "symptoms": "De tout petits points blancs sur la peau, les branchies et les nageoires.",
+     "prevention": "Gardez tout nouveau poisson à part, au moins 30 à 60 jours, avant de l’ajouter au bac.",
+     "whenToConsult": "Dès les premiers points blancs, contrôlez l’eau et contactez un vétérinaire spécialisé en poissons : ce parasite se multiplie vite et peut tuer."
+    },
+    {
+     "name": "Infection bactérienne (Aeromonas) et hydropisie",
+     "symptoms": "Taches de sang ou plaies sur le corps, ventre gonflé, écailles soulevées, nageoires effilochées ou yeux saillants.",
+     "prevention": "Une eau de bonne qualité, à surveiller chaque semaine : la plupart de ces maladies viennent d’une eau dégradée.",
+     "whenToConsult": "Dès ces signes, contactez un vétérinaire spécialisé en poissons : seules des analyses en laboratoire confirment l’infection."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+     "title": "How to look after platies and swordtails — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ }
+]

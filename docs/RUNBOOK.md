@@ -6,9 +6,9 @@ Procédures d'exploitation de Captivia : supervision, incidents, restauration, r
 
 | Brique | Rôle | Adresse |
 |---|---|---|
-| Netlify | Frontend Next.js (`frontend/`) | `https://captivia-app.netlify.app` (`NEXT_PUBLIC_SITE_URL` dans `netlify.toml`) |
-| Render (offre Free, Francfort) | API NestJS, service `captivia-api` | `https://captiviacaptivia-api.onrender.com` (service `captivia-api` dans `render.yaml` ; Render a préfixé le sous-domaine, l’URL exacte est affichée dans le Dashboard) |
-| Neon (offre Free) | PostgreSQL | URL pooled dans Render (`DATABASE_URL`), URL directe dans le secret GitHub `NEON_DATABASE_URL_DIRECT` |
+| Netlify | Frontend Next.js (`frontend/`) | `https://captivia.net` (`NEXT_PUBLIC_SITE_URL` dans `netlify.toml`) ; l'ancienne `https://captivia-app.netlify.app` y renvoie en 301 |
+| Render (offre Free, Francfort) | API NestJS, service `Captiviacaptivia-api` | `https://captiviacaptivia-api.onrender.com` |
+| Neon (offre Free) | PostgreSQL | URL pooled dans Render (`DATABASE_URL`), URL directe dans le secret `NEON_DATABASE_URL_DIRECT` de l'environnement GitHub `production` |
 
 Dans les commandes ci-dessous : `API=https://captiviacaptivia-api.onrender.com`.
 
@@ -24,12 +24,16 @@ Définies dans `backend/src/health/health.controller.ts` (pas de préfixe global
 |---|---|---|
 | `GET /health` | `200` `{"status":"ok","version":"<SHA du déploiement ou dev>","timestamp":"…"}` | Liveness. N'interroge pas la base. C'est le `healthCheckPath` de `render.yaml`. |
 | `GET /health/ready` | `200` `{"status":"ok","database":"up",…}` ou `503` `{"statusCode":503,"status":"unavailable","database":"down",…}` | Readiness : exécute `SELECT 1` avec un délai maximal de 2 s. Réveille Neon s'il dormait. |
-
-Il n'existe pas d'autre route de santé (pas de `/health/live`).
+| `GET /health/diagnostics` | `200` avec le jeton d'un opérateur, `401` ou `403` sinon | Version, durée de fonctionnement, fonctions réglées ou non (e-mail, push, rappels, achats…), état des fournisseurs extérieurs. |
 
 ### 1.2 Disponibilité
 
-Le moniteur externe n'est pas défini dans le dépôt : à créer à la main (voir `docs/DEPLOY.md` §6, étape 6). Recommandation du guide de déploiement : un monitor **UptimeRobot** gratuit (HTTP, toutes les 5 min) sur `<API>/health`. Il alerte par e-mail et garde l'API Render éveillée (voir §1.5).
+Deux contrôles se complètent :
+
+- Le workflow **Uptime** (`.github/workflows/uptime.yml`) interroge la production toutes les heures (API, accueil, adresse canonique, plan du site, version déployée ; base toutes les 6 heures). Au premier constat il ouvre un **ticket GitHub**, le tient à jour, puis le ferme seul. Le job reste vert : un job rouge sur `main` empêcherait Render de déployer.
+- Un monitor **UptimeRobot** gratuit (HTTP, toutes les 5 min) sur `<API>/health`, à créer à la main (`docs/DEPLOY.md` §6, étape 6). Il alerte par e-mail et garde l'API éveillée (§1.5).
+
+GitHub coupe les workflows planifiés d'un dépôt public après **60 jours sans activité** : les réactiver dans *Actions* → le workflow → *Enable workflow*.
 
 ### 1.3 Erreurs (Sentry)
 
@@ -39,14 +43,14 @@ Le moniteur externe n'est pas défini dans le dépôt : à créer à la main (vo
 
 ### 1.4 Journaux
 
-- **API** : Render → service `captivia-api` → *Logs*. En production, journaux JSON (pino) ; chaque réponse porte un en-tête `x-request-id` (repris de la requête ou généré), utile pour retrouver une requête dans les logs. Niveau réglé par `LOG_LEVEL` (`info` dans `render.yaml`).
+- **API** : Render → service `Captiviacaptivia-api` → *Logs*. En production, journaux JSON (pino) ; chaque réponse porte un en-tête `x-request-id` (repris de la requête ou généré), utile pour retrouver une requête dans les logs. Niveau réglé par `LOG_LEVEL` (`info` dans `render.yaml`).
 - **Frontend** : Netlify → *Deploys* → journal de build du déploiement.
 
 ### 1.5 Offres gratuites : veille et quotas
 
 - **Render Free** : le service s'endort après 15 min sans trafic ; la première requête suivante est lente (30 à 60 s). 750 h d'instance gratuites par mois et par workspace : un ping toutes les 5 min garde l'instance éveillée en permanence, soit environ 744 h/mois (`docs/DEPLOY.md` §8). Suivre la consommation dans le Dashboard Render.
-- **Neon Free** : le calcul se met en veille (scale-to-zero) après 5 min sans connexion ; le réveil prend environ 1 s. Stockage et heures de calcul plafonnés : voir les limites actuelles dans la documentation Neon.
-- **GitHub Actions** : quota mensuel de minutes en dépôt privé (`docs/DEPLOY.md` §8).
+- **Neon Free** : le calcul se met en veille (scale-to-zero) après 5 min sans connexion ; le réveil prend environ 1 s. Stockage et heures de calcul plafonnés : voir les limites actuelles dans la documentation Neon. Les rappels ne lisent la base que lorsqu'un soin est dû, plus un passage complet toutes les 30 minutes : suivre les heures de calcul dans la console.
+- **GitHub Actions** : minutes gratuites tant que le dépôt est public (`docs/DEPLOY.md` §8).
 
 ### 1.6 Tests manuels
 
@@ -60,7 +64,7 @@ curl -sS -m 90 "$API/health"
 curl -sS -m 90 -i "$API/health/ready"
 
 # Site
-curl -sS -o /dev/null -w '%{http_code}\n' https://captivia-app.netlify.app/fr
+curl -sS -o /dev/null -w '%{http_code}\n' https://captivia.net/
 ```
 
 Le champ `version` de `/health` indique le SHA du commit déployé (`dev` si la variable n'est pas définie).
@@ -74,7 +78,7 @@ Le champ `version` de `/health` indique le SHA du commit déployé (`dev` si la 
 **Symptômes** : timeout, 502/503, `/health` ou `/health/ready` en erreur.
 
 1. Attendre 60 s et réessayer : après une veille, le premier appel est lent (voir §1.5).
-2. Render → `captivia-api` → *Logs* : l'API valide ses variables d'environnement au démarrage (schéma Joi, `backend/src/config/env.validation.ts`). En production elle refuse de démarrer si : `JWT_SECRET` fait moins de 32 caractères ou ressemble à une valeur d'exemple, `CORS_ORIGIN` est absent, `FRONTEND_URL` est absent ou n'est pas en https, `DATABASE_URL` est absent, ou `IAP_ENABLED=true` sans `REVENUECAT_WEBHOOK_SECRET` d'au moins 32 caractères.
+2. Render → `Captiviacaptivia-api` → *Logs* : l'API valide ses variables d'environnement au démarrage (schéma Joi, `backend/src/config/env.validation.ts`). En production elle refuse de démarrer si : `JWT_SECRET` fait moins de 32 caractères ou ressemble à une valeur d'exemple, `CORS_ORIGIN` est absent, `FRONTEND_URL` est absent ou n'est pas en https, `DATABASE_URL` est absent, ou `IAP_ENABLED=true` sans `REVENUECAT_WEBHOOK_SECRET` d'au moins 32 caractères.
 3. `/health` répond mais `/health/ready` renvoie 503 : problème de base de données (§2.2).
 4. Panne apparue juste après un déploiement : rollback (§2.4).
 5. Sinon : Render → *Manual Deploy* → *Deploy latest commit*.
@@ -107,7 +111,7 @@ Le champ `version` de `/health` indique le SHA du commit déployé (`dev` si la 
 
 ### 2.4 Rollback Render (API)
 
-1. Render → service `captivia-api` → *Events* (ou *Deploys*) → choisir le dernier déploiement sain → bouton **Rollback**. L'ancienne image redémarre sans rebuild. Render désactive alors l'auto-déploiement du service (comportement à confirmer dans l'interface, voir `docs/DEPLOY.md` §7).
+1. Render → service `Captiviacaptivia-api` → *Events* (ou *Deploys*) → choisir le dernier déploiement sain → bouton **Rollback**. L'ancienne image redémarre sans rebuild. Render désactive alors l'auto-déploiement du service (comportement à confirmer dans l'interface, voir `docs/DEPLOY.md` §7).
 2. Vérifier `GET /health` et `GET /health/ready` (§1.6).
 3. Corriger sur `main` (par exemple `git revert <commit>` puis push) : la CI exécute les tests puis `migrate-production`, et Render redéploie.
 4. Réactiver l'auto-déploiement (*Settings* → *Auto-Deploy*) ou lancer *Manual Deploy* → *Deploy latest commit*.
@@ -126,9 +130,9 @@ Un rollback de code **ne défait pas les migrations** : les migrations doivent r
 ### 3.1 Ce qui existe
 
 - **Neon** : historique et restauration (PITR) selon l'offre ; sur l'offre Free l'historique est très court (`docs/DEPLOY.md` §8). Voir la documentation Neon.
-- **Dump logique hebdomadaire** : workflow `Database Backup` (`.github/workflows/backup.yml`), chaque dimanche à 03:17 UTC, ou à la demande (*Actions* → *Database Backup* → *Run workflow*). Il exécute `scripts/backup-db.sh` (`pg_dump` au format custom), chiffre le dump avec **age**, puis dépose `captivia-AAAAMMJJ-HHMMSS.dump.age` dans un artefact `database-backup-<run_id>` conservé **30 jours**.
-- Avec ce seul mécanisme, la perte de données maximale est celle écoulée depuis le dernier dimanche. Pour une fréquence plus élevée, modifier le `cron` de `backup.yml`.
-- Si l'un des secrets `NEON_DATABASE_URL_DIRECT` ou `BACKUP_AGE_RECIPIENT` manque, l'exécution se termine **sans erreur mais sans sauvegarde** : un message « Sauvegarde ignorée » apparaît dans les annotations de l'exécution. Un dump non chiffré n'est jamais envoyé. Vérifier donc qu'un artefact existe après chaque exécution (§6.2).
+- **Dump logique quotidien** : workflow `Database Backup` (`.github/workflows/backup.yml`), chaque jour à 03:17 UTC, ou à la demande (*Actions* → *Database Backup* → *Run workflow*). Il exécute `scripts/backup-db.sh` (`pg_dump` au format custom), **restaure le dump dans une base jetable** pour vérifier qu'il se lit, le chiffre avec **age**, puis le dépose dans un artefact `database-backup-<run_id>` conservé **30 jours** ou, si les quatre secrets `BACKUP_S3_*` sont posés, dans un bucket privé (Cloudflare R2). Le dépôt étant public, préférer R2 : un artefact, même chiffré, est téléchargeable par toute personne connectée à GitHub.
+- La perte de données maximale est d'environ une journée.
+- Sauvegarde absente (secret manquant, échec) : ticket GitHub « **Sauvegarde de la base absente** », fermé à la première sauvegarde réussie. Un dump non chiffré n'est jamais envoyé.
 - Le workflow installe `postgresql-client-17` (variable `PG_VERSION` de `backup.yml`) : le client doit être de version supérieure ou égale à celle du serveur Neon. En cas d'erreur « server version mismatch », augmenter `PG_VERSION`.
 
 ### 3.2 Mise en place (une fois)
@@ -140,7 +144,7 @@ Un rollback de code **ne défait pas les migrations** : les migrations doivent r
    # affiche : Public key: age1…
    ```
 
-2. Enregistrer la **clé publique** (`age1…`) dans le secret GitHub `BACKUP_AGE_RECIPIENT` (*Settings* → *Secrets and variables* → *Actions* → *New repository secret*).
+2. Enregistrer la **clé publique** (`age1…`) dans le secret `BACKUP_AGE_RECIPIENT` de l'environnement `production` (*Settings* → *Environments* → `production`, limité à la branche `main`).
 3. Conserver la **clé privée** (`captivia-backup.key`) **hors du dépôt** et hors de GitHub : gestionnaire de mots de passe et copie de secours séparée. Sans elle, les sauvegardes sont illisibles ; avec elle, n'importe qui peut les lire.
 4. Enregistrer dans le secret `NEON_DATABASE_URL_DIRECT` l'URL Neon **non poolée** (hôte sans `-pooler`). C'est le même secret que celui des migrations (`docs/DEPLOY.md` §3.2). Les scripts refusent une URL contenant `-pooler`.
 5. Lancer une première exécution manuelle et vérifier que l'artefact apparaît.
@@ -160,7 +164,7 @@ Prérequis sur le poste : dépôt cloné, `age`, `psql` et `pg_restore` de versi
    ```
 
 3. **Filet de sécurité (recommandé)** : dans la console Neon, créer une branche à partir de l'état actuel de la base, à supprimer une fois la restauration validée.
-4. **Suspendre l'API** : Render → `captivia-api` → *Settings* → *Suspend Service*. L'API n'écrit plus pendant la restauration. Ne pas pousser sur `main` pendant l'opération : le job `migrate-production` de `ci.yml` se lance à chaque push sur `main` et il n'existe aucun mécanisme pour l'ignorer.
+4. **Suspendre l'API** : Render → `Captiviacaptivia-api` → *Settings* → *Suspend Service*. L'API n'écrit plus pendant la restauration. Ne pas pousser sur `main` pendant l'opération : le job `migrate-production` de `ci.yml` se lance à chaque push sur `main` et il n'existe aucun mécanisme pour l'ignorer.
 5. **Repartir d'un schéma vide.** `pg_restore --clean` ne supprime que les objets présents dans le dump : les tables ajoutées par des migrations postérieures resteraient en place et risqueraient de faire échouer `prisma migrate deploy` ensuite.
 
    ```bash
@@ -216,20 +220,48 @@ Prérequis sur le poste : dépôt cloné, `age`, `psql` et `pg_restore` de versi
 
 Générer une nouvelle paire (§3.2), remplacer le secret `BACKUP_AGE_RECIPIENT` par la nouvelle clé publique, et **conserver l'ancienne clé privée** tant qu'il existe des artefacts chiffrés avec elle (30 jours de rétention).
 
+### 3.6 Revenir au catalogue d'avant le 22 décembre 2026
+
+La migration `20261222120000_species_reviews_and_search` retire 97 fiches en double et les textes sans source. Juste avant, `20261222115000_catalogue_archive` copie les neuf tables du catalogue dans le schéma `archive_20261222` de la même base (environ 3 Mo), avec le lien de chaque animal vers sa fiche, sans nom ni donnée de carnet.
+
+À utiliser si le nouveau catalogue pose un problème qu'un correctif ne règle pas :
+
+1. Revenir à la version précédente de l'API et du site (`docs/DEPLOY.md` § 7) : la nouvelle API ne connaît plus les fiches en double.
+2. Depuis `backend/`, avec l'URL Neon **directe** :
+
+   ```bash
+   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -1 -f prisma/rollback/20261222-catalogue.sql
+   ```
+
+Tout ou rien, et rejouable. Les fiches, leurs textes et le matériel reprennent leur contenu d'alors ; les animaux déplacés retrouvent leur fiche, sauf ceux dont la personne a changé l'espèce depuis. Comptes et carnets ne sont pas touchés. Ne pas relancer « Seed production » ensuite : il remettrait les nouveaux textes.
+
+La copie est à supprimer 30 jours après la mise en ligne (`docs/PLAN-PRODUCTION.md` § 0.3, action 3).
+
 ---
 
 ## 4. Rotation des secrets
 
 ### 4.1 `JWT_SECRET`
 
-- Dans `render.yaml` : `generateValue: true` (Render génère la valeur à la création du service ; elle n'est pas dans le dépôt). En production, le schéma Joi exige au moins 32 caractères et refuse les valeurs d'exemple (préfixes `dev-only` et `change-me`).
+- Valeur saisie dans Render (`sync: false`), jamais dans le dépôt. En production, l'API exige au moins 32 caractères et refuse les valeurs d'exemple.
 - **Quand** : après une suspicion de compromission (et selon la politique de l'équipe).
 - **Comment** :
   1. Générer une valeur : `openssl rand -base64 48`.
-  2. Render → `captivia-api` → *Environment* → `JWT_SECRET` → remplacer la valeur → enregistrer, puis attendre la fin du redéploiement.
+  2. Render → `Captiviacaptivia-api` → *Environment* → `JWT_SECRET` → remplacer la valeur → enregistrer, puis attendre la fin du redéploiement.
   3. Vérifier `/health/ready`.
-- **Conséquence** : tous les jetons existants deviennent invalides, donc toutes les sessions sont fermées et les utilisateurs doivent se reconnecter. Les jetons durent 7 jours (`expiresIn` dans `backend/src/auth/auth.module.ts`).
-- Pour fermer les sessions d'un seul compte, utiliser `tokenVersion` (§5.3).
+- **Conséquence** : les jetons d'accès (30 min) deviennent invalides. **Les sessions, elles, restent ouvertes** : chaque appareil obtient un nouveau jeton avec son jeton de renouvellement, que `JWT_SECRET` ne protège pas. Après une compromission, fermer aussi toutes les sessions :
+
+  ```sql
+  BEGIN;
+  UPDATE "User" SET "tokenVersion" = "tokenVersion" + 1 WHERE NOT "isGuest";
+  UPDATE "RefreshToken" r SET "revokedAt" = now()
+    FROM "User" u WHERE u.id = r."userId" AND NOT u."isGuest" AND r."revokedAt" IS NULL;
+  COMMIT;
+  ```
+
+  Les invités sont laissés de côté : sans e-mail ni mot de passe, une session fermée leur ferait perdre leur animal pour toujours.
+- Sans `QUIZ_ALIAS_SECRET`, le changement renomme aussi tous les joueurs du classement : poser cette variable avant l'ouverture.
+- Pour fermer les sessions d'un seul compte : §5.3.
 
 ### 4.2 `REVENUECAT_WEBHOOK_SECRET`
 
@@ -336,11 +368,11 @@ Voir §3.4.
 
 ### 6.2 Contrôle des sauvegardes
 
-*Actions* → *Database Backup* : la dernière exécution doit être verte **et** avoir produit un artefact `database-backup-<run_id>`. Une exécution verte sans artefact signifie qu'un secret manque (§3.1).
+Aucun ticket « Sauvegarde de la base absente » ne doit être ouvert. La dernière exécution de *Actions* → *Database Backup* doit être verte et avoir déposé un fichier (artefact ou bucket R2). Une exécution planifiée reste verte quand un secret manque : c'est le ticket qui le dit (§3.1).
 
 ### 6.3 Versions et changelogs (release-please)
 
-- Le workflow `Release` (`.github/workflows/release.yml`) s'exécute à chaque push sur `main`. En mode manifeste (`release-please-config.json` et `.release-please-manifest.json`), il ouvre et met à jour une PR de release pour les paquets `backend` (version actuelle 0.0.1) et `frontend` (0.1.0). Les changelogs sont générés dans `backend/CHANGELOG.md` et `frontend/CHANGELOG.md`.
+- Le workflow `Release` (`.github/workflows/release.yml`) se lance à la main (*Actions* → *Release* → *Run workflow*). En mode manifeste (`release-please-config.json` et `.release-please-manifest.json`), il ouvre et met à jour une PR de release pour les paquets `backend` (version actuelle 0.0.1) et `frontend` (0.1.0). Les changelogs sont générés dans `backend/CHANGELOG.md` et `frontend/CHANGELOG.md`.
 - **Réglage de dépôt obligatoire** : *Settings* → *Actions* → *General* → **Allow GitHub Actions to create and approve pull requests**. Sans lui, le workflow échoue à la création de la PR.
 - release-please ne tient compte que des messages de commit au format Conventional Commits (`feat:`, `fix:`, `perf:`, `docs:`, …). Les autres messages (par exemple `W5-02: …`) sont ignorés : sans commit conforme depuis la base, aucune PR n'est ouverte.
 - Fusionner la PR de release crée le tag Git et la release GitHub et met à jour les `package.json`. Comme tout push sur `main`, cela déclenche la CI puis le déploiement.
@@ -356,6 +388,7 @@ Voir §3.4.
 - `GuestPurgeService` (tous les jours à 03:17 UTC, verrou consultatif `4731202611`) supprime en cascade (animaux, carnet, rappels, sessions, abonnements push) les invités dont `lastActiveAt` date de plus de `GUEST_RETENTION_DAYS` jours (**défaut 90**, entier 1-3650). Un invité titulaire d'un abonnement store n'est jamais purgé automatiquement (cas anormal : l'achat exige un compte).
 - `lastActiveAt` est mis à jour à la création, à chaque rotation de refresh token et à la première requête authentifiée de chaque heure. Le refresh token d'un invité vit au moins `GUEST_RETENTION_DAYS` jours (sinon il perdrait l'accès à ses données avant la purge).
 - Variables Render : `GUEST_RETENTION_DAYS` (facultative, `sync: false`) ; `GUEST_PURGE_ENABLED=false` suspend la purge (incident, enquête).
+- `GuestExpiryNoticeService` (chaque heure à la minute 23, verrou `4731202613`) prévient par notification l'invité qui l'a autorisée, **14 jours puis 2 jours** avant l'effacement. Suspendu avec `GUEST_PURGE_ENABLED=false` ; une échéance est sautée si la conservation est inférieure au double.
 - Contrôle : `SELECT count(*) FILTER (WHERE "isGuest") AS invites, count(*) FILTER (WHERE "isGuest" AND "lastActiveAt" < now() - interval '90 days') AS a_purger FROM "User";`
 - Création d'invités limitée à 5 par heure et par IP (`GuestCreationRateLimitGuard`). Une hausse anormale du nombre d'invités se voit avec la requête ci-dessus ; la purge borne leur durée de vie.
 
@@ -370,12 +403,17 @@ Les durées ci-dessous sont celles du registre des traitements ([`docs/legal/reg
 | Table | Lignes supprimées |
 |---|---|
 | `PasswordResetToken` | expirées (validité 1 h) |
-| `EmailVerificationToken` | expirées ou invalidées par un nouvel envoi (validité 24 h) |
+| `EmailVerificationToken`, `EmailChangeToken` | utilisées ou expirées depuis plus de **24 h** (validité 24 h) : un lien ouvert deux fois répond « déjà confirmée » |
 | `RefreshToken` | expirées **ou** révoquées depuis plus de **30 jours**, tous comptes confondus |
 | `NotificationEvent` | date prévue (`scheduledAt`) antérieure à **90 jours** |
 | `DeviceToken` | jetons de push natif que l'app n'a pas réenregistrés (`lastSeenAt`) depuis **270 jours** (W6-07) |
+| `CareShare` | liens de garde terminés depuis plus de **90 jours**, avec leurs mots et leurs coches (`CARE_SHARE_RETENTION_DAYS`). Les soins cochés restent dans le carnet |
+| `QuizRun` | parties non terminées, **7 jours** après leur clôture ; terminées, après **30 jours**, sauf la meilleure de chaque joueur à chaque niveau, gardée 12 mois au plus |
+| `CommunityNotification` | activité sans nouveauté depuis **90 jours** |
+| `CommunityUploadAttempt` | essais (image, publication, réponse, signalement, modification) de plus de **24 h** |
+| `CommunityHandleHold` | pseudos abandonnés depuis 60 jours, retirés par un opérateur depuis 183 jours |
 | `CommunityModerationAction` | décisions de modération de plus de **365 jours** (journal DSA) |
-| `CommunityReport` | signalements **traités** (`ACTIONED` / `DISMISSED`) de plus de **365 jours** ; jamais les signalements ouverts |
+| `CommunityReport`, `CommunityUserReport` | signalements **traités** (`ACTIONED` / `DISMISSED`) de plus de **365 jours** ; jamais les signalements ouverts |
 | `CommunityMedia` | images orphelines (ni publication ni avatar) dont le propriétaire est supprimé ou téléversées depuis plus de **24 h** : **fichier effacé du stockage** puis ligne supprimée (1 000 au plus par exécution ; un échec de suppression du fichier garde la ligne, reprise le lendemain) |
 
 - **Jamais purgé** : `PaymentEvent` (journal des notifications de paiement RevenueCat : obligations comptables et preuve des transactions ; `userId` passe à NULL à la suppression du compte). Sa durée de conservation reste à fixer par le propriétaire (registre, T6).
@@ -388,7 +426,7 @@ Les durées ci-dessous sont celles du registre des traitements ([`docs/legal/reg
 ```sql
 SELECT
   (SELECT count(*) FROM "PasswordResetToken"     WHERE "expiresAt" < now())                       AS reset_a_purger,
-  (SELECT count(*) FROM "EmailVerificationToken" WHERE "expiresAt" < now())                       AS verif_a_purger,
+  (SELECT count(*) FROM "EmailVerificationToken" WHERE "expiresAt" < now() - interval '24 hours') AS verif_a_purger,
   (SELECT count(*) FROM "RefreshToken"
      WHERE "expiresAt" < now() - interval '30 days' OR "revokedAt" < now() - interval '30 days')  AS refresh_a_purger,
   (SELECT count(*) FROM "NotificationEvent"      WHERE "scheduledAt" < now() - interval '90 days') AS rappels_a_purger;
@@ -396,7 +434,11 @@ SELECT
 
 Après une exécution, ces compteurs doivent être nuls (sauf arriéré de plus de 50 000 lignes, résorbé les jours suivants). Des compteurs qui grossissent de jour en jour signalent un job suspendu ou en échec : chercher `Maintenance` dans les journaux Render.
 
-**Mesure d'usage de l'API** (`/analytics`, opérateurs, chargée seulement si `REDIS_ENABLED=true`) : `POST /analytics/track` n'accepte plus de `userId` en query (400) ; l'utilisateur est celui du JWT et n'est stocké que sous forme de pseudonyme ; les clés journalières Redis expirent après 90 jours.
+**Lien de garde** (`/garde#<jeton>`) : le jeton est dans le fragment de l'adresse, donc absent des journaux de Render et de Netlify, et masqué dans Sentry. Un propriétaire ferme l'accès avec « Arrêter » ou « Nouveau lien » (*Mes animaux → Faire garder*) ; en base seule l'empreinte est gardée, personne ne peut retrouver un lien perdu.
+
+**Sans SMTP** (`MAIL_HOST` ou `MAIL_FROM` absent) : pas d'e-mail de confirmation, de mot de passe ni de rappel ; le formulaire « J'ai vu cet animal » d'un avis de recherche est masqué, et l'avis exige alors un contact public.
+
+**Lecture hors ligne** : si le service worker sert une page périmée ou abîmée, passer `OFFLINE_ENABLED` à `false` dans `frontend/public/sw.js` et publier le site. Chaque navigateur vide sa copie à sa prochaine visite (`frontend/docs/OFFLINE.md`).
 
 **Comptes inactifs depuis plus de 36 mois** : aucune suppression automatique. Procédure manuelle, au plus une fois par an `[À COMPLÉTER : fréquence]` :
 
@@ -502,19 +544,23 @@ Volet désactivé tant que `COMMUNITY_ENABLED` n'est pas à `true` (toutes les r
 - **Recours interne** (art. 20) : gratuit, pendant 6 mois, une fois par décision ; il est toujours tranché par un opérateur (jamais automatiquement). Une décision dont le recours est en attente n'est jamais purgée.
 - **Journal** : chaque décision (y compris automatique, classement, rétablissement, issue d'un recours) est consignée dans `CommunityModerationAction`, conservée 365 jours (§6.5), sans lien vers un compte supprimé.
 - **Suspension** : portée par le compte (`User.communitySuspendedUntil`), pas par le profil. Un membre suspendu peut quitter la communauté (droit de partir) ; il ne peut pas réactiver de profil avant la fin de la suspension (403 `COMMUNITY_SUSPENDED`).
-- **Pseudos** : un pseudo abandonné (changement, départ, suppression du compte) reste réservé 60 jours à son ancien titulaire (`CommunityHandleHold`, anti-usurpation) ; les sosies des mots réservés (« adm1n », « m0derateur », « Captlvia ») sont refusés.
+- **Signaler une personne** : pseudo ou photo de profil déplacés se signalent aussi (`CommunityUserReport`), dans une file à part (`GET members`).
+- **Impartialité** : un opérateur ne juge ni son propre contenu ni son propre compte ; il faut donc **deux opérateurs** avant l'ouverture.
+- **Alertes** : les opérateurs reçoivent un e-mail, sans contenu ni pseudo, quand la file se remplit, puis un rappel si elle attend.
+- **Pseudos** : un pseudo abandonné (changement, départ, suppression du compte) reste réservé 60 jours à son ancien titulaire, 183 jours s'il a été retiré par un opérateur (`CommunityHandleHold`, anti-usurpation) ; les sosies des mots réservés (« adm1n », « m0derateur », « Captlvia ») sont refusés.
 
 ### 9.2 Traiter la file (opérateur, e-mail vérifié)
 
 Toutes les routes sont sous `/community/moderation` (jeton d'un compte `OPERATOR`) :
 
-1. **Lire la file** : `GET queue` (contenus avec signalements ouverts, du plus ancien au plus récent : motifs, nombre, précisions, pseudo de l'auteur — jamais son e-mail), `GET hidden` (contenus masqués), `GET appeals` (recours en attente), `GET log` (journal).
+1. **Lire la file** : `GET queue` (contenus avec signalements ouverts, du plus ancien au plus récent : motifs, nombre, précisions, pseudo de l'auteur — jamais son e-mail), `GET hidden` (contenus masqués), `GET members` (personnes signalées), `GET appeals` (recours en attente), `GET log` (journal), `GET counts` (nombre d'éléments dans chaque file).
 2. **Décider**, pour une publication (`posts/:id`) ou un commentaire (`comments/:id`) :
    - `POST …/hide` `{ "reason": "<MOTIF>", "statement": "<explication ≥ 10 caractères>" }` : masque, clôt les signalements, notifie l'auteur ;
    - `POST …/delete` (même corps) : supprime définitivement (images effacées du stockage), notifie l'auteur. Réserver aux contenus manifestement illicites ou graves : une suppression ne peut pas être annulée par un recours ;
    - `POST …/restore` `{ "statement": "…" }` : rétablit un contenu masqué (notifie l'auteur) et le protège du masquage automatique ;
    - `POST …/dismiss` `{ "statement": "…" }` : classe les signalements sans suite (aucune notification à l'auteur).
-3. **Suspendre** un membre qui récidive : `POST users/:pseudo/suspend` `{ "reason", "statement", "days": 1-365 }` ; il garde la lecture et les « j'aime » mais ne peut plus publier, commenter ni changer de pseudo ou d'avatar. Lever : `POST users/:pseudo/unsuspend` `{ "statement" }`.
+3. **Suspendre** un membre qui récidive : `POST users/:pseudo/suspend` `{ "reason", "statement", "days": 1-365 }` ; il garde la lecture et les « j'aime » mais ne peut plus publier, commenter ni changer de pseudo ou d'avatar. Lever : `POST users/:pseudo/unsuspend` `{ "statement" }`, ou `POST decisions/:id/unsuspend` depuis une décision du journal.
+   **Personne signalée** : `POST users/:pseudo/avatar/remove` retire la photo de profil, `POST users/:pseudo/handle/reset` retire le pseudo (un pseudo neutre le remplace), `POST users/:pseudo/dismiss` classe sans suite.
 4. **Recours** : `POST appeals/:id/resolve` `{ "outcome": "UPHELD" | "REVERSED", "statement" }`. `REVERSED` rétablit le contenu masqué ou lève la suspension ; l'auteur reçoit la réponse.
 5. **Contenus manifestement illicites** (maltraitance, trafic d'espèces protégées, menaces) : supprimer, suspendre, puis conserver hors ligne les éléments utiles et signaler aux autorités (PHAROS en France) `[À COMPLÉTER : procédure et contact du propriétaire]`.
 
@@ -524,6 +570,7 @@ Délai cible de traitement : `[À COMPLÉTER : par ex. 48 h ouvrées pour la fil
 SELECT count(*) FILTER (WHERE status = 'OPEN') AS signalements_ouverts,
        min("createdAt") FILTER (WHERE status = 'OPEN') AS plus_ancien
   FROM "CommunityReport";
+SELECT count(*) FILTER (WHERE status = 'OPEN') AS personnes_signalees FROM "CommunityUserReport";
 SELECT count(*) AS recours_en_attente FROM "CommunityModerationAction" WHERE "appealStatus" = 'PENDING';
 ```
 
@@ -532,7 +579,7 @@ SELECT count(*) AS recours_en_attente FROM "CommunityModerationAction" WHERE "ap
 - **Vague de spam** : baisser `COMMUNITY_POSTS_PER_HOUR` / `COMMUNITY_COMMENTS_PER_MINUTE` (Render, redéploiement), traiter la file, suspendre les comptes concernés. **Ne pas baisser `COMMUNITY_HIDE_THRESHOLD`** : un seuil bas permet à quelques comptes coordonnés de masquer n'importe quel contenu (abus des signalements) ; le seuil ne se relève qu'avec `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS` (plus d'ancienneté exigée), jamais l'inverse. En dernier recours, `COMMUNITY_ENABLED=false` ferme tout le volet (404) sans perte de données.
 - **Campagne de signalements abusifs** (un contenu légitime masqué automatiquement) : `POST …/restore` (le contenu est protégé du masquage automatique), puis examiner les comptes signalants dans `GET queue` (précisions) et les suspendre si besoin.
 - **Image illicite** : `POST posts/:id/delete` efface le fichier du stockage ; l'URL publique répond ensuite 404. Les images sont servies avec `Cache-Control: public, max-age=86400` (24 h au plus dans les caches) : **purger l'URL dans le cache CDN Cloudflare** (Caching → Configuration → Custom Purge → URL) pour un retrait immédiat.
-- **Contenu masqué (pilote `s3`)** : le masquage retire le contenu des fils et de l'API, et l'image ne s'affiche plus dans l'application, mais l'objet reste dans le bucket sous sa clé aléatoire (non devinable, connue des seuls lecteurs antérieurs) et dans les caches jusqu'à 24 h. Pour un contenu illicite ou sensible, préférer `POST …/delete` (objet supprimé) puis purger l'URL dans Cloudflare. Avec le pilote `local`, l'image d'un contenu masqué répond 404 (sauf à son auteur et aux opérateurs authentifiés).
+- **Contenu masqué (pilote `s3`)** : le masquage retire le contenu des fils et de l'API, et l'image ne s'affiche plus dans l'application, mais l'objet reste dans le bucket sous sa clé aléatoire (non devinable, connue des seuls lecteurs antérieurs) et dans les caches jusqu'à 24 h. Avec `MEDIA_PRIVATE_BUCKET` (second bucket sans accès public), l'objet est déplacé hors du bucket public dès le masquage et y revient s'il est rétabli. Pour un contenu illicite ou sensible, préférer `POST …/delete` (objet supprimé) puis purger l'URL dans Cloudflare. Avec le pilote `local`, l'image d'un contenu masqué répond 404 (sauf à son auteur et aux opérateurs authentifiés).
 - **Notification non reçue** (e-mail) : la décision reste consultable dans l'application (`GET /community/me/decisions`, `GET /community/me/reports`). Un envoi en échec est relancé chaque nuit par le job de maintenance pendant 7 jours (`notificationPending` vrai dans `CommunityModerationAction`, `notifiedAt` vide dans `CommunityReport`).
 
 ---
@@ -548,11 +595,13 @@ Aucune valeur secrète n'est notée ici. Sources : `render.yaml`, `netlify.toml`
 | `NODE_ENV` | `production` | Active les règles strictes du schéma Joi |
 | `HOST` | `0.0.0.0` | |
 | `DATABASE_URL` | à saisir dans le Dashboard (`sync: false`) | URL Neon **pooled** (`-pooler`, `sslmode=require&pgbouncer=true&connect_timeout=15`) ; obligatoire |
-| `JWT_SECRET` | généré par Render (`generateValue: true`) | ≥ 32 caractères, valeurs d'exemple refusées |
-| `CORS_ORIGIN` | `https://captivia-app.netlify.app` | Obligatoire en production |
-| `FRONTEND_URL` | `https://captivia-app.netlify.app` | Obligatoire en production, https |
-| `PUBLIC_WEB_URL` | `https://captivia-app.netlify.app` | Facultative, URL valide |
+| `JWT_SECRET` | Dashboard (`sync: false`) | ≥ 32 caractères, valeurs d'exemple refusées |
+| `CORS_ORIGIN` | `render.yaml` : `https://captivia.net`, son `www`, l'ancienne adresse et les origines de l'app mobile | Obligatoire en production |
+| `FRONTEND_URL` | `https://captivia.net` | Obligatoire en production, https |
+| `PUBLIC_WEB_URL` | `https://captivia.net` | Liens des e-mails et pages publiques |
 | `TRUST_PROXY` | `true` | |
+| `CLIENT_IP_HEADER` | `cf-connecting-ip` | Adresse réelle du visiteur, pour les limites de débit (`docs/DEPLOY.md` §5.1) |
+| `QUIZ_ALIAS_SECRET` | Dashboard (`sync: false`) | Noms des joueurs du classement ; à poser avant l'ouverture (§4.1) |
 | `CACHE_TYPE` | `memory` | `memory`, `redis` ou `memcached` |
 | `REDIS_ENABLED` | `false` | |
 | `LOG_LEVEL` | `info` | |
@@ -562,7 +611,7 @@ Aucune valeur secrète n'est notée ici. Sources : `render.yaml`, `netlify.toml`
 | `REVENUECAT_WEBHOOK_SECRET` | Dashboard (`sync: false`) | ≥ 32 caractères si `IAP_ENABLED=true` |
 | `REVENUECAT_ENTITLEMENT_ID` | Dashboard (`sync: false`) | Défaut `premium` |
 | `GOOGLE_PLAY_PACKAGE_NAME` | Dashboard (`sync: false`) | Lien « Gérer mon abonnement » Google Play |
-| `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM` | Dashboard (`sync: false`) | SMTP ; sans `MAIL_HOST`, aucun e-mail n'est envoyé |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE`, `MAIL_REQUIRE_TLS`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM` | Dashboard (`sync: false`) | SMTP ; sans `MAIL_HOST`, aucun e-mail n'est envoyé |
 | `REMINDERS_ENABLED` | Dashboard (`sync: false`) | `false` désactive le scheduler de rappels |
 | `GUEST_RETENTION_DAYS` | Dashboard (`sync: false`) | Jours d'inactivité avant purge d'un invité (défaut 90) ; `GUEST_PURGE_ENABLED=false` (schéma Joi) suspend cette purge |
 | `MAINTENANCE_ENABLED` | Dashboard (`sync: false`) | `false` suspend le job de maintenance quotidien (§6.5) |
@@ -572,7 +621,7 @@ Aucune valeur secrète n'est notée ici. Sources : `render.yaml`, `netlify.toml`
 | `COMMUNITY_CONTACT_EMAIL` | Dashboard (`sync: false`) | Point de contact DSA cité dans les notifications de modération |
 | `COMMUNITY_HIDE_THRESHOLD`, `COMMUNITY_POSTS_PER_HOUR`, `COMMUNITY_COMMENTS_PER_MINUTE`, `COMMUNITY_UPLOADS_PER_HOUR` | Dashboard (`sync: false`) | Défauts 3, 5, 5, 30 (ne pas baisser le seuil de masquage : §9.3) |
 | `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS` | Dashboard (`sync: false`) | Défaut 7 : ancienneté minimale du compte pour qu'un signalement compte dans le seuil de masquage |
-| `MEDIA_DRIVER`, `MEDIA_MAX_BYTES`, `MEDIA_BUCKET`, `MEDIA_PUBLIC_BASE_URL` | Dashboard (`sync: false`) | Stockage des images (R2) : `docs/DEPLOY.md` |
+| `MEDIA_DRIVER`, `MEDIA_MAX_BYTES`, `MEDIA_BUCKET`, `MEDIA_PRIVATE_BUCKET`, `MEDIA_PUBLIC_BASE_URL` | Dashboard (`sync: false`) | Stockage des images (R2) : `docs/DEPLOY.md` |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | Dashboard (`sync: false`) | Identifiants R2 (secret : jeton limité au bucket) |
 
 Variables du schéma Joi absentes de `render.yaml` : `PORT` (défaut 3001), `REDIS_HOST` (défaut `localhost`), `REDIS_PORT` (défaut 6379), `MEDIA_LOCAL_DIR` (pilote local, développement).
@@ -581,9 +630,10 @@ Variables du schéma Joi absentes de `render.yaml` : `PORT` (défaut 3001), `RED
 
 | Variable | Origine | Remarque |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `netlify.toml` (`https://captivia-app.netlify.app`) | |
+| `NEXT_PUBLIC_SITE_URL` | `netlify.toml` (`https://captivia.net`) | |
 | `NODE_VERSION`, `NEXT_TELEMETRY_DISABLED` | `netlify.toml` | |
 | `NEXT_PUBLIC_API_URL` | Netlify → *Site configuration* → *Environment variables* | URL de l'API Render ; lue au build |
+| `NEXT_PUBLIC_LEGAL_*` | Netlify → *Environment variables* | Identité de l'éditeur dans les pages légales (`docs/DEPLOY.md` §5) ; contrôle : `npm run legal:check`. Lues au build |
 | `NEXT_PUBLIC_SENTRY_DSN` | Netlify → *Environment variables* | Facultative ; lue au build |
 | `NEXT_PUBLIC_COMMUNITY_ENABLED` | Netlify → *Environment variables* | `false` : communauté coupée au build ; `true` : lien depuis la landing ; absente : détection par l'API (404 = fermée). Lue au build |
 | `NEXT_PUBLIC_MEDIA_BASE_URL` | Netlify → *Environment variables* | Domaine public des images de la communauté (= `MEDIA_PUBLIC_BASE_URL`), ajouté à la CSP `img-src`. Lue au build |
@@ -592,12 +642,13 @@ Variables du schéma Joi absentes de `render.yaml` : `PORT` (défaut 3001), `RED
 
 | Nom | Type | Usage |
 |---|---|---|
-| `NEON_DATABASE_URL_DIRECT` | Secret | URL Neon directe : migrations, seed, sauvegarde |
-| `BACKUP_AGE_RECIPIENT` | Secret | Clé publique age (`age1…`) : chiffrement des sauvegardes |
-| `API_URL` | Variable | `keep-warm.yml` (déclenchement manuel) |
+| `NEON_DATABASE_URL_DIRECT` | Secret (environnement `production`) | URL Neon directe : migrations, seed, sauvegarde |
+| `BACKUP_AGE_RECIPIENT` | Secret (environnement `production`) | Clé publique age (`age1…`) : chiffrement des sauvegardes |
+| `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | Secrets (facultatifs, tous les quatre ou aucun) | Dépôt des sauvegardes dans un bucket privé |
+| `API_URL`, `SITE_URL` | Variables (facultatives) | `uptime.yml` : adresses contrôlées |
 | `GOOGLE_SERVICES_JSON_BASE64` | Secret (facultatif) | `mobile.yml` : `google-services.json` de l'app Android (push natif, W6-07) ; sans lui, APK / AAB sans push |
 | `NATIVE_PUSH` | Variable (facultative) | `1` → `NEXT_PUBLIC_NATIVE_PUSH` : l'app enregistre son jeton push ; exige le secret ci-dessus (sinon `mobile.yml` échoue) |
 
 ---
 
-*Mis à jour : 2026-10-03*
+*Mis à jour : 2026-12-22*

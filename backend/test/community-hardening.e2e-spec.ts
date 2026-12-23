@@ -501,7 +501,8 @@ describe('Communauté : durcissement (revue de sécurité)', () => {
         .post(
           `/community/moderation/appeals/${bodyOf<IdBody>(decision).id}/resolve`,
         )
-        .set(bearer(op))
+        // Un recours est tranché par un autre opérateur dès qu'il en existe un.
+        .set(bearer(await operator('opa3')))
         .send({
           outcome: 'REVERSED',
           statement: 'Suspension lifted after review',
@@ -886,7 +887,7 @@ describe('Communauté : durcissement (revue de sécurité)', () => {
       }
       const [frMail] = mailsTo(fr.email, /modération/);
       expect(frMail.text).toMatch(
-        /https:\/\/app\.captivia\.example\/communaute\/decisions\/[0-9a-f-]{36}/,
+        /https:\/\/app\.captivia\.example\/fr\/communaute\/decisions\/[0-9a-f-]{36}/,
       );
       const [enMail] = mailsTo(en.email, /moderation/);
       expect(enMail.text).toMatch(
@@ -968,6 +969,8 @@ describe('Communauté : durcissement (revue de sécurité)', () => {
         .set(bearer(au))
         .send({ text: 'Please review my post' })
         .expect(201);
+      // L'auteur de la décision ne tranche pas le recours : un second opérateur s'en charge.
+      const reviewer = await operator('opf2');
       send.mockClear();
       const res = await Promise.all(
         [0, 1, 2, 3].map(() =>
@@ -975,7 +978,7 @@ describe('Communauté : durcissement (revue de sécurité)', () => {
             .post(
               `/community/moderation/appeals/${bodyOf<IdBody>(hide).id}/resolve`,
             )
-            .set(bearer(op))
+            .set(bearer(reviewer))
             .send({ outcome: 'REVERSED', statement: 'Reversed after review' }),
         ),
       );

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Liens du site ouverts dans l'app : mêmes chemins que APP_LINK_PATHS (src/lib/app-links.ts),
+                 vérifié par src/lib/__tests__/mobile-routes.test.ts. Pas de « www. » : cet hôte redirige,
+                 ce que la vérification d'Android refuse. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="captivia.net" />
+                <data android:path="/mes-animaux" />
+                <data android:pathPrefix="/mes-animaux/" />
+                <data android:path="/garde" />
+                <data android:pathPrefix="/animal-public/" />
+                <data android:pathPrefix="/species/" />
+                <data android:path="/especes" />
+                <data android:path="/agenda" />
+                <data android:pathPrefix="/agenda/" />
+                <data android:path="/depenses" />
+                <data android:path="/habitat" />
+                <data android:path="/guide" />
+                <data android:path="/dangers" />
+                <data android:path="/guides" />
+                <data android:path="/jeu" />
+                <data android:path="/jeu/habitat" />
+                <data android:path="/jeu/dangers" />
+                <data android:path="/jeu/qui-suis-je" />
+                <data android:path="/parametres/notifications" />
+                <data android:path="/communaute" />
+                <data android:pathPrefix="/communaute/" />
+                <data android:pathPrefix="/community/decisions/" />
+                <data android:path="/reset-password" />
+                <data android:path="/verifier-email" />
+                <data android:path="/confirmer-adresse" />
+                <!-- Avec préfixe de langue (/en/…) -->
+                <data android:pathPattern="/../mes-animaux" />
+                <data android:pathPattern="/../mes-animaux/.*" />
+                <data android:pathPattern="/../garde" />
+                <data android:pathPattern="/../animal-public/.*" />
+                <data android:pathPattern="/../species/.*" />
+                <data android:pathPattern="/../especes" />
+                <data android:pathPattern="/../agenda" />
+                <data android:pathPattern="/../agenda/.*" />
+                <data android:pathPattern="/../depenses" />
+                <data android:pathPattern="/../habitat" />
+                <data android:pathPattern="/../guide" />
+                <data android:pathPattern="/../dangers" />
+                <data android:pathPattern="/../guides" />
+                <data android:pathPattern="/../jeu" />
+                <data android:pathPattern="/../jeu/habitat" />
+                <data android:pathPattern="/../jeu/dangers" />
+                <data android:pathPattern="/../jeu/qui-suis-je" />
+                <data android:pathPattern="/../parametres/notifications" />
+                <data android:pathPattern="/../communaute" />
+                <data android:pathPattern="/../communaute/.*" />
+                <data android:pathPattern="/../community/decisions/.*" />
+                <data android:pathPattern="/../reset-password" />
+                <data android:pathPattern="/../verifier-email" />
+                <data android:pathPattern="/../confirmer-adresse" />
+            </intent-filter>
+        </activity>
+
+        <!-- Notifications distantes reçues au premier plan (docs/MOBILE.md § 7.3). -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_captivia" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/captivia_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="captivia-reminders-v2" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+    <!-- Permissions -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

@@ -1,0 +1,482 @@
+{
+ "insects-easy-01": {
+  "prompt": "Avec quoi les abeilles fabriquent-elles le miel ?",
+  "options": [
+   "Le nectar des fleurs",
+   "La sève des racines",
+   "Le pollen seul",
+   "La rosée du matin"
+  ],
+  "explanation": "Les butineuses rapportent le nectar à la ruche. Les ouvrières se le passent, puis le ventilent jusqu’à ce qu’il épaississe."
+ },
+ "insects-easy-02": {
+  "prompt": "Que mange surtout la coccinelle à sept points ?",
+  "options": [
+   "Des pucerons",
+   "Des pétales",
+   "Du bois mort",
+   "Des vers de terre"
+  ],
+  "explanation": "Un adulte peut en dévorer plusieurs dizaines par jour, et sa larve grise en mange aussi beaucoup."
+ },
+ "insects-easy-03": {
+  "prompt": "Où les monarques de l’est de l’Amérique du Nord passent-ils l’hiver ?",
+  "options": [
+   "Au Mexique",
+   "Au Canada",
+   "En Islande",
+   "Au Brésil"
+  ],
+  "explanation": "Des millions de papillons se serrent sur des sapins d’altitude. Au printemps, il faut plusieurs générations pour remonter au nord."
+ },
+ "insects-easy-04": {
+  "prompt": "Quelle posture a donné son nom à la mante religieuse ?",
+  "options": [
+   "Ses pattes avant jointes",
+   "Ses ailes en croix",
+   "Sa tête baissée au sol",
+   "Son corps à genoux"
+  ],
+  "explanation": "Elle semble prier, mais ses pattes sont prêtes à se détendre en une fraction de seconde pour saisir un insecte."
+ },
+ "insects-easy-05": {
+  "prompt": "Quel animal appelle-t-on « ver luisant » ?",
+  "options": [
+   "Un coléoptère",
+   "Un lombric",
+   "Une chenille",
+   "Un escargot"
+  ],
+  "explanation": "La femelle, sans ailes, éclaire le bout de son abdomen pour attirer un mâle. Ses larves mangent des escargots."
+ },
+ "insects-easy-06": {
+  "prompt": "À quoi servent les grandes « pinces » du lucane mâle ?",
+  "options": [
+   "À lutter contre ses rivaux",
+   "À couper des branches pour son nid",
+   "À attraper des souris",
+   "À creuser des tunnels"
+  ],
+  "explanation": "Ce sont des mandibules. Deux mâles tentent de se soulever et de se faire tomber de la branche, le plus souvent sans blessure."
+ },
+ "insects-easy-07": {
+  "prompt": "Que devient la chenille du machaon avant d’être papillon ?",
+  "options": [
+   "Une chrysalide",
+   "Un œuf",
+   "Une larve d’eau",
+   "Un cocon de laine"
+  ],
+  "explanation": "Attachée à une tige par un fil de soie, elle reconstruit son corps entier. Certaines passent l’hiver ainsi."
+ },
+ "insects-easy-08": {
+  "prompt": "Quelles fourmis voit-on voler les soirs d’été ?",
+  "options": [
+   "Des reines et des mâles",
+   "Des ouvrières âgées",
+   "Des soldats en patrouille",
+   "Des larves"
+  ],
+  "explanation": "C’est le vol nuptial. Une fois fécondée, la jeune reine perd ses ailes et fonde seule une colonie."
+ },
+ "insects-easy-09": {
+  "prompt": "Avec quoi une mouche goûte-t-elle un aliment dès qu’elle s’y pose ?",
+  "options": [
+   "Ses pattes",
+   "Ses ailes",
+   "Ses antennes",
+   "Ses yeux"
+  ],
+  "explanation": "Des poils sensibles au goût couvrent le bout de ses pattes. Si c’est sucré, elle sort aussitôt sa trompe."
+ },
+ "insects-easy-10": {
+  "prompt": "Quel tissu doit-on au bombyx du mûrier ?",
+  "options": [
+   "La soie",
+   "Le lin",
+   "Le coton",
+   "La laine"
+  ],
+  "explanation": "Sa chenille s’enveloppe dans un cocon fait d’un seul fil de plusieurs centaines de mètres. Elle ne mange que du mûrier."
+ },
+ "insects-easy-11": {
+  "prompt": "Pourquoi le gerris ne coule-t-il pas ?",
+  "options": [
+   "Ses pattes repoussent l’eau",
+   "Son corps est plein d’huile",
+   "Il nage très vite",
+   "Il s’accroche aux plantes"
+  ],
+  "explanation": "Des poils fins, qui ne se mouillent pas, répartissent son poids. L’eau plie sous ses pattes sans céder."
+ },
+ "insects-easy-12": {
+  "prompt": "Comment le grillon champêtre chante-t-il ?",
+  "options": [
+   "En frottant ses ailes",
+   "En soufflant par la bouche",
+   "En claquant ses mandibules",
+   "En tapant du pied"
+  ],
+  "explanation": "Le mâle passe un grattoir d’une aile sur la râpe de l’autre, à l’entrée de son terrier, pour attirer une femelle."
+ },
+ "insects-easy-13": {
+  "prompt": "Où vivent les larves de libellules ?",
+  "options": [
+   "Dans l’eau",
+   "Dans les fleurs",
+   "Sous l’écorce",
+   "Dans le sable sec"
+  ],
+  "explanation": "Elles y chassent des têtards et des insectes avec une sorte de bras pliant qui se détend sous la tête."
+ },
+ "insects-easy-14": {
+  "prompt": "Que fait une puce pour changer d’animal ?",
+  "options": [
+   "Elle saute",
+   "Elle vole",
+   "Elle nage",
+   "Elle tisse un fil"
+  ],
+  "explanation": "Sans ailes, elle franchit plus de cent fois sa longueur. La plupart des œufs et des larves se trouvent dans la maison, pas sur l’animal."
+ },
+ "insects-easy-15": {
+  "prompt": "Comment le phasme morose échappe-t-il aux prédateurs ?",
+  "options": [
+   "Il ressemble à une brindille",
+   "Il court très vite",
+   "Il mord et injecte du venin",
+   "Il s’enfouit dans la vase"
+  ],
+  "explanation": "Immobile ou balancé par le vent, il se confond avec les tiges. Au toucher, il se laisse souvent tomber, raide."
+ },
+ "insects-easy-16": {
+  "prompt": "Que forment des millions de criquets pèlerins réunis ?",
+  "options": [
+   "Un essaim",
+   "Une ruche",
+   "Une harde",
+   "Un banc"
+  ],
+  "explanation": "Un grand essaim peut couvrir des centaines de kilomètres carrés et dévorer en un jour la nourriture de milliers de familles."
+ },
+ "insects-medium-01": {
+  "prompt": "Que raconte la danse en huit d’une abeille ?",
+  "options": [
+   "La direction des fleurs",
+   "L’arrivée d’un gros orage",
+   "La naissance d’une reine",
+   "La fatigue des ouvrières"
+  ],
+  "explanation": "L’angle indique la direction par rapport au soleil, et la durée du frétillement la distance."
+ },
+ "insects-medium-02": {
+  "prompt": "Que projette le bombardier, un petit coléoptère, sur ses ennemis ?",
+  "options": [
+   "Un jet brûlant",
+   "Une toile gluante",
+   "Des grains de sable",
+   "Une encre noire"
+  ],
+  "explanation": "Deux substances se mélangent dans son abdomen et réagissent à près de 100 °C, avec un petit bruit d’explosion."
+ },
+ "insects-medium-03": {
+  "prompt": "Avec quoi les fourmis tisserandes cousent-elles leur nid de feuilles ?",
+  "options": [
+   "La soie de leurs larves",
+   "Des fils d’araignée volés",
+   "Leurs antennes nouées",
+   "De la résine de pin"
+  ],
+  "explanation": "Des ouvrières tirent les feuilles bord à bord ; d’autres tiennent une larve et s’en servent comme d’un tube de colle."
+ },
+ "insects-medium-04": {
+  "prompt": "Que contient la mousse blanche que l’on voit sur les tiges au printemps ?",
+  "options": [
+   "Une larve d’insecte",
+   "De la salive d’oiseau",
+   "Un champignon",
+   "Des œufs d’escargot"
+  ],
+  "explanation": "Le jeune cercope souffle des bulles dans son liquide et vit au milieu, au frais et caché. Il ne fait presque pas de dégâts."
+ },
+ "insects-medium-05": {
+  "prompt": "Que ne fait jamais l’éphémère adulte ?",
+  "options": [
+   "Manger",
+   "Voler",
+   "S’accoupler",
+   "Pondre"
+  ],
+  "explanation": "Sa bouche ne fonctionne plus. Après un an ou plus passé sous l’eau à l’état de larve, il ne vit que quelques heures à quelques jours."
+ },
+ "insects-medium-06": {
+  "prompt": "Comment le dytique respire-t-il sous l’eau ?",
+  "options": [
+   "Avec de l’air sous ses ailes",
+   "Avec des branchies, sur les côtés",
+   "Par la bouche",
+   "Sans respirer du tout"
+  ],
+  "explanation": "Il remonte, glisse le bout de l’abdomen hors de l’eau et refait sa réserve d’air sous ses élytres."
+ },
+ "insects-medium-07": {
+  "prompt": "Pourquoi le scarabée sacré roule-t-il une boule de bouse ?",
+  "options": [
+   "Pour la manger à l’écart",
+   "Pour boucher les terriers",
+   "Pour s’entraîner au combat",
+   "Pour attirer des mouches"
+  ],
+  "explanation": "Il l’enterre loin des concurrents. La femelle y pond aussi, et la larve grandit à l’intérieur de sa nourriture."
+ },
+ "insects-medium-08": {
+  "prompt": "Pourquoi faut-il éloigner un chien des processionnaires du pin ?",
+  "options": [
+   "Leurs poils sont très urticants",
+   "Leur morsure transmet la rage",
+   "Elles attirent les vipères",
+   "Leur odeur l’endort"
+  ],
+  "explanation": "Leurs poils microscopiques peuvent brûler la langue et la gueule. En cas de contact, rincez à l’eau sans frotter et appelez aussitôt un vétérinaire."
+ },
+ "insects-medium-09": {
+  "prompt": "D’où viennent la plupart des vulcains que l’on voit au printemps en Europe du Nord ?",
+  "options": [
+   "Du sud, en migrant",
+   "Des greniers, au réveil",
+   "De serres chauffées",
+   "De chrysalides gelées"
+  ],
+  "explanation": "Beaucoup remontent depuis le bassin méditerranéen. À l’automne, une partie de leurs descendants repart vers le sud."
+ },
+ "insects-medium-10": {
+  "prompt": "Que sont les syrphes, qui ressemblent à des guêpes ?",
+  "options": [
+   "Des mouches sans dard",
+   "De jeunes guêpes",
+   "Des abeilles sauvages",
+   "Des papillons de jour"
+  ],
+  "explanation": "Leurs rayures trompent les oiseaux. Les larves de cette espèce mangent des pucerons, les adultes butinent les fleurs."
+ },
+ "insects-medium-11": {
+  "prompt": "Où la femelle du balanin des glands pond-elle ?",
+  "options": [
+   "Dans un gland percé",
+   "Sous une pierre",
+   "Dans un nid d’oiseau",
+   "Sur une feuille de chêne"
+  ],
+  "explanation": "Avec son très long rostre, elle fore un trou dans le gland encore vert. La larve en mange l’intérieur, puis sort par un trou rond."
+ },
+ "insects-medium-12": {
+  "prompt": "À quoi servent les pattes avant de la courtilière ?",
+  "options": [
+   "À creuser la terre",
+   "À sauter très haut",
+   "À attraper des oiseaux",
+   "À nager en eau profonde"
+  ],
+  "explanation": "Larges et dentées, elles rappellent celles de la taupe. Le mâle chante depuis une galerie en forme de cornet, qui amplifie le son."
+ },
+ "insects-medium-13": {
+  "prompt": "Comment la blatte géante de Madagascar siffle-t-elle ?",
+  "options": [
+   "En expulsant de l’air",
+   "En frottant ses ailes",
+   "En frottant ses mandibules",
+   "En tapant sur le bois"
+  ],
+  "explanation": "L’air sort par deux orifices respiratoires de l’abdomen. La plupart des insectes bruyants frottent ou frappent, elle souffle."
+ },
+ "insects-medium-14": {
+  "prompt": "À quoi ressemble l’insecte-feuille des Philippines ?",
+  "options": [
+   "À une feuille verte",
+   "À une fleur blanche",
+   "À un caillou",
+   "À un champignon"
+  ],
+  "explanation": "Il imite même les nervures et les bords abîmés. La femelle ne vole pas ; le mâle, plus fin, a de vraies ailes."
+ },
+ "insects-medium-15": {
+  "prompt": "Que mange le poisson d’argent dans une maison ?",
+  "options": [
+   "De l’amidon et du papier",
+   "Du sang la nuit",
+   "Du bois vert",
+   "Des mouches et des moustiques"
+  ],
+  "explanation": "Colle de reliure, miettes, farine : il aime les endroits humides et sombres. Il ne pique pas."
+ },
+ "insects-medium-16": {
+  "prompt": "De quoi les taons femelles se nourrissent-elles, en plus du nectar ?",
+  "options": [
+   "De sang",
+   "De cire",
+   "De bois",
+   "De plumes"
+  ],
+  "explanation": "Leurs mandibules coupent la peau, d’où une morsure douloureuse. Elles repèrent chevaux et bovins à leur silhouette sombre et à leur chaleur."
+ },
+ "insects-hard-01": {
+  "prompt": "Qu’est-ce qui guide le bousier Scarabaeus satyrus la nuit ?",
+  "options": [
+   "La Voie lactée",
+   "Le chant des grenouilles",
+   "L’odeur de la mer",
+   "La lumière des villes"
+  ],
+  "explanation": "Des chercheurs l’ont testé dans un planétarium : la bande lumineuse de la Voie lactée suffit à le faire avancer droit."
+ },
+ "insects-hard-02": {
+  "prompt": "Comment le sphinx du liseron se nourrit-il, à la façon d’un colibri ?",
+  "options": [
+   "Il boit du nectar en vol",
+   "Il pille le miel des ruches",
+   "Il cueille des graines",
+   "Il attrape des araignées"
+  ],
+  "explanation": "Sa trompe dépasse la longueur de son corps. Il butine au crépuscule des fleurs en long tube."
+ },
+ "insects-hard-03": {
+  "prompt": "Où la petite guêpe Cotesia glomerata pond-elle ses œufs ?",
+  "options": [
+   "Dans des chenilles de piéride",
+   "Dans des nids de fourmis",
+   "Dans des graines de chou",
+   "Dans la terre humide"
+  ],
+  "explanation": "Ses larves se développent dans la chenille, puis tissent à côté d’elle des cocons jaunes."
+ },
+ "insects-hard-04": {
+  "prompt": "Pourquoi la pyrale du cactus a-t-elle été introduite en Australie dans les années 1920 ?",
+  "options": [
+   "Contre les figuiers de Barbarie",
+   "Pour produire de la soie sauvage",
+   "Pour polliniser la vigne",
+   "Pour nourrir les volailles"
+  ],
+  "explanation": "Ses chenilles ont détruit d’immenses peuplements du cactus envahissant. Ailleurs, elle menace des espèces locales."
+ },
+ "insects-hard-05": {
+  "prompt": "Que fait l’ophrys abeille, une orchidée, pour être pollinisée ?",
+  "options": [
+   "Elle imite une abeille femelle",
+   "Elle piège des mouches",
+   "Elle offre beaucoup de nectar",
+   "Elle brille dans le noir"
+  ],
+  "explanation": "Forme, poils et odeur trompent des mâles. Dans le nord de son aire, elle se féconde surtout elle-même."
+ },
+ "insects-hard-06": {
+  "prompt": "Que collectent les mâles des abeilles à orchidées ?",
+  "options": [
+   "Des parfums",
+   "Des cailloux",
+   "De l’argile",
+   "Des plumes"
+  ],
+  "explanation": "Ils gardent ces odeurs de fleurs et de bois dans leurs pattes arrière creuses, puis les diffusent pour séduire."
+ },
+ "insects-hard-07": {
+  "prompt": "Comment la punaise Aphelocheirus aestivalis reste-t-elle toute sa vie au fond des rivières ?",
+  "options": [
+   "Une couche d’air fine la recouvre",
+   "Elle respire par des branchies",
+   "Elle remonte chaque nuit",
+   "Elle perce des bulles de plantes"
+  ],
+  "explanation": "Des millions de poils minuscules retiennent cet air, qui se recharge en oxygène dans l’eau courante."
+ },
+ "insects-hard-08": {
+  "prompt": "Qui aide les termites à digérer le bois ?",
+  "options": [
+   "Des microbes de leur intestin",
+   "Des fourmis domestiquées",
+   "Des vers dans le bois",
+   "Les larves de la reine"
+  ],
+  "explanation": "Des protistes et des bactéries cassent la cellulose. Les termites se les transmettent de bouche à bouche ou par l’anus."
+ },
+ "insects-hard-09": {
+  "prompt": "Pourquoi la lumière du ver luisant ne chauffe-t-elle presque pas ?",
+  "options": [
+   "Elle vient d’une réaction chimique",
+   "Elle est reflétée par la lune",
+   "Elle vient de l’électricité",
+   "Elle est filtrée par ses ailes"
+  ],
+  "explanation": "Une molécule, la luciférine, réagit avec l’oxygène. Une grande part de l’énergie devient lumière, presque rien ne part en chaleur."
+ },
+ "insects-hard-10": {
+  "prompt": "Que cultivent les termites Macrotermes au cœur de leur termitière ?",
+  "options": [
+   "Un champignon",
+   "Des algues",
+   "De la mousse",
+   "Des racines de manioc"
+  ],
+  "explanation": "Ils bâtissent des meules de débris végétaux où pousse le champignon Termitomyces, qui prédigère leur nourriture."
+ },
+ "insects-hard-11": {
+  "prompt": "Qui transporte les œufs du phasme à tiare dans leur nid ?",
+  "options": [
+   "Des fourmis",
+   "Des oiseaux",
+   "Des escargots",
+   "Des abeilles"
+  ],
+  "explanation": "L’œuf porte un petit bouton nourrissant. Les fourmis le mangent et laissent l’œuf intact, à l’abri sous terre."
+ },
+ "insects-hard-12": {
+  "prompt": "À quelle étude la mouche du vinaigre a-t-elle beaucoup servi depuis 1910 ?",
+  "options": [
+   "La génétique",
+   "La météorologie",
+   "L’optique",
+   "La géologie"
+  ],
+  "explanation": "Élevée en flacon, elle donne une génération en dix jours environ. Ses mutants ont prouvé que les gènes sont sur les chromosomes."
+ },
+ "insects-hard-13": {
+  "prompt": "Pourquoi la fourmi d’Argentine forme-t-elle d’immenses colonies en Europe du Sud ?",
+  "options": [
+   "Ses nids ne se battent pas entre eux",
+   "Elle chasse les autres au venin",
+   "Elle stocke deux ans de réserves",
+   "Ses reines volent très loin"
+  ],
+  "explanation": "Une « supercolonie » s’étire sur des milliers de kilomètres de côtes, de l’Italie au Portugal."
+ },
+ "insects-hard-14": {
+  "prompt": "Pourquoi les larves du chironome plumeux sont-elles rouges ?",
+  "options": [
+   "Elles ont de l’hémoglobine",
+   "Elles boivent du sang",
+   "Elles mangent des algues rouges",
+   "Elles absorbent la rouille de la vase"
+  ],
+  "explanation": "Comme dans notre sang, ce pigment capte l’oxygène. Il leur permet de vivre dans une vase qui en contient très peu."
+ },
+ "insects-hard-15": {
+  "prompt": "Que sont les « vers de farine » donnés à certains reptiles ?",
+  "options": [
+   "Des larves de coléoptère",
+   "De petits lombrics",
+   "Des asticots de mouche",
+   "Des chenilles de papillon"
+  ],
+  "explanation": "Ils deviennent des ténébrions bruns ou noirs. Riches en graisse, ils ne suffisent pas à nourrir un animal à eux seuls."
+ },
+ "insects-hard-16": {
+  "prompt": "Pourquoi les guêpes germaniques sont-elles attirées par le sucre en fin d’été ?",
+  "options": [
+   "Les larves ne leur en donnent plus",
+   "Elles préparent du miel",
+   "Elles nourrissent des fourmis",
+   "Elles veulent bâtir un nid neuf"
+  ],
+  "explanation": "En échange de viande, les larves offrent aux adultes un liquide sucré. Quand il n’y a presque plus de larves, les adultes cherchent ailleurs."
+ }
+}

@@ -9,12 +9,16 @@ const item = (over: Partial<AgendaItem> = {}): AgendaItem => ({
   day: '2026-10-03',
   allDay: false,
   type: 'routine',
+  kind: 'nourrissage',
   animalId: 'a1',
   animalName: 'Rex',
   title: 'Nourrissage',
   detail: null,
   status: 'pending',
+  late: false,
   sourceId: 'abc',
+  eventId: null,
+  snoozedUntil: null,
   ...over,
 });
 
@@ -126,6 +130,39 @@ describe('buildIcs', () => {
     expect(formatUtcDateTime(new Date('2026-01-02T03:04:05Z'))).toBe(
       '20260102T030405Z',
     );
+  });
+
+  it('rendez-vous : une alerte, à l’heure et dans la langue du compte', () => {
+    const rdv = item({ type: 'vet_appointment', title: 'Dr M' });
+    const ics = buildIcs([rdv, item()], {
+      labels,
+      now,
+      alarmHoursBefore: (i) => (i.type === 'vet_appointment' ? 2 : null),
+    });
+    expect(ics.match(/^BEGIN:VALARM\r$/gm)).toHaveLength(1);
+    expect(ics).toContain('ACTION:DISPLAY\r\n');
+    expect(ics).toContain('TRIGGER:-PT2H\r\n');
+    expect(buildIcs([rdv], { labels, now })).not.toContain('VALARM');
+  });
+
+  it('rappel personnel : sans animal, et aucun intitulé dans son identifiant', () => {
+    const ics = buildIcs(
+      [
+        item({
+          id: 'reminder:Bain de Rex; été:2026-10-03T08:00:00.000Z',
+          type: 'reminder',
+          kind: null,
+          animalId: null,
+          animalName: null,
+          title: 'Bain',
+          sourceId: 'Bain de Rex; été',
+        }),
+      ],
+      { labels, now },
+    );
+    expect(ics).toContain('SUMMARY:Bain\r\n');
+    expect(ics).toMatch(/^UID:[\w:.@-]+\r$/m);
+    expect(ics).not.toMatch(/^UID:.*Bain/m);
   });
 
   it('plie les lignes longues à 75 octets', () => {

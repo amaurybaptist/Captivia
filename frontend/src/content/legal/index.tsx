@@ -1,12 +1,19 @@
-import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Alert, SectionHeader } from '@/components/ui';
-import { LEGAL, hasPendingLegalMarkers } from '@/lib/legal';
+import { LEGAL, LEGAL_REVIEWED, hasPendingLegalInfo } from '@/lib/legal';
 import { buildEnContent } from './en';
 import { buildFrContent } from './fr';
 import type { LegalContent, LegalDocKey } from './ui';
 
 export type { LegalContent, LegalDocKey } from './ui';
+
+/** Titre de chaque document dans l'espace `seo` : le titre reste dans la langue de la page, même sans traduction du corps. */
+const TITLE_KEYS: Record<LegalDocKey, string> = {
+  legalNotice: 'legalNoticeTitle',
+  privacy: 'privacyTitle',
+  terms: 'termsTitle',
+  sources: 'sourcesTitle',
+};
 
 /** Locales disposant d'une rédaction complète ; les autres reçoivent la version anglaise. */
 const FULL_LOCALES: readonly string[] = ['fr', 'en'];
@@ -19,24 +26,19 @@ export function getLegalContent(locale: string): LegalContent {
   return locale === 'fr' ? buildFrContent(locale) : buildEnContent(locale);
 }
 
-export function legalMetadata(locale: string, key: LegalDocKey): Metadata {
-  const doc = getLegalContent(locale)[key];
-  return {
-    title: doc.title,
-    description: doc.description,
-  };
-}
-
 /**
  * Rendu commun d'un document légal (Server Component, aucun état) : en-tête « planche »
  * (`SectionHeader`), avertissements en `Alert`, sections numérotées en mono, sommaire replié
  * sous le titre en mobile et en colonne collante à partir de 1024 px (comme la fiche espèce).
  */
 export async function LegalDocument({ locale, docKey }: { locale: string; docKey: LegalDocKey }) {
-  const t = await getTranslations({ locale, namespace: 'legal' });
+  const [t, seo] = await Promise.all([
+    getTranslations({ locale, namespace: 'legal' }),
+    getTranslations({ locale, namespace: 'seo' }),
+  ]);
   const doc = getLegalContent(locale)[docKey];
   const fallback = isTranslationFallback(locale);
-  const pending = hasPendingLegalMarkers();
+  const pending = hasPendingLegalInfo();
   const contentLang = locale === 'fr' ? 'fr' : 'en';
   const updated = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
     new Date(`${LEGAL.lastUpdated}T00:00:00Z`),
@@ -62,15 +64,15 @@ export async function LegalDocument({ locale, docKey }: { locale: string; docKey
     <div className="cv-container py-8 sm:py-12">
       <div className="grid gap-x-6 gap-y-8 lg:grid-cols-12">
         <article lang={contentLang} className="min-w-0 break-words lg:col-span-8">
-          <SectionHeader title={doc.title} description={<span lang={locale}>{t('lastUpdated', { date: updated })}</span>} />
+          <SectionHeader title={fallback ? <span lang={locale}>{seo(TITLE_KEYS[docKey])}</span> : doc.title} description={<span lang={locale}>{t('lastUpdated', { date: updated })}</span>} />
 
-          {fallback || pending ? (
+          {fallback || pending || !LEGAL_REVIEWED ? (
             <div className="mt-6 grid gap-3" lang={locale}>
               {fallback ? <Alert severity="info" title={t('englishFallback')} /> : null}
-              {pending ? (
+              {pending || !LEGAL_REVIEWED ? (
                 <div role="note">
-                  <Alert severity="warning" title={t('reviewWarning')}>
-                    {t('pendingInfo')}
+                  <Alert severity="warning" title={LEGAL_REVIEWED ? t('pendingInfo') : t('reviewWarning')}>
+                    {pending && !LEGAL_REVIEWED ? t('pendingInfo') : null}
                   </Alert>
                 </div>
               ) : null}

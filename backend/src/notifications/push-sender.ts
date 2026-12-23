@@ -1,15 +1,18 @@
-import { Optional } from '@nestjs/common';
-import { NotificationDeliveryService } from './notification-delivery.service';
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import * as webPush from 'web-push';
 import { PrismaService } from '../prisma/prisma.service';
-import { readVapidConfig, VapidConfig } from './vapid.config';
+import {
+  DeliveredEvent,
+  NotificationDeliveryService,
+} from './notification-delivery.service';
+import { readVapidConfig, VapidConfig, vapidProblem } from './vapid.config';
 import { isAllowedPushEndpoint } from './push-endpoint';
 
 export type PushUrgency = 'very-low' | 'low' | 'normal' | 'high';
 
 export interface PushReminderPayload {
-  delivery?: { eventId: string; version: number; now: Date };
+  /** Rappels portés par ce message : suivi des envois par appareil (absent : envoi d'essai). */
+  delivery?: { events: DeliveredEvent[]; now: Date };
   title: string;
   body: string;
   icon?: string;
@@ -19,12 +22,11 @@ export interface PushReminderPayload {
   /** Urgence Web Push (RFC 8030). Défaut : `normal`. */
   urgency?: PushUrgency;
   /**
-   * W6-07 — Présent seulement quand l'app programme CE rappel-là, à CET instant, en notification
-   * locale (routine ou médicament de l'Agenda, instant vérifié : `localReminderFor`). Un appareil
-   * natif dont la couverture locale l'inclut ne reçoit pas de push distant (anti-doublon). Ignoré
-   * par le Web Push.
+   * W6-07 : ce que l'app a programmé en local pour ces mêmes rappels (`localReminderFor`), un par
+   * rappel porté. Un appareil natif qui les a TOUS n'est pas sollicité (anti-doublon). Ignoré par
+   * le Web Push.
    */
-  localReminder?: LocalReminderRef;
+  localReminders?: LocalReminderRef[];
   /**
    * W6-07 — Échéance (ms depuis l'epoch) du canal natif pour l'exécution en cours du scheduler :
    * au-delà, aucun envoi FCM n'est tenté ni attendu. Ignorée par le Web Push.
@@ -32,21 +34,20 @@ export interface PushReminderPayload {
   nativeDeadline?: number;
 }
 
-/** Rappel programmé aussi en local par l'app (cf. `PushReminderPayload.localReminder`). */
+/** Rappel programmé aussi en local par l'app (cf. `PushReminderPayload.localReminders`). */
 export interface LocalReminderRef {
-  /** Instant du rappel (identique à celui de la notification locale). */
+  /** Instant où il sonne sur le téléphone. */
   at: Date;
   /**
-   * Dernière modification de la source (routine, médicament) : l'appareil ne l'a programmée que
-   * si son état des soins (`DeviceToken.localRemindersAsOf`) est postérieur.
+   * Dernière modification dont il dépend (soin, réglages, report) : l'appareil ne l'a programmé
+   * que si son état des soins (`DeviceToken.localRemindersAsOf`) est postérieur.
    */
   sourceUpdatedAt: Date;
 }
 
-/** Envoi de notifications push pour un utilisateur. Renvoie true si au moins un envoi a abouti. */
+/** Envoi d'un message à tous les appareils d'un utilisateur. */
 export interface PushSender {
-  sendToUser(userId: string, payload: PushReminderPayload): Promise<boolean>;
-  deliver?(
+  deliver(
     userId: string,
     payload: PushReminderPayload,
   ): Promise<PushDeliveryResult>;
@@ -107,7 +108,7 @@ function withDeadline<T>(promise: Promise<T>, ms: number): Promise<T> {
  * Implémentation Web Push (VAPID, bibliothèque `web-push`).
  *
  * Sans `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` valides, le sender est un no-op journalisé :
- * aucun envoi, `sendToUser` renvoie false et `GET /notifications/vapid-public-key` renvoie null.
+ * aucun envoi et `GET /notifications/vapid-public-key` renvoie null.
  */
 @Injectable()
 export class WebPushSender implements PushSender {
@@ -128,14 +129,6 @@ export class WebPushSender implements PushSender {
 
   get enabled(): boolean {
     return this.vapid !== null;
-  }
-
-  async sendToUser(
-    userId: string,
-    payload: PushReminderPayload,
-  ): Promise<boolean> {
-    const res = await this.deliver(userId, payload);
-    return res.sent > 0;
   }
 
   async deliver(
@@ -218,8 +211,7 @@ export class WebPushSender implements PushSender {
           const sent =
             context && this.deliveries
               ? await this.deliveries.send(
-                  context.eventId,
-                  context.version,
+                  context.events,
                   `push:${sub.id}`,
                   send,
                   context.now,
@@ -258,6 +250,11 @@ export class WebPushSender implements PushSender {
       this.logger.warn(
         'VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY absentes : notifications push désactivées (no-op).',
       );
+      return null;
+    }
+    const problem = vapidProblem();
+    if (problem) {
+      this.logger.error(`Notifications push désactivées : ${problem}.`);
       return null;
     }
     try {

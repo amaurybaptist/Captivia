@@ -8,6 +8,7 @@ import * as bcrypt from 'bcryptjs';
 import { AppModule } from '../src/app.module';
 import { CacheModule } from '../src/cache/cache.module';
 import { TestCacheModule } from './test-cache.module';
+import { addDays, localDay } from '../src/common/timezone';
 import { PrismaService } from '../src/prisma/prisma.service';
 
 // Boot NestJS + Prisma peut prendre du temps sur Windows
@@ -20,16 +21,14 @@ function makeEmail(tag: string): string {
   return `module-a-${tag}-${Date.now()}-${Math.floor(Math.random() * 1000)}@captivia.local`;
 }
 
-/** Date UTC du jour en YYYY-MM-DD. */
+/** Aujourd'hui dans le fuseau du compte (Paris par défaut) : à 23 h UTC, c'est déjà le lendemain. */
 function todayStr(): string {
-  return new Date().toISOString().slice(0, 10);
+  return localDay(new Date(), 'Europe/Paris');
 }
 
-/** Date UTC décalée de N jours en YYYY-MM-DD. */
+/** Même jour, décalé de N jours. */
 function dayOffsetStr(n: number): string {
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
+  return addDays(todayStr(), n);
 }
 
 /** Événement de notification (partiel) consulté par ces tests. */
@@ -519,6 +518,13 @@ describe('Module A E2E — médicaments & RDV vétérinaires', () => {
     let medicationId: string;
     let medEventId: string;
 
+    /** Soins saisis hier : ajoutés après 08:00, ils n'auraient aucun rappel à cette heure-là. */
+    const enteredYesterday = async () => {
+      const data = { createdAt: new Date(Date.now() - 86_400_000) };
+      await prisma.medication.updateMany({ where: { animalId }, data });
+      await prisma.vetAppointment.updateMany({ where: { animalId }, data });
+    };
+
     it('medication active + RDV (jour même + rappel J-1) → events générés', async () => {
       const acc = await registerPremium(makeEmail('events'));
       token = acc.token;
@@ -541,17 +547,22 @@ describe('Module A E2E — médicaments & RDV vétérinaires', () => {
       await request(httpServer(app))
         .post(`/users/me/animals/${animalId}/vet-appointments`)
         .set('Authorization', `Bearer ${token}`)
-        .send({ vetName: 'Dr Jour', date: todayStr(), reminderDays: [1] })
+        .send({
+          vetName: 'Dr Jour',
+          date: `${todayStr()}T20:00:00.000Z`,
+          reminderDays: [1],
+        })
         .expect(201);
       await request(httpServer(app))
         .post(`/users/me/animals/${animalId}/vet-appointments`)
         .set('Authorization', `Bearer ${token}`)
         .send({
           vetName: 'Dr Demain',
-          date: dayOffsetStr(1),
+          date: `${dayOffsetStr(1)}T14:00:00.000Z`,
           reminderDays: [1],
         })
         .expect(201);
+      await enteredYesterday();
 
       const res = await request(httpServer(app))
         .get(`/users/me/notification-events?date=${todayStr()}`)
@@ -573,15 +584,15 @@ describe('Module A E2E — médicaments & RDV vétérinaires', () => {
       const vetEvents = bodyOf<EventBody[]>(res).filter(
         (e) => e.type === 'vet_appointment',
       );
-      // Jour même (Dr Jour) + rappel J-1 (Dr Demain) : libellés lisibles, sans émoji.
-      expect(vetEvents.length).toBe(2);
-      const labels = vetEvents.map((e: { label: string }) => e.label);
-      expect(labels).toEqual(
-        expect.arrayContaining([
-          "Rendez-vous vétérinaire aujourd'hui : Dr Jour",
-          'Rendez-vous vétérinaire demain : Dr Demain',
-        ]),
-      );
+      // Le matin et deux heures avant (Dr Jour), la veille (Dr Demain) : l'heure est dite.
+      const labels = vetEvents
+        .map((e: { label: string }) => e.label.replace(/\d{2}:\d{2}/, 'HH:mm'))
+        .sort();
+      expect(labels).toEqual([
+        "Rendez-vous vétérinaire aujourd'hui à HH:mm : Dr Jour",
+        "Rendez-vous vétérinaire aujourd'hui à HH:mm : Dr Jour",
+        'Rendez-vous vétérinaire demain à HH:mm : Dr Demain',
+      ]);
       for (const ev of vetEvents) {
         expect(ev).toMatchObject({ status: 'pending', pointsAwarded: 0 });
       }
@@ -668,10 +679,11 @@ describe('Module A E2E — médicaments & RDV vétérinaires', () => {
         .set('Authorization', `Bearer ${token}`)
         .send({
           vetName: 'Dr Annulé',
-          date: dayOffsetStr(2),
+          date: `${dayOffsetStr(2)}T14:00:00.000Z`,
           reminderDays: [2],
         })
         .expect(201);
+      await enteredYesterday();
 
       const before = await request(httpServer(app))
         .get(`/users/me/notification-events?date=${todayStr()}&refresh=1`)

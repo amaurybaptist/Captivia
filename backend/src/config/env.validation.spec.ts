@@ -76,6 +76,10 @@ describe('envValidationSchema', () => {
           MEDIA_DRIVER: 'local',
         }).error?.message,
       ).toContain('MEDIA_DRIVER');
+      expect(
+        validate({ ...baseProd, COMMUNITY_ENABLED: 'true', MEDIA_DRIVER: '' })
+          .error?.message,
+      ).toContain('MEDIA_DRIVER');
       const missing = validate({
         ...baseProd,
         COMMUNITY_ENABLED: 'true',
@@ -86,12 +90,14 @@ describe('envValidationSchema', () => {
         'MEDIA_BUCKET',
         'S3_ACCESS_KEY_ID',
         'S3_SECRET_ACCESS_KEY',
+        'COMMUNITY_CONTACT_EMAIL',
       ]) {
         expect(missing).toContain(name);
       }
       const ok = validate({
         ...baseProd,
         COMMUNITY_ENABLED: 'true',
+        COMMUNITY_CONTACT_EMAIL: 'moderation@captivia.net',
         MEDIA_DRIVER: 's3',
         MEDIA_BUCKET: 'captivia-media',
         MEDIA_PUBLIC_BASE_URL: 'https://media.captivia.example',
@@ -108,6 +114,11 @@ describe('envValidationSchema', () => {
         COMMUNITY_COMMENTS_PER_MINUTE: 5,
         MEDIA_MAX_BYTES: 8 * 1024 * 1024,
       });
+      // Le bucket des images masquées ne peut pas être le bucket public.
+      const hidden = (bucket: string) =>
+        validate({ ...ok.value, MEDIA_PRIVATE_BUCKET: bucket }).error?.message;
+      expect(hidden('captivia-media-masquees')).toBeUndefined();
+      expect(hidden('captivia-media')).toContain('MEDIA_PRIVATE_BUCKET');
     });
 
     it('communauté : bornes des réglages anti-abus', () => {
@@ -141,6 +152,15 @@ describe('envValidationSchema', () => {
       expect(error?.message).toContain('CORS_ORIGIN');
       expect(error?.message).toContain('FRONTEND_URL');
     });
+
+    it.each(['DATABASE_URL', 'JWT_SECRET', 'CORS_ORIGIN', 'FRONTEND_URL'])(
+      'refuse %s laissée vide',
+      (name) => {
+        expect(validate({ ...baseProd, [name]: '' }).error?.message).toContain(
+          name,
+        );
+      },
+    );
 
     it('exige FRONTEND_URL en https (http toléré seulement sur loopback)', () => {
       expect(
@@ -218,6 +238,26 @@ describe('envValidationSchema', () => {
     });
   });
 
+  describe('CLIENT_IP_HEADER', () => {
+    it.each(['cf-connecting-ip', 'CF-Connecting-IP', ''])(
+      'accepte « %s »',
+      (value) => {
+        expect(
+          validate({ ...baseProd, CLIENT_IP_HEADER: value }).error,
+        ).toBeUndefined();
+      },
+    );
+
+    it.each(['x-forwarded-for', 'true-client-ip', 'x-real-ip'])(
+      'refuse %s, qu’un visiteur peut écrire lui-même',
+      (value) => {
+        expect(
+          validate({ ...baseProd, CLIENT_IP_HEADER: value }).error?.message,
+        ).toContain('CLIENT_IP_HEADER');
+      },
+    );
+  });
+
   describe('GUEST_RETENTION_DAYS (mode invité)', () => {
     it('vaut 90 par défaut et accepte un entier de 1 à 3650', () => {
       expect(validate(baseProd).value.GUEST_RETENTION_DAYS).toBe(90);
@@ -254,6 +294,64 @@ describe('envValidationSchema', () => {
       });
       expect(error).toBeUndefined();
       expect(value.SPECIESPLUS_API_TOKEN).toBe('jeton');
+    });
+  });
+
+  describe('e-mails et notifications', () => {
+    it('tout est facultatif : absent ou vide', () => {
+      const empty = Object.fromEntries(
+        [
+          'MAIL_HOST',
+          'MAIL_PORT',
+          'MAIL_SECURE',
+          'MAIL_REQUIRE_TLS',
+          'MAIL_USER',
+          'MAIL_PASS',
+          'MAIL_FROM',
+          'VAPID_PUBLIC_KEY',
+          'VAPID_PRIVATE_KEY',
+          'VAPID_SUBJECT',
+          'REMINDERS_ENABLED',
+          'NOTIFICATIONS_SCHEDULER_ENABLED',
+          'QUIZ_ALIAS_SECRET',
+        ].map((name) => [name, '']),
+      );
+      expect(validate({ ...baseProd, ...empty }).error).toBeUndefined();
+    });
+
+    it('accepte une configuration complète', () => {
+      const { error } = validate({
+        ...baseProd,
+        MAIL_HOST: 'smtp.example.test',
+        MAIL_PORT: '587',
+        MAIL_USER: 'compte',
+        MAIL_PASS: 'mot-de-passe',
+        MAIL_FROM: 'Captivia <noreply@example.test>',
+        VAPID_PUBLIC_KEY: 'publique',
+        VAPID_PRIVATE_KEY: 'privee',
+        VAPID_SUBJECT: 'mailto:contact@example.test',
+      });
+      expect(error).toBeUndefined();
+    });
+
+    // La fonction reste éteinte et le motif est journalisé (feature-status.spec.ts).
+    it.each([
+      { VAPID_PUBLIC_KEY: 'publique' },
+      { VAPID_PRIVATE_KEY: 'privee' },
+      { VAPID_SUBJECT: 'contact@example.test' },
+      { MAIL_USER: 'compte' },
+    ])('un réglage incomplet n’empêche pas de démarrer : %j', (env) => {
+      expect(validate({ ...baseProd, ...env }).error).toBeUndefined();
+    });
+
+    it.each([
+      [{ MAIL_PORT: 'smtp' }, 'MAIL_PORT'],
+      [{ REMINDERS_ENABLED: 'non' }, 'REMINDERS_ENABLED'],
+      [{ QUIZ_ALIAS_SECRET: 'court' }, 'QUIZ_ALIAS_SECRET'],
+    ])('refuse %j', (env, expected) => {
+      expect(validate({ ...baseProd, ...env }).error?.message).toContain(
+        expected,
+      );
     });
   });
 

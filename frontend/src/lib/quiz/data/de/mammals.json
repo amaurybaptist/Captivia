@@ -1,0 +1,482 @@
+{
+ "mammals-easy-01": {
+  "prompt": "Welches ist das größte bekannte Tier?",
+  "options": [
+   "Der Blauwal",
+   "Der Walhai",
+   "Der Afrikanische Elefant",
+   "Der Pottwal"
+  ],
+  "explanation": "Er kann über 30 m lang und mehr als 150 Tonnen schwer werden. Er frisst fast nur Krill, kleine Krebstiere."
+ },
+ "mammals-easy-02": {
+  "prompt": "Welches Landtier ist am schnellsten?",
+  "options": [
+   "Der Gepard",
+   "Der Löwe",
+   "Der Springbock",
+   "Das Pferd"
+  ],
+  "explanation": "Er erreicht knapp 100 km/h, aber nur auf wenigen Hundert Metern. Seine halb ausgefahrenen Krallen geben Halt."
+ },
+ "mammals-easy-03": {
+  "prompt": "Was tut das Schnabeltier, das außer Ameisenigeln kein Säugetier tut?",
+  "options": [
+   "Es legt Eier",
+   "Es säugt seine Jungen",
+   "Es atmet Luft",
+   "Es hat ein Fell"
+  ],
+  "explanation": "Die Jungen lecken Milch, die aus der Haut der Mutter tritt, denn sie hat keine Zitzen."
+ },
+ "mammals-easy-04": {
+  "prompt": "Was frisst der Große Panda fast ausschließlich?",
+  "options": [
+   "Bambus",
+   "Fische",
+   "Ameisen",
+   "Orangen"
+  ],
+  "explanation": "Er frisst bis zu vierzehn Stunden am Tag, weil er Bambus schlecht verdaut. Ein Handwurzelknochen dient ihm als Daumen."
+ },
+ "mammals-easy-05": {
+  "prompt": "Warum braucht eine Katze Fleisch?",
+  "options": [
+   "Sie bildet zu wenig Taurin",
+   "Sie mag nur salzigen Geschmack",
+   "Sie verdaut nur rohes Futter",
+   "Sie wächst ihr Leben lang"
+  ],
+  "explanation": "Diese Aminosäure schützt Herz und Augen. Sie steckt in tierischem Gewebe und in Alleinfutter für Katzen."
+ },
+ "mammals-easy-06": {
+  "prompt": "Warum baut der Biber Dämme?",
+  "options": [
+   "Damit das Wasser tief bleibt",
+   "Um dort Forellen zu fangen",
+   "Um sich zu wärmen",
+   "Um Fischotter zu vertreiben"
+  ],
+  "explanation": "Der Eingang seines Baus liegt so unter Wasser, sicher vor Feinden. Biber sind Pflanzenfresser: Rinde und Kräuter."
+ },
+ "mammals-easy-07": {
+  "prompt": "Wo liegt der tote Winkel des Kaninchens?",
+  "options": [
+   "Direkt vor der Nase",
+   "Nur auf der linken Seite",
+   "Oberhalb der Ohren",
+   "An beiden Körperseiten"
+  ],
+  "explanation": "Seine seitlichen Augen sehen fast rundum, nur nicht unter die Schnauze. Nähern Sie sich mit der Hand von der Seite und nicht direkt vor der Nase."
+ },
+ "mammals-easy-08": {
+  "prompt": "Wozu dienen die großen Ohren des Afrikanischen Elefanten vor allem?",
+  "options": [
+   "Zum Abgeben von Wärme",
+   "Zum Speichern von Fett",
+   "Zum Tragen der Jungen",
+   "Zum Schwimmen"
+  ],
+  "explanation": "Sie sind voller Blutgefäße. Durch das Wedeln kühlt das Blut ab."
+ },
+ "mammals-easy-09": {
+  "prompt": "Was ist die Hauptnahrung des Koalas?",
+  "options": [
+   "Eukalyptus",
+   "Bambus",
+   "Honig",
+   "Kokosnüsse"
+  ],
+  "explanation": "Die Blätter sind nährstoffarm und für viele Tiere giftig. Um Energie zu sparen, schläft er bis zu zwanzig Stunden am Tag."
+ },
+ "mammals-easy-10": {
+  "prompt": "Was enthält der Höcker des Dromedars?",
+  "options": [
+   "Fett",
+   "Wasser",
+   "Luft",
+   "Milch"
+  ],
+  "explanation": "Dieser Vorrat hilft, wenn Nahrung fehlt. Wasser verliert es kaum, und es kann über hundert Liter auf einmal trinken."
+ },
+ "mammals-easy-11": {
+  "prompt": "Wo wächst das Junge des Roten Riesenkängurus nach der Geburt heran?",
+  "options": [
+   "In einem Beutel",
+   "In einem Erdbau",
+   "In einem Nest",
+   "Auf dem Rücken des Vaters"
+  ],
+  "explanation": "Es kommt winzig zur Welt, unter einem Gramm schwer, und kriecht in den Beutel der Mutter, wo es an einer Zitze saugt."
+ },
+ "mammals-easy-12": {
+  "prompt": "Von welchem Tier stammt der Hund ab?",
+  "options": [
+   "Vom Wolf",
+   "Vom Fuchs",
+   "Vom Schakal",
+   "Von der Hyäne"
+  ],
+  "explanation": "Die Domestikation begann vor mindestens 15 000 Jahren. Alle Rassen, vom Chihuahua bis zur Dogge, gehören zu einer einzigen Art."
+ },
+ "mammals-easy-13": {
+  "prompt": "Was sollte man einem durstigen Igel im Garten geben?",
+  "options": [
+   "Wasser",
+   "Milch",
+   "Fruchtsaft",
+   "Zuckerwasser"
+  ],
+  "explanation": "Von Kuhmilch bekommt er Durchfall. Eine flache Schale mit sauberem Wasser genügt."
+ },
+ "mammals-easy-14": {
+  "prompt": "Wie findet die Zwergfledermaus nachts Insekten?",
+  "options": [
+   "Über das Echo der eigenen Rufe",
+   "Nur über den Geruch",
+   "Im hellen Mondlicht",
+   "Durch Abtasten von Blättern"
+  ],
+  "explanation": "Ihre Rufe sind für unser Ohr zu hoch. Pro Nacht kann sie Hunderte Mücken fangen."
+ },
+ "mammals-easy-15": {
+  "prompt": "Wie viele Halswirbel hat eine Giraffe?",
+  "options": [
+   "Sieben, wie wir",
+   "Vierzehn",
+   "Fünfundzwanzig",
+   "Vierzig"
+  ],
+  "explanation": "Fast alle Säugetiere haben sieben. Bei der Giraffe ist jeder bis zu 25 cm lang."
+ },
+ "mammals-easy-16": {
+  "prompt": "Welche Farbe hat die Haut des Eisbären unter dem Fell?",
+  "options": [
+   "Schwarz",
+   "Weiß",
+   "Rosa",
+   "Blau"
+  ],
+  "explanation": "Seine Haare sind hohl und durchsichtig. Sie wirken weiß, weil sie das Licht streuen."
+ },
+ "mammals-medium-01": {
+  "prompt": "Was jagt der Pottwal in über 1 000 m Tiefe?",
+  "options": [
+   "Kalmare",
+   "Krill",
+   "Robben",
+   "Algen"
+  ],
+  "explanation": "Er hält etwa eine Stunde lang den Atem an und ortet Beute im Dunkeln mit sehr lauten Klicklauten."
+ },
+ "mammals-medium-02": {
+  "prompt": "Wozu dienen dem Eurasischen Luchs im Winter die breiten Pfoten?",
+  "options": [
+   "Zum Laufen auf tiefem Schnee",
+   "Zum Gleiten über das Eis",
+   "Zum Fischen unter Wasser",
+   "Zum Graben von Tunneln"
+  ],
+  "explanation": "Das dichte Fell daran verteilt sein Gewicht. Er jagt allein aus dem Hinterhalt, vor allem Rehe."
+ },
+ "mammals-medium-03": {
+  "prompt": "Was bringt das Weibchen des Neunbinden-Gürteltiers fast immer zur Welt?",
+  "options": [
+   "Eineiige Vierlinge",
+   "Ein einziges Junges",
+   "Etwa zehn Junge",
+   "Eier mit weicher Schale"
+  ],
+  "explanation": "Eine einzige befruchtete Eizelle teilt sich in vier. Darum haben alle Jungen dasselbe Geschlecht."
+ },
+ "mammals-medium-04": {
+  "prompt": "Mit welchen Landtieren sind Seekühe am engsten verwandt?",
+  "options": [
+   "Mit Elefanten",
+   "Mit Rindern",
+   "Mit Flusspferden",
+   "Mit Bären"
+  ],
+  "explanation": "Vor mehr als 50 Millionen Jahren hatten sie gemeinsame Vorfahren. Sie weiden bis zu acht Stunden täglich Wasserpflanzen ab."
+ },
+ "mammals-medium-05": {
+  "prompt": "Wer singt bei den Buckelwalen lange Gesänge?",
+  "options": [
+   "Die Männchen",
+   "Die Weibchen",
+   "Die Kälber",
+   "Die ganze Gruppe zugleich"
+  ],
+  "explanation": "Die Männchen einer Region singen denselben Gesang, der sich von Saison zu Saison verändert."
+ },
+ "mammals-medium-06": {
+  "prompt": "Wie leben Nacktmulle?",
+  "options": [
+   "In einer Kolonie mit Königin",
+   "Allein, außer im Frühling",
+   "Als Paar ein Leben lang",
+   "In umherziehenden Herden"
+  ],
+  "explanation": "Wie bei Bienen pflanzt sich nur ein Weibchen fort. Die anderen graben, versorgen und verteidigen die Kolonie."
+ },
+ "mammals-medium-07": {
+  "prompt": "Was macht der Seeotter mit einem Stein?",
+  "options": [
+   "Er knackt Muscheln",
+   "Er baut einen Damm",
+   "Er beschwert sich zum Schlafen",
+   "Er gibt ihn den Jungen"
+  ],
+  "explanation": "Auf dem Rücken liegend legt er den Stein auf den Bauch. Sein Fell ist das dichteste im Tierreich."
+ },
+ "mammals-medium-08": {
+  "prompt": "Welche Krankheit rafft Beutelteufel dahin?",
+  "options": [
+   "Ein ansteckender Krebs",
+   "Die Geflügelpest",
+   "Die Tollwut",
+   "Die Myxomatose"
+  ],
+  "explanation": "Er wird durch Bisse übertragen und entstellt das Gesicht. Gesunde Bestände werden getrennt gehalten, um die Art zu retten."
+ },
+ "mammals-medium-09": {
+  "prompt": "Mit welchem Tier ist das Okapi am engsten verwandt?",
+  "options": [
+   "Mit der Giraffe",
+   "Mit dem Zebra",
+   "Mit dem Pferd",
+   "Mit der Antilope"
+  ],
+  "explanation": "Seine Streifen tarnen es im Regenwald des Kongo. Wie die Giraffe hat es eine sehr lange, dunkle Zunge."
+ },
+ "mammals-medium-10": {
+  "prompt": "Was tut das Malaiische Schuppentier bei einem Angriff?",
+  "options": [
+   "Es rollt sich zusammen",
+   "Es verschießt seine Schuppen",
+   "Es greift mit gesenktem Kopf an",
+   "Es springt ins Wasser"
+  ],
+  "explanation": "Seine Schuppen bestehen aus Keratin, wie unsere Nägel. Vor Wilderern schützt diese Abwehr nicht."
+ },
+ "mammals-medium-11": {
+  "prompt": "Was macht das Flusspferd nachts?",
+  "options": [
+   "Es grast an Land",
+   "Es jagt Fische",
+   "Es schläft am Flussgrund",
+   "Es wandert zum Meer"
+  ],
+  "explanation": "Es frisst etwa 40 kg Gras pro Nacht. Am Tag schützt das Wasser seine empfindliche Haut vor der Sonne."
+ },
+ "mammals-medium-12": {
+  "prompt": "Welche Farben kann ein Hund am besten unterscheiden?",
+  "options": [
+   "Blau und Gelb",
+   "Rot und Grün",
+   "Rot und Orange",
+   "Keine, er sieht nur Grautöne"
+  ],
+  "explanation": "Seine Augen haben zwei Arten von Farbsinneszellen, unsere drei. Ein rotes Spielzeug verschwindet im Gras, ein blaues fällt auf."
+ },
+ "mammals-medium-13": {
+  "prompt": "Wie meldet sich ein Großer Tümmler bei seinen Gefährten?",
+  "options": [
+   "Mit einem eigenen Pfiff",
+   "Mit einem Sprung rückwärts",
+   "Mit einem Duft im Wasser",
+   "Mit einem Schwanzschlag"
+  ],
+  "explanation": "Jeder Delfin erfindet als Jungtier seine „Klangsignatur“. Andere ahmen sie nach, um ihn zu rufen."
+ },
+ "mammals-medium-14": {
+  "prompt": "Wer führt einen Clan von Tüpfelhyänen?",
+  "options": [
+   "Ein Weibchen",
+   "Das älteste Männchen",
+   "Der schnellste Läufer",
+   "Niemand, sie leben allein"
+  ],
+  "explanation": "Die Weibchen dominieren und geben ihren Rang an die Jungen weiter. Die meiste Beute jagen diese Hyänen selbst."
+ },
+ "mammals-medium-15": {
+  "prompt": "Wie lebt der Goldhamster in der Natur?",
+  "options": [
+   "Allein in einem Bau",
+   "In Kolonien unter Bäumen",
+   "Paarweise zwischen Steinen",
+   "In Gruppen im hohen Gras"
+  ],
+  "explanation": "Untersuchte Baue in Syrien und der Türkei reichten im Schnitt 65 cm tief. Deshalb braucht er tiefe Einstreu und keinen Mitbewohner."
+ },
+ "mammals-medium-16": {
+  "prompt": "Was baut der Borneo-Orang-Utan fast jeden Abend?",
+  "options": [
+   "Ein Nest aus Ästen",
+   "Einen Damm aus Schlamm",
+   "Einen Erdbau",
+   "Ein Floß"
+  ],
+  "explanation": "Er biegt und verflicht Äste in wenigen Minuten, mehrere Meter über dem Boden. Junge lernen es, indem sie der Mutter zusehen."
+ },
+ "mammals-hard-01": {
+  "prompt": "Woran unterscheidet man einzelne Atlantische Nordkaper?",
+  "options": [
+   "An Hautschwielen am Kopf",
+   "An der Farbe der Augen",
+   "An der Form der Zähne",
+   "An der Zahl der Rippen"
+  ],
+  "explanation": "Diese rauen Hautstellen bilden ein einzigartiges Muster. Es gibt weniger als 400 Tiere."
+ },
+ "mammals-hard-02": {
+  "prompt": "Wo lebt der Vaquita, der am stärksten bedrohte Wal der Welt?",
+  "options": [
+   "Im Golf von Kalifornien",
+   "In der Ostsee",
+   "In der Hudson Bay in Kanada",
+   "Im Golf von Bengalen"
+  ],
+  "explanation": "Etwa zehn Tiere sind übrig. Sie ertrinken in Netzen, die für den Fisch Totoaba ausgelegt werden."
+ },
+ "mammals-hard-03": {
+  "prompt": "Was tut eine Katze, die nach dem Schnuppern das Maul halb offen hält?",
+  "options": [
+   "Sie prüft den Geruch genauer",
+   "Sie kühlt sich an warmen Tagen ab",
+   "Sie will gleich zubeißen",
+   "Sie spuckt ein Haar aus"
+  ],
+  "explanation": "Kleine Gänge hinter den Schneidezähnen führen zum Jacobson-Organ, das chemische Botschaften anderer Katzen wahrnimmt. Diese Grimasse heißt Flehmen."
+ },
+ "mammals-hard-04": {
+  "prompt": "Wie alt kann ein Grönlandwal werden?",
+  "options": [
+   "Über 200 Jahre",
+   "Etwa 40 Jahre",
+   "Etwa 80 Jahre",
+   "Etwa 110 Jahre"
+  ],
+  "explanation": "In einem Tier fand man eine um 1880 gefertigte Harpunenspitze. Kein anderes Säugetier wird so alt."
+ },
+ "mammals-hard-05": {
+  "prompt": "Was macht der Schabrackentapir mit seinem Rüssel?",
+  "options": [
+   "Er greift Blätter",
+   "Er bohrt Rinde an",
+   "Er fängt Fische",
+   "Er verstärkt seine Rufe"
+  ],
+  "explanation": "Der kurze Rüssel ist beweglich und kann greifen. Jungtiere sind gestreift und gefleckt und werden später schwarz-weiß."
+ },
+ "mammals-hard-06": {
+  "prompt": "Wo leben die letzten Java-Nashörner?",
+  "options": [
+   "In einem Park in Indonesien",
+   "In ganz Vietnam",
+   "In einem Reservat in Kenia",
+   "Im Norden Australiens"
+  ],
+  "explanation": "Im Nationalpark Ujung Kulon leben noch einige Dutzend. Das letzte in Vietnam wurde um 2010 getötet."
+ },
+ "mammals-hard-07": {
+  "prompt": "Wozu dient die große Nase der Saiga-Antilope?",
+  "options": [
+   "Zum Filtern und Wärmen der Luft",
+   "Zum Speichern von Wasser für die Trockenzeit",
+   "Zum Graben im Schnee",
+   "Zum Zerdrücken von Samen"
+  ],
+  "explanation": "Im Sommer hält sie den Staub der Steppe zurück, im Winter wärmt sie eisige Luft an."
+ },
+ "mammals-hard-08": {
+  "prompt": "Welche Pflanzen bestäubt die Kleine Mexikanische Blütenfledermaus?",
+  "options": [
+   "Agaven und Kakteen",
+   "Sonnenblumen auf Feldern",
+   "Orchideen Asiens",
+   "Rosen"
+  ],
+  "explanation": "Nachts trinkt sie mit langer Zunge deren Nektar. Aus Agaven macht man Tequila."
+ },
+ "mammals-hard-09": {
+  "prompt": "Was macht der Amerikanische Pfeifhase im Sommer für den Winter?",
+  "options": [
+   "Er trocknet Kräuter",
+   "Er frisst sich Fett an und hält Winterschlaf",
+   "Er zieht in die Ebene",
+   "Er gräbt sich ins Eis"
+  ],
+  "explanation": "Er schichtet sie unter Felsen auf und frisst sie unter dem Schnee. Der Verwandte des Kaninchens verträgt Hitze schlecht."
+ },
+ "mammals-hard-10": {
+  "prompt": "Was kann der Kopf des Amazonasdelfins im Gegensatz zu dem anderer Delfine?",
+  "options": [
+   "Sich zur Seite drehen",
+   "Sich in den Körper zurückziehen",
+   "Licht abgeben",
+   "Sich unter den Bauch klappen"
+  ],
+  "explanation": "Seine Halswirbel sind nicht verwachsen. So jagt er zwischen den Bäumen des überfluteten Waldes."
+ },
+ "mammals-hard-11": {
+  "prompt": "Wie tief ist der Südliche See-Elefant schon getaucht?",
+  "options": [
+   "Über 2 000 m",
+   "Etwa 100 m",
+   "Etwa 400 m",
+   "Etwa 900 m"
+  ],
+  "explanation": "Er speichert Sauerstoff in Blut und Muskeln. Ein Tauchgang kann länger als anderthalb Stunden dauern."
+ },
+ "mammals-hard-12": {
+  "prompt": "Was kann der Philippinen-Koboldmaki nicht?",
+  "options": [
+   "Die Augen bewegen",
+   "Weit springen",
+   "An Ästen klettern",
+   "Nachts sehen"
+  ],
+  "explanation": "Jedes Auge ist so groß wie sein Gehirn und unbeweglich. Dafür dreht er den Kopf fast ganz nach hinten."
+ },
+ "mammals-hard-13": {
+  "prompt": "Welchen Teil des Gehirns lässt der Nördliche Seebär auf See schlafen?",
+  "options": [
+   "Immer nur eine Hälfte",
+   "Keinen, er schläft nie",
+   "Beide Hälften zugleich",
+   "Nur das Gedächtnis"
+  ],
+  "explanation": "Eine Flosse paddelt derweil weiter. An Land schläft er meist mit dem ganzen Gehirn."
+ },
+ "mammals-hard-14": {
+  "prompt": "Welches Haustier stammt vom Guanako ab?",
+  "options": [
+   "Das Lama",
+   "Das Schaf",
+   "Das Dromedar",
+   "Die Angoraziege"
+  ],
+  "explanation": "Die Völker der Anden domestizierten es vor mehr als 4 000 Jahren. Das Alpaka stammt vor allem vom Vikunja ab."
+ },
+ "mammals-hard-15": {
+  "prompt": "Wie kann ein Pferd im Stehen dösen?",
+  "options": [
+   "Es stellt seine Beine fest",
+   "Es stützt sich auf den Schweif",
+   "Es spannt alle Muskeln an",
+   "Es lehnt sich an einen Baum"
+  ],
+  "explanation": "Sehnen und Bänder halten die Beine fast ohne Kraftaufwand. Für den REM-Schlaf muss es sich trotzdem hinlegen und braucht dafür genug Platz."
+ },
+ "mammals-hard-16": {
+  "prompt": "Wie schützen Moschusochsen ihre Kälber vor Wölfen?",
+  "options": [
+   "Im Kreis, Hörner nach außen",
+   "Sie verstecken sie im Schnee",
+   "Sie fliehen schwimmend durch den Fjord",
+   "Sie ahmen Bären nach"
+  ],
+  "explanation": "Die Erwachsenen stellen sich der Gefahr, die Kälber stehen in der Mitte. Unter dem langen Haar hält eine sehr warme Wolle, Qiviut, die Kälte ab."
+ }
+}

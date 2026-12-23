@@ -1,45 +1,31 @@
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { MaintenanceService } from '../src/maintenance/maintenance.service';
 import { MAINTENANCE_LOCK_KEY } from '../src/maintenance/maintenance.constants';
-import { AnalyticsController } from '../src/analytics/analytics.controller';
-import { ApiAnalyticsService } from '../src/analytics/api-analytics.service';
 import { createTestApp } from './utils/create-app';
-import { bodyOf, AuthBody } from './utils/http';
 
 jest.setTimeout(90000);
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
-const PASSWORD = 'MaintenanceTest123!';
 
 /**
- * W2-08 — job de maintenance (purge par lots sous verrou consultatif) et LEG-06
- * (`POST /analytics/track` sans `userId` en query), sur PostgreSQL réel.
+ * W2-08 — job de maintenance (purge par lots sous verrou consultatif), sur PostgreSQL réel.
  *
  * Le job s'exécute à l'instant réel : les lignes « anciennes » sont créées avec des dates
  * passées, et seules celles du test sont vérifiées (la base de test est partagée).
  */
 describe('Maintenance — registre, rétention et purge (W2-08)', () => {
   let app: INestApplication;
-  let url: string;
   let prisma: PrismaService;
   let maintenance: MaintenanceService;
-  const trackRequest = jest.fn<Promise<void>, [string, string | null, number]>(
-    () => Promise.resolve(),
-  );
   const tag = `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
   const userIds: string[] = [];
   const paymentEventIds: string[] = [];
 
   beforeAll(async () => {
-    ({ app, url } = await createTestApp({
-      // AnalyticsModule n'est chargé qu'avec Redis : contrôleur réel, service simulé.
-      controllers: [AnalyticsController],
-      providers: [{ provide: ApiAnalyticsService, useValue: { trackRequest } }],
-    }));
+    ({ app } = await createTestApp());
     prisma = app.get(PrismaService);
     maintenance = app.get(MaintenanceService);
   });
@@ -253,6 +239,66 @@ describe('Maintenance — registre, rétention et purge (W2-08)', () => {
       });
     });
 
+    it('quiz : ne garde que la meilleure partie encore classée et les parties récentes', async () => {
+      const user = await createUser(`quiz-${randomUUID().slice(0, 8)}`);
+      const run = async (
+        ageDays: number,
+        score: number,
+        {
+          completed = true,
+          prefix = 'ranked-',
+          difficulty = 'hard',
+        }: { completed?: boolean; prefix?: string; difficulty?: string } = {},
+      ) => {
+        const at = new Date(Date.now() - ageDays * DAY_MS);
+        const { id } = await prisma.quizRun.create({
+          data: {
+            userId: user.id,
+            category: 'all',
+            difficulty,
+            questionIds: Array.from({ length: 20 }, (_, i) => `${prefix}${i}`),
+            score,
+            createdAt: at,
+            expiresAt: at,
+            completedAt: completed ? at : null,
+            answers: {
+              create: {
+                questionId: `${prefix}0`,
+                position: 0,
+                selected: 0,
+                correct: true,
+              },
+            },
+          },
+        });
+        return id;
+      };
+      const kept = [
+        await run(200, 18), // meilleure du niveau
+        await run(200, 4, { difficulty: 'easy' }), // seule de son niveau
+        await run(3, 2), // récente
+        await run(2, 1, { completed: false }), // abandonnée depuis peu
+      ];
+      const purged = [
+        await run(40, 12),
+        await run(40, 18), // même score, obtenu plus tard
+        await run(400, 20), // sortie du classement
+        await run(40, 20, { prefix: 'birds-' }), // ancienne banque
+        await run(8, 5, { completed: false }),
+      ];
+
+      await maintenance.runOnce();
+
+      const left = await prisma.quizRun.findMany({
+        where: { userId: user.id },
+        select: { id: true },
+      });
+      expect(left.map(({ id }) => id).sort()).toEqual([...kept].sort());
+      expect(
+        await prisma.quizRunAnswer.count({ where: { runId: { in: purged } } }),
+      ).toBe(0);
+    });
+
     it('deux exécutions simultanées : une seule prend le verrou', async () => {
       const [a, b] = await Promise.all([
         maintenance.runOnce(),
@@ -261,70 +307,6 @@ describe('Maintenance — registre, rétention et purge (W2-08)', () => {
       // Selon l'ordonnancement, la seconde attend la fin de la première (verrou relâché au
       // COMMIT) ou le trouve pris : jamais deux purges dans la même fenêtre de verrou.
       expect([a.locked, b.locked]).toContain(true);
-    });
-  });
-
-  describe('POST /analytics/track (LEG-06)', () => {
-    let operatorToken: string;
-    let operatorId: string;
-
-    beforeAll(async () => {
-      const email = `maint-op-${tag}@captivia.local`;
-      const res = await request(url)
-        .post('/auth/register')
-        .send({
-          email,
-          password: PASSWORD,
-          locale: 'fr',
-          acceptTerms: true,
-          ageConfirmed: true,
-        })
-        .expect(201);
-      operatorToken = bodyOf<AuthBody>(res).accessToken;
-      operatorId = bodyOf<AuthBody>(res).user.id;
-      userIds.push(operatorId);
-      await prisma.user.update({
-        where: { id: operatorId },
-        data: { role: 'OPERATOR', emailVerifiedAt: new Date() },
-      });
-    });
-
-    beforeEach(() => trackRequest.mockClear());
-
-    it('refuse un userId passé en query (400), sans rien enregistrer', async () => {
-      const res = await request(url)
-        .post('/analytics/track')
-        .query({ endpoint: '/species', duration: 12, userId: 'someone-else' })
-        .set('Authorization', `Bearer ${operatorToken}`)
-        .expect(400);
-      expect(JSON.stringify(res.body)).toContain('userId');
-      expect(trackRequest).not.toHaveBeenCalled();
-    });
-
-    it("déduit l'utilisateur du JWT", async () => {
-      await request(url)
-        .post('/analytics/track')
-        .query({ endpoint: '/species', duration: 12 })
-        .set('Authorization', `Bearer ${operatorToken}`)
-        .expect(204);
-      expect(trackRequest).toHaveBeenCalledWith('/species', operatorId, 12);
-    });
-
-    it('valide endpoint et duration', async () => {
-      await request(url)
-        .post('/analytics/track')
-        .query({ endpoint: 'pas-un-chemin', duration: -1 })
-        .set('Authorization', `Bearer ${operatorToken}`)
-        .expect(400);
-      expect(trackRequest).not.toHaveBeenCalled();
-    });
-
-    it('reste réservé aux opérateurs authentifiés', async () => {
-      await request(url)
-        .post('/analytics/track')
-        .query({ endpoint: '/species', duration: 12 })
-        .expect(401);
-      expect(trackRequest).not.toHaveBeenCalled();
     });
   });
 });

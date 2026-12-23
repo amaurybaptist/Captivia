@@ -557,7 +557,7 @@ describe('Jetons de push natif (E2E)', () => {
         .post('/users/me/test-notification')
         .set(bearer(acc.accessToken))
         .expect(201);
-      expect(sent.body).toEqual({ sent: true });
+      expect(sent.body).toEqual({ sent: true, push: true, email: false });
       expect(fcmCalls.map((c) => c.token).sort()).toEqual([live, dead].sort());
       expect(fcmCalls[0].data.kind).toBe('captivia-push');
       expect((await rows(acc.user.id)).map((r) => r.token)).toEqual([live]);

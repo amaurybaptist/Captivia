@@ -25,6 +25,7 @@ describe('LegislationService', () => {
     },
     speciesProfile: {
       findUnique: jest.fn(),
+      findFirst: jest.fn(),
     },
   };
 
@@ -56,6 +57,7 @@ describe('LegislationService', () => {
     // Par défaut : Species+ non configuré (pas de jeton)
     mockSpeciesPlusService.isConfigured.mockReturnValue(false);
     mockPrismaService.speciesProfile.findUnique.mockResolvedValue(null);
+    mockPrismaService.speciesLegislation.findMany.mockResolvedValue([]);
   });
 
   it('should be defined', () => {
@@ -63,28 +65,143 @@ describe('LegislationService', () => {
   });
 
   describe('getSpeciesLegislation', () => {
-    it('should return legislation for specific country', async () => {
-      mockPrismaService.speciesLegislation.findUnique.mockResolvedValue(
+    const hidden = {
+      country: 'FR',
+      needsReview: true,
+      status: null,
+      details: null,
+      sources: mockLegislation.sources,
+    };
+
+    it('statut non relu : jamais donné, la ligne dit qu’elle reste à relire', async () => {
+      mockPrismaService.speciesLegislation.findMany.mockResolvedValue([
         mockLegislation,
-      );
+      ]);
 
       const result = await service.getSpeciesLegislation(123, 'fr');
 
       expect(result).toEqual({
         speciesId: 123,
         country: 'FR',
-        editorial: [mockLegislation],
-        speciesPlus: {
-          status: 'disabled',
-          cites: null,
-          eu: null,
-        },
+        editorial: [hidden],
+        inheritedFrom: null,
+        euInvasive: null,
+        speciesPlus: { status: 'disabled', cites: null, eu: null },
         disclaimer: expect.any(String),
-        sources: expect.any(Array),
       });
       expect(
-        mockSpeciesPlusService.searchByScientificName,
-      ).not.toHaveBeenCalled();
+        mockPrismaService.speciesLegislation.findMany,
+      ).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: {
+            speciesId: 123,
+            OR: [{ country: 'FR' }, { country: { startsWith: 'FR-' } }],
+          },
+        }),
+      );
+    });
+
+    it.each([
+      ['page officielle', 'https://www.legifrance.gouv.fr/loda/id/X', false],
+      ['nom de domaine seul', 'https://www.legifrance.gouv.fr/', true],
+      ['encyclopédie', 'https://fr.wikipedia.org/wiki/Furet', true],
+    ])(
+      'relu par une personne, source « %s » : à relire = %s',
+      async (_label, source, needsReview) => {
+        mockPrismaService.speciesLegislation.findMany.mockResolvedValue([
+          {
+            ...mockLegislation,
+            details: { needsReview: false },
+            sources: [source],
+          },
+        ]);
+        const { editorial } = await service.getSpeciesLegislation(123);
+        expect(editorial[0].needsReview).toBe(needsReview);
+        expect(editorial[0].status).toBe(needsReview ? null : 'allowed');
+      },
+    );
+
+    it('race : reprend la réglementation de son espèce et dit laquelle', async () => {
+      mockPrismaService.speciesLegislation.findMany
+        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([mockLegislation]);
+      mockPrismaService.speciesProfile.findUnique.mockResolvedValue({
+        scientificName: 'Canis lupus familiaris',
+      });
+      mockPrismaService.speciesProfile.findFirst.mockResolvedValue({
+        speciesId: 5287871,
+        commonNameFr: 'Chien',
+        scientificName: 'Canis familiaris',
+      });
+      const result = await service.getSpeciesLegislation(2000000001);
+      expect(result.editorial).toEqual([hidden]);
+      expect(result.inheritedFrom?.speciesId).toBe(5287871);
+    });
+
+    const cited = {
+      needsReview: true,
+      regime: 'free_up_to',
+      freeUpTo: 10,
+      citations: [
+        {
+          article: 'annexe 2',
+          quote: 'De 1 à 10',
+          lang: 'fr',
+          text: {
+            title: 'Arrêté du 8 octobre 2018',
+            url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT1',
+            version: '2025-09-05',
+          },
+        },
+      ],
+    };
+
+    it('texte cité mais non relu : le détail est publié, à confirmer, sans statut', async () => {
+      mockPrismaService.speciesLegislation.findMany.mockResolvedValue([
+        { ...mockLegislation, details: cited },
+      ]);
+      const { editorial } = await service.getSpeciesLegislation(123);
+      expect(editorial[0]).toMatchObject({
+        needsReview: true,
+        status: null,
+        details: cited,
+      });
+    });
+
+    it('race nommée par un texte : la règle de la race s’ajoute à celle de l’espèce', async () => {
+      const breedRule = { rule: 'prohibited', citations: cited.citations };
+      mockPrismaService.speciesLegislation.findMany
+        .mockResolvedValueOnce([
+          {
+            ...mockLegislation,
+            country: 'GB',
+            details: { needsReview: true, citations: [], breedRule },
+          },
+        ])
+        .mockResolvedValueOnce([
+          { ...mockLegislation, country: 'FR', details: cited },
+          { ...mockLegislation, country: 'GB', details: cited },
+        ]);
+      mockPrismaService.speciesProfile.findUnique.mockResolvedValue({
+        scientificName: 'Canis lupus familiaris',
+      });
+      mockPrismaService.speciesProfile.findFirst.mockResolvedValue({
+        speciesId: 5287871,
+        commonNameFr: 'Chien',
+        scientificName: 'Canis familiaris',
+      });
+      const { editorial } = await service.getSpeciesLegislation(2000000105);
+      expect(editorial.map((row) => row.country)).toEqual(['FR', 'GB']);
+      expect(editorial[0].details).toEqual(cited);
+      expect(editorial[1].details).toEqual({ ...cited, breedRule });
+    });
+
+    it('espèce de la liste de l’Union : la version et le lien du règlement', async () => {
+      mockPrismaService.speciesProfile.findUnique.mockResolvedValue({
+        scientificName: 'Trachemys scripta elegans',
+      });
+      const result = await service.getSpeciesLegislation(551789);
+      expect(result.euInvasive?.url).toContain('eur-lex.europa.eu');
     });
 
     describe('Species+ configuré', () => {
@@ -151,46 +268,6 @@ describe('LegislationService', () => {
         });
         expect(result.editorial).toEqual([]);
       });
-    });
-
-    it('should return all legislations if no country specified', async () => {
-      mockPrismaService.speciesLegislation.findMany.mockResolvedValue([
-        mockLegislation,
-      ]);
-
-      const result = await service.getSpeciesLegislation(123);
-
-      expect(result.editorial).toEqual([mockLegislation]);
-      expect(result.country).toBeUndefined();
-    });
-
-    it('should convert country code to uppercase', async () => {
-      mockPrismaService.speciesLegislation.findUnique.mockResolvedValue(
-        mockLegislation,
-      );
-
-      await service.getSpeciesLegislation(123, 'fr');
-
-      expect(
-        mockPrismaService.speciesLegislation.findUnique,
-      ).toHaveBeenCalledWith({
-        where: {
-          speciesId_country: {
-            speciesId: 123,
-            country: 'FR',
-          },
-        },
-      });
-    });
-
-    it('should include disclaimer and sources', async () => {
-      mockPrismaService.speciesLegislation.findUnique.mockResolvedValue(null);
-
-      const result = await service.getSpeciesLegislation(123, 'FR');
-
-      expect(result.disclaimer).toBeDefined();
-      expect(result.sources).toBeInstanceOf(Array);
-      expect(result.sources.length).toBeGreaterThan(0);
     });
   });
 
@@ -277,50 +354,6 @@ describe('LegislationService', () => {
       await expect(
         service.createOrUpdateLegislation(1, 'FR', 'allowed', {}, []),
       ).rejects.toThrow('boom');
-    });
-  });
-
-  describe('searchSpeciesPlus', () => {
-    it('should search Species+ by scientific name', async () => {
-      const mockResults = [{ id: 1, name: 'Boa constrictor' }];
-      mockSpeciesPlusService.searchByScientificName.mockResolvedValue(
-        mockResults,
-      );
-
-      const result = await service.searchSpeciesPlus('Boa constrictor');
-
-      expect(result).toEqual(mockResults);
-      expect(
-        mockSpeciesPlusService.searchByScientificName,
-      ).toHaveBeenCalledWith('Boa constrictor');
-    });
-  });
-
-  describe('getCitesLegislation', () => {
-    it('should get CITES legislation by taxon ID', async () => {
-      const mockCites = { appendix: 'II', listing: 'active' };
-      mockSpeciesPlusService.getCitesLegislation.mockResolvedValue(mockCites);
-
-      const result = await service.getCitesLegislation(12345);
-
-      expect(result).toEqual(mockCites);
-      expect(mockSpeciesPlusService.getCitesLegislation).toHaveBeenCalledWith(
-        12345,
-      );
-    });
-  });
-
-  describe('getEULegislation', () => {
-    it('should get EU legislation by taxon ID', async () => {
-      const mockEU = { annex: 'B', restrictions: [] };
-      mockSpeciesPlusService.getEULegislation.mockResolvedValue(mockEU);
-
-      const result = await service.getEULegislation(12345);
-
-      expect(result).toEqual(mockEU);
-      expect(mockSpeciesPlusService.getEULegislation).toHaveBeenCalledWith(
-        12345,
-      );
     });
   });
 });

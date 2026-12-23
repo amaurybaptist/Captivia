@@ -1,17 +1,17 @@
 import {
   Equals,
   IsEmail,
-  IsOptional,
   IsString,
   MaxLength,
   MinLength,
 } from 'class-validator';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import {
   EMAIL_MAX_LENGTH,
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
 } from '../auth.constants';
+import { DeviceTimeZone, OptionalLocale } from './device-fields.decorator';
 import { NormalizeEmail } from './normalize-email.decorator';
 
 export class RegisterDto {
@@ -34,11 +34,11 @@ export class RegisterDto {
   })
   password: string;
 
-  @ApiPropertyOptional({ example: 'fr' })
-  @IsOptional()
-  @IsString()
-  @MaxLength(10)
+  @OptionalLocale()
   locale?: string;
+
+  @DeviceTimeZone()
+  timezone?: string;
 
   @ApiProperty({
     description:

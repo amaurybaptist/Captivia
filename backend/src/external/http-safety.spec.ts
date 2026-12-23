@@ -1,5 +1,5 @@
 import { AxiosError, AxiosHeaders } from 'axios';
-import { describeHttpError, isValidBarcode, isValidQid } from './http-safety';
+import { describeHttpError } from './http-safety';
 
 describe('http-safety', () => {
   describe('describeHttpError', () => {
@@ -34,37 +34,5 @@ describe('http-safety', () => {
       expect(describeHttpError('boom')).toBe('boom');
       expect(describeHttpError(undefined)).toBe('unknown error');
     });
-  });
-
-  describe('isValidBarcode', () => {
-    it.each(['12345678', '3017620422003', '12345678901234'])(
-      'accepte %s',
-      (v) => {
-        expect(isValidBarcode(v)).toBe(true);
-      },
-    );
-    it.each([
-      '1234567',
-      '123456789012345',
-      '12345abc',
-      '../etc',
-      '1234 5678',
-      '',
-      undefined,
-    ])('refuse %p', (v) => {
-      expect(isValidBarcode(v)).toBe(false);
-    });
-  });
-
-  describe('isValidQid', () => {
-    it.each(['Q1', 'Q140', 'Q123456789'])('accepte %s', (v) => {
-      expect(isValidQid(v)).toBe(true);
-    });
-    it.each(['q140', 'Q', 'Q12a', 'P31', '140', 'Q1} UNION {', '', undefined])(
-      'refuse %p',
-      (v) => {
-        expect(isValidQid(v)).toBe(false);
-      },
-    );
   });
 });

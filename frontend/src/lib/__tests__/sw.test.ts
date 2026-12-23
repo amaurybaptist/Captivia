@@ -4,6 +4,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { careLink } from '../care-link';
 
 type Listener = (event: unknown) => void;
 
@@ -37,16 +38,19 @@ const pushEvent = (payload: unknown) => {
   };
 };
 
-const clickEvent = (data: Record<string, unknown>) => {
+const clickEvent = (data: Record<string, unknown>, action = '') => {
   const waits: Promise<unknown>[] = [];
   return {
     event: {
+      action,
       notification: { close: jest.fn(), data },
       waitUntil: (p: Promise<unknown>) => waits.push(p),
     },
     waits,
   };
 };
+
+const CARE = { eventId: 'ev 1', careType: 'routine', sourceId: 'r1', occurrenceAt: '2026-10-04T06:00:00.000Z', animalId: 'a1' };
 
 describe('sw.js', () => {
   it('push : affiche la notification avec titre, corps, icône et tag de l’événement', async () => {
@@ -71,45 +75,65 @@ describe('sw.js', () => {
     );
   });
 
-  it('push : valeurs par défaut si la charge utile est vide', async () => {
+  it('push : charge vide ou illisible, un texte s’affiche quand même', async () => {
     const sw = loadServiceWorker();
     const { event, waits } = pushEvent({});
     sw.listeners.push(event);
+    sw.listeners.push({
+      data: { json: () => { throw new Error('bad json'); }, text: () => 'Vous avez un rappel Captivia.' },
+      waitUntil: (p: Promise<unknown>) => waits.push(p),
+    });
     await Promise.all(waits);
-    expect(sw.showNotification).toHaveBeenCalledWith(
-      'Captivia',
-      expect.objectContaining({ body: 'Notification' }),
-    );
+    expect(sw.showNotification).toHaveBeenCalledWith('Captivia', expect.objectContaining({ body: 'Notification', actions: [] }));
+    expect(sw.showNotification).toHaveBeenCalledWith('Captivia', expect.objectContaining({ body: 'Vous avez un rappel Captivia.' }));
   });
 
-  it('click : ouvre la fiche de l’animal avec le préfixe de locale', async () => {
+  it('push : « Fait » et « Plus tard » dans la langue du compte, pour un soin seulement', async () => {
     const sw = loadServiceWorker();
-    const { event, waits } = clickEvent({ animalId: 'an 1', locale: 'pt' });
+    const actions = (data: object) => {
+      sw.listeners.push(pushEvent({ data }).event);
+      return sw.showNotification.mock.lastCall[1].actions;
+    };
+    expect(actions({ ...CARE, locale: 'de' })).toEqual([
+      { action: 'done', title: 'Erledigt' },
+      { action: 'snooze', title: 'Später' },
+    ]);
+    expect(actions({ ...CARE, locale: 'xx' }).map((a: { title: string }) => a.title)).toEqual(['Fait', 'Plus tard']);
+    expect(actions({ ...CARE, careType: 'reminder', locale: 'fr' })).toHaveLength(2);
+    // Essai, envoi groupé ; rendez-vous et vaccin, annoncés des jours à l'avance : rien à cocher.
+    expect(actions({ eventId: 'ev1', locale: 'fr' })).toEqual([]);
+    expect(actions({ ...CARE, careType: 'vet_appointment', locale: 'fr' })).toEqual([]);
+    expect(actions({ ...CARE, careType: 'vaccination', locale: 'fr' })).toEqual([]);
+  });
 
+  const open = async (data: Record<string, unknown>, action?: string) => {
+    const sw = loadServiceWorker();
+    const { event, waits } = clickEvent(data, action);
     sw.listeners.notificationclick(event);
     await Promise.all(waits);
-
     expect(event.notification.close).toHaveBeenCalled();
-    expect(sw.openWindow).toHaveBeenCalledWith('/pt/mes-animaux/an%201');
+    return sw.openWindow.mock.lastCall[0] as string;
+  };
+
+  it('toucher : ouvre le soin dans l’agenda, à la même adresse que l’app', async () => {
+    expect(await open({ ...CARE, locale: 'pt' })).toBe(`/pt${careLink(CARE)}`);
+    expect(await open({ ...CARE, locale: '../evil' })).toBe(careLink(CARE));
+    expect(await open({ locale: 'fr' })).toBe('/fr/agenda');
+    expect(await open({})).toBe('/agenda');
   });
 
-  it('click : liste des animaux sans animalId, sans préfixe si la locale est absente ou invalide', async () => {
-    const sw = loadServiceWorker();
+  it('toucher un bouton : l’action part dans l’adresse ; une action inconnue est ignorée', async () => {
+    expect(await open(CARE, 'done')).toBe(`${careLink(CARE)}&action=done`);
+    expect(await open(CARE, 'snooze')).toBe(`${careLink(CARE)}&action=snooze`);
+    expect(await open(CARE, 'delete')).toBe(careLink(CARE));
+  });
 
-    const a = clickEvent({ locale: 'fr' });
-    sw.listeners.notificationclick(a.event);
-    await Promise.all(a.waits);
-    expect(sw.openWindow).toHaveBeenLastCalledWith('/fr/mes-animaux');
+  it('toucher : ouvre la publication d’une réponse de la communauté', async () => {
+    expect(await open({ communityPostId: 'p 1', locale: 'de' })).toBe('/de/communaute/publication/p%201');
+  });
 
-    const b = clickEvent({});
-    sw.listeners.notificationclick(b.event);
-    await Promise.all(b.waits);
-    expect(sw.openWindow).toHaveBeenLastCalledWith('/mes-animaux');
-
-    const c = clickEvent({ locale: '../evil', animalId: 'x' });
-    sw.listeners.notificationclick(c.event);
-    await Promise.all(c.waits);
-    expect(sw.openWindow).toHaveBeenLastCalledWith('/mes-animaux/x');
+  it('toucher : un mot laissé par la personne qui garde ouvre la page des gardes', async () => {
+    expect(await open({ careShareId: 's1', locale: 'de' })).toBe('/de/mes-animaux/garde');
   });
 
   it('click : réutilise un onglet ouvert (focus + navigate) au lieu d’en ouvrir un nouveau', async () => {
@@ -119,13 +143,13 @@ describe('sw.js', () => {
       navigate: jest.fn().mockResolvedValue(undefined),
     };
     sw.matchAll.mockResolvedValue([client]);
-    const { event, waits } = clickEvent({ animalId: 'a1', locale: 'en' });
+    const { event, waits } = clickEvent({ locale: 'en' });
 
     sw.listeners.notificationclick(event);
     await Promise.all(waits);
 
     expect(client.focus).toHaveBeenCalled();
-    expect(client.navigate).toHaveBeenCalledWith('/en/mes-animaux/a1');
+    expect(client.navigate).toHaveBeenCalledWith('/en/agenda');
     expect(sw.openWindow).not.toHaveBeenCalled();
   });
 });

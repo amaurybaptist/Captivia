@@ -6,23 +6,36 @@ const CATEGORIES = [
 ];
 
 test.describe('Guides d’aménagement', () => {
-  test('ouvre chacune des 12 catégories et permet de cocher le matériel', async ({ page }) => {
-    await page.goto('/guides');
-    await expect(page.getByRole('heading', { level: 1, name: 'Guides d’aménagement' })).toBeVisible();
-    await expect(page.locator('a[href*="category="]')).toHaveCount(12);
+  // En deux moitiés : les douze à la suite approchaient la limite de 30 s sur une machine chargée.
+  for (const [half, categories] of [CATEGORIES.slice(0, 6), CATEGORIES.slice(6)].entries()) {
+    test(`ouvre chacune des 12 catégories et permet de cocher le matériel (${half + 1}/2)`, async ({ page }) => {
+      await page.goto('/guides');
+      await expect(page.getByRole('heading', { level: 1, name: 'Guides d’aménagement' })).toBeVisible();
+      await expect(page).toHaveTitle(/cage, terrarium, aquarium/);
+      await expect(page.locator('a[href*="category="]')).toHaveCount(12);
 
-    for (const category of CATEGORIES) {
-      const link = page.locator(`a[href*="category=${category}"]`).first();
-      await link.click();
-      await expect(page).toHaveURL(new RegExp(`[?&]category=${category}(?:&|$)`));
-      await expect(link).toHaveAttribute('aria-current', 'page');
-      expect(await link.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
-      await expect(page.getByRole('heading', { level: 3, name: 'Matériel à préparer' })).toBeVisible();
-      const firstItem = page.getByRole('checkbox').first();
-      await firstItem.check();
-      await expect(firstItem).toBeChecked();
-    }
-  });
+      for (const [index, category] of categories.entries()) {
+        // Une fois un guide ouvert, le choix se replie : le guide vient en tête de page.
+        if (index > 0) await page.getByText('Choisir un autre guide').click();
+        const link = page.locator(`a[href*="category=${category}"]`).first();
+        expect(await link.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+        await link.click();
+        await expect(page).toHaveURL(new RegExp(`[?&]category=${category}(?:&|$)`));
+        await expect(link).toHaveAttribute('aria-current', 'page');
+        await expect(link).toBeHidden();
+        await expect(page.locator('#guide-category-title')).toBeInViewport();
+        await expect(page.getByRole('heading', { level: 3, name: 'Matériel à préparer' })).toBeVisible();
+        const firstItem = page.getByRole('checkbox').first();
+        await firstItem.check();
+        await expect(firstItem).toBeChecked();
+      }
+
+      // Les coches restent sur l'appareil.
+      await page.reload();
+      await expect(page.getByRole('checkbox').first()).toBeChecked();
+      await expect(page.getByText('1 sur 5 prêts')).toBeVisible();
+    });
+  }
 
   test('recherche une espèce et ouvre son guide depuis le clavier', async ({ page, api }) => {
     await page.goto('/guides');
@@ -41,18 +54,20 @@ test.describe('Guides d’aménagement', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Boa constricteur' })).toBeVisible();
   });
 
-  test('un animal du compte sélectionne le guide de son espèce', async ({ page, api }) => {
+  test('le seul animal du compte ouvre son guide ; avec plusieurs, on choisit', async ({ page, api }) => {
     await signIn(page);
     api.animals = [{ id: 'kaa', name: 'Kaa', speciesId: 2435099 } satisfies MockAnimal];
     await page.goto('/guides');
-
-    const animals = page.getByRole('combobox', { name: 'Mes animaux' });
-    await expect(animals).toBeVisible();
-    await expect.poll(() => api.callsTo('GET', '/users/me/animals').length).toBeGreaterThan(0);
-    await animals.selectOption('kaa');
-    await expect(page).toHaveURL(/\?species=2435099&animal=kaa$/);
     await expect(page.getByRole('heading', { level: 2, name: 'Boa constricteur' })).toBeVisible();
     expect(api.callsTo('GET', '/users/me/animals')).toHaveLength(1);
+
+    api.animals = [{ id: 'kaa', name: 'Kaa', speciesId: 2435099 }, { id: 'nagini', name: 'Nagini', speciesId: 2435099 }] satisfies MockAnimal[];
+    await page.reload();
+    const animals = page.getByRole('combobox', { name: 'Mes animaux' });
+    await expect(animals).toBeVisible();
+    await animals.selectOption({ label: 'Nagini' });
+    await expect(page).toHaveURL(/\?species=2435099&animal=nagini$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'Boa constricteur' })).toBeVisible();
   });
 
   test('un poisson sans habitat sourcé demande un milieu et conserve son espèce entre les choix', async ({ page }) => {
@@ -63,26 +78,26 @@ test.describe('Guides d’aménagement', () => {
         contentType: 'application/json',
         body: JSON.stringify({
           key: 2435101,
-          canonicalName: 'Danio rerio',
-          scientificName: 'Danio rerio',
+          canonicalName: 'Puntius titteya',
+          scientificName: 'Puntius titteya',
           class: 'Actinopterygii',
-          profile: { speciesId: 2435101, commonNameFr: 'Danio rerio', scientificName: 'Danio rerio', category: 'fish' },
+          profile: { speciesId: 2435101, commonNameFr: 'Puntius titteya', scientificName: 'Puntius titteya', category: 'fish' },
           habitat: { sources: [] },
         }),
       }),
     );
     await page.goto('/guides?species=2435101');
 
-    await expect(page.getByRole('heading', { level: 2, name: 'Danio rerio' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Puntius titteya' })).toBeVisible();
     await expect(page.getByText('Pour ce poisson, choisissez eau douce ou eau de mer selon son milieu de vie.')).toBeVisible();
     await expect(page.getByText('Les besoins d’habitat de cette espèce ne sont pas encore documentés avec une source.')).toBeVisible();
-    await page.locator('a[href*="category=freshwater"]').click();
+    await page.getByRole('link', { name: 'Aquarium d’eau douce' }).click();
     await expect(page).toHaveURL(/category=freshwater&species=2435101$/);
-    await expect(page.getByRole('heading', { level: 2, name: 'Danio rerio' })).toBeVisible();
-    await page.locator('a[href*="category=marine"]').click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Puntius titteya' })).toBeVisible();
+    await page.getByRole('link', { name: 'Aquarium d’eau de mer' }).click();
     await expect(page).toHaveURL(/category=marine&species=2435101$/);
     await expect(page.getByRole('heading', { level: 2, name: 'Aquarium d’eau de mer' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Danio rerio' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Puntius titteya' })).toBeVisible();
   });
 
   test('annonce une erreur de recherche et laisse réessayer', async ({ page }) => {

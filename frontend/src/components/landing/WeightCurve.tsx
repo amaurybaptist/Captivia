@@ -1,10 +1,13 @@
-import { cx } from '@/components/ui';
+import { cx } from '@/components/ui/cx';
 
 export interface WeightCurveProps {
-  /** Pesées (date ISO, poids en kg), dans n'importe quel ordre. */
-  points: { date: string; kg: number }[];
+  /** Pesées en kg, régulièrement espacées, de la plus ancienne à la dernière. */
+  weights: number[];
+  /** Repères sous la première et la dernière pesée (« il y a 12 mois », « il y a 12 jours »). */
+  from: string;
+  to: string;
   locale: string;
-  /** Description de la courbe (« de 4,1 kg à 4,5 kg en un an »). */
+  /** Description de la courbe (« de 28,6 kg à 29,8 kg en un an »). */
   label: string;
   className?: string;
 }
@@ -14,22 +17,23 @@ const H = 120;
 const PAD = { top: 12, right: 12, bottom: 22, left: 34 };
 
 /**
- * Courbe de poids au trait (aperçus de la landing) : filets `--line`, tracé à l'encre mousse,
+ * Courbe de poids au trait (aperçus de l'accueil) : filets `--line`, tracé à l'encre mousse,
  * valeurs en mono. Même lecture que la courbe du carnet, aux jetons du système.
  */
-export function WeightCurve({ points, locale, label, className }: WeightCurveProps) {
-  const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date));
-  const values = sorted.map((p) => p.kg);
-  const min = Math.min(...values) - 0.2;
-  const max = Math.max(...values) + 0.2;
+export function WeightCurve({ weights, from, to, locale, label, className }: WeightCurveProps) {
+  const min = Math.min(...weights) - 0.2;
+  const max = Math.max(...weights) + 0.2;
   const innerW = W - PAD.left - PAD.right;
   const innerH = H - PAD.top - PAD.bottom;
-  const x = (i: number) => PAD.left + (i / Math.max(1, sorted.length - 1)) * innerW;
+  const x = (i: number) => PAD.left + (i / Math.max(1, weights.length - 1)) * innerW;
   const y = (kg: number) => PAD.top + innerH - ((kg - min) / (max - min)) * innerH;
   const kgFormat = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const monthFormat = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
   const ticks = [min + 0.2, (min + max) / 2, max - 0.2];
-  const path = sorted.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)} ${y(p.kg).toFixed(1)}`).join(' ');
+  const path = weights.map((kg, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)} ${y(kg).toFixed(1)}`).join(' ');
+  const bounds = [
+    { text: from, x: PAD.left, anchor: 'start' },
+    { text: to, x: W - PAD.right, anchor: 'end' },
+  ] as const;
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className={cx('h-auto w-full', className)}>
@@ -42,13 +46,13 @@ export function WeightCurve({ points, locale, label, className }: WeightCurvePro
         </g>
       ))}
       <path d={path} fill="none" stroke="var(--accent)" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
-      {sorted.map((p, i) => (
-        <g key={p.date}>
-          <circle cx={x(i)} cy={y(p.kg)} r="3" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
-          <text x={x(i)} y={H - 6} textAnchor="middle" fontSize="10" fill="var(--ink-2)" className="font-mono">
-            {monthFormat.format(new Date(`${p.date}T12:00:00Z`))}
-          </text>
-        </g>
+      {weights.map((kg, i) => (
+        <circle key={i} cx={x(i)} cy={y(kg)} r="3" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
+      ))}
+      {bounds.map((bound) => (
+        <text key={bound.anchor} x={bound.x} y={H - 6} textAnchor={bound.anchor} fontSize="10" fill="var(--ink-2)" className="font-mono">
+          {bound.text}
+        </text>
       ))}
     </svg>
   );

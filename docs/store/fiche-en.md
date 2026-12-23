@@ -3,7 +3,6 @@
 > Copy and paste into App Store Connect (*App Information*, *Version*) and the Play Console (*Store presence → Main store listing*).
 > Each field is a `text` block preceded by its key (checked by `npm run store:check`: lengths and writing rules).
 > Sources: `docs/MESSAGING.md` §§ 8–9 and the writing rule in `docs/PRODUCT.md`. No price is written here: prices are entered in the consoles (`docs/PAYMENTS.md`).
-> URLs use the current domain; replace them with the final domain (D-03) before submitting.
 
 ## Common fields
 
@@ -49,24 +48,32 @@ Vaccines, dewormers, weigh-ins, vet visits: log them once and Captivia reminds y
 EVERYTHING YOUR VET WILL ASK FOR, ALREADY WRITTEN DOWN
 • One health record per pet: vaccines with their next due date, treatments, visit notes, photos.
 • A weight curve drawn at every weigh-in.
-• A record you can print or share before the appointment, so you arrive with the full history.
+• A record you can share before the appointment, so you arrive with the full history.
 
 THE RIGHT REMINDER, RIGHT ON TIME
 • Today's care, treatments, vaccine boosters and appointments to book: Captivia notifies you on your phone, even without a connection.
 • A care calendar showing the status of each item: done, to do, overdue.
-• With an account, your care schedule can also show up in your phone's calendar.
+• Records and calendar pages you have already opened stay readable offline.
 
-SOURCED ANSWERS, NOT HEARSAY
-• One page per species: diet, habitat, behavior, health, regulations.
-• Every piece of information points to its source: Wikipedia, GBIF, the IUCN Red List, CITES.
-• Captivia helps you not forget anything and tells you what should lead you to see a vet. The diagnosis stays with your vet.
+A HABITAT BUILT TO SIZE
+• A 3D studio: choose the species and the enclosure size, and the scene is drawn to scale.
+• Target settings for heat, light, water and ground, and the published minimum size, with their sources.
+• The list of equipment to gather, to tick off and share.
 
-COMING SOON: FELLOW PET PEOPLE
-A community to show your pets and ask questions is on its way. Your pet's health record stays private: nothing is published unless you choose to.
+BEFORE YOU FEED, BEFORE YOU PLANT
+• Foods and plants that are dangerous for your pet, to check whenever you are unsure.
+• One page per species: diet, habitat, behavior, health, regulations. Each page cites its sources, including Wikipedia, GBIF, the IUCN Red List and CITES.
+• Captivia tells you what should lead you to see a vet. The diagnosis stays with your vet.
+
+IF THEY GET OUT
+• A lost pet notice to share, prepared from your pet's page.
+
+LEARN BY PLAYING
+• An animal quiz, with photos to recognize.
 
 FREE FOR ONE PET
 • No account needed to start: add your pet and try it for yourself.
-• A free account backs up your data and brings it to another device. Your pet and its record follow you, nothing to enter again.
+• A free account backs up your data and brings it to another device. Nothing to enter again.
 • Premium is for following several pets, each with its own record. It is a monthly or yearly subscription bought in the app, with the price shown before any purchase. It renews automatically until you cancel, which you can do at any time in your App Store or Google Play account settings.
 
 YOUR DATA STAYS YOURS
@@ -76,8 +83,8 @@ YOUR DATA STAYS YOURS
 
 Available in French, English, Spanish, German, Italian and Portuguese.
 
-Terms of use: https://captivia-app.netlify.app/en/cgu
-Privacy policy: https://captivia-app.netlify.app/en/confidentialite
+Terms of use: https://captivia.net/en/cgu
+Privacy policy: https://captivia.net/en/confidentialite
 ```
 
 ### `whatsnew` — Release notes 1.0 (4,000 max on the App Store; 500 max on Google Play)
@@ -87,6 +94,7 @@ First release of Captivia.
 
 • Log vaccines, treatments, weigh-ins and appointments in each pet's health record.
 • Get your reminders on your phone, even without a connection.
+• Draw their habitat in 3D, with the equipment list.
 • Browse species pages, with their sources.
 • Start without an account, for one pet.
 ```
@@ -95,11 +103,11 @@ First release of Captivia.
 
 | Field | Value |
 | --- | --- |
-| Support URL (App Store) / Website (Play) | `https://captivia-app.netlify.app/en/mentions-legales` (publisher contact details, including the email; a dedicated support page is worth considering, see README) |
-| Marketing URL (App Store, optional) | `https://captivia-app.netlify.app/en` |
-| Privacy policy URL | `https://captivia-app.netlify.app/en/confidentialite` |
-| Terms of use (custom EULA, App Store) | `https://captivia-app.netlify.app/en/cgu` |
-| Account deletion (Play "Delete account" field) | `https://captivia-app.netlify.app/en/suppression-compte` |
+| Support URL (App Store) / Website (Play) | `https://captivia.net/en/mentions-legales` (publisher contact details, including the email; a dedicated support page is worth considering, see README) |
+| Marketing URL (App Store, optional) | `https://captivia.net/en` |
+| Privacy policy URL | `https://captivia.net/en/confidentialite` |
+| Terms of use (custom EULA, App Store) | `https://captivia.net/en/cgu` |
+| Account deletion (Play "Delete account" field) | `https://captivia.net/en/suppression-compte` |
 | Contact email (Play, required) | `[TO COMPLETE: contact address, D-01 — same as LEGAL.contactEmail in src/lib/legal.ts]` |
 | Copyright (App Store) | `© 2026 [TO COMPLETE: company name, D-01]` |
 

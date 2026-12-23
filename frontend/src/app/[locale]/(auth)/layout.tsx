@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { setRequestLocale } from 'next-intl/server';
 import { AccountFrame } from '@/components/frames/AccountFrame';
+import { RouteMessages } from '@/components/i18n/RouteMessages';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
+import { AUTH_MESSAGES } from '@/lib/route-messages';
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
@@ -17,8 +19,10 @@ export default async function AuthGroupLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <AccountFrame>
-      <ErrorBoundary>{children}</ErrorBoundary>
-    </AccountFrame>
+    <RouteMessages locale={locale} names={AUTH_MESSAGES}>
+      <AccountFrame>
+        <ErrorBoundary>{children}</ErrorBoundary>
+      </AccountFrame>
+    </RouteMessages>
   );
 }

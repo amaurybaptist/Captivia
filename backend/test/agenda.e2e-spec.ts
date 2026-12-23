@@ -8,6 +8,8 @@ jest.setTimeout(60000);
 
 const TERMS = { acceptTerms: true, ageConfirmed: true };
 const SPECIES_ID = 5221172;
+/** Soins créés avant la période lue : créés maintenant, leurs heures déjà passées n'existeraient pas. */
+const LONG_AGO = new Date('2026-01-01T00:00:00Z');
 
 const dayOffset = (n: number): string => {
   const d = new Date();
@@ -59,7 +61,7 @@ describe('Agenda des soins E2E', () => {
       .post('/auth/register')
       .send({
         email: `agenda-${tag}-${Date.now()}-${Math.floor(Math.random() * 1e5)}@captivia.local`,
-        password: 'password123',
+        password: 'gecko-lent-42',
         ...TERMS,
       })
       .expect(201);
@@ -106,6 +108,7 @@ describe('Agenda des soins E2E', () => {
         type: 'nourrissage',
         frequency: 'daily',
         schedule: { time: '07:30', recurrence: 'daily' },
+        createdAt: LONG_AGO,
       },
     });
     rexRoutineId = routine.id;
@@ -115,6 +118,7 @@ describe('Agenda des soins E2E', () => {
         type: 'uvb',
         frequency: 'once',
         schedule: { time: '12:00', recurrence: 'once', date: dayOffset(5) },
+        createdAt: LONG_AGO,
       },
     });
     // Routine inactive : ne doit jamais apparaître.
@@ -139,6 +143,7 @@ describe('Agenda des soins E2E', () => {
         startDate: at(dayOffset(-2), '00:00'),
         endDate: at(dayOffset(2), '00:00'),
         notes: 'Avec repas',
+        createdAt: LONG_AGO,
       },
     });
     // Médicament terminé : hors période.
@@ -688,7 +693,8 @@ describe('Agenda des soins E2E', () => {
       const matins = icsEvents(ics).filter((e) =>
         e.summary.startsWith('Matin - Rex'),
       );
-      expect(matins.length).toBeGreaterThanOrEqual(90);
+      // 7 jours passés, aujourd'hui, puis 84 jours.
+      expect(matins).toHaveLength(92);
       for (const e of matins) expect(paris(e.start!).time).toBe('08:00');
       const soirs = icsEvents(ics).filter((e) =>
         e.summary.startsWith('Soir - Rex'),
@@ -749,6 +755,7 @@ describe('Agenda des soins E2E', () => {
         data: {
           animalId: animal.id,
           name: 'Medoc-Quotidien',
+          createdAt: LONG_AGO,
           dose: '1',
           frequency: 'daily',
           startDate: at(dayOffset(0), '00:00'),

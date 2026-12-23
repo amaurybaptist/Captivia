@@ -1,0 +1,318 @@
+[
+ {
+  "speciesId": 104232708,
+  "commonNameFr": "Scorpion des Pyrénées",
+  "scientificName": "Buthus occitanus",
+  "category": "arachnide",
+  "missing": [
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 5299876,
+  "commonNameFr": "Scorpion empereur",
+  "scientificName": "Pandinus imperator",
+  "category": "arachnide",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 104232579,
+  "commonNameFr": "Scorpion à queue jaune",
+  "scientificName": "Androctonus australis",
+  "category": "arachnide",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5301234,
+  "commonNameFr": "Tarentule du Curacao",
+  "scientificName": "Brachypelma albopilosum",
+  "category": "arachnide",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5296482,
+  "commonNameFr": "Blatte de Madagascar",
+  "scientificName": "Gromphadorhina portentosa",
+  "category": "insecte",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5296455,
+  "commonNameFr": "Blatte domestique",
+  "scientificName": "Blattella germanica",
+  "category": "insecte",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 11689892,
+  "commonNameFr": "Crevette Red Cherry",
+  "scientificName": "Neocaridina davidi",
+  "category": "insecte",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ],
+  "atelierHabitat": {
+   "id": "shrimp",
+   "scientificName": "Neocaridina davidi",
+   "synonyms": [
+    "Neocaridina heteropoda",
+    "Neocaridina denticulata sinensis"
+   ],
+   "names": {
+    "fr": "Crevette Neocaridina davidi",
+    "en": "Cherry shrimp",
+    "es": "Gamba Neocaridina davidi",
+    "de": "Rückenstrichgarnele",
+    "it": "Gambero rosso di Taiwan",
+    "pt": "Camarão Neocaridina davidi"
+   },
+   "layout": "freshwater",
+   "minimum": {
+    "width": null,
+    "depth": null,
+    "height": null,
+    "litres": 15,
+    "forCount": 6,
+    "evidence": {
+     "quote": "as small as 15 l/3.3 gal. Anything less is not really suitable, as six neocaridina can quickly become 100 in a short time!",
+     "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+    }
+   },
+   "recommended": null,
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "colony",
+    "groupMin": 6,
+    "evidence": {
+     "quote": "I prefer to keep them in groups of at least six, as in smaller numbers they can become shy.",
+     "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+    },
+    "moreEvidence": [
+     {
+      "quote": "shrimp species usually are and should be kept in groups of at least five in the home aquarium. Those which are kept singly or in too small groups will often become stressed.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     }
+    ]
+   },
+   "stocking": null,
+   "water": {
+    "tempMin": 21,
+    "tempMax": 26,
+    "phMin": 6.5,
+    "phMax": 8.0,
+    "hardnessMinDgh": 4,
+    "hardnessMaxDgh": 18,
+    "salinityMin": null,
+    "salinityMax": null,
+    "flow": null,
+    "heater": "room_dependent",
+    "evidence": [
+     {
+      "quote": "I find they live longest and breed best between 21-26°C/70-79°F.",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     },
+     {
+      "quote": "Most species of Neocaridina do best in medium to hard water, with a pH of 6.5-8.0.",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     },
+     {
+      "quote": "Temperature: between 17-27°C pH: 6.5-8.0 Ammonia: Zero mg per litre Nitrite: Zero mg per litre Nitrate: Not to exceed 20 mg per litre above normal tap water levels General hardness: Soft-hard (4-18°dH)",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     },
+     {
+      "quote": "As to temperature, most will tolerate as low as 18°C/64°F.",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     },
+     {
+      "quote": "For some species a heater is required to maintain a suitable temperature all year round.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     }
+    ]
+   },
+   "air": null,
+   "light": null,
+   "substrate": {
+    "types": [
+     "sand",
+     "fine_gravel"
+    ],
+    "avoid": [],
+    "depthMinCm": null,
+    "evidence": [
+     {
+      "quote": "The tank should also have aquarium gravel or sand and ideally live plants present to provide cover.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     },
+     {
+      "quote": "Sand or fine gravel is important for some species as they need to be able to move through it to find food.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "intake_guard",
+     "required": true,
+     "evidence": {
+      "quote": "This is a common problem with internal or external power filters, especially for babies. However, it can easily be solved. Either push fine pored foam over the inlet",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "Neocaridina are usually best kept in well-planted aquariums, with plenty of hiding places and mosses.",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     }
+    },
+    {
+     "code": "moss",
+     "required": false,
+     "evidence": {
+      "quote": "Neocaridina are usually best kept in well-planted aquariums, with plenty of hiding places and mosses.",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     }
+    },
+    {
+     "code": "driftwood",
+     "required": false,
+     "evidence": {
+      "quote": "I find they also do well when kept with bogwood, and stones.",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     }
+    },
+    {
+     "code": "caves",
+     "required": false,
+     "evidence": {
+      "quote": "such as plant pots or model caves, which provides the shrimp with shelter",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     }
+    },
+    {
+     "code": "secure_lid",
+     "required": false,
+     "evidence": {
+      "quote": "A cover is also a good idea to prevent snails from escaping and shrimp from jumping out.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "peaceful_community",
+    "avoid": [
+     "fish_that_can_swallow_shrimp",
+     "predatory_species"
+    ],
+    "evidence": {
+     "quote": "Freshwater shrimp should not be mixed with any fish which can fit them in their mouth, or any species known to be predatory.",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+    }
+   },
+   "warnings": [
+    {
+     "code": "copper_toxicity",
+     "fr": "Le cuivre tue les crevettes même à faible dose, y compris les traces présentes dans certains médicaments.",
+     "evidence": {
+      "quote": "freshwater shrimp and snails are very sensitive to copper and will die if exposed even to low levels. Always ensure that any treatments added to the aquarium are safe for invertebrates.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     },
+     "moreEvidence": [
+      {
+       "quote": "Too much copper is also fatal. You cannot use medications containing traces",
+       "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+      }
+     ]
+    },
+    {
+     "code": "treated_new_plants",
+     "fr": "Des plantes neuves peuvent porter des résidus d’anti-escargots au cuivre, mortels pour les crevettes.",
+     "evidence": {
+      "quote": "Too much copper is also fatal. You cannot use medications containing traces and new plants should always be soaked and rinsed thoroughly to remove any traces of copper-based anti-snail treatments",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     }
+    },
+    {
+     "code": "immature_tank",
+     "fr": "Une trace d’ammoniac suffit à les tuer : un bac récemment mis en eau est dangereux pour elles.",
+     "evidence": {
+      "quote": "Even a tiny trace of ammonia is fatal and these creatures are also intolerant of nitrite. As such they should only be stocked in well established aquariums",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     }
+    },
+    {
+     "code": "sudden_changes",
+     "fr": "Une hausse soudaine de température ou un changement brusque de l’eau est souvent fatal, surtout en petit volume.",
+     "evidence": {
+      "quote": "One often fatal factor is sudden temperature increases, or changes in water quality, and smaller bodies of water are far more prone to sudden changes.",
+      "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 10928934,
+  "commonNameFr": "Escargot géant africain",
+  "scientificName": "Achatina fulica",
+  "category": "insecte",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5296821,
+  "commonNameFr": "Mante religieuse",
+  "scientificName": "Mantis religiosa",
+  "category": "insecte",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5296756,
+  "commonNameFr": "Phasme bâton",
+  "scientificName": "Carausius morosus",
+  "category": "insecte",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ }
+]

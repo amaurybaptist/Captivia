@@ -1,0 +1,109 @@
+{
+  "name": "Captivia, boletim de saúde animal",
+  "short_name": "Captivia",
+  "description": "Vacinas, tratamentos, pesagens e consultas dos seus animais, com lembretes a tempo e fichas por espécie.",
+  "lang": "pt",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/pt/mes-animaux",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
+  "categories": [
+    "lifestyle",
+    "health",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calendário",
+      "url": "/pt/agenda",
+      "icons": [
+        {
+          "src": "/icons/shortcut-agenda.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Os meus animais",
+      "url": "/pt/mes-animaux/liste",
+      "icons": [
+        {
+          "src": "/icons/shortcut-animals.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Fichas de espécies",
+      "url": "/pt/especes",
+      "icons": [
+        {
+          "src": "/icons/shortcut-species.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-pt.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "O dia dos seus animais"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-pt.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "A agenda de cuidados"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-pt.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "A ficha de um animal"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-pt.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "O dia dos seus animais"
+    }
+  ]
+}

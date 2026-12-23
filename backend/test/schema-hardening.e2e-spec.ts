@@ -11,6 +11,7 @@ import * as crypto from 'crypto';
 import { AppModule } from '../src/app.module';
 import { CacheModule } from '../src/cache/cache.module';
 import { TestCacheModule } from './test-cache.module';
+import { buildSearchText } from '../src/species/species-search';
 import { PrismaService } from '../src/prisma/prisma.service';
 
 jest.setTimeout(60000);
@@ -54,6 +55,12 @@ describe('Schema hardening E2E (W1-09 / W5-04)', () => {
       category: 'mammifère',
       domesticationType: 'NAC',
       lastReviewedAt,
+      searchText: buildSearchText({
+        speciesId,
+        commonNameFr: name,
+        scientificName: `Testus ${name}`,
+        category: 'mammifère',
+      }),
     });
     await prisma.speciesProfile.create({
       data: profile(REVIEWED_ID, `Verifie ${tag}`, REVIEWED_AT),
@@ -244,7 +251,7 @@ describe('Schema hardening E2E (W1-09 / W5-04)', () => {
   });
 
   describe('Index trigram', () => {
-    it('existent sur SpeciesProfile.commonNameFr et scientificName (GIN gin_trgm_ops)', async () => {
+    it('existent sur SpeciesProfile.commonNameFr, scientificName et searchText (GIN gin_trgm_ops)', async () => {
       const rows = await prisma.$queryRaw<
         { indexname: string; indexdef: string }[]
       >`
@@ -253,6 +260,7 @@ describe('Schema hardening E2E (W1-09 / W5-04)', () => {
       expect(rows.map((r) => r.indexname).sort()).toEqual([
         'SpeciesProfile_commonNameFr_trgm_idx',
         'SpeciesProfile_scientificName_trgm_idx',
+        'SpeciesProfile_searchText_trgm_idx',
       ]);
       for (const r of rows) {
         expect(r.indexdef).toMatch(/USING gin/i);

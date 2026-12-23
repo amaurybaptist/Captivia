@@ -1,0 +1,862 @@
+[
+ {
+  "speciesId": 5283399,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Foin de graminées et herbe",
+     "frequency": "à volonté",
+     "notes": "La base de l’alimentation, environ 85 % de la ration : fléole, dactyle ou avoine."
+    },
+    {
+     "name": "Verdure et herbes fraîches",
+     "frequency": "tous les jours",
+     "notes": "Une grosse poignée de feuilles lavées, en variant les sortes."
+    },
+    {
+     "name": "Granulés pour lapin",
+     "frequency": "tous les jours, en petite quantité",
+     "notes": "Des granulés riches en fibres (15 à 20 %)."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Luzerne (foin ou granulés), chez l’adulte",
+     "reason": "Trop riche en calcium pour un lapin adulte, sauf femelle gestante ou allaitante."
+    },
+    {
+     "name": "Tontes de gazon",
+     "reason": "Elles peuvent le rendre malade."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Toujours de l’eau fraîche. Changez les aliments peu à peu : un changement brusque dérègle sa digestion.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet",
+     "title": "Rabbit diet — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/diet-for-rabbits",
+     "title": "Diet for Rabbits — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/providing-a-home-for-a-rabbit",
+     "title": "Providing a Home for a Rabbit — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "tempMin": 10,
+   "tempMax": 20,
+   "minSpaceSize": "Pour deux lapins de taille moyenne : 3 m × 2 m × 1 m au moins, abri et espace d’exercice compris.",
+   "activityEnrichment": "Cartons et tunnels pour se cacher, blocs de bois non traité et foin à ronger, sortie surveillée chaque jour.",
+   "hygieneNotes": "Un sol grillagé garde la cage propre, mais il lui faut aussi une zone de repos lisse : sinon ses pattes se blessent.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment",
+     "title": "Rabbit housing — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/providing-a-home-for-a-rabbit",
+     "title": "Providing a Home for a Rabbit — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Animal actif et grand rongeur, surtout tôt le matin et en fin d’après-midi. C’est une proie : il a besoin de cachettes où se réfugier.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Il souffre souvent de vivre seul. Le duo le plus stable : un mâle et une femelle, tous deux stérilisés. Des adultes qui ne se connaissent pas peuvent se battre gravement.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment",
+     "title": "Rabbit housing — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/company",
+     "title": "Rabbit companionship — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Arrêt du transit (stase digestive)",
+     "symptoms": "Il ne mange plus, fait moins de crottes ou a la diarrhée.",
+     "prevention": "Foin à volonté, brossage régulier, poids surveillé, peu de stress, sorties hors de la cage.",
+     "whenToConsult": "Tout de suite : l’arrêt du transit peut être mortel sans traitement."
+    },
+    {
+     "name": "Malocclusion dentaire",
+     "symptoms": "Incisives très longues, bave, difficulté à manger, à boire ou à fermer la bouche.",
+     "prevention": "Beaucoup de foin : il use les dents, qui poussent toute la vie.",
+     "whenToConsult": "Dès qu’il bave ou peine à manger. Le vétérinaire peut tailler les dents."
+    },
+    {
+     "name": "Coup de chaleur",
+     "symptoms": "Une longue exposition au-dessus de 27 °C peut le rendre malade.",
+     "prevention": "Un endroit frais et aéré, jamais un clapier fermé ni une voiture par temps chaud.",
+     "whenToConsult": "En urgence : humidifiez ses oreilles à l’eau fraîche, placez-le près d’un ventilateur et appelez un vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/digestive-disorders-of-rabbits",
+     "title": "Digestive Disorders of Rabbits — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/dental-care-of-rabbits",
+     "title": "Dental Care of Rabbits — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/providing-a-home-for-a-rabbit",
+     "title": "Providing a Home for a Rabbit — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/disorders-affecting-multiple-body-systems-of-rabbits",
+     "title": "Disorders Affecting Multiple Body Systems of Rabbits — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5281775,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Foin de graminées",
+     "frequency": "à volonté",
+     "notes": "Fléole ou dactyle, dans un râtelier. Il use les dents et fait travailler la digestion."
+    },
+    {
+     "name": "Granulés pour cochon d’Inde",
+     "frequency": "environ 2 cuillères à soupe par jour",
+     "notes": "Enrichis en vitamine C ; elle se dégrade en quelques mois, achetez de petits sacs."
+    },
+    {
+     "name": "Légumes et fruits riches en vitamine C",
+     "frequency": "en petites quantités",
+     "notes": "Retirez les restes frais après quelques heures."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Granulés pour lapin",
+     "reason": "Ils ne contiennent pas assez de vitamine C."
+    },
+    {
+     "name": "Laitue iceberg",
+     "reason": "Presque uniquement de l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Son corps ne fabrique pas de vitamine C : il lui en faut au moins 10 mg par kilo et par jour, 30 mg pour une femelle gestante.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig",
+     "title": "Diet for a Guinea Pig — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/nutritional-problems-of-guinea-pigs",
+     "title": "Nutritional Problems of Guinea Pigs — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 18,
+   "tempMax": 24,
+   "minSpaceSize": "Pour un seul animal : au moins 106 × 61 cm au sol, à agrandir pour un duo.",
+   "activityEnrichment": "Une boîte en bois ou en carton pour dormir, des tunnels, une sortie surveillée chaque jour. Pas de roue : elle peut le blesser.",
+   "hygieneNotes": "Litière sèche, en papier ou en pin séché au four. Évitez le cèdre, le pin brut et la sciure, irritants pour les poumons.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig",
+     "title": "Providing a Home for a Guinea Pig — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif surtout le jour, contrairement à beaucoup de rongeurs : on peut s’en occuper sans déranger son sommeil.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "À deux ou en petit groupe. Pas de lapin dans la même cage : certaines maladies passent de l’un à l’autre.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/unique-needs-of-guinea-pigs",
+     "title": "Unique Needs of Guinea Pigs — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/providing-a-home-for-a-guinea-pig",
+     "title": "Providing a Home for a Guinea Pig — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Carence en vitamine C (scorbut)",
+     "symptoms": "Poil rêche, boiterie, perte de poids, diarrhée.",
+     "prevention": "Granulés enrichis pour cochon d’Inde, légumes et fruits riches en vitamine C.",
+     "whenToConsult": "Dès qu’il boite, maigrit ou ne mange plus."
+    },
+    {
+     "name": "Problèmes dentaires",
+     "symptoms": "Bave, perte de poids, saignement de la bouche, difficulté à manger.",
+     "prevention": "Du foin à volonté et assez de vitamine C.",
+     "whenToConsult": "Dès qu’il bave ou trie sa nourriture : les molaires sont souvent en cause, même si les incisives semblent normales."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Écoulement du nez ou des yeux, éternuements, respiration difficile, faiblesse, perte d’appétit.",
+     "prevention": "Cage propre, peu de stress, animal malade isolé des autres.",
+     "whenToConsult": "Rapidement : l’état peut s’aggraver vite et la pneumonie est une cause majeure de décès."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/nutritional-problems-of-guinea-pigs",
+     "title": "Nutritional Problems of Guinea Pigs — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/common-health-problems-of-guinea-pigs",
+     "title": "Common Health Problems of Guinea Pigs — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5289046,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour rongeurs",
+     "frequency": "tous les jours",
+     "notes": "15 à 20 % de protéines."
+    },
+    {
+     "name": "Légumes et fruits",
+     "frequency": "en petites quantités",
+     "notes": "Avec les friandises, 10 % de la ration au plus."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Il stocke sa nourriture dans ses bajoues ou la cache dans la cage : c’est normal.",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet",
+     "title": "Hamster diet — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
+     "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 18,
+   "tempMax": 26,
+   "minSpaceSize": "Assez de place pour nicher, manger et courir, sur un sol plein ; 20 cm de haut ou plus, pour une litière épaisse.",
+   "activityEnrichment": "Une roue à surface pleine, jamais en grille, et une petite boîte pour dormir. Ne le laissez pas seul dans une boule d’exercice.",
+   "hygieneNotes": "Litière en papier, propre et peu poussiéreuse. Pas de cèdre ni de pin, qui peuvent l’intoxiquer.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
+     "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Animal nocturne : il dort le jour et s’active la nuit.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Son rythme nocturne et sa petite taille en font un animal peu adapté aux jeunes enfants.",
+   "compatibilityWithOtherAnimals": "Un seul par cage : les adultes deviennent agressifs, même élevés ensemble.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
+     "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/selecting-a-hamster",
+     "title": "Selecting a Hamster — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Diarrhée (« queue mouillée »)",
+     "symptoms": "Poils mouillés autour de la queue, peu d’énergie, peu d’appétit, perte de poids.",
+     "prevention": "Moins de stress, pas de changement brusque d’alimentation.",
+     "whenToConsult": "Sans attendre. Ne donnez jamais d’antibiotique sans ordonnance."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Écoulement du nez ou des yeux, respiration difficile, perte d’appétit, peu d’activité.",
+     "prevention": "Peu de stress, cage propre.",
+     "whenToConsult": "Dès que la respiration change."
+    },
+    {
+     "name": "Abcès",
+     "symptoms": "Une poche de pus sous la peau.",
+     "prevention": "Un seul hamster par cage et aucun accessoire coupant : les abcès suivent souvent une morsure ou une coupure.",
+     "whenToConsult": "Dès que vous sentez une boule. Le vétérinaire la vide et la nettoie."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters",
+     "title": "Disorders and Diseases of Hamsters — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5289028,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour gerbille",
+     "frequency": "environ 5 g par jour",
+     "notes": "Cette quantité évite l’obésité et le diabète."
+    },
+    {
+     "name": "Eau fraîche",
+     "frequency": "tous les jours"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Mélanges de graines et de granulés",
+     "reason": "Elle trie les graines et laisse les granulés."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Elle enterre sa nourriture dans la litière : c’est normal.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://fr.wikipedia.org/wiki/Gerbille_de_Mongolie",
+     "title": "Gerbille de Mongolie — Wikipédia"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil",
+     "title": "Providing a Home for a Gerbil — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 16,
+   "tempMax": 21,
+   "humidityMax": 50,
+   "minSpaceSize": "Une cage à fond plein, remplie de litière sur un tiers de sa hauteur pour qu’elle creuse.",
+   "activityEnrichment": "Une roue à surface pleine, et une cage réaménagée de temps en temps. Elle ronge tout : évitez les petites pièces.",
+   "hygieneNotes": "Litière en papier. Nettoyage et désinfection toutes les 2 à 3 semaines au moins.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil",
+     "title": "Providing a Home for a Gerbil — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Vive et curieuse, elle creuse, ronge et fait des réserves.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Trop petite pour des manipulations brusques : déconseillée avec de très jeunes enfants.",
+   "compatibilityWithOtherAnimals": "À deux, de préférence deux individus du même sexe et de la même portée. Surveillez toute nouvelle rencontre.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/providing-a-home-for-a-gerbil",
+     "title": "Providing a Home for a Gerbil — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/special-considerations-for-gerbils",
+     "title": "Special Considerations for Gerbils — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Peau de la queue arrachée",
+     "symptoms": "La peau de la queue glisse et laisse la chair à nu.",
+     "prevention": "Ne la soulevez jamais par la queue : prenez-la à deux mains, sous le ventre.",
+     "whenToConsult": "Tout de suite : la partie à nu doit être soignée."
+    },
+    {
+     "name": "Crises convulsives",
+     "symptoms": "De l’absence avec tressaillement des oreilles et des moustaches jusqu’aux convulsions ; quelques minutes.",
+     "prevention": "Fréquentes dans certaines lignées, elles laissent rarement des séquelles.",
+     "whenToConsult": "À la première crise."
+    },
+    {
+     "name": "Irritation du nez",
+     "symptoms": "Dépôt brun-rouge autour du nez et des yeux, démangeaisons, plaies de grattage.",
+     "prevention": "Une cage adaptée et propre.",
+     "whenToConsult": "Si la peau est abîmée ou infectée."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/gerbils/disorders-and-diseases-of-gerbils",
+     "title": "Disorders and Diseases of Gerbils — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5282447,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Croquettes pour furet",
+     "frequency": "à disposition",
+     "notes": "Riches en viande."
+    },
+    {
+     "name": "Viande, œuf, abats lyophilisés",
+     "frequency": "en friandise",
+     "notes": "5 % des calories de la journée au plus."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Miel, raisins secs, fruits et sucreries",
+     "reason": "Le sucre fait libérer de l’insuline et peut aggraver un insulinome."
+    },
+    {
+     "name": "Aliments riches en protéines végétales",
+     "reason": "Ils peuvent provoquer des calculs dans la vessie."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret",
+     "title": "Providing a Home for a Ferret — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 18,
+   "tempMax": 23,
+   "minSpaceSize": "Pour les moments sans surveillance : une cage d’au moins 90 × 90 cm et 60 cm de haut.",
+   "activityEnrichment": "Au moins 2 à 4 heures par jour hors de la cage, avec du jeu et de l’attention.",
+   "hygieneNotes": "Un bac à litière loin du coin repas et du couchage. Pas de litière agglomérante : elle gêne sa respiration.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret",
+     "title": "Providing a Home for a Ferret — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Joueur, curieux et très actif quand il est éveillé, il dort jusqu’à 18 heures par jour.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Il mord et griffe en jouant, ou s’il est tenu brusquement : restez présent avec de jeunes enfants.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret",
+     "title": "Providing a Home for a Ferret — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/special-considerations-for-ferrets",
+     "title": "Special Considerations for Ferrets — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie de Carré",
+     "symptoms": "Fièvre et rougeurs sur le menton et l’aine 7 à 10 jours après la contamination.",
+     "prevention": "Vaccination chaque année.",
+     "whenToConsult": "En urgence. Cette maladie est mortelle chez le furet."
+    },
+    {
+     "name": "Insulinome (tumeur du pancréas)",
+     "symptoms": "Faiblesse, malaise ou effondrement par manque de sucre dans le sang.",
+     "prevention": "Pas d’aliments sucrés.",
+     "whenToConsult": "Tout de suite en cas de faiblesse ou de malaise."
+    },
+    {
+     "name": "Grippe humaine",
+     "symptoms": "Fièvre, abattement, perte d’appétit, nez qui coule, éternuements.",
+     "prevention": "Si vous avez la grippe, laissez quelqu’un d’autre s’en occuper.",
+     "whenToConsult": "S’il ne mange plus ou respire mal."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/infectious-diseases-of-ferrets",
+     "title": "Infectious Diseases of Ferrets — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/routine-health-care-for-ferrets",
+     "title": "Routine Health Care for Ferrets — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/hormonal-disorders-of-ferrets",
+     "title": "Hormonal Disorders of Ferrets — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret",
+     "title": "Providing a Home for a Ferret — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5289003,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour rat",
+     "frequency": "tous les jours",
+     "notes": "Assez durs pour user ses incisives, qui poussent sans arrêt."
+    },
+    {
+     "name": "Légumes frais, fruits, graines de tournesol",
+     "frequency": "de temps en temps",
+     "notes": "En petites quantités, comme friandise."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Mélanges de graines et de granulés",
+     "reason": "Il trie les graines et laisse les granulés."
+    },
+    {
+     "name": "Friandises grasses",
+     "reason": "Les rats âgés deviennent vite obèses."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats/diet",
+     "title": "Rat diet — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat",
+     "title": "Providing a Home for a Rat — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 18,
+   "tempMax": 26,
+   "humidityMin": 30,
+   "humidityMax": 70,
+   "minSpaceSize": "Une cage en métal à plusieurs étages, au sol plein : un sol grillagé abîme ses pattes.",
+   "activityEnrichment": "De l’exercice et du temps passé avec vous.",
+   "hygieneNotes": "Litière en papier changée deux fois par semaine, cage lavée à l’eau chaude une fois par semaine.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rats/providing-a-home-for-a-rat",
+     "title": "Providing a Home for a Rat — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats",
+     "title": "Skin Disorders of Rats — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Curieux et très attaché à ses compagnons et à vous. Il s’active la nuit, à l’aube et au crépuscule.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Il peut mordre s’il a peur : restez près de l’enfant et montrez-lui les gestes doux.",
+   "compatibilityWithOtherAnimals": "Jamais seul : deux ou trois rats du même sexe, ou stérilisés.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats",
+     "title": "Keeping rats as pets — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Mycoplasmose respiratoire",
+     "symptoms": "Éternuements, reniflements, poil hérissé, fatigue, respiration difficile, tête penchée, traces brun-rouge autour des yeux et du nez.",
+     "prevention": "Cage propre et bonne litière ; rat malade isolé des autres.",
+     "whenToConsult": "Dès ces signes. Elle ne se guérit pas, mais un traitement les atténue."
+    },
+    {
+     "name": "Acariens",
+     "symptoms": "Démangeaisons et croûtes, surtout sur les épaules, le cou et la tête.",
+     "prevention": "Cage nettoyée chaque semaine.",
+     "whenToConsult": "S’il se gratte ou perd ses poils. Ces acariens ne passent pas à l’humain."
+    },
+    {
+     "name": "Queue annelée",
+     "symptoms": "Chez les jeunes rats, quand l’air est trop sec ou la cage trop chaude ou dans un courant d’air.",
+     "prevention": "30 à 70 % d’humidité, 18 à 26 °C, une alimentation équilibrée.",
+     "whenToConsult": "Dès que des anneaux ou des plaies apparaissent sur la queue."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rats/lung-and-airway-disorders-of-rats",
+     "title": "Lung and Airway Disorders of Rats — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rats/skin-disorders-of-rats",
+     "title": "Skin Disorders of Rats — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5289002,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour souris",
+     "frequency": "tous les jours",
+     "notes": "Assez durs pour user ses incisives."
+    },
+    {
+     "name": "Légumes frais",
+     "frequency": "en petites quantités",
+     "notes": "Quelques graines de tournesol et un peu de fruit, de temps en temps."
+    }
+   ],
+   "mealFrequency": "daily",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/mice/diet",
+     "title": "Mouse diet — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice",
+     "title": "Providing a Home for Mice — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "minSpaceSize": "Une cage bien aérée, au sol plein, avec du foin ou du papier déchiqueté pour le nid.",
+   "activityEnrichment": "Roue à surface lisse, tubes, échelles, blocs à grimper.",
+   "hygieneNotes": "Litière en papier, changée au moins deux fois par semaine.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice",
+     "title": "Providing a Home for Mice — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Elle dort le jour et s’active la nuit. Effrayée, elle peut mordre ou s’échapper.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "À manipuler doucement ; peu adaptée aux très jeunes enfants.",
+   "compatibilityWithOtherAnimals": "Des femelles vivent bien ensemble. Les mâles se battent souvent, sauf s’ils ont grandi ensemble.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/mice/special-considerations-for-mice",
+     "title": "Special Considerations for Mice — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice",
+     "title": "Providing a Home for Mice — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Éternuements, reniflements, respiration difficile, poil terne, perte de poids, claquements en respirant.",
+     "prevention": "Litière changée souvent : l’ammoniac augmente le risque d’infection.",
+     "whenToConsult": "Dès ces signes. Séparez-la des autres."
+    },
+    {
+     "name": "Peau irritée et perte de poils",
+     "symptoms": "Zones sans poils, peau enflammée.",
+     "prevention": "Des compagnes qui s’entendent, une cage propre.",
+     "whenToConsult": "Si la peau est abîmée : infection, parasites ou toilettage excessif se soignent différemment."
+    },
+    {
+     "name": "Diarrhée",
+     "symptoms": "Selles liquides, déshydratation, poil hérissé, posture voûtée.",
+     "prevention": "Hygiène de la cage et de l’eau.",
+     "whenToConsult": "Rapidement : une souris se déshydrate vite."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/mice/diseases-and-disorders-of-mice",
+     "title": "Diseases and Disorders of Mice — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/mice/providing-a-home-for-mice",
+     "title": "Providing a Home for Mice — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5285159,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Foin de fléole",
+     "frequency": "à volonté",
+     "notes": "Frais chaque jour, gardé au sec."
+    },
+    {
+     "name": "Granulés pour chinchilla",
+     "frequency": "1 à 2 cuillères à soupe par jour",
+     "notes": "Ils n’usent pas les dents : ils ne remplacent jamais le foin."
+    },
+    {
+     "name": "Pomme ou poire fraîche",
+     "frequency": "rarement",
+     "notes": "Moins de 10 % de la ration."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Fruits secs, céréales, graines et noix",
+     "reason": "Ils dérèglent sa digestion."
+    },
+    {
+     "name": "Chou kale, persil, pissenlit, foin de luzerne",
+     "reason": "Trop de calcium : risque de calculs dans la vessie."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/diet-for-a-chinchilla",
+     "title": "Diet for a Chinchilla — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "minSpaceSize": "Une grande cage à plusieurs étages, avec rampes, cachettes et une zone de repos pleine.",
+   "activityEnrichment": "Jouets en bois à ronger et sortie surveillée chaque jour. Au calme dans la journée, pour qu’il se repose.",
+   "hygieneNotes": "Un bain de sable spécial, 5 à 10 cm d’épaisseur, une dizaine de minutes par jour, puis retirez-le.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla",
+     "title": "Providing a Home for a Chinchilla — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le soir et la nuit, il saute à plus d’un mètre. Il communique par de petits cris, des couinements et des aboiements.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "En couple ou entre animaux du même sexe, présentés peu à peu. S’il vit seul, passez du temps avec lui chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas",
+     "title": "Keeping chinchillas as pets — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/company",
+     "title": "Chinchilla company — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Dents trop longues",
+     "symptoms": "Bave, menton mouillé, mâchoire gonflée, difficulté à fermer la bouche.",
+     "prevention": "Foin à volonté et blocs de bois à ronger.",
+     "whenToConsult": "Dès qu’il bave ou maigrit."
+    },
+    {
+     "name": "Coup de chaleur",
+     "symptoms": "Possible dès que la température dépasse 27 °C.",
+     "prevention": "Une pièce fraîche, hors du soleil.",
+     "whenToConsult": "En urgence."
+    },
+    {
+     "name": "Déshydratation",
+     "symptoms": "Crottes sèches, urine foncée, peau qui reste plissée quand on la pince.",
+     "prevention": "De l’eau fraîche en permanence, biberon nettoyé chaque jour.",
+     "whenToConsult": "Tout de suite."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/routine-health-care-for-chinchillas",
+     "title": "Routine Health Care for Chinchillas — Merck Veterinary Manual"
+    }
+   ]
+  }
+ }
+]

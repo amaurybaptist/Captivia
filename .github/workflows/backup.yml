@@ -1,71 +1,128 @@
 name: Database Backup
 
-# Sauvegarde hebdomadaire de la base Neon : pg_dump (format custom) chiffré avec age, déposé
-# en artefact GitHub (conservé 30 jours). Procédure de restauration : docs/RUNBOOK.md §3.
+# Sauvegarde quotidienne de la base Neon : pg_dump (format custom), restauration de contrôle dans
+# une base jetable, chiffrement avec age, puis dépôt dans un stockage privé compatible S3
+# (Cloudflare R2) ou, à défaut, en artefact GitHub conservé 30 jours.
+# Restaurer une sauvegarde : docs/RUNBOOK.md §3. Réglages : docs/DEPLOY.md § 3.2.
 #
-# Secrets requis (Settings → Secrets and variables → Actions) :
+# Secrets requis (environnement « production ») :
 #   NEON_DATABASE_URL_DIRECT  URL Neon DIRECTE (sans « -pooler »)
 #   BACKUP_AGE_RECIPIENT      clé PUBLIQUE age (age1…) ; la clé privée reste hors du dépôt
-# Si l'un des deux manque, aucune sauvegarde n'est faite : on n'envoie jamais un dump non chiffré.
+# Secrets facultatifs, tous les quatre ou aucun : BACKUP_S3_ENDPOINT, BACKUP_S3_BUCKET,
+#   BACKUP_S3_ACCESS_KEY_ID, BACKUP_S3_SECRET_ACCESS_KEY.
+#
+# Une sauvegarde absente se voit : ticket GitHub « Sauvegarde de la base absente », ouvert au
+# premier manque et fermé à la première sauvegarde réussie. Secret manquant : le passage planifié
+# reste vert (un job rouge sur main bloquerait les déploiements Render), le lancement à la main
+# échoue. Jamais de dump non chiffré envoyé.
+#
+# GitHub coupe les workflows planifiés d'un dépôt public après 60 jours sans activité : les
+# réactiver dans Actions → Database Backup → Enable workflow.
 
 on:
   workflow_dispatch:
   schedule:
-    # Dimanche 03:17 UTC
-    - cron: '17 3 * * 0'
+    # Tous les jours à 03:17 UTC, loin des heures de livraison.
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
+  issues: write
 
 # Jamais deux sauvegardes en parallèle, et jamais d'annulation d'une sauvegarde en cours.
 concurrency:
   group: backup
   cancel-in-progress: false
 
+env:
+  ISSUE_TITLE: Sauvegarde de la base absente
+  GH_REPO: ${{ github.repository }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
 jobs:
   backup:
     name: Backup PostgreSQL
-    runs-on: ubuntu-latest
+    # Une autre branche ne lit pas les secrets de production.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
+    environment: production
     defaults:
       run:
         shell: bash
+    services:
+      # Base jetable de la restauration de contrôle.
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: controle
+          POSTGRES_PASSWORD: controle
+          POSTGRES_DB: controle
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U controle -d controle"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
-      DB_URL: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
-      AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
-      # Le client pg_dump doit être de version >= celle du serveur Neon (PostgreSQL 17 par défaut).
-      # À augmenter si le projet Neon passe à une version majeure supérieure.
+      # Le client pg_dump doit être de version >= celle du serveur Neon, et l'image ci-dessus de
+      # la même version : à augmenter ensemble si le projet Neon change de version majeure.
       PG_VERSION: '17'
     steps:
-      # Le contexte « secrets » n'est pas disponible dans « if: » : on le lit via l'env du job.
-      - name: Vérifier la configuration des secrets
+      - uses: actions/checkout@v7
+
+      # Le contexte « secrets » n'est pas disponible dans « if: » : on le lit ici.
+      - name: Secrets présents ?
         id: config
+        env:
+          DB_URL: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+          AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
+          S3_ENDPOINT: ${{ secrets.BACKUP_S3_ENDPOINT }}
+          S3_BUCKET: ${{ secrets.BACKUP_S3_BUCKET }}
+          S3_KEY: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          S3_SECRET: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
         run: |
           missing=""
           [ -n "$DB_URL" ] || missing="$missing NEON_DATABASE_URL_DIRECT"
           [ -n "$AGE_RECIPIENT" ] || missing="$missing BACKUP_AGE_RECIPIENT"
-          if [ -z "$missing" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          echo "missing=${missing# }" >> "$GITHUB_OUTPUT"
+          if [ -n "$S3_ENDPOINT" ] && [ -n "$S3_BUCKET" ] && [ -n "$S3_KEY" ] && [ -n "$S3_SECRET" ]; then
+            echo "storage=s3" >> "$GITHUB_OUTPUT"
           else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "missing=${missing# }" >> "$GITHUB_OUTPUT"
+            echo "storage=artifact" >> "$GITHUB_OUTPUT"
+            if [ -n "$S3_ENDPOINT$S3_BUCKET$S3_KEY$S3_SECRET" ]; then
+              echo "::warning title=Stockage privé incomplet::Il manque au moins un des quatre secrets BACKUP_S3_* : la sauvegarde part en artefact GitHub."
+            fi
           fi
 
-      - name: Sauvegarde ignorée (secrets manquants)
-        if: steps.config.outputs.enabled != 'true'
+      - name: Aucune sauvegarde (secrets manquants)
+        if: steps.config.outputs.missing != ''
         env:
           MISSING: ${{ steps.config.outputs.missing }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "::notice title=Sauvegarde ignorée::Secret(s) absent(s) : ${MISSING}. Les deux secrets NEON_DATABASE_URL_DIRECT et BACKUP_AGE_RECIPIENT sont requis ; aucun dump non chiffré n'est jamais produit ni envoyé (voir docs/RUNBOOK.md §3)."
+          echo "::warning title=Aucune sauvegarde::Secret(s) absent(s) : ${MISSING}. La base n'est PAS sauvegardée (docs/DEPLOY.md § 3.2)."
+          {
+            echo "La base de production n'est pas sauvegardée : il manque ${MISSING// / et }."
+            echo
+            echo "Créer ces secrets dans *Settings → Environments → production* (docs/DEPLOY.md § 3.2), puis lancer *Actions → Database Backup → Run workflow*."
+            echo
+            echo "Dernier passage : $(date -u '+%Y-%m-%d %H:%M') UTC ([journal](${RUN_URL})). Ce ticket se ferme seul à la première sauvegarde réussie."
+          } | tee ticket.md >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/ci/alert-issue.sh open "$ISSUE_TITLE" ticket.md || echo "::warning::Le ticket n'a pas pu être enregistré."
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
 
-      - name: Checkout
-        if: steps.config.outputs.enabled == 'true'
-        uses: actions/checkout@v4
+      - name: Lire l'adresse de la base
+        if: steps.config.outputs.missing == ''
+        env:
+          NEON_SECRET: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+        run: bash scripts/ci/neon-url.sh "La base n'est pas sauvegardée"
 
       # Dépôt officiel PGDG (clé : https://www.postgresql.org/media/keys/ACCC4CF8.asc), car le
-      # pg_dump fourni par ubuntu-latest peut être plus ancien que le serveur Neon.
+      # pg_dump du runner est plus ancien que le serveur Neon.
       - name: Installer postgresql-client et age
-        if: steps.config.outputs.enabled == 'true'
+        if: steps.config.outputs.missing == ''
         run: |
           sudo install -d /usr/share/postgresql-common/pgdg
           sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
@@ -78,31 +135,74 @@ jobs:
           echo "/usr/lib/postgresql/${PG_VERSION}/bin" >> "$GITHUB_PATH"
 
       - name: Dump de la base
-        if: steps.config.outputs.enabled == 'true'
-        run: |
-          pg_dump --version
-          DATABASE_URL="$DB_URL" bash scripts/backup-db.sh
+        if: steps.config.outputs.missing == ''
+        run: DATABASE_URL="$NEON_URL" bash scripts/backup-db.sh
+
+      # Une sauvegarde jamais restaurée n'est qu'une supposition.
+      - name: Restauration de contrôle
+        if: steps.config.outputs.missing == ''
+        env:
+          RESTORE_URL: postgresql://controle:controle@localhost:5432/controle
+        run: bash scripts/ci/test-restore.sh backups/captivia-*.dump
 
       - name: Chiffrer le dump avec age
-        if: steps.config.outputs.enabled == 'true'
+        if: steps.config.outputs.missing == ''
+        env:
+          AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
         run: |
-          shopt -s nullglob
-          dumps=(backups/captivia-*.dump)
-          if [ "${#dumps[@]}" -ne 1 ]; then
-            echo "::error::Un seul dump attendu dans backups/, trouvé : ${#dumps[@]}."
-            exit 1
-          fi
-          age -r "$AGE_RECIPIENT" -o "${dumps[0]}.age" "${dumps[0]}"
-          test -s "${dumps[0]}.age"
+          dump="$(ls backups/captivia-*.dump)"
+          age -r "$AGE_RECIPIENT" -o "${dump}.age" "$dump"
+          test -s "${dump}.age"
           # Le dump en clair ne doit pas rester sur le disque ni être envoyé.
-          rm -f "${dumps[0]}"
-          ls -l backups
+          rm -f "$dump"
 
+      - name: Envoyer la sauvegarde chiffrée (stockage privé)
+        if: steps.config.outputs.missing == '' && steps.config.outputs.storage == 's3'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: ${{ secrets.BACKUP_S3_ENDPOINT }}
+          AWS_DEFAULT_REGION: auto
+          # Cloudflare R2 n'accepte pas toutes les sommes de contrôle ajoutées par défaut.
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          BUCKET: ${{ secrets.BACKUP_S3_BUCKET }}
+        run: |
+          file="$(ls backups/captivia-*.dump.age)"
+          key="captivia/$(basename "$file")"
+          aws s3 cp "$file" "s3://$BUCKET/$key" --only-show-errors
+          sent="$(aws s3api head-object --bucket "$BUCKET" --key "$key" --query ContentLength --output text)"
+          [ "$sent" = "$(stat -c %s "$file")" ] || { echo "::error::Le fichier reçu n'a pas la taille attendue."; exit 1; }
+
+      # Le dépôt est public : cet artefact, chiffré, est téléchargeable par tout compte GitHub.
       - name: Envoyer la sauvegarde chiffrée (artefact)
-        if: steps.config.outputs.enabled == 'true'
-        uses: actions/upload-artifact@v4
+        if: steps.config.outputs.missing == '' && steps.config.outputs.storage == 'artifact'
+        uses: actions/upload-artifact@v7
         with:
           name: database-backup-${{ github.run_id }}
           path: backups/captivia-*.dump.age
           if-no-files-found: error
           retention-days: 30
+
+      # Un ticket resté ouvert ne doit pas faire passer pour ratée une sauvegarde réussie.
+      - name: Sauvegarde faite
+        if: steps.config.outputs.missing == ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Base sauvegardée, restauration de contrôle réussie." >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/ci/alert-issue.sh close "$ISSUE_TITLE" "Sauvegarde faite et restaurée à titre de contrôle ([journal]($RUN_URL))."
+
+      - name: Signaler l'échec
+        # `cancelled()` couvre aussi le dépassement des 30 minutes.
+        if: (failure() || cancelled()) && steps.config.outputs.missing == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "La sauvegarde de la base de production n'a pas abouti."
+            echo
+            echo "Dernier passage : $(date -u '+%Y-%m-%d %H:%M') UTC ([journal](${RUN_URL})). La sauvegarde précédente reste disponible 30 jours. Ce ticket se ferme seul à la prochaine sauvegarde réussie."
+          } > ticket.md
+          bash scripts/ci/alert-issue.sh open "$ISSUE_TITLE" ticket.md

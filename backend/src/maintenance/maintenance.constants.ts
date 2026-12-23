@@ -4,6 +4,9 @@
  * `docs/RUNBOOK.md` (§ « Purge et rétention ») et la politique de confidentialité.
  */
 
+import { ACTIVITY_RETENTION_DAYS } from '../community/community.constants';
+import { RANKING_WINDOW_DAYS } from '../quiz/quiz.constants';
+
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 
@@ -42,12 +45,31 @@ export const UPLOAD_ATTEMPT_RETENTION_HOURS = 24;
  */
 export const DEVICE_TOKEN_RETENTION_DAYS = 270;
 
+/** Quiz : partie classée abandonnée, supprimée 7 jours après son expiration (réponses comprises). */
+export const QUIZ_OPEN_RUN_RETENTION_DAYS = 7;
+
+/**
+ * Quiz : partie classée terminée, supprimée après 30 jours, sauf la meilleure de chaque joueur à
+ * chaque niveau, gardée tant qu'elle compte au classement (douze mois).
+ */
+export const QUIZ_RUN_RETENTION_DAYS = 30;
+/**
+ * Liens de vérification et de changement d'adresse e-mail : gardés 24 h après leur usage ou leur
+ * expiration, pour répondre « déjà confirmée » à un lien ouvert deux fois et compter les envois.
+ */
+export const EMAIL_LINK_GRACE_HOURS = 24;
+
+/** Liens de garde : effacés avec leurs mots et leurs coches 90 jours après la fin de la garde. */
+export const CARE_SHARE_RETENTION_DAYS = 90;
+
 /** Seuil d'inactivité au-delà duquel un COMPTE est signalé (aucune suppression automatique). */
 export const INACTIVE_ACCOUNT_MONTHS = 36;
 
 export interface MaintenanceCutoffs {
-  /** Jetons de réinitialisation de mot de passe et de vérification d'e-mail : expirés (< now). */
+  /** Jetons de réinitialisation de mot de passe : expirés (< now). */
   oneTimeTokensExpiredBefore: Date;
+  /** Liens de vérification et de changement d'adresse : expirés ou utilisés avant cette date. */
+  emailLinksBefore: Date;
   /** Refresh tokens expirés ou révoqués avant cette date. */
   refreshTokensBefore: Date;
   /** `NotificationEvent.scheduledAt` antérieur à cette date. */
@@ -56,8 +78,18 @@ export interface MaintenanceCutoffs {
   moderationBefore: Date;
   /** Tentatives de téléversement communautaires antérieures à cette date (24 h). */
   uploadAttemptsBefore: Date;
+  /** Activité de la communauté sans nouveauté depuis cette date. */
+  communityNotificationsBefore: Date;
   /** Jetons de push natif dont le dernier enregistrement est antérieur à cette date. */
   deviceTokensBefore: Date;
+  /** Liens de garde terminés avant cette date. */
+  careSharesBefore: Date;
+  /** Parties de quiz non terminées, expirées avant cette date. */
+  quizOpenRunsBefore: Date;
+  /** Parties de quiz terminées avant cette date, hors meilleur score encore classé. */
+  quizRunsBefore: Date;
+  /** Début de la fenêtre du classement du quiz. */
+  quizRankingSince: Date;
 }
 
 /** Calcule les dates limites de purge pour un instant donné (fonction pure, testable). */
@@ -65,6 +97,7 @@ export function maintenanceCutoffs(now: Date): MaintenanceCutoffs {
   const t = now.getTime();
   return {
     oneTimeTokensExpiredBefore: new Date(t),
+    emailLinksBefore: new Date(t - EMAIL_LINK_GRACE_HOURS * HOUR_MS),
     refreshTokensBefore: new Date(t - REFRESH_TOKEN_GRACE_DAYS * DAY_MS),
     notificationEventsBefore: new Date(
       t - NOTIFICATION_EVENT_RETENTION_DAYS * DAY_MS,
@@ -75,6 +108,13 @@ export function maintenanceCutoffs(now: Date): MaintenanceCutoffs {
     uploadAttemptsBefore: new Date(
       t - UPLOAD_ATTEMPT_RETENTION_HOURS * HOUR_MS,
     ),
+    communityNotificationsBefore: new Date(
+      t - ACTIVITY_RETENTION_DAYS * DAY_MS,
+    ),
     deviceTokensBefore: new Date(t - DEVICE_TOKEN_RETENTION_DAYS * DAY_MS),
+    careSharesBefore: new Date(t - CARE_SHARE_RETENTION_DAYS * DAY_MS),
+    quizOpenRunsBefore: new Date(t - QUIZ_OPEN_RUN_RETENTION_DAYS * DAY_MS),
+    quizRunsBefore: new Date(t - QUIZ_RUN_RETENTION_DAYS * DAY_MS),
+    quizRankingSince: new Date(t - RANKING_WINDOW_DAYS * DAY_MS),
   };
 }

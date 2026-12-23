@@ -1,4 +1,5 @@
 import { expect, runAxe, signIn, signInAsGuest, test, fixture, type MockAnimal } from '../support/test';
+import { sampleExpenses, sampleReadings } from '../support/tracking-data';
 
 /** Parcours publics : accessibles sans session. */
 const PUBLIC_PAGES = [
@@ -9,16 +10,29 @@ const PUBLIC_PAGES = [
   '/forgot-password',
   '/reset-password?token=e2e',
   '/verifier-email',
+  '/confirmer-adresse',
   '/species/2435099',
   '/especes',
+  '/habitat',
+  '/dangers',
+  '/garde',
+  '/dangers?q=lily&groupe=cat',
   '/guides',
   '/guides?category=reptiles',
   '/guides?category=marine',
+  '/jeu',
+  '/jeu/habitat',
+  '/jeu/habitat?partie=jour',
+  '/jeu/dangers',
+  '/jeu/qui-suis-je',
+  '/jeu/qui-suis-je?partie=jour',
   '/mentions-legales',
   '/confidentialite',
   '/cgu',
   '/sources-et-licences',
+  '/sources-et-licences/photos-du-quiz',
   '/transparency',
+  '/accessibilite',
   '/suppression-compte',
   '/page-introuvable-axe',
   '/animal-public/kaa-e2e',
@@ -28,8 +42,10 @@ const PUBLIC_PAGES = [
 const PRIVATE_PAGES = [
   '/mes-animaux',
   '/mes-animaux/liste',
+  '/mes-animaux/garde',
   '/mes-animaux/animal-e2e-1',
   '/agenda',
+  '/agenda?vue=mois',
   '/parametres',
   '/parametres/compte',
   '/parametres/notifications',
@@ -37,6 +53,8 @@ const PRIVATE_PAGES = [
   '/parametres/abonnement',
   '/magasin',
   '/mes-animaux/animal-e2e-1/carnet',
+  '/mes-animaux/animal-e2e-1/releves',
+  '/depenses',
 ];
 
 /** Parcours invité (essai sans compte) : premier animal, puis sauvegarde des données. */
@@ -62,6 +80,19 @@ async function expectNoSeriousViolations(page: import('@playwright/test').Page, 
 }
 
 test.describe('Accessibilité (axe-core)', () => {
+  test('le contrôle attrape toujours une cible trop petite, où qu’elle soit dans la page', async ({ page }) => {
+    await page.goto('/especes');
+    await waitForContent(page);
+    await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.id = 'cibles-trop-petites';
+      box.innerHTML = '<button style="width:12px;height:12px;padding:0">a</button><button style="width:12px;height:12px;padding:0">b</button>';
+      document.querySelector('main')!.append(box);
+    });
+    const small = (await runAxe(page)).find((v) => v.id === 'target-size');
+    expect(small?.nodes.length).toBe(2);
+  });
+
   for (const path of PUBLIC_PAGES) {
     test(`${path} : aucune violation sérieuse`, async ({ page }) => {
       await page.goto(path);
@@ -74,6 +105,8 @@ test.describe('Accessibilité (axe-core)', () => {
     test.beforeEach(async ({ page, api }) => {
       await signIn(page);
       api.animals = [fixture<MockAnimal>('animal')];
+      api.readings = sampleReadings();
+      api.expenses = sampleExpenses();
     });
 
     for (const path of PRIVATE_PAGES) {
@@ -104,7 +137,26 @@ test.describe('Accessibilité (axe-core)', () => {
   test.describe('sombre', () => {
     test.use({ colorScheme: 'dark' });
 
-    for (const path of ['/', '/login', '/species/2435099', '/mentions-legales', '/animal-public/kaa-e2e', '/guides?category=reptiles', '/guides?category=marine']) {
+    test('la page ne s’affiche jamais en clair avant de passer en sombre', async ({ page }) => {
+      await page.addInitScript(() => {
+        const seen: (string | undefined)[] = [];
+        (window as unknown as { themesSeen: typeof seen }).themesSeen = seen;
+        const look = () => {
+          if (document.querySelector('h1')) seen.push(document.documentElement.dataset.theme);
+          requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      });
+      for (const path of ['/', '/especes', '/confidentialite']) {
+        await page.goto(path);
+        await waitForContent(page);
+        const seen = await page.evaluate(() => (window as unknown as { themesSeen: string[] }).themesSeen);
+        expect(seen.length, path).toBeGreaterThan(0);
+        expect([...new Set(seen)], path).toEqual(['dark']);
+      }
+    });
+
+    for (const path of PUBLIC_PAGES) {
       test(`${path} (sombre) : aucune violation sérieuse`, async ({ page }) => {
         await page.goto(path);
         await waitForContent(page);
@@ -112,10 +164,12 @@ test.describe('Accessibilité (axe-core)', () => {
       });
     }
 
-    for (const path of ['/mes-animaux', '/mes-animaux/animal-e2e-1', '/agenda', '/parametres/abonnement']) {
+    for (const path of PRIVATE_PAGES) {
       test(`${path} (sombre, connecté) : aucune violation sérieuse`, async ({ page, api }) => {
         await signIn(page);
         api.animals = [fixture<MockAnimal>('animal')];
+        api.readings = sampleReadings();
+        api.expenses = sampleExpenses();
         await page.goto(path);
         await waitForContent(page);
         await expectNoSeriousViolations(page, `${path} (sombre)`);

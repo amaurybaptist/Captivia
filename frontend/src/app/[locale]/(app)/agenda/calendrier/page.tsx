@@ -1,9 +1,6 @@
-import type { Metadata } from 'next';
-import CareAgenda from '@/components/agenda/CareAgenda';
-export const metadata: Metadata = {
-  title: 'Agenda des soins | Captivia',
-  description: 'Le calendrier des routines, traitements, vaccins et rendez-vous de vos animaux.',
-};
-export default function AgendaPage() {
-  return <CareAgenda />;
+import { ClientRedirect } from '@/components/ClientRedirect';
+
+/** L'agenda n'a plus qu'une page : le calendrier en est la vue Mois. */
+export default function AgendaCalendarRedirect() {
+  return <ClientRedirect href="/agenda?vue=mois" />;
 }

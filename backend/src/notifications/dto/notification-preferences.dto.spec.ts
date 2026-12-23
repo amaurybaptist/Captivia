@@ -22,6 +22,14 @@ describe('UpdateNotificationPreferencesDto', () => {
     expect(errorsFor({ snooze })).toEqual(['snooze']);
   });
 
+  it('octet nul dans le nom d’un rappel : refusé en 400, jamais une erreur 500 de la base', () => {
+    const key = 'Mue\u0000';
+    expect(errorsFor({ types: { [key]: true } })).toEqual(['types']);
+    expect(errorsFor({ typeSchedules: { [key]: { time: '08:00' } } })).toEqual([
+      'typeSchedules',
+    ]);
+  });
+
   it('snooze entier dans les bornes : accepté', () => {
     expect(errorsFor({ snooze: 15 })).toEqual([]);
   });
@@ -41,5 +49,26 @@ describe('UpdateNotificationPreferencesDto', () => {
 
   it('libellé de plus de 60 caractères : refusé', () => {
     expect(errorsFor({ types: { ['x'.repeat(61)]: true } })).toEqual(['types']);
+  });
+
+  it('heures calmes : deux heures valides, ou null pour les retirer', () => {
+    const start = '22:00';
+    expect(errorsFor({ quietHours: { start, end: '08:00' } })).toEqual([]);
+    expect(errorsFor({ quietHours: null })).toEqual([]);
+    expect(errorsFor({ quietHours: { start } })).toEqual(['quietHours']);
+    expect(errorsFor({ quietHours: { start, end: '24:00' } })).toEqual([
+      'quietHours',
+    ]);
+    expect(errorsFor({ quietHours: '22:00' })).toEqual(['quietHours']);
+  });
+
+  it('options de réception : booléens seulement', () => {
+    expect(
+      errorsFor({ medicationsAnytime: false, emailFallback: true }),
+    ).toEqual([]);
+    expect(errorsFor({ medicationsAnytime: null })).toEqual([
+      'medicationsAnytime',
+    ]);
+    expect(errorsFor({ emailFallback: 'oui' })).toEqual(['emailFallback']);
   });
 });

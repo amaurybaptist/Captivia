@@ -23,7 +23,7 @@ jest.mock('@/components/frames/MarketingFrame', () => ({
 
 import LocaleNotFound from '../[locale]/not-found';
 import LocaleError from '../[locale]/error';
-import GlobalError from '../global-error';
+import GlobalError, { errorLang } from '../global-error';
 
 describe('pages d\'erreur', () => {
   beforeEach(() => {
@@ -46,12 +46,12 @@ describe('pages d\'erreur', () => {
 
     expect(screen.getByRole('alert')).toBeInTheDocument();
     expect(screen.queryByText(/secret stack detail/)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'retry' }));
+    fireEvent.click(screen.getByRole('button', { name: 'errors.retry' }));
     expect(reset).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(captureException).toHaveBeenCalledWith(error));
   });
 
-  it('global-error : bilingue, boutons réessayer / accueil, capture Sentry', async () => {
+  it('global-error : boutons réessayer / accueil, capture Sentry', async () => {
     const reset = jest.fn();
     const error = new Error('boom');
     // <html> dans un conteneur div déclenche un avertissement React attendu pour ce composant.
@@ -60,11 +60,20 @@ describe('pages d\'erreur', () => {
     render(<GlobalError error={error} reset={reset} />, { container: document, baseElement: document });
 
     expect(screen.getByText(/Une erreur est survenue/)).toBeInTheDocument();
-    expect(screen.getByText(/An unexpected problem occurred/)).toBeInTheDocument();
     // (le clic n'est pas testable : React ne délègue pas les événements quand <html> est la racine)
     expect(screen.getByRole('button', { name: /Réessayer/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Accueil/ })).toHaveAttribute('href', '/');
     await waitFor(() => expect(captureException).toHaveBeenCalledWith(error));
     consoleError.mockRestore();
+  });
+
+  it.each([
+    ['/de/mes-animaux', '', 'de'],
+    ['/pt', 'NEXT_LOCALE=it', 'pt'],
+    ['/mes-animaux', 'theme=dark; NEXT_LOCALE=it', 'it'],
+    ['/mes-animaux', 'NEXT_LOCALE=zz', 'fr'],
+    ['/', '', 'fr'],
+  ])('global-error : langue de %s avec « %s »', (path, cookie, lang) => {
+    expect(errorLang(path, cookie)).toBe(lang);
   });
 });

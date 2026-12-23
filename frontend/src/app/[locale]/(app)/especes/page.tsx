@@ -4,12 +4,15 @@ import { Suspense, useCallback, useEffect, useId, useRef, useState, type ChangeE
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Search } from 'lucide-react';
-import { api, type SearchSpeciesFilters } from '@/lib/api';
+import { api } from '@/lib/api';
 import { normalizeSpeciesResult, speciesGroupById, type SpeciesGroup, type SpeciesSummary } from '@/lib/species';
 import { Alert, AnimalSilhouette, Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, cx } from '@/components/ui';
 import { SpeciesCard } from '@/components/species/SpeciesCard';
 import { CategoryCards } from '@/components/species/CategoryCards';
 import { CategoryBackdrop, CategoryTextureCredit } from '@/components/species/CategoryBackdrop';
+import { CommonAnimals } from '@/components/species/CommonAnimals';
+import { GbifResults } from '@/components/species/GbifResults';
+import { GroupFilter } from '@/components/species/GroupFilter';
 import '@/components/species/species-explorer.css';
 
 const PAGE_SIZE = 24;
@@ -17,20 +20,23 @@ const PAGE_SIZE = 24;
 const TYPING_DELAY_MS = 350;
 /** En dessous, une saisie ne déclenche rien pendant la frappe (« b » renverrait tout). */
 const MIN_QUERY_LENGTH = 2;
+const LIST_CLASS = 'm-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4';
 
 interface ResultPage {
   key: string;
   items: SpeciesSummary[];
+  /** Aucun résultat : fiches au nom approchant. */
+  suggestions: SpeciesSummary[];
   total: number;
   error: boolean;
 }
 
+const summaries = (values: unknown[] | undefined) => (values ?? []).map(normalizeSpeciesResult).filter((s): s is SpeciesSummary => s !== null);
+
 async function fetchSpecies(query: string, group: SpeciesGroup | null, offset: number) {
-  // Sans texte ni groupe, l'API exige un critère : « tout le règne animal » liste toutes les fiches.
-  const filters: SearchSpeciesFilters = group ? { class: group.gbifClass } : query ? {} : { kingdom: 'Animalia' };
-  const data = await api.searchSpecies(query, PAGE_SIZE, offset, filters);
-  const items = (data.results ?? []).map(normalizeSpeciesResult).filter((s): s is SpeciesSummary => s !== null);
-  return { items, total: typeof data.total === 'number' ? data.total : items.length };
+  const data = await api.searchSpecies(query, PAGE_SIZE, offset, group ? { class: group.gbifClass } : {});
+  const items = summaries(data.results);
+  return { items, suggestions: summaries(data.suggestions), total: typeof data.total === 'number' ? data.total : items.length };
 }
 
 /** Recherche et filtre reflétés dans l'URL : un retour depuis une fiche retrouve la même liste. */
@@ -48,9 +54,9 @@ function writeUrl(query: string, groupId: string | null) {
 function ResultsSkeleton({ label }: { label: string }) {
   return (
     <SkeletonGroup label={label}>
-      <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+      <ul className={LIST_CLASS}>
         {Array.from({ length: 6 }, (_, i) => (
-          <li key={i} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 rounded-card border border-line bg-surface p-3 sm:grid-cols-1 sm:gap-3">
+          <li key={i} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 overflow-hidden rounded-card bg-sunken p-3 sm:grid-cols-1 sm:gap-3">
             <Skeleton shape="block" className="size-22 sm:aspect-[3/2] sm:h-auto sm:w-full" />
             <div className="grid content-start gap-2 sm:px-1 sm:pb-1">
               <Skeleton width={`${70 - (i % 3) * 12}%`} height={20} />
@@ -64,19 +70,26 @@ function ResultsSkeleton({ label }: { label: string }) {
   );
 }
 
-function SpeciesSearchView() {
+/**
+ * Recherche d'espèces. À l'arrivée : les animaux courants, puis les groupes en photos. Dès qu'une
+ * recherche ou un groupe est choisi, les photos laissent la place à une rangée de filtres et aux
+ * résultats, juste sous le champ.
+ */
+function SpeciesExplorer({ initialQuery, initialGroupId }: { initialQuery: string; initialGroupId: string | null }) {
   const t = useTranslations();
-  const searchParams = useSearchParams();
   const inputId = useId();
   const resultsId = useId();
-  const [text, setText] = useState(() => searchParams.get('q') ?? '');
-  const [query, setQuery] = useState(() => (searchParams.get('q') ?? '').trim());
-  const [groupId, setGroupId] = useState<string | null>(() => speciesGroupById(searchParams.get('groupe'))?.id ?? null);
+  const [text, setText] = useState(initialQuery);
+  const [query, setQuery] = useState(initialQuery.trim());
+  const [groupId, setGroupId] = useState<string | null>(initialGroupId);
   const [attempt, setAttempt] = useState(0);
   const [page, setPage] = useState<ResultPage | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [moreFailed, setMoreFailed] = useState(false);
   const typingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  /** Un groupe choisi sur sa photo fait disparaître celle-ci : le focus passe au titre des résultats. */
+  const focusResults = useRef(false);
   // Groupe courant lu par la recherche différée (un filtre choisi pendant la frappe est conservé).
   const groupRef = useRef(groupId);
   useEffect(() => {
@@ -84,21 +97,30 @@ function SpeciesSearchView() {
   }, [groupId]);
 
   const group = speciesGroupById(groupId);
+  const landing = !query && !group;
   const requestKey = JSON.stringify([query, groupId, attempt]);
 
   useEffect(() => {
+    if (landing) return;
     let cancelled = false;
     fetchSpecies(query, speciesGroupById(groupId), 0)
-      .then(({ items, total }) => {
-        if (!cancelled) setPage({ key: requestKey, items, total, error: false });
+      .then((found) => {
+        if (!cancelled) setPage({ key: requestKey, ...found, error: false });
       })
       .catch(() => {
-        if (!cancelled) setPage({ key: requestKey, items: [], total: 0, error: true });
+        if (!cancelled) setPage({ key: requestKey, items: [], suggestions: [], total: 0, error: true });
       });
     return () => {
       cancelled = true;
     };
-  }, [requestKey, query, groupId]);
+  }, [landing, requestKey, query, groupId]);
+
+  useEffect(() => {
+    if (landing || !focusResults.current) return;
+    focusResults.current = false;
+    headingRef.current?.focus({ preventScroll: true });
+    document.getElementById(resultsId)?.scrollIntoView({ block: 'start' });
+  }, [landing, resultsId]);
 
   useEffect(() => () => {
     if (typingTimer.current) clearTimeout(typingTimer.current);
@@ -130,10 +152,10 @@ function SpeciesSearchView() {
   const chooseGroup = (nextGroupId: string | null) => {
     const typed = text.trim();
     commit(typed.length === 0 || typed.length >= MIN_QUERY_LENGTH ? typed : query, nextGroupId);
-    requestAnimationFrame(() => document.getElementById(resultsId)?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      block: 'start',
-    }));
+  };
+  const chooseCategory = (nextGroupId: string) => {
+    focusResults.current = true;
+    chooseGroup(nextGroupId);
   };
 
   const clearSearch = () => {
@@ -163,16 +185,14 @@ function SpeciesSearchView() {
   const fresh = page !== null && page.key === requestKey;
   const shown = page?.error ? null : page;
   const remaining = shown ? Math.max(0, shown.total - shown.items.length) : 0;
-  const groupLabel = group ? t(`speciesSearch.groups.${group.id}`) : null;
-  const heading = query ? t('speciesSearch.resultsFor', { query }) : (groupLabel ?? t('speciesSearch.resultsAll'));
+  const heading = query ? t('speciesSearch.resultsFor', { query }) : group ? t(`speciesSearch.groups.${group.id}`) : '';
 
   return (
     <div className="species-explorer" data-category-texture={groupId ?? 'none'}>
       <CategoryBackdrop selectedId={groupId} />
-      <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <SectionHeader level={1} title={t('speciesSearch.title')} description={t('speciesSearch.intro')} className="species-explorer__surface" />
+      <div className="cv-container grid gap-8 py-6 sm:py-8">
+        <SectionHeader level={1} title={t('speciesSearch.title')} description={t('speciesSearch.intro')} className="species-explorer__surface" />
 
-      <div className="grid gap-4">
         <form role="search" onSubmit={onSubmit} className="species-explorer__surface grid gap-2">
           <label htmlFor={inputId} className="text-ui font-medium text-ink">
             {t('speciesSearch.label')}
@@ -188,7 +208,7 @@ function SpeciesSearchView() {
                 placeholder={t('speciesSearch.placeholder')}
                 autoComplete="off"
                 enterKeyHint="search"
-                aria-controls={resultsId}
+                aria-controls={landing ? undefined : resultsId}
                 className="w-full pl-10"
               />
             </div>
@@ -196,110 +216,115 @@ function SpeciesSearchView() {
           </div>
         </form>
 
-        <fieldset className="m-0 min-w-0 border-0 p-0">
-          <legend className="mb-4 rounded-control bg-surface px-4 py-3 text-ui font-medium text-ink">{t('speciesSearch.groupsLabel')}</legend>
-          <div className="species-explorer__filters mb-4">
-            {[null, speciesGroupById('arachnids')].map((item) => <Button
-              key={item?.id ?? 'all'}
-              variant={groupId === (item?.id ?? null) ? 'primary' : 'secondary'}
-              wrap
-              aria-pressed={groupId === (item?.id ?? null)}
-              onClick={() => chooseGroup(item?.id ?? null)}
-            >{t(`speciesSearch.groups.${item?.id ?? 'all'}`)}</Button>)}
-          </div>
-          <CategoryCards selectedId={groupId} onSelect={chooseGroup} />
-        </fieldset>
-      </div>
+        {landing ? (
+          <>
+            <CommonAnimals headingId={`${resultsId}-common`} />
+            <section aria-labelledby={`${resultsId}-groups`} className="grid min-w-0 gap-2">
+              <h2 id={`${resultsId}-groups`} className="m-0 text-h3">
+                {t('speciesSearch.browseTitle')}
+              </h2>
+              <CategoryCards selectedId={null} onSelect={chooseCategory} />
+            </section>
+          </>
+        ) : (
+          <section id={resultsId} aria-labelledby={`${resultsId}-title`} className="species-explorer__surface species-explorer__results grid gap-4">
+            <GroupFilter selectedId={groupId} onSelect={chooseGroup} />
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2">
+              <h2 id={`${resultsId}-title`} ref={headingRef} tabIndex={-1} className="m-0 text-h4 break-words focus:outline-none">
+                {heading}
+              </h2>
+              <p className="m-0 font-mono text-meta text-ink-2" role="status">
+                {shown && fresh ? t('speciesSearch.count', { count: shown.total }) : null}
+              </p>
+            </div>
 
-      <CategoryTextureCredit selectedId={groupId} />
-      <section id={resultsId} aria-labelledby={`${resultsId}-title`} className="species-explorer__surface species-explorer__results grid gap-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2">
-          <h2 id={`${resultsId}-title`} className="m-0 text-h4">
-            {heading}
-          </h2>
-          {shown && fresh ? (
-            <p className="m-0 font-mono text-meta text-ink-2" aria-live="polite">
-              {t('speciesSearch.count', { count: shown.total })}
-            </p>
-          ) : null}
-        </div>
-
-        {page === null || (!fresh && (page.error || page.items.length === 0)) ? (
-          <ResultsSkeleton label={t('speciesSearch.loading')} />
-        ) : fresh && page.error ? (
-          <Alert
-            severity="warning"
-            title={t('speciesSearch.errorTitle')}
-            action={
-              <Button variant="secondary" size="sm" onClick={() => setAttempt((n) => n + 1)}>
-                {t('common.retry')}
-              </Button>
-            }
-          >
-            {t('speciesSearch.errorBody')}
-          </Alert>
-        ) : fresh && page.items.length === 0 ? (
-          <EmptyState
-            title={query ? t('speciesSearch.emptyTitle', { query }) : t('speciesSearch.emptyGroupTitle')}
-            benefit={group && query ? t('speciesSearch.emptyGroupBenefit') : t('speciesSearch.emptyBenefit')}
-            illustration={<AnimalSilhouette kind={group?.silhouette ?? 'other'} size={56} />}
-            action={
-              group ? (
-                <Button variant="secondary" size="sm" onClick={() => commit(query, null)}>
-                  {t('speciesSearch.allGroups')}
-                </Button>
-              ) : query ? (
-                <Button variant="secondary" size="sm" onClick={clearSearch}>
-                  {t('speciesSearch.clear')}
-                </Button>
-              ) : undefined
-            }
-          />
-        ) : shown ? (
-          <div className={cx('grid gap-4 transition-opacity', !fresh && 'opacity-60')} aria-busy={!fresh || undefined}>
-            <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-              {shown.items.map((species) => (
-                <SpeciesCard key={species.id} species={species} />
-              ))}
-            </ul>
-            {fresh && remaining > 0 ? (
-              <div className="grid justify-items-start gap-2">
-                <Button variant="secondary" loading={loadingMore} onClick={loadMore}>
-                  {t('speciesSearch.more', { count: Math.min(PAGE_SIZE, remaining) })}
-                </Button>
-                {moreFailed ? (
-                  <p role="alert" className="m-0 text-ui text-danger">
-                    {t('speciesSearch.moreFailed')}
-                  </p>
+            {page === null || (!fresh && (page.error || page.items.length === 0)) ? (
+              <ResultsSkeleton label={t('speciesSearch.loading')} />
+            ) : fresh && page.error ? (
+              <Alert
+                severity="warning"
+                title={t('speciesSearch.errorTitle')}
+                action={
+                  <Button variant="secondary" size="sm" onClick={() => setAttempt((n) => n + 1)}>
+                    {t('common.retry')}
+                  </Button>
+                }
+              >
+                {t('speciesSearch.errorBody')}
+              </Alert>
+            ) : fresh && page.items.length === 0 ? (
+              <>
+                <EmptyState
+                  title={query ? t('speciesSearch.emptyTitle', { query }) : t('speciesSearch.emptyGroupTitle')}
+                  benefit={group && query ? t('speciesSearch.emptyGroupBenefit') : t('speciesSearch.emptyBenefit')}
+                  illustration={<AnimalSilhouette kind={group?.silhouette ?? 'other'} size={56} />}
+                  action={
+                    group && query ? (
+                      <Button variant="secondary" size="sm" wrap onClick={() => commit(query, null)}>
+                        {t('speciesSearch.allGroups')}
+                      </Button>
+                    ) : query ? (
+                      <Button variant="secondary" size="sm" onClick={clearSearch}>
+                        {t('speciesSearch.clear')}
+                      </Button>
+                    ) : undefined
+                  }
+                />
+                {page.suggestions.length > 0 ? (
+                  <section aria-labelledby={`${resultsId}-close`} className="grid gap-3">
+                    <h3 id={`${resultsId}-close`} className="m-0 text-h4">
+                      {t('speciesSearch.suggestionsTitle')}
+                    </h3>
+                    <ul className={LIST_CLASS}>
+                      {page.suggestions.map((species) => (
+                        <SpeciesCard key={species.id} species={species} />
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
+              </>
+            ) : shown ? (
+              <div className={cx('grid gap-4 transition-opacity', !fresh && 'opacity-60')} aria-busy={!fresh || undefined}>
+                <ul className={LIST_CLASS}>
+                  {shown.items.map((species) => (
+                    <SpeciesCard key={species.id} species={species} />
+                  ))}
+                </ul>
+                {fresh && remaining > 0 ? (
+                  <div className="grid justify-items-start gap-2">
+                    <Button variant="secondary" loading={loadingMore} onClick={loadMore}>
+                      {t('speciesSearch.more', { count: Math.min(PAGE_SIZE, remaining) })}
+                    </Button>
+                    {moreFailed ? (
+                      <p role="alert" className="m-0 text-ui text-danger">
+                        {t('speciesSearch.moreFailed')}
+                      </p>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             ) : null}
-          </div>
-        ) : null}
-      </section>
+            {fresh && !page.error && query ? <GbifResults key={requestKey} query={query} group={group} /> : null}
+          </section>
+        )}
+        <CategoryTextureCredit selectedId={groupId} />
       </div>
     </div>
   );
 }
 
-/**
- * Recherche d'espèces de l'app (onglet « Espèces ») : champ avec recherche pendant la frappe,
- * filtres par groupe, résultats en cartes illustrées. Sans critère, toutes les fiches sont listées.
- * `useSearchParams` exige une frontière Suspense (export statique de l'app mobile).
- */
-function SearchFallback() {
-  const t = useTranslations();
-  return (
-    <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <SectionHeader level={1} title={t('speciesSearch.title')} description={t('speciesSearch.intro')} />
-      <ResultsSkeleton label={t('speciesSearch.loading')} />
-    </div>
-  );
+function SpeciesSearchView() {
+  const searchParams = useSearchParams();
+  return <SpeciesExplorer initialQuery={searchParams.get('q') ?? ''} initialGroupId={speciesGroupById(searchParams.get('groupe'))?.id ?? null} />;
 }
 
+/**
+ * `useSearchParams` exige une frontière Suspense (export statique de l'app mobile). Son repli est la
+ * page d'arrivée elle-même : les animaux courants et leurs liens sont dans le HTML.
+ */
 export default function SpeciesSearchPage() {
   return (
-    <Suspense fallback={<SearchFallback />}>
+    <Suspense fallback={<SpeciesExplorer initialQuery="" initialGroupId={null} />}>
       <SpeciesSearchView />
     </Suspense>
   );

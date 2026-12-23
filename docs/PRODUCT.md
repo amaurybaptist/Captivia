@@ -6,7 +6,7 @@
 **L'application indispensable dès qu'on a un ou plusieurs animaux.** On y consigne tout, on est guidé et renseigné, on est prévenu des rendez-vous à prendre, et on en apprend plus sur ses animaux.
 
 ## Piliers
-1. **Tout consigner** : carnet de santé (vaccins, traitements, pesées, rendez-vous vétérinaires, notes, photos), historique, carnet imprimable / partageable avec le vétérinaire.
+1. **Tout consigner** : carnet de santé (vaccins, traitements, pesées, rendez-vous vétérinaires, notes, photos), historique, carnet imprimable / partageable avec le vétérinaire. Un animal décédé ou confié s'archive : il quitte le quotidien et la limite de l'offre gratuite, son carnet reste lisible.
 2. **Être guidé et averti** : rappels (soins, traitements, vaccins, rendez-vous à prendre), agenda des soins, abonnement calendrier, notifications.
 3. **Apprendre** : fiches espèces et races sourcées (alimentation, habitat, comportement, santé, reproduction, réglementation).
 4. **Partager (à venir)** : volet réseau social — photos de ses animaux, questions à la communauté, commentaires et réponses.
@@ -24,6 +24,35 @@
 | **Abonnement Premium** (in-app, RevenueCat ; pas de Stripe) | **Plusieurs** | Ajouter plus d'un animal exige un compte **et** l'abonnement. |
 
 Passage invité → compte **sans perte de données** (l'animal et son carnet sont rattachés au nouveau compte).
+
+### Céder un animal
+
+Le fichier « Télécharger les données » d'une fiche se remet au nouveau foyer, qui l'ajoute depuis « Ajouter un animal », « J'ai déjà un carnet Captivia ». Il sert aussi à rétablir un animal supprimé.
+
+- Toujours un nouvel animal, dans la limite de la formule, compte ou invité. L'aperçu dit ce qui sera repris et ce qui sera laissé de côté ; rien n'est créé avant la confirmation, puis tout l'est, ou rien.
+- Repris : identité, soins réguliers, traitements, vaccins, pesées, rendez-vous, antécédents, reproduction (lisible sans Premium), relevés d'habitat, cent derniers soins, photo si elle est dans le fichier.
+- Jamais dans le fichier : compte de l'ancien foyer, page publique, avis de recherche. Parents, dépenses et projets d'habitat ne suivent pas.
+- Le format porte une version (`backend/src/animals/carnet-export.service.ts`, `backend/src/carnet-import`). Une rubrique qui change de forme l'augmente ; une rubrique ajoutée s'ajoute aux deux fichiers et au test aller-retour.
+
+### Fin de Premium
+Ce qui a été écrit appartient à la personne. Quand l'abonnement s'arrête :
+
+- **tous les animaux restent**, avec leur carnet complet et leurs rappels, y compris ceux au-delà du premier ; seul l'ajout d'un animal est bloqué ;
+- les **projets d'habitat** et le **suivi de reproduction** se lisent, s'exportent et se suppriment ; en créer ou en modifier demande Premium ;
+- la **page permanente** et son QR code ne répondent plus (l'avis de recherche reste gratuit) ;
+- un e-mail et la page Abonnement disent ce qui reste, ce qui s'arrête et ce qui revient avec un nouvel abonnement.
+
+Un paiement refusé n'est pas une fin d'abonnement : Premium reste ouvert pendant le délai de grâce du store et jusqu'au bout de la période payée (`docs/PAYMENTS.md`).
+
+### Avis de recherche d'un animal perdu
+Gratuit pour tout compte, et un avis ne reste jamais en ligne à l'insu de la personne :
+
+- **Pendant 30 jours** après la publication, ou après la dernière confirmation, l'avis est public.
+- **À 30 jours**, Captivia demande « Toujours perdu ? » : dans la fiche de l'animal, et par un seul e-mail (si l'envoi d'e-mails est configuré et l'adresse du compte vérifiée). « Oui » relance 30 jours ; modifier l'avis aussi.
+- **À 90 jours sans réponse**, l'avis n'est plus public : son lien répond comme un lien inconnu (ou, avec Premium, montre la page permanente sans l'avis). Il reste en brouillon dans la fiche et revient en ligne d'un geste, avec le même lien.
+- **« Retrouvé »** efface aussitôt la date, le lieu, le message et les coordonnées.
+
+Le lien public ne porte pas de langue : chaque personne lit la page dans la sienne. Règle appliquée par `backend/src/animals/lost-notice.policy.ts` et la maintenance quotidienne.
 
 ### Décision D-16 (validée par le propriétaire le 2026-10-02)
 Aujourd'hui le carnet de santé détaillé (soins, mesures, vaccins) est réservé au Premium dans l'API. Proposition alignée sur la promesse « on y consigne tout » : **le carnet complet est disponible pour l'animal unique de l'invité et du compte gratuit** ; le Premium débloque **plusieurs animaux** (+ éventuels extras : export avancé, partage vétérinaire, stockage photo étendu). Validé.

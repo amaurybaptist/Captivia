@@ -5,6 +5,5 @@ import { RoutinesService } from './routines.service';
 @Module({
   controllers: [RoutinesController, HistoryController],
   providers: [RoutinesService],
-  exports: [RoutinesService],
 })
 export class RoutinesModule {}

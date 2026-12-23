@@ -10,14 +10,14 @@ function pointer(target: Element, type: string, x = 0, y = 0) {
 }
 
 describe('cartes photographiques des catégories', () => {
-  it('affiche six cartes dans l’ordre demandé, chacune avec une photo et un crédit extérieur', () => {
+  it('affiche une carte par groupe, arachnides compris, dans l’ordre demandé, chacune avec une photo et un crédit extérieur', () => {
     render(<CategoryCards selectedId={null} onSelect={jest.fn()} />);
     const cards = screen.getAllByRole('button');
     expect(cards.map((card) => card.getAttribute('aria-label'))).toEqual([
-      'groups.mammals', 'groups.birds', 'groups.fish', 'groups.reptiles', 'groups.amphibians', 'groups.insects',
+      'groups.mammals', 'groups.birds', 'groups.fish', 'groups.reptiles', 'groups.amphibians', 'groups.insects', 'groups.arachnids',
     ]);
     for (const card of cards) {
-      expect(card.querySelector('img')?.getAttribute('src')).toMatch(/^\/images\/categories\//);
+      expect(card.querySelector('img')?.getAttribute('src')).toMatch(/^\/images\/(categories|animals)\//);
       expect(card.querySelector('a')).toBeNull();
       expect(card.parentElement?.querySelector('a[rel~="license"]')).toBeTruthy();
     }

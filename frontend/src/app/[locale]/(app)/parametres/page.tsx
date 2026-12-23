@@ -9,6 +9,7 @@ import { isGuestUser } from '@/lib/guest';
 import { languageNames } from '@/components/LanguageSelector';
 import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
+import { InstallCard } from '@/components/install/InstallApp';
 import { ThemePreference } from '@/components/ThemePreference';
 import { Badge, Button, Card, PremiumBadge, SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
 
@@ -54,10 +55,6 @@ export default function ParametresPage() {
   const initials = user.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-5" strokeWidth={1.5} />;
 
   const entries: SettingsEntry[] = [
-    { href: '/parametres/notifications/avance', title: t('notifications.timeZone'), description: t('notifications.snoozeHint') },
-    { href: '/parametres/grade/rapports', title: t('grade.remindersToday'), description: t('notifications.snoozeHint') },
-    { href: '/guide', title: t('common.habitatGuide'), description: t('common.designHabitat') },
-    { href: '/jeu', title: t('common.animalGame'), description: t('common.animalGame') },
     { href: '/parametres/compte', title: t('settings.accountTitle'), description: t('settings.accountDescription') },
     {
       href: '/parametres/notifications',
@@ -70,6 +67,8 @@ export default function ParametresPage() {
       description: premium ? t('settings.subscriptionDescriptionPremium') : t('settings.subscriptionDescription'),
       status: premium ? <PremiumBadge label={t('guest.premium')} /> : <Badge>{t('settings.planFree')}</Badge>,
     },
+    { href: '/mes-animaux/garde', title: t('careShare.entry'), description: t('careShare.entryHint') },
+    { href: '/depenses', title: t('settings.expensesTitle'), description: t('settings.expensesDescription') },
     { href: '/parametres/grade', title: t('settings.gradeTitle'), description: t('settings.gradeDescription') },
   ];
 
@@ -79,19 +78,17 @@ export default function ParametresPage() {
       <GuestSaveBanner dismissible={false} />
       <SectionHeader title={t('settings.title')} description={t('settings.lead')} />
       <Card><ThemePreference /></Card>
+      <InstallCard />
 
       <div className="grid gap-8 md:grid-cols-12">
         <nav aria-label={t('settings.sectionsLabel')} className="md:col-span-8">
           <ul className="m-0 list-none border-t border-line p-0">
-            {entries.map((entry, index) => (
+            {entries.map((entry) => (
               <li key={entry.href} className="border-b border-line">
                 <Link
                   href={entry.href}
-                  className="group grid grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-x-4 py-5 text-ink no-underline sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-5 text-ink no-underline"
                 >
-                  <span aria-hidden="true" className="pt-1 font-mono text-meta text-ink-2">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                   <span className="grid min-w-0 gap-1">
                     <span className="font-display text-h4 font-semibold decoration-1 underline-offset-4 group-hover:underline">
                       {entry.title}
@@ -120,9 +117,11 @@ export default function ParametresPage() {
             </span>
             <div className="grid min-w-0 gap-0.5">
               <p className="m-0 truncate font-medium text-ink">{user.email ?? t('nav.guest')}</p>
-              <p className="m-0 text-ui text-ink-2">
-                {guest ? t('settings.guestProfile') : memberSince ? t('settings.memberSince', { date: memberSince }) : t('settings.planFree')}
-              </p>
+              {guest || memberSince ? (
+                <p className="m-0 text-ui text-ink-2">
+                  {guest ? t('settings.guestProfile') : t('settings.memberSince', { date: memberSince as string })}
+                </p>
+              ) : null}
             </div>
           </div>
           <dl className="m-0 grid gap-0 border-t border-line text-ui">

@@ -15,14 +15,15 @@
  *   (`PushNotifications.unregister()`) : même si le serveur n'a pas pu être joint, FCM répondra
  *   UNREGISTERED au prochain envoi et le serveur purgera la ligne. Un `register()` ultérieur
  *   (reconnexion, rappels réactivés) obtient un nouveau jeton.
- * - Notification touchée : `pushNotificationRoute` donne la page à ouvrir (fiche de l'animal).
+ * - Notification touchée : `pushNotificationRoute` donne la page à ouvrir (le soin dans l'agenda).
  *
  * Plugin importé à la demande : rien dans le bundle web, aucun effet hors de l'app native.
  */
 import { authFetch } from './api';
+import { careLink } from './care-link';
 import { API_URL } from './config';
 import type { SyncResult } from './local-reminders';
-import { animalDetailPath, getPlatform, isNative, tokenStorage } from './platform';
+import { communityPostPath, getPlatform, isNative, tokenStorage } from './platform';
 
 /** Marque des notifications distantes Captivia (`data.kind`, posée par l'API). */
 export const NATIVE_PUSH_KIND = 'captivia-push';
@@ -45,7 +46,8 @@ export function isNativePushBuild(): boolean {
 }
 
 type PushApi = typeof import('@capacitor/push-notifications').PushNotifications;
-const loadPush = (): Promise<PushApi> => import('@capacitor/push-notifications').then((m) => m.PushNotifications);
+/** Module à déstructurer au point d'usage, jamais le plugin lui-même (voir `platform.ts`). */
+const importPush = () => import('@capacitor/push-notifications');
 
 export interface PushSession {
   /** Jeton d'accès de l'API. */
@@ -101,7 +103,7 @@ async function postToken(token: string, current: PushSession): Promise<boolean> 
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${current.authToken}` },
       body: JSON.stringify(body),
-    });
+    }, { quiet: true });
     if (!res.ok) return false;
     rememberToken(token);
     return true;
@@ -154,12 +156,9 @@ function obtainToken(push: PushApi): Promise<string> {
 
 async function doRegister(next: PushSession): Promise<PushRegisterOutcome> {
   if (!isNative() || getPlatform() === 'web' || !isNativePushBuild()) return 'unsupported';
-  let push: PushApi;
-  try {
-    push = await loadPush();
-  } catch {
-    return 'unsupported';
-  }
+  const plugin = await importPush().catch(() => null);
+  if (!plugin) return 'unsupported';
+  const { PushNotifications: push } = plugin;
   try {
     const { receive } = await push.checkPermissions();
     if (receive !== 'granted') return 'no-permission';
@@ -204,7 +203,8 @@ function unregisterPlugin(): Promise<void> {
 
 async function doUnregisterPlugin(): Promise<void> {
   try {
-    await (await loadPush()).unregister();
+    const { PushNotifications } = await importPush();
+    await PushNotifications.unregister();
   } catch {
     // plugin absent ou jeton déjà invalidé
   }
@@ -231,7 +231,7 @@ export async function unregisterNativePush(authToken: string | null): Promise<vo
           body: JSON.stringify({ token }),
         },
         // Pendant une déconnexion : ni rafraîchissement ni événement de déconnexion en cascade.
-        { logoutOn401: false },
+        { logoutOn401: false, quiet: true },
       );
     } catch {
       // hors ligne : l'invalidation ci-dessous fera répondre UNREGISTERED à FCM, et le serveur
@@ -269,14 +269,17 @@ export async function syncNativePush(result: SyncResult, current: Omit<PushSessi
 }
 
 /**
- * Page à ouvrir quand une notification distante Captivia est touchée (chemin sans locale) :
- * fiche de l'animal concerné, sinon l'agenda. null pour une notification étrangère.
+ * Page à ouvrir quand une notification distante Captivia est touchée (chemin sans locale) : la
+ * publication de la communauté, les gardes, le soin dans l'agenda, ou l'agenda. null pour une notification
+ * étrangère.
  */
 export function pushNotificationRoute(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
-  const { kind, animalId } = data as { kind?: unknown; animalId?: unknown };
+  const { kind, communityPostId, careShareId } = data as { kind?: unknown; communityPostId?: unknown; careShareId?: unknown };
   if (kind !== NATIVE_PUSH_KIND) return null;
-  return typeof animalId === 'string' && animalId ? animalDetailPath(animalId) : '/agenda';
+  if (typeof communityPostId === 'string' && communityPostId) return communityPostPath(communityPostId);
+  if (typeof careShareId === 'string' && careShareId) return '/mes-animaux/garde';
+  return careLink(data);
 }
 
 /** Tests uniquement : remet l'état du module à zéro. */

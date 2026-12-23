@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react';
 import SectionHeader from '../SectionHeader';
 
 describe('ui/SectionHeader', () => {
-  it('planche naturaliste : titre, binôme latin en italique, autorité, identifiant en marge', () => {
-    const { container } = render(
+  it('titre, binôme latin en italique, autorité, repère au-dessus', () => {
+    render(
       <SectionHeader
         title="Boa constricteur"
         latin="Boa constrictor"
@@ -23,14 +23,10 @@ describe('ui/SectionHeader', () => {
 
     expect(screen.getByText('Identifiant GBIF :', { exact: false })).toHaveClass('sr-only');
     expect(screen.getByText('GBIF 2435099', { exact: false })).toBeInTheDocument();
-
-    const rule = container.querySelector('[data-rule]');
-    expect(rule).toHaveAttribute('aria-hidden', 'true');
-    expect(rule).toHaveAttribute('data-rule', 'double');
   });
 
-  it('niveau 3 : filet simple ; actions et description', () => {
-    const { container } = render(
+  it('niveau 3, actions et description', () => {
+    render(
       <SectionHeader
         level={3}
         title="Traitements en cours"
@@ -41,12 +37,18 @@ describe('ui/SectionHeader', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Traitements en cours' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Ajouter' })).toBeInTheDocument();
     expect(screen.getByText('Doses et horaires prescrits par le vétérinaire.')).toBeInTheDocument();
-    expect(container.querySelector('[data-rule]')).toHaveAttribute('data-rule', 'single');
   });
 
-  it('sans identifiant : pas de colonne de marge', () => {
+  it('actions : le groupe se replie dans la largeur disponible au lieu de sortir de l’écran', () => {
+    render(<SectionHeader title="Aujourd’hui" actions={<button type="button">Ajouter un animal</button>} />);
+    const group = screen.getByRole('button', { name: 'Ajouter un animal' }).parentElement!;
+    expect(group).toHaveClass('min-w-0', 'max-w-full', 'flex-wrap');
+    expect(group).not.toHaveClass('shrink-0');
+  });
+
+  it('sans repère : le titre seul', () => {
     const { container } = render(<SectionHeader level={2} title="Mes animaux" />);
-    expect(container.querySelector('header')!.className).toContain('grid-cols-1');
+    expect(container.querySelectorAll('p')).toHaveLength(0);
     expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
   });
 });

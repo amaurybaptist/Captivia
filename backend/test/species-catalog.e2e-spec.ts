@@ -147,7 +147,7 @@ describe('Catalogue des espèces (B1, M10, M11, audit 5)', () => {
         .post('/auth/register')
         .send({
           email: `catalog-${stamp}@captivia.com`,
-          password: 'password123',
+          password: 'gecko-lent-42',
           acceptTerms: true,
           ageConfirmed: true,
         })

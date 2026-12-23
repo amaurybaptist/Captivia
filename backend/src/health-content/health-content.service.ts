@@ -1,8 +1,9 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma, SpeciesHealthContent } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PubmedService } from './services/pubmed.service';
 import { describeHttpError } from '../external/http-safety';
+import { currentSpeciesId } from '../species/retired-species';
 import {
   findParentSpecies,
   InheritedFrom,
@@ -19,27 +20,20 @@ export class HealthContentService {
     private readonly pubmedService: PubmedService,
   ) {}
 
-  async getSpeciesHealth(speciesId: number, disease?: string, locale = 'fr') {
-    // Try to get editorial content from database
-    let editorialContent = await this.prisma.speciesHealthContent.findUnique({
-      where: {
-        speciesId_locale: {
-          speciesId,
-          locale,
-        },
-      },
-    });
-    // Race sans fiche santé : celle de son espèce parente (sourcée), jamais un modèle générique.
+  /**
+   * Fiche santé d'une espèce, dans la langue demandée si elle existe, sinon en français :
+   * `editorial.contentLocale` dit laquelle, pour que l'interface l'annonce. Une race sans fiche
+   * reprend celle de son espèce (`inheritedFrom`), jamais un modèle générique.
+   */
+  async getSpeciesHealth(requestedId: number, disease?: string, locale = 'fr') {
+    const speciesId = currentSpeciesId(requestedId);
+    let content = await this.findContent(speciesId, locale);
     let inheritedFrom: InheritedFrom | null = null;
-    if (!editorialContent && isBreedId(speciesId)) {
+    if (!content && isBreedId(speciesId)) {
       const parent = await findParentSpecies(this.prisma, speciesId);
       if (parent) {
-        editorialContent = await this.prisma.speciesHealthContent.findUnique({
-          where: {
-            speciesId_locale: { speciesId: parent.speciesId, locale },
-          },
-        });
-        if (editorialContent) inheritedFrom = toInheritedFrom(parent);
+        content = await this.findContent(parent.speciesId, locale);
+        if (content) inheritedFrom = toInheritedFrom(parent);
       }
     }
 
@@ -69,11 +63,11 @@ export class HealthContentService {
     return {
       speciesId,
       locale,
-      editorial: editorialContent
+      editorial: content
         ? {
-            diseases: editorialContent.diseases,
-            sources: editorialContent.sources,
-            updatedAt: editorialContent.updatedAt,
+            diseases: content.diseases,
+            sources: content.sources,
+            contentLocale: content.locale,
           }
         : null,
       inheritedFrom,
@@ -82,6 +76,16 @@ export class HealthContentService {
       disclaimer:
         'Cette information ne remplace pas un avis vétérinaire. Consultez toujours un professionnel en cas de doute.',
     };
+  }
+
+  private async findContent(
+    speciesId: number,
+    locale: string,
+  ): Promise<SpeciesHealthContent | null> {
+    const rows = await this.prisma.speciesHealthContent.findMany({
+      where: { speciesId, locale: { in: [...new Set([locale, 'fr'])] } },
+    });
+    return rows.find((r) => r.locale === locale) ?? rows[0] ?? null;
   }
 
   async createOrUpdateHealthContent(
@@ -116,9 +120,5 @@ export class HealthContentService {
       }
       throw e;
     }
-  }
-
-  async searchPubMed(query: string, maxResults = 10): Promise<unknown[]> {
-    return this.pubmedService.searchArticles(query, maxResults);
   }
 }

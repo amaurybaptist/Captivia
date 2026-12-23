@@ -23,7 +23,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 
-const UA = 'Captivia/1.0 (https://captivia.com)';
+const UA = 'Captivia/1.0 (https://captivia.net)';
 const GBIF_BASE = 'https://api.gbif.org/v1';
 const WIKI_BASE = 'https://fr.wikipedia.org/api/rest_v1/page/summary';
 
@@ -155,14 +155,14 @@ function loadTargetSpecies(): TargetSpecies[] {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Espèces déjà couvertes (species-data.ts + batch-2 + extended) — skip
+// 2. Espèces déjà couvertes (species-data.ts) — skip
 // ---------------------------------------------------------------------------
 function loadExistingCoverage() {
   const keys = new Set<number>();
   const firstTwos = new Set<string>();
   const names = new Set<string>();
   const dir = path.resolve(__dirname, '../prisma');
-  for (const f of ['species-data.ts', 'batch-2-species-data.ts', 'extended-species-data.ts']) {
+  for (const f of ['species-data.ts']) {
     const src = fs.readFileSync(path.join(dir, f), 'utf8');
     const re = /speciesId:\s*(\d+)[\s\S]*?scientificName:\s*'([^']+)'/g;
     let m: RegExpExecArray | null;
@@ -298,7 +298,8 @@ async function fetchWikipedia(title: string): Promise<{ description?: string; so
   if (res.extract) {
     const cleaned = res.extract.replace(/\s+/g, ' ').trim();
     const chars = Array.from(cleaned);
-    description = chars.length > 500 ? chars.slice(0, 497).join('').trimEnd() + '…' : cleaned;
+    // Trop long : coupé à la fin d'une phrase, jamais au milieu.
+    description = chars.length > 500 ? (chars.slice(0, 500).join('').match(/^[\s\S]*[.!?](?=\s)/)?.[0] ?? '') : cleaned;
   }
   return { description, sourceUrl: res.pageUrl || undefined };
 }
@@ -440,7 +441,7 @@ async function main() {
     // Déjà couvert par un profil existant ?
     if (ALIAS_SKIP.has(norm) || existing.firstTwos.has(firstTwo(t.sci))) {
       skipCount++;
-      log(`skip\t-\t${t.sci}\t${t.fr}\tprofil existant (species-data.ts/batch-2/extended)`);
+      log(`skip\t-\t${t.sci}\t${t.fr}\tprofil existant (species-data.ts)`);
       continue;
     }
 

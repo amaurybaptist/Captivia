@@ -19,7 +19,11 @@ App Capacitor ──(SDK @revenuecat/purchases-capacitor, appUserID = User.id Ca
 
 - **Droit premium** (`EntitlementService.isPremium(userId)`, `effectivePremium()` dans
   `backend/src/common/operators.ts`) : rôle `OPERATOR` **ou** `User.isPremium` **ou** une
-  `Subscription` `ACTIVE` / `IN_GRACE_PERIOD` / `CANCELLED` dont `currentPeriodEnd` est future.
+  `Subscription` `ACTIVE` / `IN_GRACE_PERIOD` / `CANCELLED` / `BILLING_ISSUE` dont `currentPeriodEnd`
+  est future (un store peut tenter le renouvellement avant l'échéance : la période payée reste due).
+- **Fin de l'abonnement** (`PremiumGuard`) : seules la création et la modification des fonctions Premium
+  sont refusées (403 `PREMIUM_REQUIRED`) ; lecture, export et suppression restent ouverts. Règle
+  produit : `docs/PRODUCT.md`.
 - **Webhook** (`backend/src/subscription/revenuecat-webhook.*`) : secret comparé en temps
   constant (401 sinon), pas de throttling, corps ≤ 64 Ko, idempotent (`PaymentEvent.eventId`
   unique), événements plus anciens que le dernier appliqué (`event_timestamp_ms`) ignorés,
@@ -29,10 +33,17 @@ App Capacitor ──(SDK @revenuecat/purchases-capacitor, appUserID = User.id Ca
 |---|---|
 | INITIAL_PURCHASE, RENEWAL, PRODUCT_CHANGE, UNCANCELLATION, NON_RENEWING_PURCHASE | `ACTIVE`, échéance = `expiration_at_ms` |
 | CANCELLATION | `CANCELLED` (accès jusqu'à l'échéance) ; `cancel_reason=CUSTOMER_SUPPORT` (remboursement) → `REFUNDED`, accès retiré immédiatement |
-| BILLING_ISSUE | `IN_GRACE_PERIOD` jusqu'à `grace_period_expiration_at_ms`, sinon `BILLING_ISSUE` (pas d'accès) |
+| CANCELLATION avec `cancel_reason=BILLING_ERROR` | même incident que BILLING_ISSUE : `BILLING_ISSUE`, sans jamais raccourcir un délai de grâce en cours |
+| BILLING_ISSUE | `IN_GRACE_PERIOD` jusqu'à `grace_period_expiration_at_ms`, même reçu après la CANCELLATION du même incident ; sans délai, `BILLING_ISSUE` (accès jusqu'à la fin de la période payée) |
 | EXPIRATION | `EXPIRED` |
 | TRANSFER | abonnements des comptes `transferred_from` rattachés au compte `transferred_to` |
 | TEST, autres | journalisés, ignorés |
+
+**E-mails** (langue du compte, achats de production seulement, après l'enregistrement de l'événement) :
+un avis par incident de paiement, avec le lien de gestion du store ; un avis à la fin de l'abonnement
+(expiration ou remboursement), sauf si Premium reste ouvert autrement.
+
+À confirmer en Sandbox : l'ordre et le contenu réels de BILLING_ISSUE et CANCELLATION / `BILLING_ERROR`.
 
 `GET /users/me/subscription` → `{ premium, source, status, productId, currentPeriodEnd,
 willRenew, manageUrl }` (+ `isPremium`, `plan` pour les anciens clients). `manageUrl` pointe
@@ -60,7 +71,7 @@ le moment » et aucun achat n'est possible ; le web n'en a pas besoin.
 | `NEXT_PUBLIC_REVENUECAT_IOS_KEY` | clé publique iOS (`appl_…`, RevenueCat > Project settings > API keys) |
 | `NEXT_PUBLIC_REVENUECAT_ANDROID_KEY` | clé publique Android (`goog_…`) |
 | `NEXT_PUBLIC_REVENUECAT_ENTITLEMENT_ID` | facultatif, défaut `premium` : **identique** à `REVENUECAT_ENTITLEMENT_ID` (backend) |
-| `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL` | Netlify : fiches stores affichées sur la page abonnement du web (`[À COMPLÉTER]` tant qu'elles n'existent pas) |
+| `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL` | Netlify : fiches stores affichées sur la page abonnement du web (absentes : aucune app n'est annoncée) |
 
 ### App Store Connect
 

@@ -6,12 +6,19 @@ import {
   CommunityReason,
   Prisma,
 } from '@prisma/client';
+import { randomInt } from 'crypto';
+import { hasOtherVerifiedOperator } from '../common/operator-directory';
 import { PrismaService } from '../prisma/prisma.service';
+import { localizedUrl, resolveMailLocale } from '../mail/mail-locale';
 import { MailService } from '../mail/mail.service';
-import { CommunityAccessService } from './community-access.service';
+import {
+  CommunityAccessService,
+  isSuspended,
+} from './community-access.service';
+import { CommunityActivityService } from './community-activity.service';
+import { CommunityAlertsService } from './community-alerts.service';
 import {
   communityContactEmail,
-  frontendUrl,
   hideThreshold,
   reportMinAccountAgeDays,
 } from './community.config';
@@ -19,22 +26,30 @@ import {
   APPEAL_WINDOW_DAYS,
   CommunityErrorCode,
   FEED_MAX_LIMIT,
+  MODERATION_STATEMENT_MIN_LENGTH,
   NOTIFICATION_RETRY_DAYS,
   NOTIFICATION_RETRY_MAX_PER_RUN,
   REPORTS_PER_HOUR,
 } from './community.constants';
-import { badRequest, notFound } from './community.errors';
-import { afterCursor, decodeCursor, paginate } from './cursor';
-import { handleKey } from './handle';
-import { CommunityMediaService } from './media/community-media.service';
+import { badRequest, conflict, forbidden, notFound } from './community.errors';
 import {
   APPEALABLE_ACTIONS,
-  frontendLocalePrefix,
+  AUTO_HIDE_STATEMENT,
   reasonLabel,
   renderModerationDecision,
   renderReportDecision,
-} from './moderation-mail';
-import { cleanText } from './text-filters';
+} from './community-mail';
+import {
+  OPEN_CONTENT_REPORTS,
+  REOPENED,
+  closeOrphanReports,
+} from './community-reports';
+import { afterCursor, decodeCursor, paginate } from './cursor';
+import { excerpt } from './excerpt';
+import { handleKey } from './handle';
+import { claimHandle, holdHandle } from './handle-hold';
+import { CommunityMediaService } from './media/community-media.service';
+import { cleanText, hasVisibleText } from './text-filters';
 import {
   AppealDto,
   ModerationDecisionDto,
@@ -46,7 +61,6 @@ import {
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
-const EXCERPT_LENGTH = 140;
 
 export type ContentType = 'POST' | 'COMMENT';
 
@@ -57,8 +71,26 @@ interface TargetInfo {
   status: CommunityContentStatus;
   body: string;
   reviewedAt: Date | null;
+  editedAt: Date | null;
   /** Commentaire : publication parente (statut et auteur, pour la visibilité). */
   post?: { id: string; status: CommunityContentStatus; authorId: string };
+}
+
+/** Signalements clos par une décision, et table dont ils viennent. */
+interface ClosedReports {
+  table: 'content' | 'user';
+  total: number;
+  ids: string[];
+}
+
+/** Provenance d'un signalement dont l'auteur doit être informé. */
+interface ReporterNotice {
+  id: string;
+  targetType: 'POST' | 'COMMENT' | 'USER';
+  reason: CommunityReason;
+  createdAt: Date;
+  decision: { action: CommunityModerationActionType } | null;
+  reporter: { email: string | null; locale: string };
 }
 
 /**
@@ -67,7 +99,7 @@ interface TargetInfo {
  * « as-needed »).
  */
 export function decisionUrl(actionId: string, locale?: string | null): string {
-  return `${frontendUrl()}${frontendLocalePrefix(locale)}/communaute/decisions/${actionId}`;
+  return localizedUrl(`/communaute/decisions/${actionId}`, locale);
 }
 
 /**
@@ -121,6 +153,8 @@ export class CommunityModerationService {
     private readonly access: CommunityAccessService,
     private readonly media: CommunityMediaService,
     private readonly mail: MailService,
+    private readonly activity: CommunityActivityService,
+    private readonly alerts: CommunityAlertsService,
   ) {}
 
   // -------------------------------------------------------------------------
@@ -147,50 +181,142 @@ export class CommunityModerationService {
     const where = type === 'POST' ? { postId: id } : { commentId: id };
     const existing = await this.prisma.communityReport.findFirst({
       where: { reporterId, ...where },
-      select: { id: true },
+      select: { id: true, status: true, resolvedAt: true },
     });
-    if (existing) return { reported: true, alreadyReported: true };
-
-    await this.access.enforceRate(
-      (since) =>
-        this.prisma.communityReport.count({
-          where: { reporterId, createdAt: { gt: since } },
+    // Un signalement déjà tranché ne se rouvre que si le contenu a changé depuis.
+    const changedSince =
+      existing?.status !== 'OPEN' &&
+      !!existing?.resolvedAt &&
+      !!target.editedAt &&
+      target.editedAt > existing.resolvedAt;
+    if (existing && !changedSince) {
+      return { reported: true, alreadyReported: true };
+    }
+    await this.enforceReportRate(reporterId);
+    const data = {
+      reason: dto.reason,
+      details: cleanText(dto.details) || null,
+      targetType: type,
+      targetId: id,
+    };
+    if (existing) {
+      await this.prisma.communityReport.update({
+        where: { id: existing.id },
+        data: { ...data, ...REOPENED, createdAt: new Date() },
+      });
+    } else if (
+      !(await this.createdOnce(() =>
+        this.prisma.communityReport.create({
+          data: { reporterId, ...where, ...data },
         }),
+      ))
+    ) {
+      return { reported: true, alreadyReported: true };
+    }
+    // Le masquage automatique envoie sa propre alerte : jamais deux messages pour un signalement.
+    if (!(await this.applyThreshold(target))) this.alerts.reported();
+    return { reported: true, alreadyReported: false };
+  }
+
+  /**
+   * Signalement d'un membre (pseudo, avatar, comportement). Jamais de mesure automatique : la file
+   * des opérateurs seulement. Un signalement déjà tranché peut être rouvert (le pseudo ou l'avatar
+   * a pu changer).
+   */
+  async reportMember(
+    reporterId: string,
+    handle: string,
+    dto: ReportDto,
+  ): Promise<{ reported: true; alreadyReported: boolean }> {
+    await this.access.loadActor(reporterId);
+    const profile = await this.prisma.communityProfile.findUnique({
+      where: { handleKey: handleKey(handle) },
+      select: { userId: true },
+    });
+    // Bloquer un membre n'empêche pas de le signaler ; être bloqué par lui, si (profil invisible).
+    const hidden =
+      !profile ||
+      (await this.prisma.communityBlock.count({
+        where: { blockerId: profile.userId, blockedId: reporterId },
+      })) > 0;
+    if (hidden) throw notFound();
+    if (profile.userId === reporterId) {
+      throw badRequest(
+        CommunityErrorCode.CANNOT_REPORT_OWN,
+        'You cannot report yourself.',
+      );
+    }
+    const key = { reporterId, profileUserId: profile.userId };
+    const existing = await this.prisma.communityUserReport.findFirst({
+      where: key,
+      select: { id: true, status: true },
+    });
+    if (existing?.status === 'OPEN') {
+      return { reported: true, alreadyReported: true };
+    }
+    await this.enforceReportRate(reporterId);
+    const data = {
+      reason: dto.reason,
+      details: cleanText(dto.details) || null,
+    };
+    if (existing) {
+      await this.prisma.communityUserReport.update({
+        where: { id: existing.id },
+        data: { ...data, ...REOPENED, createdAt: new Date() },
+      });
+    } else if (
+      !(await this.createdOnce(() =>
+        this.prisma.communityUserReport.create({ data: { ...key, ...data } }),
+      ))
+    ) {
+      return { reported: true, alreadyReported: true };
+    }
+    this.alerts.reported();
+    return { reported: true, alreadyReported: false };
+  }
+
+  /** Limite commune aux deux sortes de signalements. */
+  private enforceReportRate(reporterId: string): Promise<void> {
+    return this.access.enforceRate(
+      async (since) => {
+        const where = { reporterId, createdAt: { gt: since } };
+        const [contents, members] = await Promise.all([
+          this.prisma.communityReport.count({ where }),
+          this.prisma.communityUserReport.count({ where }),
+        ]);
+        return contents + members;
+      },
       REPORTS_PER_HOUR,
       HOUR_MS,
       'reports',
     );
-    const details = cleanText(dto.details);
+  }
+
+  /** Faux si la ligne existait déjà (deux envois simultanés du même formulaire). */
+  private async createdOnce(create: () => Promise<unknown>): Promise<boolean> {
     try {
-      await this.prisma.communityReport.create({
-        data: {
-          reporterId,
-          ...where,
-          reason: dto.reason,
-          details: details || null,
-        },
-      });
+      await create();
+      return true;
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002'
       ) {
-        return { reported: true, alreadyReported: true };
+        return false;
       }
       throw error;
     }
-    await this.applyThreshold(target);
-    return { reported: true, alreadyReported: false };
   }
 
   /**
    * Masquage automatique quand le seuil de signalements distincts ouverts est atteint. Seuls
    * comptent les signalements de membres établis (`qualifyingReporter`) : quelques comptes
    * invités ou tout juste créés ne peuvent pas masquer un contenu ; leurs signalements restent
-   * dans la file des opérateurs.
+   * dans la file des opérateurs. Vrai si le contenu vient d'être masqué.
    */
-  private async applyThreshold(target: TargetInfo): Promise<void> {
-    if (target.reviewedAt) return; // déjà examiné par un opérateur : décision humaine seulement.
+  private async applyThreshold(target: TargetInfo): Promise<boolean> {
+    // Déjà examiné par un opérateur : décision humaine seulement.
+    if (target.reviewedAt) return false;
     const where = {
       ...(target.type === 'POST'
         ? { postId: target.id }
@@ -199,14 +325,15 @@ export class CommunityModerationService {
       reporter: qualifyingReporter(),
     };
     const open = await this.prisma.communityReport.count({ where });
-    if (open < hideThreshold()) return;
+    if (open < hideThreshold()) return false;
     const updated = await this.updateTarget(
       target.type,
       target.id,
       { status: 'HIDDEN_AUTO', hiddenAt: new Date() },
       { status: 'VISIBLE', reviewedAt: null },
     );
-    if (updated === 0) return; // déjà masqué (course entre deux signalements)
+    if (updated === 0) return false; // déjà masqué (course entre deux signalements)
+    await this.withdrawn(target);
     const { reporter: _qualifying, ...allOpen } = where;
     const total = await this.prisma.communityReport.count({ where: allOpen });
     const top = await this.prisma.communityReport.groupBy({
@@ -216,7 +343,7 @@ export class CommunityModerationService {
       orderBy: { _count: { reason: 'desc' } },
       take: 1,
     });
-    await this.record(
+    const action = await this.record(
       {
         action: 'AUTO_HIDE',
         targetType: target.type,
@@ -225,16 +352,81 @@ export class CommunityModerationService {
         operatorId: null,
         automated: true,
         reason: top[0]?.reason ?? null,
-        statement: `Hidden automatically: ${open} distinct reports from established members (threshold ${hideThreshold()}). A moderator will review it.`,
+        statement: AUTO_HIDE_STATEMENT,
         reportCount: total,
       },
       excerpt(target.body),
     );
+    this.alerts.autoHidden(action.id);
+    return true;
+  }
+
+  /** Contenu masqué : images retirées du stockage public, activité regroupée sans lui. */
+  private async withdrawn(target: TargetInfo): Promise<void> {
+    if (target.type === 'POST') await this.media.withdraw(target.id);
+    else await this.activity.detachComments([target.id]);
+  }
+
+  /** Contenu de nouveau visible : images remises dans le stockage public. */
+  private async republished(type: ContentType, id: string): Promise<void> {
+    if (type === 'POST') await this.media.republish(id);
   }
 
   // -------------------------------------------------------------------------
   // Décisions des opérateurs
   // -------------------------------------------------------------------------
+
+  /** Personne ne tranche sur son propre contenu ou son propre compte. */
+  private assertNotOwnCase(operatorId: string, subjectId: string | null): void {
+    if (subjectId === operatorId) {
+      throw forbidden(
+        CommunityErrorCode.OWN_CASE,
+        'You cannot take a decision about your own content or account.',
+      );
+    }
+  }
+
+  /** Exposé des motifs nettoyé ; refusé s'il n'affiche pas assez de texte (espaces, invisibles). */
+  private statement(raw: string): string {
+    const text = cleanText(raw);
+    if (
+      text.length < MODERATION_STATEMENT_MIN_LENGTH ||
+      !hasVisibleText(text)
+    ) {
+      throw badRequest(
+        CommunityErrorCode.STATEMENT_REQUIRED,
+        'Explain the decision in a few words.',
+      );
+    }
+    return text;
+  }
+
+  private async targetToDecide(
+    operatorId: string,
+    type: ContentType,
+    id: string,
+  ): Promise<TargetInfo> {
+    const target = await this.loadTarget(type, id);
+    if (!target) throw notFound();
+    this.assertNotOwnCase(operatorId, target.authorId);
+    return target;
+  }
+
+  private async memberToDecide(operatorId: string, handle: string) {
+    const profile = await this.prisma.communityProfile.findUnique({
+      where: { handleKey: handleKey(handle) },
+      select: {
+        userId: true,
+        handle: true,
+        handleKey: true,
+        avatar: { select: { key: true } },
+        user: { select: { locale: true } },
+      },
+    });
+    if (!profile) throw notFound();
+    this.assertNotOwnCase(operatorId, profile.userId);
+    return profile;
+  }
 
   async hide(
     operatorId: string,
@@ -242,12 +434,14 @@ export class CommunityModerationService {
     id: string,
     dto: ModerationDecisionDto,
   ) {
-    const target = await this.requireTarget(type, id);
+    const statement = this.statement(dto.statement);
+    const target = await this.targetToDecide(operatorId, type, id);
     await this.updateTarget(type, id, {
       status: 'HIDDEN_MODERATOR',
       hiddenAt: new Date(),
       reviewedAt: new Date(),
     });
+    await this.withdrawn(target);
     const closed = await this.closeReports(type, id, 'ACTIONED');
     const action = await this.record(
       {
@@ -257,12 +451,12 @@ export class CommunityModerationService {
         subjectId: target.authorId,
         operatorId,
         reason: dto.reason,
-        statement: cleanText(dto.statement),
+        statement,
         reportCount: closed.total,
       },
       excerpt(target.body),
     );
-    await this.decideReports(closed.ids, action);
+    await this.decideReports(closed, action);
     return this.present(action);
   }
 
@@ -272,12 +466,14 @@ export class CommunityModerationService {
     id: string,
     dto: ModerationNoteDto,
   ) {
-    const target = await this.requireTarget(type, id);
+    const statement = this.statement(dto.statement);
+    const target = await this.targetToDecide(operatorId, type, id);
     await this.updateTarget(type, id, {
       status: 'VISIBLE',
       hiddenAt: null,
       reviewedAt: new Date(),
     });
+    await this.republished(type, id);
     const closed = await this.closeReports(type, id, 'DISMISSED');
     const action = await this.record(
       {
@@ -286,25 +482,41 @@ export class CommunityModerationService {
         targetId: id,
         subjectId: target.authorId,
         operatorId,
-        statement: cleanText(dto.statement),
+        statement,
         reportCount: closed.total,
       },
       // Un contenu jamais masqué n'a rien à « rétablir » : pas de notification inutile.
       target.status === 'VISIBLE' ? false : excerpt(target.body),
     );
-    await this.decideReports(closed.ids, action);
+    await this.decideReports(closed, action);
     return this.present(action);
   }
 
-  /** Classement sans suite des signalements ouverts ; le contenu ne sera plus masqué automatiquement. */
+  /**
+   * Classement sans suite des signalements ouverts ; le contenu ne sera plus masqué automatiquement.
+   * Refusé sur un contenu masqué : les signalants liraient « contenu conservé » alors qu'il ne
+   * s'affiche plus. Il se rétablit, ou reste masqué par une décision motivée.
+   */
   async dismiss(
     operatorId: string,
     type: ContentType,
     id: string,
     dto: ModerationNoteDto,
   ) {
-    const target = await this.requireTarget(type, id);
-    await this.updateTarget(type, id, { reviewedAt: new Date() });
+    const statement = this.statement(dto.statement);
+    const target = await this.targetToDecide(operatorId, type, id);
+    const reviewed = await this.updateTarget(
+      type,
+      id,
+      { reviewedAt: new Date() },
+      { status: 'VISIBLE' },
+    );
+    if (reviewed === 0) {
+      throw conflict(
+        CommunityErrorCode.CONTENT_HIDDEN,
+        'This content is hidden: restore it, or keep it hidden with a reason.',
+      );
+    }
     const closed = await this.closeReports(type, id, 'DISMISSED');
     const action = await this.record(
       {
@@ -313,12 +525,12 @@ export class CommunityModerationService {
         targetId: id,
         subjectId: target.authorId,
         operatorId,
-        statement: cleanText(dto.statement),
+        statement,
         reportCount: closed.total,
       },
       false,
     );
-    await this.decideReports(closed.ids, action);
+    await this.decideReports(closed, action);
     return this.present(action);
   }
 
@@ -328,9 +540,10 @@ export class CommunityModerationService {
     id: string,
     dto: ModerationDecisionDto,
   ) {
-    const target = await this.requireTarget(type, id);
-    // Les signalements disparaissent avec le contenu (clé étrangère en cascade) : la décision
-    // est consignée et notifiée aux auteurs des signalements AVANT la suppression.
+    const statement = this.statement(dto.statement);
+    const target = await this.targetToDecide(operatorId, type, id);
+    // Décision consignée et notifiée AVANT la suppression : les signalements perdent ensuite leur
+    // lien vers le contenu (mais gardent `targetType` et `targetId`).
     const closed = await this.closeReports(type, id, 'ACTIONED');
     const action = await this.record(
       {
@@ -340,12 +553,12 @@ export class CommunityModerationService {
         subjectId: target.authorId,
         operatorId,
         reason: dto.reason,
-        statement: cleanText(dto.statement),
+        statement,
         reportCount: closed.total,
       },
       excerpt(target.body),
     );
-    await this.decideReports(closed.ids, action);
+    await this.decideReports(closed, action);
     if (type === 'POST') {
       const media = await this.prisma.communityMedia.findMany({
         where: { postId: id },
@@ -355,148 +568,386 @@ export class CommunityModerationService {
       // Fichiers supprimés du stockage : l'URL publique cesse de fonctionner.
       await this.media.purgeKeys(media.map((m) => m.key));
     } else {
+      await this.activity.detachComments([id]);
       await this.prisma.communityComment.deleteMany({ where: { id } });
     }
+    await closeOrphanReports(this.prisma);
     return this.present(action);
   }
 
   async suspend(operatorId: string, handle: string, dto: SuspendDto) {
-    const profile = await this.requireProfile(handle);
+    const statement = this.statement(dto.statement);
+    const profile = await this.memberToDecide(operatorId, handle);
     const until = new Date(Date.now() + dto.days * DAY_MS);
     await this.setSuspension(profile.userId, until);
-    return this.present(
-      await this.record(
-        {
-          action: 'SUSPEND',
-          targetType: 'USER',
-          targetId: profile.userId,
-          subjectId: profile.userId,
-          operatorId,
-          reason: dto.reason,
-          statement: cleanText(dto.statement),
-          suspendedUntil: until,
-        },
-        null,
-      ),
-    );
+    return this.decideMember(profile.userId, 'ACTIONED', {
+      action: 'SUSPEND',
+      targetId: profile.userId,
+      operatorId,
+      reason: dto.reason,
+      statement,
+      suspendedUntil: until,
+    });
   }
 
   async unsuspend(operatorId: string, handle: string, dto: ModerationNoteDto) {
-    const profile = await this.requireProfile(handle);
-    await this.setSuspension(profile.userId, null);
+    const statement = this.statement(dto.statement);
+    const profile = await this.memberToDecide(operatorId, handle);
+    return this.lift(operatorId, profile.userId, statement);
+  }
+
+  /**
+   * Levée de la suspension prononcée par une décision du journal : reste possible après le départ
+   * du membre, dont le pseudo ne mène plus nulle part mais dont le compte reste suspendu.
+   */
+  async unsuspendByDecision(
+    operatorId: string,
+    actionId: string,
+    dto: ModerationNoteDto,
+  ) {
+    const statement = this.statement(dto.statement);
+    const action = await this.prisma.communityModerationAction.findUnique({
+      where: { id: actionId },
+      select: {
+        action: true,
+        subjectId: true,
+        subject: { select: { communitySuspendedUntil: true } },
+      },
+    });
+    if (
+      action?.action !== 'SUSPEND' ||
+      !action.subjectId ||
+      !isSuspended(action.subject?.communitySuspendedUntil)
+    ) {
+      throw notFound();
+    }
+    this.assertNotOwnCase(operatorId, action.subjectId);
+    return this.lift(operatorId, action.subjectId, statement);
+  }
+
+  private async lift(operatorId: string, userId: string, statement: string) {
+    await this.setSuspension(userId, null);
     return this.present(
       await this.record(
         {
           action: 'UNSUSPEND',
           targetType: 'USER',
-          targetId: profile.userId,
-          subjectId: profile.userId,
+          targetId: userId,
+          subjectId: userId,
           operatorId,
-          statement: cleanText(dto.statement),
+          statement,
         },
         null,
       ),
     );
+  }
+
+  /** Avatar retiré : l'image est effacée, le membre peut en choisir une autre. */
+  async removeAvatar(
+    operatorId: string,
+    handle: string,
+    dto: ModerationDecisionDto,
+  ) {
+    const statement = this.statement(dto.statement);
+    const profile = await this.memberToDecide(operatorId, handle);
+    if (!profile.avatar) throw notFound('This member has no avatar');
+    await this.prisma.communityProfile.update({
+      where: { userId: profile.userId },
+      data: { avatarMediaId: null },
+    });
+    await this.media.purgeKeys([profile.avatar.key]);
+    return this.decideMember(profile.userId, 'ACTIONED', {
+      action: 'DELETE',
+      targetId: profile.userId,
+      operatorId,
+      reason: dto.reason,
+      statement,
+    });
+  }
+
+  /**
+   * Pseudo remplacé par un pseudo provisoire. L'ancien est retenu pendant la durée du recours, sans
+   * titulaire : ni le membre ni personne d'autre ne peut le reprendre, sauf recours accueilli.
+   */
+  async resetHandle(
+    operatorId: string,
+    handle: string,
+    dto: ModerationDecisionDto,
+  ) {
+    const statement = this.statement(dto.statement);
+    const profile = await this.memberToDecide(operatorId, handle);
+    const now = new Date();
+    const next = await this.temporaryHandle(profile.user.locale);
+    await this.prisma.$transaction(async (tx) => {
+      await tx.communityProfile.update({
+        where: { userId: profile.userId },
+        data: { handle: next, handleKey: handleKey(next) },
+      });
+      await holdHandle(tx, profile.handleKey, null, now, APPEAL_WINDOW_DAYS);
+    });
+    return {
+      ...(await this.decideMember(profile.userId, 'ACTIONED', {
+        action: 'HIDE',
+        targetId: profile.handle,
+        operatorId,
+        reason: dto.reason,
+        statement,
+      })),
+      handle: next,
+    };
+  }
+
+  /** Signalements d'un membre classés sans suite ; le membre n'en est pas informé. */
+  async dismissMember(
+    operatorId: string,
+    handle: string,
+    dto: ModerationNoteDto,
+  ) {
+    const statement = this.statement(dto.statement);
+    const profile = await this.memberToDecide(operatorId, handle);
+    return this.decideMember(
+      profile.userId,
+      'DISMISSED',
+      {
+        action: 'DISMISS',
+        targetId: profile.userId,
+        operatorId,
+        statement,
+      },
+      false,
+    );
+  }
+
+  /** Clôt les signalements du membre, consigne la décision, prévient les intéressés. */
+  private async decideMember(
+    userId: string,
+    outcome: 'ACTIONED' | 'DISMISSED',
+    data: Omit<
+      Prisma.CommunityModerationActionUncheckedCreateInput,
+      'targetType' | 'subjectId' | 'reportCount'
+    >,
+    notifies = true,
+  ) {
+    const closed = await this.closeMemberReports(userId, outcome);
+    const action = await this.record(
+      {
+        ...data,
+        targetType: 'USER',
+        subjectId: userId,
+        reportCount: closed.total,
+      },
+      notifies ? null : false,
+    );
+    await this.decideReports(closed, action);
+    return this.present(action);
+  }
+
+  private async temporaryHandle(locale: string): Promise<string> {
+    const prefix = TEMPORARY_HANDLE_PREFIX[resolveMailLocale(locale)];
+    for (;;) {
+      const suffix = Array.from(
+        { length: 6 },
+        () => HANDLE_ALPHABET[randomInt(HANDLE_ALPHABET.length)],
+      ).join('');
+      const handle = `${prefix}_${suffix}`;
+      const taken = await this.prisma.communityProfile.count({
+        where: { handleKey: handle },
+      });
+      if (taken === 0) return handle;
+    }
   }
 
   // -------------------------------------------------------------------------
   // Files de travail des opérateurs
   // -------------------------------------------------------------------------
 
+  /** Nombre d'éléments par file (compteurs des onglets et de la navigation). */
+  async counts() {
+    const hidden = { status: { not: 'VISIBLE' as const } };
+    const [pending, posts, comments] = await Promise.all([
+      this.alerts.pending(),
+      this.prisma.communityPost.count({ where: hidden }),
+      this.prisma.communityComment.count({ where: hidden }),
+    ]);
+    return { ...pending, hidden: posts + comments };
+  }
+
   /** Contenus visés par des signalements ouverts, du plus ancien signalement au plus récent. */
-  async queue(limit = FEED_MAX_LIMIT, offset = 0) {
+  async queue(operatorId: string, limit = FEED_MAX_LIMIT, offset = 0) {
     const groups = await this.prisma.communityReport.groupBy({
       by: ['postId', 'commentId'],
+      where: OPEN_CONTENT_REPORTS,
+      _count: { _all: true },
+      _min: { createdAt: true },
+      orderBy: { _min: { createdAt: 'asc' } },
+      take: limit + 1,
+      skip: offset,
+    });
+    const items = await Promise.all(
+      groups.slice(0, limit).map(async (g) => {
+        const type: ContentType = g.postId ? 'POST' : 'COMMENT';
+        const id = (g.postId ?? g.commentId)!;
+        const where = {
+          ...(g.postId ? { postId: id } : { commentId: id }),
+          status: 'OPEN' as const,
+        };
+        const [content, reasons, details] = await Promise.all([
+          this.operatorContent(operatorId, type, id),
+          this.prisma.communityReport.groupBy({
+            by: ['reason'],
+            where,
+            _count: { _all: true },
+          }),
+          this.prisma.communityReport.findMany({
+            where: { ...where, details: { not: null } },
+            ...REPORT_DETAILS,
+          }),
+        ]);
+        return (
+          content && {
+            ...content,
+            openReports: g._count._all,
+            firstReportedAt: g._min.createdAt,
+            reasons: countByReason(reasons),
+            details,
+          }
+        );
+      }),
+    );
+    return {
+      items: items.filter((x) => x !== null),
+      ...offsetPage(groups.length, limit, offset),
+    };
+  }
+
+  /** Membres visés par des signalements ouverts, du plus ancien signalement au plus récent. */
+  async members(operatorId: string, limit = FEED_MAX_LIMIT, offset = 0) {
+    const groups = await this.prisma.communityUserReport.groupBy({
+      by: ['profileUserId'],
       where: { status: 'OPEN' },
       _count: { _all: true },
       _min: { createdAt: true },
       orderBy: { _min: { createdAt: 'asc' } },
-      take: Math.min(limit, FEED_MAX_LIMIT),
+      take: limit + 1,
       skip: offset,
     });
-    const items: Array<
-      NonNullable<Awaited<ReturnType<typeof this.operatorContent>>> & {
-        openReports: number;
-        firstReportedAt: Date | null;
-        reasons: Record<string, number>;
-        details: {
-          details: string | null;
-          reason: CommunityReason;
-          createdAt: Date;
-        }[];
-      }
-    > = [];
-    for (const g of groups) {
-      const type: ContentType = g.postId ? 'POST' : 'COMMENT';
-      const id = (g.postId ?? g.commentId)!;
-      const where = g.postId ? { postId: id } : { commentId: id };
-      const [content, reasons, details] = await Promise.all([
-        this.operatorContent(type, id),
-        this.prisma.communityReport.groupBy({
-          by: ['reason'],
-          where: { ...where, status: 'OPEN' },
-          _count: { _all: true },
-        }),
-        this.prisma.communityReport.findMany({
-          where: { ...where, status: 'OPEN', details: { not: null } },
-          select: { details: true, reason: true, createdAt: true },
-          orderBy: { createdAt: 'desc' },
-          take: 10,
-        }),
-      ]);
-      if (!content) continue;
-      items.push({
-        ...content,
-        openReports: g._count._all,
-        firstReportedAt: g._min.createdAt,
-        reasons: Object.fromEntries(
-          reasons.map((r) => [r.reason, r._count._all]),
-        ),
-        details,
-      });
-    }
-    return { items, offset, limit };
+    const items = await Promise.all(
+      groups.slice(0, limit).map(async (g) => {
+        const where = {
+          profileUserId: g.profileUserId,
+          status: 'OPEN' as const,
+        };
+        const [profile, reasons, details, decisions, suspension] =
+          await Promise.all([
+            this.prisma.communityProfile.findUnique({
+              where: { userId: g.profileUserId },
+              select: {
+                handle: true,
+                createdAt: true,
+                avatar: { select: { key: true } },
+              },
+            }),
+            this.prisma.communityUserReport.groupBy({
+              by: ['reason'],
+              where,
+              _count: { _all: true },
+            }),
+            this.prisma.communityUserReport.findMany({
+              where: { ...where, details: { not: null } },
+              ...REPORT_DETAILS,
+            }),
+            this.prisma.communityModerationAction.findMany({
+              where: {
+                subjectId: g.profileUserId,
+                action: { notIn: ['DISMISS', 'RESTORE', 'UNSUSPEND'] },
+              },
+              orderBy: { createdAt: 'desc' },
+              take: 5,
+              select: {
+                id: true,
+                action: true,
+                targetType: true,
+                reason: true,
+                createdAt: true,
+              },
+            }),
+            this.prisma.user.findUnique({
+              where: { id: g.profileUserId },
+              select: { communitySuspendedUntil: true },
+            }),
+          ]);
+        const until = suspension?.communitySuspendedUntil;
+        return (
+          profile && {
+            handle: profile.handle,
+            avatarUrl: profile.avatar
+              ? this.media.url(profile.avatar.key)
+              : null,
+            memberSince: profile.createdAt,
+            suspendedUntil: isSuspended(until) ? until : null,
+            isMe: g.profileUserId === operatorId,
+            openReports: g._count._all,
+            firstReportedAt: g._min.createdAt,
+            reasons: countByReason(reasons),
+            details,
+            decisions,
+          }
+        );
+      }),
+    );
+    return {
+      items: items.filter((x) => x !== null),
+      ...offsetPage(groups.length, limit, offset),
+    };
   }
 
   /** Contenus masqués (automatiquement ou par un opérateur), les plus récents d'abord. */
-  async hidden(limit = FEED_MAX_LIMIT) {
-    const take = Math.min(limit, FEED_MAX_LIMIT);
-    const hiddenWhere = { status: { not: 'VISIBLE' as const } };
+  async hidden(operatorId: string, limit = FEED_MAX_LIMIT, offset = 0) {
+    const query = {
+      where: { status: { not: 'VISIBLE' as const } },
+      orderBy: [{ hiddenAt: 'desc' as const }, { id: 'desc' as const }],
+      take: offset + limit + 1,
+      select: { id: true, hiddenAt: true },
+    };
     const [posts, comments] = await Promise.all([
-      this.prisma.communityPost.findMany({
-        where: hiddenWhere,
-        orderBy: { hiddenAt: 'desc' },
-        take,
-        select: { id: true },
-      }),
-      this.prisma.communityComment.findMany({
-        where: hiddenWhere,
-        orderBy: { hiddenAt: 'desc' },
-        take,
-        select: { id: true },
-      }),
+      this.prisma.communityPost.findMany(query),
+      this.prisma.communityComment.findMany(query),
     ]);
-    const items = (
-      await Promise.all([
-        ...posts.map((p) => this.operatorContent('POST', p.id)),
-        ...comments.map((c) => this.operatorContent('COMMENT', c.id)),
-      ])
-    ).filter((x): x is NonNullable<typeof x> => x !== null);
-    items.sort(
-      (a, b) => (b.hiddenAt?.getTime() ?? 0) - (a.hiddenAt?.getTime() ?? 0),
+    const rows = [
+      ...posts.map((r) => ({ ...r, type: 'POST' as const })),
+      ...comments.map((r) => ({ ...r, type: 'COMMENT' as const })),
+    ]
+      .sort(
+        (a, b) =>
+          (b.hiddenAt?.getTime() ?? 0) - (a.hiddenAt?.getTime() ?? 0) ||
+          b.id.localeCompare(a.id),
+      )
+      .slice(offset, offset + limit + 1);
+    const items = await Promise.all(
+      rows
+        .slice(0, limit)
+        .map((r) => this.operatorContent(operatorId, r.type, r.id)),
     );
-    return { items: items.slice(0, take) };
+    return {
+      items: items.filter((x) => x !== null),
+      ...offsetPage(rows.length, limit, offset),
+    };
   }
 
   /** Journal des décisions (curseur, plus récentes d'abord). */
-  async log(cursorRaw: string | undefined, limit: number) {
+  async log(operatorId: string, cursorRaw: string | undefined, limit: number) {
     const cursor = decodeCursor(cursorRaw);
     const rows = await this.prisma.communityModerationAction.findMany({
       where: afterCursor(cursor),
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take: limit + 1,
       include: {
-        subject: { select: { communityProfile: { select: { handle: true } } } },
+        subject: {
+          select: {
+            communitySuspendedUntil: true,
+            communityProfile: { select: { handle: true } },
+          },
+        },
         operator: {
           select: { communityProfile: { select: { handle: true } } },
         },
@@ -513,43 +964,91 @@ export class CommunityModerationService {
         reportCount: a.reportCount,
         notifiedAt: a.notifiedAt,
         appealText: a.appealText,
+        /** Suspension encore en cours, prononcée par cette décision : l'opérateur peut la lever. */
+        canLift:
+          a.action === 'SUSPEND' &&
+          a.subjectId !== operatorId &&
+          isSuspended(a.subject?.communitySuspendedUntil) &&
+          a.subject?.communitySuspendedUntil?.getTime() ===
+            a.suspendedUntil?.getTime(),
       })),
       nextCursor: page.nextCursor,
     };
   }
 
   /** Recours en attente (les plus anciens d'abord). */
-  async pendingAppeals(limit = FEED_MAX_LIMIT) {
-    const rows = await this.prisma.communityModerationAction.findMany({
-      where: { appealStatus: 'PENDING' },
-      orderBy: { appealedAt: 'asc' },
-      take: Math.min(limit, FEED_MAX_LIMIT),
-      include: {
-        subject: { select: { communityProfile: { select: { handle: true } } } },
-      },
-    });
+  async pendingAppeals(operatorId: string, limit = FEED_MAX_LIMIT, offset = 0) {
+    const [rows, others] = await Promise.all([
+      this.prisma.communityModerationAction.findMany({
+        where: { appealStatus: 'PENDING' },
+        orderBy: [{ appealedAt: 'asc' }, { id: 'asc' }],
+        take: limit + 1,
+        skip: offset,
+        include: {
+          subject: {
+            select: { communityProfile: { select: { handle: true } } },
+          },
+        },
+      }),
+      hasOtherVerifiedOperator(this.prisma, operatorId),
+    ]);
     return {
       items: await Promise.all(
-        rows.map(async (a) => ({
+        rows.slice(0, limit).map(async (a) => ({
           ...this.present(a),
           targetId: a.targetId,
           subjectHandle: a.subject?.communityProfile?.handle ?? null,
           appealText: a.appealText,
+          appealedAt: a.appealedAt,
           content:
             a.targetType === 'USER'
               ? null
-              : await this.operatorContent(a.targetType, a.targetId),
+              : await this.operatorContent(
+                  operatorId,
+                  a.targetType,
+                  a.targetId,
+                ),
+          /** Ce qui empêche cet opérateur de trancher, ou null. */
+          blockedBy:
+            a.subjectId === operatorId
+              ? ('OWN_CASE' as const)
+              : a.operatorId === operatorId && others
+                ? ('SAME_OPERATOR' as const)
+                : null,
         })),
       ),
+      ...offsetPage(rows.length, limit, offset),
     };
   }
 
+  /**
+   * Réponse à un recours. Un autre opérateur que l'auteur de la décision la donne dès qu'il en
+   * existe un ; seul, un opérateur réexamine sa propre décision, et l'application ne promet au
+   * membre qu'un examen par une personne.
+   */
   async resolveAppeal(
     operatorId: string,
     actionId: string,
     dto: ResolveAppealDto,
   ) {
-    const statement = cleanText(dto.statement);
+    const statement = this.statement(dto.statement);
+    const pending = await this.prisma.communityModerationAction.findFirst({
+      where: { id: actionId, appealStatus: 'PENDING' },
+      select: { operatorId: true, subjectId: true },
+    });
+    if (!pending) throw notFound();
+    this.assertNotOwnCase(operatorId, pending.subjectId);
+    if (pending.operatorId === operatorId) {
+      if (await hasOtherVerifiedOperator(this.prisma, operatorId)) {
+        throw forbidden(
+          CommunityErrorCode.APPEAL_SAME_OPERATOR,
+          'Another operator must review this appeal.',
+        );
+      }
+      this.logger.warn(
+        `Recours ${actionId} tranché par l'opérateur qui avait pris la décision : aucun autre opérateur vérifié.`,
+      );
+    }
     // Transition atomique PENDING → issue : une seule requête concurrente l'emporte ; elle seule
     // annule la décision et notifie l'auteur (ni double rétablissement ni double e-mail).
     const res = await this.prisma.communityModerationAction.updateMany({
@@ -590,6 +1089,7 @@ export class CommunityModerationService {
         { status: { not: 'VISIBLE' } },
       );
       if (n > 0) {
+        await this.republished(type, action.targetId);
         const closed = await this.closeReports(
           type,
           action.targetId,
@@ -608,21 +1108,24 @@ export class CommunityModerationService {
             notifiedAt: new Date(),
           },
         });
-        await this.decideReports(closed.ids, restore);
+        await this.decideReports(closed, restore);
       }
+    } else if (action.action === 'HIDE' && action.subjectId) {
+      await this.giveHandleBack(action, operatorId, statement);
     } else if (action.action === 'SUSPEND' && action.subjectId) {
+      // Seulement la suspension contestée : une autre, prononcée depuis, reste en vigueur.
       const n = await this.prisma.user.updateMany({
         where: {
           id: action.subjectId,
-          communitySuspendedUntil: { not: null },
+          communitySuspendedUntil: action.suspendedUntil ?? { not: null },
         },
         data: { communitySuspendedUntil: null },
       });
-      await this.prisma.communityProfile.updateMany({
-        where: { userId: action.subjectId },
-        data: { suspendedUntil: null },
-      });
       if (n.count > 0) {
+        await this.prisma.communityProfile.updateMany({
+          where: { userId: action.subjectId },
+          data: { suspendedUntil: null },
+        });
         await this.prisma.communityModerationAction.create({
           data: {
             action: 'UNSUSPEND',
@@ -636,7 +1139,50 @@ export class CommunityModerationService {
         });
       }
     }
-    // DELETE : le contenu n'existe plus ; l'annulation est consignée et notifiée à l'auteur.
+    // DELETE : contenu ou avatar effacé ; l'annulation est consignée et notifiée à son auteur, qui
+    // peut le publier de nouveau.
+  }
+
+  /** Recours accueilli contre un remplacement de pseudo : l'ancien pseudo revient à son titulaire. */
+  private async giveHandleBack(
+    action: CommunityModerationAction,
+    operatorId: string,
+    statement: string,
+  ): Promise<void> {
+    const userId = action.subjectId!;
+    const handle = action.targetId;
+    const key = handleKey(handle);
+    const now = new Date();
+    await this.prisma.$transaction(async (tx) => {
+      const profile = await tx.communityProfile.findUnique({
+        where: { userId },
+        select: { handleKey: true },
+      });
+      await tx.communityHandleHold.deleteMany({
+        where: { handleKey: key, userId: null },
+      });
+      if (profile) {
+        await claimHandle(tx, key, userId, now);
+        await tx.communityProfile.update({
+          where: { userId },
+          data: { handle, handleKey: key },
+        });
+      } else {
+        // Parti entre-temps : le pseudo l'attend, comme après tout départ.
+        await holdHandle(tx, key, userId, now);
+      }
+      await tx.communityModerationAction.create({
+        data: {
+          action: 'RESTORE',
+          targetType: 'USER',
+          targetId: handle,
+          subjectId: userId,
+          operatorId,
+          statement,
+          notifiedAt: now,
+        },
+      });
+    });
   }
 
   // -------------------------------------------------------------------------
@@ -731,11 +1277,18 @@ export class CommunityModerationService {
         'This decision cannot be appealed (already appealed, not appealable, or deadline passed).',
       );
     }
+    const text = cleanText(dto.text);
+    if (!hasVisibleText(text)) {
+      throw badRequest(
+        CommunityErrorCode.STATEMENT_REQUIRED,
+        'Explain why you contest this decision.',
+      );
+    }
     const res = await this.prisma.communityModerationAction.updateMany({
       where: { id: actionId, appealStatus: 'NONE' },
       data: {
         appealStatus: 'PENDING',
-        appealText: cleanText(dto.text),
+        appealText: text,
         appealedAt: new Date(),
       },
     });
@@ -745,13 +1298,23 @@ export class CommunityModerationService {
         'This decision has already been appealed.',
       );
     }
+    if (action.targetType === 'USER' && action.action === 'HIDE') {
+      // Pseudo contesté : retenu le temps de l'examen, même si le recours arrive le dernier jour.
+      await this.prisma.communityHandleHold.updateMany({
+        where: { handleKey: handleKey(action.targetId), userId: null },
+        data: {
+          expiresAt: new Date(Date.now() + APPEAL_WINDOW_DAYS * DAY_MS),
+        },
+      });
+    }
+    this.alerts.appealed(actionId);
     return this.myDecision(userId, actionId);
   }
 
   /**
-   * Mes signalements (DSA art. 16(5)) : statut (OPEN, ACTIONED, DISMISSED) et décision prise,
-   * sans exposé des motifs ni identité de l'auteur du contenu. Un signalement disparaît avec le
-   * contenu supprimé (sa décision a été notifiée par e-mail avant la suppression).
+   * Mes signalements (DSA art. 16(5)), contenus et membres confondus : statut (OPEN, ACTIONED,
+   * DISMISSED) et décision prise, sans exposé des motifs ni identité de l'auteur du contenu. Un
+   * contenu supprimé depuis reste dans l'historique (`targetId` null).
    */
   async myReports(
     userId: string,
@@ -759,28 +1322,60 @@ export class CommunityModerationService {
     limit: number,
   ) {
     await this.access.loadActor(userId);
-    const cursor = decodeCursor(cursorRaw);
-    const rows = await this.prisma.communityReport.findMany({
-      where: { reporterId: userId, ...afterCursor(cursor) },
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    const query = {
+      where: { reporterId: userId, ...afterCursor(decodeCursor(cursorRaw)) },
+      orderBy: [{ createdAt: 'desc' as const }, { id: 'desc' as const }],
       take: limit + 1,
-      select: {
-        id: true,
-        postId: true,
-        commentId: true,
-        reason: true,
-        status: true,
-        createdAt: true,
-        resolvedAt: true,
-        decision: { select: { action: true, reason: true, createdAt: true } },
-      },
-    });
+    };
+    const select = {
+      id: true,
+      reason: true,
+      status: true,
+      createdAt: true,
+      resolvedAt: true,
+      decision: { select: { action: true, reason: true, createdAt: true } },
+    };
+    const [contents, members] = await Promise.all([
+      this.prisma.communityReport.findMany({
+        ...query,
+        select: { ...select, postId: true, commentId: true, targetType: true },
+      }),
+      this.prisma.communityUserReport.findMany({
+        ...query,
+        select: {
+          ...select,
+          profile: {
+            select: { communityProfile: { select: { handle: true } } },
+          },
+        },
+      }),
+    ]);
+    const rows = [
+      ...contents.map(({ postId, commentId, targetType, ...r }) => ({
+        ...r,
+        targetType: targetType ?? (postId ? 'POST' : 'COMMENT'),
+        targetId: postId ?? commentId,
+        targetHandle: null as string | null,
+      })),
+      ...members.map(({ profile, ...r }) => ({
+        ...r,
+        targetType: 'USER' as const,
+        targetId: null as string | null,
+        targetHandle: profile.communityProfile?.handle ?? null,
+      })),
+    ].sort(
+      (a, b) =>
+        b.createdAt.getTime() - a.createdAt.getTime() || (b.id > a.id ? 1 : -1),
+    );
     const page = paginate(rows, limit);
     return {
       items: page.items.map((r) => ({
         id: r.id,
-        targetType: r.postId ? ('POST' as const) : ('COMMENT' as const),
-        targetId: (r.postId ?? r.commentId)!,
+        targetType: r.targetType,
+        targetId: r.targetId,
+        targetHandle: r.targetHandle,
+        /** Faux : contenu supprimé, membre parti. */
+        targetExists: (r.targetId ?? r.targetHandle) !== null,
         reason: r.reason,
         reasonLabel: reasonLabel(r.reason, 'en'),
         status: r.status,
@@ -841,16 +1436,24 @@ export class CommunityModerationService {
         }
         body = target ? excerpt(target.body) : null;
       }
-      const res = await this.notify(action, body);
+      const res = await this.notify(action, body, undefined, true);
       if (res.notifiedAt) decisions++;
     }
-    const reports = await this.notifyReporters(
-      {
-        status: { not: 'OPEN' },
-        resolvedAt: { gte: since },
-      },
-      NOTIFICATION_RETRY_MAX_PER_RUN,
-    );
+    const closed = {
+      status: { not: 'OPEN' as const },
+      resolvedAt: { gte: since },
+    };
+    const reports =
+      (await this.notifyReporters(
+        'content',
+        closed,
+        NOTIFICATION_RETRY_MAX_PER_RUN,
+      )) +
+      (await this.notifyReporters(
+        'user',
+        closed,
+        NOTIFICATION_RETRY_MAX_PER_RUN,
+      ));
     return { decisions, reports };
   }
 
@@ -874,15 +1477,18 @@ export class CommunityModerationService {
 
   /** Rattache les signalements clos à la décision et en informe leurs auteurs. */
   private async decideReports(
-    reportIds: string[],
+    { table, ids }: ClosedReports,
     action: CommunityModerationAction,
   ): Promise<void> {
-    if (reportIds.length === 0) return;
-    await this.prisma.communityReport.updateMany({
-      where: { id: { in: reportIds } },
-      data: { decisionId: action.id },
-    });
-    await this.notifyReporters({ id: { in: reportIds } }, reportIds.length);
+    if (ids.length === 0) return;
+    const where = { id: { in: ids } };
+    const data = { decisionId: action.id };
+    if (table === 'content') {
+      await this.prisma.communityReport.updateMany({ where, data });
+    } else {
+      await this.prisma.communityUserReport.updateMany({ where, data });
+    }
+    await this.notifyReporters(table, where, ids.length);
   }
 
   /**
@@ -891,32 +1497,51 @@ export class CommunityModerationService {
    * qu'après un envoi réussi : les échecs sont relancés par la maintenance.
    */
   private async notifyReporters(
-    where: Prisma.CommunityReportWhereInput,
+    table: ClosedReports['table'],
+    filter: Prisma.CommunityReportWhereInput &
+      Prisma.CommunityUserReportWhereInput,
     take: number,
   ): Promise<number> {
-    const rows = await this.prisma.communityReport.findMany({
-      where: {
-        ...where,
-        notifiedAt: null,
-        decisionId: { not: null },
-        reporter: { email: { not: null } },
-      },
-      orderBy: { createdAt: 'asc' },
-      take,
-      select: {
-        id: true,
-        postId: true,
-        reason: true,
-        createdAt: true,
-        decision: { select: { action: true } },
-        reporter: { select: { email: true, locale: true } },
-      },
-    });
+    const where = {
+      ...filter,
+      notifiedAt: null,
+      decisionId: { not: null },
+      reporter: { email: { not: null } },
+    };
+    const orderBy = { createdAt: 'asc' as const };
+    const select = {
+      id: true,
+      reason: true,
+      createdAt: true,
+      decision: { select: { action: true } },
+      reporter: { select: { email: true, locale: true } },
+    };
+    const rows: ReporterNotice[] =
+      table === 'content'
+        ? (
+            await this.prisma.communityReport.findMany({
+              where,
+              orderBy,
+              take,
+              select: { ...select, postId: true, targetType: true },
+            })
+          ).map(({ postId, targetType, ...r }) => ({
+            ...r,
+            targetType: targetType ?? (postId ? 'POST' : 'COMMENT'),
+          }))
+        : (
+            await this.prisma.communityUserReport.findMany({
+              where,
+              orderBy,
+              take,
+              select,
+            })
+          ).map((r) => ({ ...r, targetType: 'USER' }));
     let sent = 0;
     for (const r of rows) {
       if (!r.decision || !r.reporter.email) continue;
       const rendered = renderReportDecision(r.reporter.locale, {
-        targetType: r.postId ? 'POST' : 'COMMENT',
+        targetType: r.targetType,
         reportReason: r.reason,
         reportedAt: r.createdAt,
         action: r.decision.action,
@@ -932,10 +1557,12 @@ export class CommunityModerationService {
         );
         continue;
       }
-      await this.prisma.communityReport.update({
+      const done = {
         where: { id: r.id },
         data: { notifiedAt: new Date() },
-      });
+      };
+      if (table === 'content') await this.prisma.communityReport.update(done);
+      else await this.prisma.communityUserReport.update(done);
       sent++;
     }
     return sent;
@@ -958,7 +1585,8 @@ export class CommunityModerationService {
       targetId: a.targetType === 'USER' ? null : a.targetId,
       reason: a.reason,
       reasonLabel: reasonLabel(a.reason, 'en'),
-      statement: a.statement,
+      // Les anciens masquages automatiques citent le seuil : jamais renvoyé.
+      statement: a.action === 'AUTO_HIDE' ? AUTO_HIDE_STATEMENT : a.statement,
       automated: a.automated,
       suspendedUntil: a.suspendedUntil,
       createdAt: a.createdAt,
@@ -996,7 +1624,12 @@ export class CommunityModerationService {
     action: CommunityModerationAction,
     contentExcerpt: string | null,
     appealOutcome?: 'UPHELD' | 'REVERSED',
+    retry = false,
   ): Promise<CommunityModerationAction> {
+    // Une relance de la maintenance ne rouvre pas la ligne d'activité.
+    if (action.subjectId && !retry) {
+      await this.activity.moderated(action.subjectId, action.id);
+    }
     const user = action.subjectId
       ? await this.prisma.user.findUnique({
           where: { id: action.subjectId },
@@ -1050,7 +1683,7 @@ export class CommunityModerationService {
     type: ContentType,
     id: string,
     status: 'ACTIONED' | 'DISMISSED',
-  ): Promise<{ total: number; ids: string[] }> {
+  ): Promise<ClosedReports> {
     const where = type === 'POST' ? { postId: id } : { commentId: id };
     const total = await this.prisma.communityReport.count({ where });
     const open = await this.prisma.communityReport.findMany({
@@ -1064,7 +1697,27 @@ export class CommunityModerationService {
         data: { status, resolvedAt: new Date() },
       });
     }
-    return { total, ids };
+    return { table: 'content', total, ids };
+  }
+
+  private async closeMemberReports(
+    profileUserId: string,
+    status: 'ACTIONED' | 'DISMISSED',
+  ): Promise<ClosedReports> {
+    const where = { profileUserId };
+    const total = await this.prisma.communityUserReport.count({ where });
+    const open = await this.prisma.communityUserReport.findMany({
+      where: { ...where, status: 'OPEN' },
+      select: { id: true },
+    });
+    const ids = open.map((r) => r.id);
+    if (ids.length > 0) {
+      await this.prisma.communityUserReport.updateMany({
+        where: { id: { in: ids }, status: 'OPEN' },
+        data: { status, resolvedAt: new Date() },
+      });
+    }
+    return { table: 'user', total, ids };
   }
 
   private async loadTarget(
@@ -1080,6 +1733,7 @@ export class CommunityModerationService {
           status: true,
           body: true,
           reviewedAt: true,
+          editedAt: true,
         },
       });
       return p ? { type, ...p } : null;
@@ -1092,25 +1746,11 @@ export class CommunityModerationService {
         status: true,
         body: true,
         reviewedAt: true,
+        editedAt: true,
         post: { select: { id: true, status: true, authorId: true } },
       },
     });
     return c ? { type, ...c } : null;
-  }
-
-  private async requireTarget(type: ContentType, id: string) {
-    const target = await this.loadTarget(type, id);
-    if (!target) throw notFound();
-    return target;
-  }
-
-  private async requireProfile(handle: string) {
-    const profile = await this.prisma.communityProfile.findUnique({
-      where: { handleKey: handleKey(handle) },
-      select: { userId: true },
-    });
-    if (!profile) throw notFound();
-    return profile;
   }
 
   /** Visible par `viewerId` : publié (et publication parente publiée), aucun blocage. */
@@ -1153,7 +1793,11 @@ export class CommunityModerationService {
   }
 
   /** Contenu tel que le voit un opérateur (pseudo de l'auteur, jamais son e-mail). */
-  private async operatorContent(type: ContentType, id: string) {
+  private async operatorContent(
+    operatorId: string,
+    type: ContentType,
+    id: string,
+  ) {
     if (type === 'POST') {
       const p = await this.prisma.communityPost.findUnique({
         where: { id },
@@ -1165,6 +1809,8 @@ export class CommunityModerationService {
           hiddenAt: true,
           reviewedAt: true,
           createdAt: true,
+          editedAt: true,
+          authorId: true,
           media: {
             orderBy: { position: 'asc' },
             select: {
@@ -1191,6 +1837,8 @@ export class CommunityModerationService {
         hiddenAt: p.hiddenAt,
         reviewedAt: p.reviewedAt,
         createdAt: p.createdAt,
+        editedAt: p.editedAt,
+        isMine: p.authorId === operatorId,
         media: p.media.map((m) => this.media.view(m)),
         authorHandle: p.author.communityProfile?.handle ?? null,
       };
@@ -1205,6 +1853,8 @@ export class CommunityModerationService {
         hiddenAt: true,
         reviewedAt: true,
         createdAt: true,
+        editedAt: true,
+        authorId: true,
         author: { select: { communityProfile: { select: { handle: true } } } },
       },
     });
@@ -1219,6 +1869,8 @@ export class CommunityModerationService {
       hiddenAt: c.hiddenAt,
       reviewedAt: c.reviewedAt,
       createdAt: c.createdAt,
+      editedAt: c.editedAt,
+      isMine: c.authorId === operatorId,
       media: [],
       authorHandle: c.author.communityProfile?.handle ?? null,
     };
@@ -1232,10 +1884,35 @@ const REMOVING_ACTIONS: readonly CommunityModerationActionType[] = [
   'DELETE',
 ];
 
-function excerpt(body: string): string | null {
-  const text = body.replace(/\s+/g, ' ').trim();
-  if (!text) return null;
-  return text.length > EXCERPT_LENGTH
-    ? `${text.slice(0, EXCERPT_LENGTH - 1)}…`
-    : text;
+/** Précisions laissées par les auteurs des signalements. */
+const REPORT_DETAILS = {
+  select: { details: true, reason: true, createdAt: true },
+  orderBy: { createdAt: 'desc' as const },
+  take: 10,
+};
+
+const TEMPORARY_HANDLE_PREFIX = {
+  fr: 'membre',
+  en: 'member',
+  de: 'mitglied',
+  es: 'miembro',
+  it: 'membro',
+  pt: 'membro',
+};
+/** Sans voyelle ni caractère ambigu : un pseudo provisoire ne forme aucun mot. */
+const HANDLE_ALPHABET = 'bcdfghjkmnpqrstvwxz2456789';
+
+function countByReason(
+  groups: { reason: CommunityReason; _count: { _all: number } }[],
+): Record<string, number> {
+  return Object.fromEntries(groups.map((g) => [g.reason, g._count._all]));
+}
+
+/** Suite d'une file paginée par décalage, lue avec `take: limit + 1`. */
+function offsetPage(read: number, limit: number, offset: number) {
+  return {
+    offset,
+    limit,
+    nextOffset: read > limit ? offset + limit : null,
+  };
 }

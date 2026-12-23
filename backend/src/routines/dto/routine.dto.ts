@@ -8,6 +8,22 @@ import {
   MaxLength,
 } from 'class-validator';
 import type { Prisma } from '@prisma/client';
+import { PaginationQueryDto } from '../../common/dto/pagination-query.dto';
+
+/** Langue d'affichage des noms de routines recommandées ; absente : celle du compte. */
+export const ROUTINE_LOCALES = ['fr', 'en', 'es', 'de', 'it', 'pt'] as const;
+
+export class RoutineLocaleQueryDto {
+  @IsOptional()
+  @IsIn(ROUTINE_LOCALES)
+  locale?: string;
+}
+
+export class RoutineListQueryDto extends PaginationQueryDto {
+  @IsOptional()
+  @IsIn(ROUTINE_LOCALES)
+  locale?: string;
+}
 
 export const routineTypes = [
   'nourrissage',

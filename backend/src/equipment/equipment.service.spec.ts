@@ -301,6 +301,21 @@ describe('EquipmentService', () => {
       expect(sizeResult.recommendations).toEqual([]);
     });
 
+    it('traduit un libellé générique de la base, laisse tel quel un libellé écrit par l’équipe', async () => {
+      mockPrismaService.recommendedEquipment.findMany.mockResolvedValue([
+        { ...mockEquipment, category: 'uvb', label: 'Éclairage UVB' },
+        { ...mockEquipment, category: 'uvb', label: 'Tube UVB 10 %' },
+      ]);
+
+      const result = (await service.getRecommendedEquipment(123)) as {
+        recommendations: { label: string; labelKey?: string }[];
+      };
+
+      expect(result.recommendations[0].labelKey).toBe('uvb');
+      expect(result.recommendations[1]).not.toHaveProperty('labelKey');
+      expect(result.recommendations[1].label).toBe('Tube UVB 10 %');
+    });
+
     it('ne renvoie jamais de liste de produits (aucune donnée inventée)', async () => {
       mockPrismaService.recommendedEquipment.findMany.mockResolvedValue([
         mockEquipment,
@@ -404,26 +419,6 @@ describe('EquipmentService', () => {
         mockPrismaService.recommendedEquipment.delete,
       ).toHaveBeenCalledWith({
         where: { id: 'equip-123' },
-      });
-    });
-  });
-
-  describe('getCategories', () => {
-    it('should return distinct categories', async () => {
-      mockPrismaService.recommendedEquipment.findMany.mockResolvedValue([
-        { category: 'terrarium' },
-        { category: 'heating' },
-        { category: 'lighting' },
-      ]);
-
-      const result = await service.getCategories();
-
-      expect(result).toEqual(['terrarium', 'heating', 'lighting']);
-      expect(
-        mockPrismaService.recommendedEquipment.findMany,
-      ).toHaveBeenCalledWith({
-        select: { category: true },
-        distinct: ['category'],
       });
     });
   });

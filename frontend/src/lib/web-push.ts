@@ -3,19 +3,20 @@
  * (`pushManager.subscribe` avec la clé VAPID du backend) et désinscription.
  *
  * Web uniquement : sur l'app native (Capacitor), le push passe par les services natifs
- * (W6) et aucun service worker n'est enregistré. Rien ici ne s'exécute au chargement :
- * le service worker n'est enregistré qu'à la première activation par l'utilisateur
- * (la permission est demandée sur un clic, jamais automatiquement).
+ * (W6) et aucun service worker n'est enregistré. La permission est demandée sur un clic,
+ * jamais automatiquement.
  */
 import { authFetch } from '@/lib/api';
 import { API_URL } from '@/lib/config';
+import { SERVICE_WORKER_URL, registerServiceWorker } from '@/lib/service-worker';
 
-export const SERVICE_WORKER_URL = '/sw.js';
+export { SERVICE_WORKER_URL };
 
 /** Avec ou sans abonnement actif dans CE navigateur, et pourquoi pas le cas échéant. */
 export type PushStatus =
   | 'unsupported' // navigateur sans Service Worker / Push / Notification, ou app native
   | 'unavailable' // backend sans clés VAPID (clé publique absente)
+  | 'paused' // comme `unavailable`, mais ce navigateur est abonné : on peut encore l'en retirer
   | 'denied' // permission refusée dans le navigateur
   | 'subscribed'
   | 'unsubscribed';
@@ -57,7 +58,7 @@ export function urlBase64ToUint8Array(base64Url: string): Uint8Array<ArrayBuffer
 /** Clé publique VAPID du backend, ou null si le push n'y est pas configuré (ou injoignable). */
 export async function fetchVapidPublicKey(): Promise<string | null> {
   try {
-    const res = await fetch(`${API_URL}/notifications/vapid-public-key`);
+    const res = await authFetch(`${API_URL}/notifications/vapid-public-key`);
     if (!res.ok) return null;
     const data = (await res.json()) as { publicKey?: unknown };
     return typeof data.publicKey === 'string' && data.publicKey.length > 0
@@ -88,11 +89,12 @@ function sameKey(subscription: PushSubscription, publicKey: string): boolean {
   return a.length === b.length && a.every((v, i) => v === b[i]);
 }
 
+/** Statut HTTP de la réponse, 0 si le serveur est injoignable. */
 async function sendToBackend(
   token: string,
   method: 'POST' | 'DELETE',
   body: unknown,
-): Promise<boolean> {
+): Promise<number> {
   try {
     // authFetch : jeton expiré → refresh puis rejeu (W1-01).
     const res = await authFetch(`${API_URL}/users/me/push-subscriptions`, {
@@ -102,11 +104,16 @@ async function sendToBackend(
         Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(body),
-    });
-    return res.ok;
+    }, { quiet: method === 'DELETE' });
+    return res.status;
   } catch {
-    return false;
+    return 0;
   }
+}
+
+function register(token: string, subscription: PushSubscription): Promise<number> {
+  const { endpoint, keys } = subscription.toJSON();
+  return sendToBackend(token, 'POST', { endpoint, keys: { p256dh: keys?.p256dh, auth: keys?.auth } });
 }
 
 /**
@@ -138,7 +145,7 @@ export async function resolvePushStatus(
   token?: string | null,
 ): Promise<PushStatus> {
   if (!isWebPushSupported()) return 'unsupported';
-  if (!publicKey) return 'unavailable';
+  if (!publicKey) return (await getCurrentSubscription()) ? 'paused' : 'unavailable';
   if (Notification.permission === 'denied') return 'denied';
   if (Notification.permission === 'granted') {
     const sub = await getCurrentSubscription();
@@ -167,7 +174,7 @@ export async function subscribeToPush(
     if (permission === 'denied') return { status: 'denied' };
     if (permission !== 'granted') return { status: 'dismissed' };
 
-    await navigator.serviceWorker.register(SERVICE_WORKER_URL, { scope: '/' });
+    await registerServiceWorker();
     const registration = await navigator.serviceWorker.ready;
 
     let subscription = await registration.pushManager.getSubscription();
@@ -177,18 +184,23 @@ export async function subscribeToPush(
       await subscription.unsubscribe();
       subscription = null;
     }
-    const created = subscription === null;
-    subscription ??= await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(publicKey),
-    });
+    const subscribe = () =>
+      registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey),
+      });
+    let created = subscription === null;
+    subscription ??= await subscribe();
 
-    const json = subscription.toJSON();
-    const ok = await sendToBackend(token, 'POST', {
-      endpoint: json.endpoint,
-      keys: { p256dh: json.keys?.p256dh, auth: json.keys?.auth },
-    });
-    if (!ok) {
+    let status = await register(token, subscription);
+    if (status === 403 && !created) {
+      // Abonnement laissé par un autre compte sur ce navigateur : il lui est retiré, un neuf le remplace.
+      await subscription.unsubscribe();
+      subscription = await subscribe();
+      created = true;
+      status = await register(token, subscription);
+    }
+    if (status < 200 || status >= 300) {
       // Le serveur ne connaît pas cet abonnement : on ne garde pas un abonnement orphelin.
       if (created) await subscription.unsubscribe().catch(() => false);
       return { status: 'error' };
@@ -199,16 +211,37 @@ export async function subscribeToPush(
   }
 }
 
+/** Redonne au serveur l'abonnement de ce navigateur, s'il existe (un nouveau mot de passe les retire tous). */
+export async function restoreSubscription(token: string): Promise<void> {
+  const subscription = await getCurrentSubscription();
+  if (subscription) await register(token, subscription);
+}
+
 /** Désactive les notifications de ce navigateur (serveur puis navigateur). */
 export async function unsubscribeFromPush(token: string): Promise<boolean> {
   try {
     const subscription = await getCurrentSubscription();
     if (!subscription) return true;
-    // Un échec serveur n'empêche pas la désinscription locale : l'abonnement orphelin est
-    // purgé par le backend à la première réponse 404/410.
-    await sendToBackend(token, 'DELETE', { endpoint: subscription.endpoint });
-    return await subscription.unsubscribe();
+    // Le navigateur se désabonne sans attendre le serveur : une déconnexion hors ligne ou un onglet
+    // fermé ne doit pas laisser arriver les rappels du compte. Un abonnement orphelin côté serveur
+    // y est purgé à la première réponse 404/410.
+    const [, done] = await Promise.all([
+      sendToBackend(token, 'DELETE', { endpoint: subscription.endpoint }),
+      subscription.unsubscribe(),
+    ]);
+    return done;
   } catch {
     return false;
   }
+}
+
+/**
+ * Après une connexion : abandonne l'abonnement qu'un autre compte a laissé dans ce navigateur, sans
+ * quoi ses rappels continueraient d'arriver ici. Le serveur oublie l'ancienne adresse au premier
+ * envoi refusé (404/410).
+ */
+export async function releaseForeignSubscription(token: string): Promise<void> {
+  const subscription = await getCurrentSubscription();
+  if (!subscription || (await isEndpointOwned(token, subscription.endpoint)) !== false) return;
+  await subscription.unsubscribe().catch(() => false);
 }

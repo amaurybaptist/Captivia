@@ -11,6 +11,16 @@ import { ConfigService } from '@nestjs/config';
 import helmet from 'helmet';
 import { resolveTrustProxy } from './config/trust-proxy';
 import { applyBodyLimits } from './config/body-limits';
+import {
+  describeDisabledFeatures,
+  describeSettingsProblems,
+  readFeatureStatus,
+} from './config/feature-status';
+import {
+  configureHttpServer,
+  drainIdleConnections,
+} from './config/http-server';
+import { assertMigrationsApplied } from './config/migrations-guard';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -20,9 +30,10 @@ async function bootstrap() {
   app.useLogger(app.get(PinoLogger));
   const logger = new Logger('Bootstrap');
 
-  // Trust proxy: à activer UNIQUEMENT derrière un reverse proxy de confiance (nginx, traefik…).
-  // Avec 'trust proxy' actif, Express extrait la vraie IP client depuis X-Forwarded-For
-  // (entrée ajoutée par le proxy, non spoofable). Sans proxy, request.ip = adresse socket.
+  // Trust proxy : à activer UNIQUEMENT derrière un reverse proxy de confiance (nginx, traefik…).
+  // Express lit alors request.ip dans l'entrée de X-Forwarded-For ajoutée par ce proxy. Derrière
+  // Cloudflare + Render, cette entrée est un nœud partagé : l'IP du visiteur vient de
+  // CLIENT_IP_HEADER (common/http/client-ip.ts).
   // TRUST_PROXY : 'true' (= 1 saut), un entier N (nombre de proxies de confiance devant l'app),
   // ou absent/'false' (désactivé).
   app.set('trust proxy', resolveTrustProxy(process.env.TRUST_PROXY));
@@ -87,11 +98,27 @@ async function bootstrap() {
     10,
   );
 
+  try {
+    await assertMigrationsApplied(app.get(PrismaService), logger);
+  } catch (error) {
+    logger.error((error as Error).message);
+    // Les journaux restent en tampon jusqu'à l'écoute : sans cela, le motif du refus serait perdu.
+    app.flushLogs();
+    process.exit(1);
+  }
+
+  const httpServer = app.getHttpServer();
+  configureHttpServer(httpServer);
   await app.listen(port, host);
   logger.log(`Application is running on: http://localhost:${port}`);
   logger.log(`Network: http://<votre-ip>:${port} (pour accès téléphone)`);
   logger.log(`Cache TTL: ${cacheTtl}s`);
   logger.log(`CORS enabled for: ${corsOrigins.join(', ')}`);
+  const features = readFeatureStatus();
+  const disabledFeatures = describeDisabledFeatures(features);
+  if (disabledFeatures) logger.warn(disabledFeatures);
+  const settingsProblems = describeSettingsProblems(features);
+  if (settingsProblems) logger.error(settingsProblems);
 
   // Arrêt gracieux : ferme le serveur HTTP, déconnecte Prisma, puis sort avec le code 0.
   const shutdown = async (signal: string) => {
@@ -101,6 +128,7 @@ async function bootstrap() {
       process.exit(1);
     }, 10000);
     forceExit.unref();
+    drainIdleConnections(httpServer);
     try {
       await app.close();
       await app.get(PrismaService, { strict: false }).$disconnect();

@@ -70,6 +70,7 @@ describe('SpeciesController', () => {
         20,
         0,
         expect.any(Object),
+        'catalog',
       );
     });
 
@@ -88,6 +89,7 @@ describe('SpeciesController', () => {
         20,
         0,
         expect.any(Object),
+        'catalog',
       );
     });
   });
@@ -103,16 +105,16 @@ describe('SpeciesController', () => {
 
       mockSpeciesService.getSpecies.mockResolvedValue(mockSpecies);
 
-      const result = await controller.getSpecies({ id: '1' });
+      const result = await controller.getSpecies({ id: '1' }, { locale: 'de' });
 
       expect(result).toEqual(mockSpecies);
-      expect(mockSpeciesService.getSpecies).toHaveBeenCalledWith('1');
+      expect(mockSpeciesService.getSpecies).toHaveBeenCalledWith('1', 'de');
     });
 
     it('should throw NotFoundException for non-numeric id', async () => {
-      await expect(controller.getSpecies({ id: 'invalid' })).rejects.toThrow(
-        'Species not found',
-      );
+      await expect(
+        controller.getSpecies({ id: 'invalid' }, {}),
+      ).rejects.toThrow('Species not found');
       expect(mockSpeciesService.getSpecies).not.toHaveBeenCalled();
     });
 
@@ -121,66 +123,8 @@ describe('SpeciesController', () => {
         new NotFoundException('Species with ID 999999 not found'),
       );
 
-      await expect(controller.getSpecies({ id: '999999' })).rejects.toThrow(
+      await expect(controller.getSpecies({ id: '999999' }, {})).rejects.toThrow(
         'Species not found',
-      );
-    });
-  });
-
-  describe('getVernacularNames', () => {
-    it('should get vernacular names for species', async () => {
-      const mockNames = [
-        {
-          language: 'french',
-          name: 'Boa constrictor',
-        },
-      ];
-
-      mockSpeciesService.getVernacularNames.mockResolvedValue({
-        results: mockNames,
-        source: 'gbif',
-      });
-
-      const result = await controller.getVernacularNames({ id: 'test-id' });
-
-      expect(result).toEqual(mockNames);
-      expect(mockSpeciesService.getVernacularNames).toHaveBeenCalledWith(
-        'test-id',
-      );
-    });
-  });
-
-  describe('getIucn', () => {
-    it('should get IUCN status for species', async () => {
-      const mockIucn = {
-        iucnRedListCategory: 'LC',
-      };
-
-      mockSpeciesService.getIucn.mockResolvedValue(mockIucn);
-
-      const result = await controller.getIucn({ id: 'test-id' });
-
-      expect(result).toEqual(mockIucn);
-      expect(mockSpeciesService.getIucn).toHaveBeenCalledWith('test-id');
-    });
-  });
-
-  describe('getDistributions', () => {
-    it('should get distribution data for species', async () => {
-      const mockDistributions = [
-        {
-          country: 'France',
-          countryCode: 'FR',
-        },
-      ];
-
-      mockSpeciesService.getDistributions.mockResolvedValue(mockDistributions);
-
-      const result = await controller.getDistributions({ id: 'test-id' });
-
-      expect(result).toEqual(mockDistributions);
-      expect(mockSpeciesService.getDistributions).toHaveBeenCalledWith(
-        'test-id',
       );
     });
   });
@@ -204,42 +148,6 @@ describe('SpeciesController', () => {
 
       expect(result).toEqual(mockMedia);
       expect(mockSpeciesService.getMedia).toHaveBeenCalledWith('test-id');
-    });
-  });
-
-  describe('getMetrics', () => {
-    it('should get metrics for species', async () => {
-      const mockMetrics = {
-        occurrences: 1000,
-        observations: 500,
-        lastUpdated: new Date(),
-      };
-
-      mockSpeciesService.getMetrics.mockResolvedValue(mockMetrics);
-
-      const result = await controller.getMetrics({ id: 'test-id' });
-
-      expect(result).toEqual(mockMetrics);
-      expect(mockSpeciesService.getMetrics).toHaveBeenCalledWith('test-id');
-    });
-  });
-
-  describe('countOccurrences', () => {
-    it('should count occurrences for species', async () => {
-      const mockCount = {
-        count: 1000,
-        limit: 20,
-        offset: 0,
-      };
-
-      mockSpeciesService.countOccurrences.mockResolvedValue(mockCount);
-
-      const result = await controller.countOccurrences({ id: 'test-id' });
-
-      expect(result).toEqual(mockCount);
-      expect(mockSpeciesService.countOccurrences).toHaveBeenCalledWith(
-        'test-id',
-      );
     });
   });
 });

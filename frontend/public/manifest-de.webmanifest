@@ -1,0 +1,109 @@
+{
+  "name": "Captivia, Gesundheitsheft für Tiere",
+  "short_name": "Captivia",
+  "description": "Impfungen, Behandlungen, Gewicht und Termine Ihrer Tiere, mit rechtzeitigen Erinnerungen und Artenporträts.",
+  "lang": "de",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/de/mes-animaux",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
+  "categories": [
+    "lifestyle",
+    "health",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kalender",
+      "url": "/de/agenda",
+      "icons": [
+        {
+          "src": "/icons/shortcut-agenda.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Meine Tiere",
+      "url": "/de/mes-animaux/liste",
+      "icons": [
+        {
+          "src": "/icons/shortcut-animals.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Artenporträts",
+      "url": "/de/especes",
+      "icons": [
+        {
+          "src": "/icons/shortcut-species.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-de.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Der Tag Ihrer Tiere"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-de.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Der Pflegekalender"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-de.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Die Akte eines Tieres"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-de.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Der Tag Ihrer Tiere"
+    }
+  ]
+}

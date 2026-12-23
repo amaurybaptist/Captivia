@@ -135,6 +135,35 @@ describe('lib/api — refresh token sur 401', () => {
     expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe('refresh-1');
   });
 
+  describe('session d’un autre compte ouverte entre-temps', () => {
+    const tokenOf = (sub: string) => `x.${Buffer.from(JSON.stringify({ sub, exp: 4102444800 })).toString('base64url')}.y`;
+
+    it('la requête de l’ancien compte n’est pas rejouée au nom du nouveau', async () => {
+      localStorage.setItem(TOKEN_KEY, tokenOf('bruno'));
+      localStorage.setItem(REFRESH_TOKEN_KEY, 'refresh-bruno');
+      fetchMock().mockResolvedValueOnce(jsonResponse(401, {}));
+      await expect(api.getMyAnimals(tokenOf('anna'))).rejects.toThrow();
+      expect(fetchMock()).toHaveBeenCalledTimes(1);
+      expect(logoutListener).not.toHaveBeenCalled();
+      expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe('refresh-bruno');
+    });
+
+    it('un renouvellement refusé trop tard ne déconnecte pas le nouveau compte', async () => {
+      localStorage.setItem(TOKEN_KEY, tokenOf('anna'));
+      localStorage.setItem(REFRESH_TOKEN_KEY, 'refresh-anna');
+      fetchMock().mockImplementation(async (url: string) => {
+        if (url.endsWith('/auth/refresh')) {
+          localStorage.setItem(TOKEN_KEY, tokenOf('bruno'));
+          localStorage.setItem(REFRESH_TOKEN_KEY, 'refresh-bruno');
+        }
+        return jsonResponse(401, {});
+      });
+      await expect(api.getMyAnimals(tokenOf('anna'))).rejects.toThrow();
+      expect(logoutListener).not.toHaveBeenCalled();
+      expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe('refresh-bruno');
+    });
+  });
+
   it('logoutAll / verifyEmail / resendVerification appellent les bons endpoints', async () => {
     fetchMock().mockResolvedValue(jsonResponse(200, { message: 'ok' }));
     await api.logoutAll('tok');

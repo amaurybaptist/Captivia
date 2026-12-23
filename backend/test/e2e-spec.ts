@@ -124,7 +124,7 @@ describe('API E2E Tests', () => {
 
   describe('Authentication Flow', () => {
     const testEmail = `test-${Date.now()}@captivia.com`;
-    const testPassword = 'password123';
+    const testPassword = 'gecko-lent-42';
 
     it('POST /auth/register should create a new user', async () => {
       const response = await request(httpServer(app))
@@ -436,12 +436,6 @@ describe('API E2E Tests', () => {
           expect(res.body).toHaveProperty('speciesId', 123);
           expect(res.body).toHaveProperty('disclaimer');
         });
-    });
-
-    it('GET /food/search should search food products', () => {
-      return request(httpServer(app))
-        .get('/food/search?q=dog+food')
-        .expect(200);
     });
 
     it('GET /equipment should return equipment', () => {

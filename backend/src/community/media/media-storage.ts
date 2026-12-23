@@ -16,8 +16,15 @@ export interface MediaStorage {
   put(key: string, body: Buffer, contentType: string): Promise<void>;
   /** Supprime l'objet ; idempotent (absent = succès). */
   delete(key: string): Promise<void>;
-  /** Contenu de l'objet, ou null s'il n'existe pas (pilote local : service HTTP des fichiers). */
+  /** Contenu de l'objet (public ou retiré), ou null s'il n'existe pas. */
   read(key: string): Promise<Buffer | null>;
+  /**
+   * Retire l'objet de l'accès public sans le détruire (contenu masqué, encore contestable) ;
+   * idempotent. Pilote local : rien à faire, l'API refuse déjà l'image d'un contenu masqué.
+   */
+  hide(key: string): Promise<void>;
+  /** Remet l'objet en accès public ; idempotent. */
+  publish(key: string): Promise<void>;
   /** URL publique stable de l'objet. */
   publicUrl(key: string): string;
 }

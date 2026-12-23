@@ -8,7 +8,7 @@ export type AgendaLocale = 'fr' | 'en' | 'de' | 'es' | 'it' | 'pt';
 export interface AgendaLabels {
   routineTypes: Record<string, string>;
   itemTypes: Record<
-    'routine' | 'medication' | 'vaccination' | 'vet_appointment',
+    'routine' | 'medication' | 'vaccination' | 'vet_appointment' | 'reminder',
     string
   >;
   calendarName: string;
@@ -37,6 +37,7 @@ const LABELS: Record<AgendaLocale, AgendaLabels> = {
       medication: 'Médicament',
       vaccination: 'Rappel de vaccin',
       vet_appointment: 'Rendez-vous vétérinaire',
+      reminder: 'Rappel personnel',
     },
     calendarName: 'Captivia - Agenda des soins',
     calendarDescription:
@@ -63,6 +64,7 @@ const LABELS: Record<AgendaLocale, AgendaLabels> = {
       medication: 'Medication',
       vaccination: 'Vaccine booster',
       vet_appointment: 'Vet appointment',
+      reminder: 'Personal reminder',
     },
     calendarName: 'Captivia - Care agenda',
     calendarDescription:
@@ -89,6 +91,7 @@ const LABELS: Record<AgendaLocale, AgendaLabels> = {
       medication: 'Medikament',
       vaccination: 'Impferinnerung',
       vet_appointment: 'Tierarzttermin',
+      reminder: 'Persönliche Erinnerung',
     },
     calendarName: 'Captivia - Pflegekalender',
     calendarDescription:
@@ -115,6 +118,7 @@ const LABELS: Record<AgendaLocale, AgendaLabels> = {
       medication: 'Medicamento',
       vaccination: 'Recordatorio de vacuna',
       vet_appointment: 'Cita veterinaria',
+      reminder: 'Recordatorio personal',
     },
     calendarName: 'Captivia - Agenda de cuidados',
     calendarDescription:
@@ -141,6 +145,7 @@ const LABELS: Record<AgendaLocale, AgendaLabels> = {
       medication: 'Farmaco',
       vaccination: 'Richiamo vaccino',
       vet_appointment: 'Appuntamento veterinario',
+      reminder: 'Promemoria personale',
     },
     calendarName: 'Captivia - Agenda delle cure',
     calendarDescription:
@@ -167,6 +172,7 @@ const LABELS: Record<AgendaLocale, AgendaLabels> = {
       medication: 'Medicamento',
       vaccination: 'Lembrete de vacina',
       vet_appointment: 'Consulta veterinária',
+      reminder: 'Lembrete pessoal',
     },
     calendarName: 'Captivia - Agenda de cuidados',
     calendarDescription:

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { API_URL } from '@/lib/config';
 import { isNative, tokenStorage } from '@/lib/platform';
 import { ApiError, api } from '@/lib/api';
@@ -10,15 +10,24 @@ import {
   TOKEN_REFRESHED_EVENT,
   USER_KEY,
   isJwtExpired,
+  isOtherAccount,
+  jwtSubject,
   readStorage,
   refreshAccessToken,
   removeStorage,
   writeStorage,
 } from '@/lib/session';
-import { unsubscribeFromPush } from '@/lib/web-push';
+import { forgetPersonalEntries } from '@/lib/device-data';
+import { setFlash } from '@/lib/flash';
+import { hardRestart } from '@/lib/hard-navigate';
+import { forgetLeftovers, forgetOfflineData } from '@/lib/offline/reads';
+import { DEFAULT_GUEST_RETENTION_DAYS, PARKED_GUESTS_KEY, parkGuest } from '@/lib/parked-guests';
+import { closeNotifications } from '@/lib/service-worker';
+import { clearSessionEnd, noteSessionEnd, type SessionEnd } from '@/lib/session-end';
+import { releaseForeignSubscription, unsubscribeFromPush } from '@/lib/web-push';
 import { PUSH_TOKEN_KEY, currentNativePushToken, unregisterNativePush } from '@/lib/native-push';
 
-interface User {
+export interface User {
   id: string;
   /** null pour un invité (mode « Essayer sans compte », cf. `isGuest`). */
   email: string | null;
@@ -31,13 +40,25 @@ interface User {
   isPremium: boolean;
   /** W2-04 : adresse e-mail vérifiée (absent dans les anciens caches = inconnu). */
   emailVerified?: boolean;
+  /** Fuseau IANA enregistré (heure des rappels et des e-mails). */
+  timezone?: string | null;
+  /** Conditions modifiées depuis la dernière acceptation (information, jamais un blocage). */
+  termsOutdated?: boolean;
+  /** Invité : jours sans utilisation après lesquels l'API efface le carnet. */
+  guestRetentionDays?: number;
+  createdAt?: string;
+}
+
+interface LoginOptions {
+  /** Le sort de la session invité en cours est réglé (animal rattaché, session mise de côté). */
+  guestSettled?: boolean;
 }
 
 interface AuthContextType {
   user: User | null;
   token: string | null;
   /** `refreshToken` : jeton opaque rotatif renvoyé par login / register (W1-01). */
-  login: (token: string, user: User, refreshToken?: string) => void;
+  login: (token: string, user: User, refreshToken?: string, options?: LoginOptions) => void;
   /** Remplace le jeton de session (ex. nouvelle paire après changement de mot de passe). */
   updateToken: (token: string, refreshToken?: string) => void;
   /** Déconnecte cet appareil (révoque le refresh token côté serveur, sans attendre). */
@@ -46,6 +67,8 @@ interface AuthContextType {
   logoutAll: () => Promise<void>;
   isLoading: boolean;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
+  /** Profil renvoyé par l'API après une modification : en mémoire et dans le stockage. */
+  saveUser: (user: User) => void;
   /**
    * Relit le profil (`GET /auth/me`) et met la session à jour (ex. Premium activé par le webhook
    * d'achat intégré). Null si aucune session ou en cas d'échec ; jamais de déconnexion ici.
@@ -59,6 +82,10 @@ function clearStoredSession() {
   removeStorage(TOKEN_KEY);
   removeStorage(REFRESH_TOKEN_KEY);
   removeStorage(USER_KEY);
+  // Après le retrait du jeton : une réponse encore en route ne peut plus rien réécrire.
+  forgetPersonalEntries();
+  void forgetOfflineData();
+  void closeNotifications();
   // W6-07 : session terminée sans passer par `logout()` (401 / `auth:logout`, session révoquée au
   // lancement…) : le jeton de push de l'appareil, encore connu, est invalidé auprès de FCM / APNs
   // (le serveur, injoignable avec cette session, le purgera sur UNREGISTERED). Après `logout()`,
@@ -84,6 +111,12 @@ function revokeRefreshToken(refreshToken: string | null, deviceToken: string | n
   }
 }
 
+/**
+ * Attente du renouvellement de session au lancement avant d'ouvrir l'app sur les données gardées :
+ * l'API peut mettre longtemps à répondre, et le jeton d'accès, court, est presque toujours expiré.
+ */
+const SLOW_LAUNCH_MS = 3_000;
+
 function parseStoredUser(raw: string): User | null {
   try {
     const parsed: unknown = JSON.parse(raw);
@@ -100,9 +133,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [nativeHydrated, setNativeHydrated] = useState(false);
+  /** 0 : stockage natif pas encore lu ; augmente si une session arrive après le délai de garde. */
+  const [nativeHydration, setNativeHydration] = useState(0);
 
-  const clearSession = useCallback(() => {
+  const userRef = useRef<User | null>(null);
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
+
+  /** `reason` : session terminée sans que cet onglet l'ait demandé (affiché à l'écran de connexion). */
+  const clearSession = useCallback((reason?: SessionEnd['reason']) => {
+    if (reason) noteSessionEnd(reason, userRef.current ?? parseStoredUser(readStorage(USER_KEY) ?? ''));
     setToken(null);
     setUser(null);
     clearStoredSession();
@@ -113,7 +154,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         let storedToken = initialToken;
         const fetchMe = (t: string) =>
-          fetch(`${API_URL}/auth/me`, { headers: { Authorization: `Bearer ${t}` } });
+          fetch(`${API_URL}/auth/me`, { cache: 'no-store', headers: { Authorization: `Bearer ${t}` } });
         let res = await fetchMe(storedToken);
         // W1-01 : access token expiré → une tentative de rafraîchissement avant de déconnecter.
         // Un jeton repris d'un autre onglet (`reused`) puis refusé déclenche un vrai refresh, une fois.
@@ -132,7 +173,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // Session révoquée / expirée côté serveur. Surtout pas sur 403 ni sur erreur réseau.
         if (res.status === 401) {
           if (readStorage(TOKEN_KEY) === storedToken || readStorage(TOKEN_KEY) === initialToken) {
-            clearSession();
+            clearSession('ended');
           }
           return;
         }
@@ -152,11 +193,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Natif : la session persistée (Preferences) est recopiée dans localStorage avant la lecture.
-    if (isNative() && !nativeHydrated) {
+    if (isNative() && nativeHydration === 0) {
       let cancelled = false;
-      tokenStorage.hydrate([TOKEN_KEY, REFRESH_TOKEN_KEY, USER_KEY, PUSH_TOKEN_KEY]).finally(() => {
-        if (!cancelled) setNativeHydrated(true);
-      });
+      const reread = () => {
+        if (!cancelled) setNativeHydration((n) => n + 1);
+      };
+      void tokenStorage
+        .hydrate([TOKEN_KEY, REFRESH_TOKEN_KEY, USER_KEY, PUSH_TOKEN_KEY, PARKED_GUESTS_KEY], () => {
+          // Session retrouvée en retard : l'écran attend sa restauration au lieu de proposer un essai.
+          setIsLoading(true);
+          setNativeHydration((n) => n + 1);
+        })
+        .finally(reread);
       return () => {
         cancelled = true;
       };
@@ -172,19 +220,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         clearStoredSession();
       } else if (isJwtExpired(storedToken)) {
         if (!readStorage(REFRESH_TOKEN_KEY)) {
+          noteSessionEnd('ended', storedUser);
           clearStoredSession();
         } else {
           // W1-01 : access token expiré mais refresh token présent → rotation avant de restaurer.
           let cancelled = false;
+          // API lente ou en veille : l'app s'ouvre sur ce que l'appareil a gardé, le renouvellement finit derrière.
+          const slow = setTimeout(() => {
+            if (cancelled || readStorage(TOKEN_KEY) !== storedToken) return;
+            setToken(storedToken);
+            setUser(storedUser);
+            setIsLoading(false);
+          }, SLOW_LAUNCH_MS);
           void refreshAccessToken(storedToken)
             .then((refreshed) => {
               if (cancelled) return;
+              // Session changée depuis (déconnexion, autre compte) : le résultat concerne l'ancienne.
+              if (parseStoredUser(readStorage(USER_KEY) ?? '')?.id !== storedUser.id) return;
+              void forgetOfflineData(storedUser.id);
               if (refreshed.ok) {
                 setToken(refreshed.accessToken);
                 setUser(storedUser);
                 void refreshProfile(refreshed.accessToken, false);
               } else if (refreshed.revoked) {
-                clearStoredSession();
+                clearSession('ended');
               } else {
                 // Backend injoignable : on garde la session, les appels réessaieront.
                 setToken(storedToken);
@@ -192,13 +251,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               }
             })
             .finally(() => {
+              clearTimeout(slow);
               if (!cancelled) setIsLoading(false);
             });
           return () => {
             cancelled = true;
+            clearTimeout(slow);
           };
         }
       } else {
+        void forgetOfflineData(storedUser.id);
         // Hydratation depuis localStorage : uniquement après le montage (indisponible côté serveur,
         // un initialiseur d'état provoquerait un écart d'hydratation SSR/client).
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -209,15 +271,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } else if (storedToken || storedUserRaw) {
       // Session incomplète (l'un sans l'autre) : inutilisable.
       clearStoredSession();
+    } else {
+      // Natif : une session lue en retard garde ses copies.
+      void tokenStorage.settled().then(() => {
+        if (!readStorage(TOKEN_KEY)) return forgetLeftovers();
+      });
     }
 
     setIsLoading(false);
-  }, [refreshProfile, nativeHydrated]);
+  }, [clearSession, refreshProfile, nativeHydration]);
 
   useEffect(() => {
     // Émis par lib/api.ts sur une réponse 401 authentifiée (jamais sur 403).
-    window.addEventListener('auth:logout', clearSession);
-    return () => window.removeEventListener('auth:logout', clearSession);
+    const onLogout = () => clearSession('ended');
+    window.addEventListener('auth:logout', onLogout);
+    return () => window.removeEventListener('auth:logout', onLogout);
   }, [clearSession]);
 
   useEffect(() => {
@@ -230,23 +298,47 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener(TOKEN_REFRESHED_EVENT, onRefreshed);
   }, []);
 
+  const userId = user?.id ?? null;
   useEffect(() => {
-    // Synchronisation entre onglets : rotation (nouveau jeton) ou déconnexion (clé vidée) faite
-    // dans un autre onglet. `storage` n'est jamais émis dans l'onglet qui a écrit.
-    const onStorage = (event: StorageEvent) => {
-      // `key === null` : localStorage.clear() dans un autre onglet.
-      if (event.key !== null && event.key !== TOKEN_KEY) return;
-      const next = event.key === null ? null : event.newValue;
-      if (next) {
-        setToken(next);
-      } else {
+    // Session changée ailleurs : rotation (nouveau jeton), déconnexion (clé vidée) ou autre compte.
+    const adopt = (next: string | null, explain = true) => {
+      if (!next) {
+        if (explain) noteSessionEnd('ended', userRef.current);
         setToken(null);
         setUser(null);
+        // Une réponse reçue ici pendant la déconnexion a pu être écrite après l'effacement.
+        void forgetOfflineData();
+        return;
       }
+      const owner = jwtSubject(next);
+      if (userId && owner && owner !== userId) {
+        // Rien de l'ancien compte ne doit rester à l'écran ni en mémoire : l'onglet repart de zéro.
+        setFlash({ key: 'account.switchedElsewhere', tone: 'info', to: '/mes-animaux' });
+        hardRestart();
+        return;
+      }
+      setToken(next);
+      const stored = parseStoredUser(readStorage(USER_KEY) ?? '');
+      if (stored && (!owner || stored.id === owner)) setUser(stored);
+    };
+    // Synchronisation entre onglets, jeton et compte : le jeton est écrit en premier, le compte peut
+    // n'être lisible qu'à l'événement suivant. `storage` n'est jamais émis dans l'onglet qui a écrit.
+    const onStorage = (event: StorageEvent) => {
+      // `key === null` : localStorage.clear() dans un autre onglet.
+      if (event.key !== null && event.key !== TOKEN_KEY && event.key !== USER_KEY) return;
+      adopt(event.key === null ? null : event.key === TOKEN_KEY ? event.newValue : readStorage(TOKEN_KEY));
+    };
+    // Bouton « Précédent » : le navigateur peut rendre la page telle qu'elle était avant la déconnexion.
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted && userId) adopt(readStorage(TOKEN_KEY), false);
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', onPageShow);
+    };
+  }, [userId]);
 
   const reloadUser = useCallback(async (): Promise<User | null> => {
     const current = readStorage(TOKEN_KEY);
@@ -265,13 +357,45 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const login = (newToken: string, newUser: User, newRefreshToken?: string) => {
+  const saveUser = useCallback((next: User) => {
+    const stored = parseStoredUser(readStorage(USER_KEY) ?? '');
+    // Réponse arrivée après une déconnexion ou pour un autre compte : ignorée.
+    if (!stored || stored.id !== next.id) return;
+    setUser(next);
+    writeStorage(USER_KEY, JSON.stringify(next));
+  }, []);
+
+  const login = (newToken: string, newUser: User, newRefreshToken?: string, options: LoginOptions = {}) => {
+    // Connexion par-dessus une session ouverte (invité qui retrouve son compte, autre compte).
+    const previousToken = readStorage(TOKEN_KEY);
+    const previousUser = parseStoredUser(readStorage(USER_KEY) ?? '');
+    const previousRefresh = readStorage(REFRESH_TOKEN_KEY);
+    // Le jeton d'un invité est le seul accès à son carnet : jamais écrasé sans être gardé.
+    if (!options.guestSettled && previousUser?.isGuest && previousUser.id !== newUser.id && previousRefresh) {
+      parkGuest(previousRefresh, null, previousUser.guestRetentionDays ?? DEFAULT_GUEST_RETENTION_DAYS);
+    }
+    clearSessionEnd();
+    if (previousToken && isOtherAccount(newToken, previousToken)) {
+      // D'abord : si le stockage est plein, l'ancienne session ne doit pas rouvrir au lancement suivant.
+      for (const key of [REFRESH_TOKEN_KEY, USER_KEY]) removeStorage(key);
+      forgetPersonalEntries();
+      // Avant de changer de jeton : pages lues par l'autre compte comprises.
+      void forgetOfflineData();
+      void closeNotifications();
+    }
     setToken(newToken);
     setUser(newUser);
-    writeStorage(TOKEN_KEY, newToken);
+    // Le jeton en dernier : c'est lui qui prévient les autres onglets, qui lisent alors le profil.
     writeStorage(USER_KEY, JSON.stringify(newUser));
     if (newRefreshToken) writeStorage(REFRESH_TOKEN_KEY, newRefreshToken);
     else removeStorage(REFRESH_TOKEN_KEY);
+    writeStorage(TOKEN_KEY, newToken);
+    void forgetOfflineData(newUser.id);
+    // Un autre compte recevait ses rappels ici (essai sans compte, session expirée) : ils cessent.
+    // Dans l'app, l'API retire elle-même le jeton du téléphone à l'ancien compte (device-tokens).
+    if (previousUser?.id === newUser.id) return;
+    // Animal rattaché : l'abonnement a suivi dans le compte, il reste ; sinon il n'est plus à personne ici.
+    void (previousToken && previousUser && !options.guestSettled ? unsubscribeFromPush(previousToken) : releaseForeignSubscription(newToken)).catch(() => undefined);
   };
 
   const updateToken = (newToken: string, newRefreshToken?: string) => {
@@ -291,6 +415,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     if (deviceToken) void unregisterNativePush(accessToken).catch(() => undefined);
     revokeRefreshToken(readStorage(REFRESH_TOKEN_KEY), deviceToken);
+    clearSessionEnd();
     clearSession();
   };
 
@@ -311,17 +436,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           // Session déjà perdue côté serveur : on révoque au moins celle de cet appareil et on
           // signale l'échec (les autres appareils n'ont pas pu être déconnectés).
           revokeRefreshToken(refreshToken);
-          clearSession();
+          clearSession('ended');
         }
         throw err;
       }
     }
-    clearSession();
+    clearSession('everywhere');
   };
 
   return (
     <AuthContext.Provider
-      value={{ user, token, login, updateToken, logout, logoutAll, isLoading, setUser, reloadUser }}
+      value={{ user, token, login, updateToken, logout, logoutAll, isLoading, setUser, saveUser, reloadUser }}
     >
       {children}
     </AuthContext.Provider>

@@ -3,9 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { ExternalLink, IucnBadge } from '@/components/ui';
+import { Badge, IucnBadge } from '@/components/ui';
+import { placeOf } from '@/lib/place';
 import { speciesPath } from '@/lib/platform';
-import { speciesDisplayName, type SpeciesSummary } from '@/lib/species';
+import { groupLabelKey, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
+import { PhotoCreditLinks } from './PhotoCredits';
+import { SpeciesName } from './SpeciesName';
 import { SpeciesPhotoFigure } from './SpeciesPhotoFigure';
 import { useSpeciesPhoto } from './useSpeciesPhoto';
 
@@ -39,63 +42,52 @@ export function SpeciesCard({ species }: { species: SpeciesSummary }) {
   const locale = useLocale();
   const [ref, near] = useNearViewport<HTMLLIElement>();
   const photo = useSpeciesPhoto(species.id, near, { latin: species.latin, commonNameFr: species.commonNameFr });
-  const { name, isLatin } = speciesDisplayName(locale, species.commonNameFr, species.latin);
-  const groupLabel = species.group ? t(`home.taxonomy.${species.group.gbifClass}`) : null;
+  const display = speciesDisplayName(locale, species.commonNameFr, species.latin, species.names);
+  const groupLabel = species.group ? t(groupLabelKey(species.group, species.silhouette)) : null;
   const ready = photo.status === 'ready' ? photo.photo : null;
 
   return (
     <li
       ref={ref}
       data-testid="species-card"
-      className="relative grid grid-cols-[5.5rem_minmax(0,1fr)] content-start gap-4 rounded-card border border-line bg-surface p-3 text-ink transition-colors focus-within:border-line-field hover:border-line-field sm:grid-cols-1 sm:gap-3 sm:p-3"
+      data-place={placeOf(species.silhouette)}
+      className="relative grid grid-cols-[7rem_minmax(0,1fr)] overflow-hidden rounded-card bg-tint text-ink has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-2 has-[h3_a:focus-visible]:outline-focus sm:grid-cols-1 sm:content-start"
     >
       <SpeciesPhotoFigure
         state={photo}
-        alt={t('speciesSearch.photoAlt', { name })}
-        fallbackKind={species.group?.silhouette ?? 'other'}
+        alt={t('speciesSearch.photoAlt', { name: display.name })}
+        fallbackKind={species.silhouette}
         ratio="fill"
-        sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 6rem"
+        sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 7rem"
         creditPlacement="external"
-        className="size-22 sm:aspect-[3/2] sm:h-auto sm:w-full"
+        className="h-full min-h-28 [&_.cv-photo]:rounded-none sm:aspect-[3/2] sm:h-auto sm:min-h-0 sm:w-full"
       />
-      <div className="grid min-w-0 content-start gap-1 sm:px-1 sm:pb-1">
+      <div className="grid min-w-0 content-start gap-1 px-4 py-3">
         <h3 className="m-0 text-h4 leading-snug">
           <Link
             href={speciesPath(species.id)}
-            className="text-ink no-underline after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-focus"
+            className="text-ink no-underline hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
           >
-            {isLatin ? (
-              <i lang="la" className="latin">
-                {name}
-              </i>
-            ) : (
-              name
-            )}
+            <SpeciesName display={display} />
           </Link>
         </h3>
-        {!isLatin ? (
+        {!display.isLatin ? (
           <p className="m-0 truncate text-ui text-ink-2">
             <i lang="la" className="latin">
               {species.latin}
             </i>
           </p>
         ) : null}
-        {groupLabel || species.iucn ? (
+        {groupLabel || species.iucn || species.euInvasive ? (
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             {groupLabel ? <span className="text-meta text-ink-2">{groupLabel}</span> : null}
             {species.iucn ? <IucnBadge category={species.iucn} label={t(`species.iucn.${species.iucn}`)} showLabel={false} /> : null}
+            {species.euInvasive ? <Badge tone="warn">{t('species.euInvasive.short')}</Badge> : null}
           </div>
         ) : null}
         {ready ? (
-          <p className="relative z-10 m-0 mt-1 font-mono text-meta break-words text-ink-2">
-            {t('speciesSearch.photoBy')}{' '}
-            <ExternalLink href={ready.sourceUrl} className="text-ink-2 underline decoration-1 underline-offset-2">
-              {ready.author}
-            </ExternalLink>
-            {' · '}
-            <ExternalLink href={ready.license.url} rel="license" className="text-ink-2 underline decoration-1 underline-offset-2">
-              {ready.license.label}
-            </ExternalLink>
+          <p className="relative z-10 m-0 mt-1 text-meta leading-6 break-words text-ink-2">
+            {t('speciesSearch.photoBy')} <PhotoCreditLinks photo={ready} />
           </p>
         ) : null}
       </div>

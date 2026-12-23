@@ -1,20 +1,17 @@
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { seoPageMetadata } from '@/lib/seo';
+import { communityMetadata } from '@/lib/community-metadata';
+import { setRequestLocale } from 'next-intl/server';
+import { RouteMessages } from '@/components/i18n/RouteMessages';
+import { APP_SECTION_MESSAGES } from '@/lib/route-messages';
 
-type Props = { children: ReactNode; params: Promise<{ locale: string }> };
+export const generateMetadata = communityMetadata('/communaute', 'communityTitle');
 
-/** Communauté : réservée aux comptes connectés, jamais indexée. */
-export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
+export default async function CommunityLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return seoPageMetadata({
-    locale,
-    path: '/communaute',
-    titleKey: 'communityTitle',
-    noindex: true,
-  });
-}
-
-export default function CommunityLayout({ children }: Pick<Props, 'children'>) {
-  return children;
+  setRequestLocale(locale);
+  return (
+    <RouteMessages locale={locale} names={APP_SECTION_MESSAGES['communaute']}>
+      {children}
+    </RouteMessages>
+  );
 }

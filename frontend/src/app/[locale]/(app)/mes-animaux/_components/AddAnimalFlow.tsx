@@ -1,29 +1,27 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { FileUp } from 'lucide-react';
 import { api, ApiError, type SpeciesRoutineTemplate } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
+import { localDayKey } from '@/lib/dates';
 import { ANIMAL_LIMIT_CODE } from '@/lib/guest';
-import { checkPhotoUrl, compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
-import { Button, ExternalLink, Field, Steps, cx } from '@/components/ui';
+import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
+import { Button, Field, Steps, cx } from '@/components/ui';
+import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
+import { LegalReminder } from '@/components/species/LegalReminder';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
-import { useSpeciesPhoto } from '@/components/species/useSpeciesPhoto';
-import { photoCredit, SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
-
-interface SpeciesResult {
-  key: number;
-  scientificName: string;
-  canonicalName?: string;
-  vernacularName?: string;
-}
+import FirstCareStep from './FirstCareStep';
+import ImportCarnet from './ImportCarnet';
+import SpeciesPicker, { SPECIES_ERROR_CODES, type PickedSpecies } from './SpeciesPicker';
 
 export interface AddAnimalFlowProps {
   token: string;
   /** Invité : le message de limite explique le compte, sinon l'abonnement. */
   isGuest: boolean;
   /** Espèce déjà choisie (bouton « Ajouter à mes animaux » d'une fiche espèce) : on passe à l'étape 2. */
-  preselected?: { id: number; name: string } | null;
+  preselected?: { id: number; name: string; label?: string } | null;
   /** Animal créé (la liste peut se recharger) ; `name` sert au message de confirmation. */
   onCreated: (name: string) => void;
   /** Routines ajoutées (nombre) : message de confirmation. */
@@ -39,60 +37,6 @@ export interface AddAnimalFlowProps {
   className?: string;
 }
 
-const ROUTINE_TYPE_KEYS: Record<string, string> = {
-  nourrissage: 'routines.types.feeding',
-  nettoyage: 'routines.types.cleaning',
-  uvb: 'routines.types.uvb',
-  controle: 'routines.types.health',
-  entretien: 'routines.types.cleaning',
-  changement_eau: 'routines.types.waterChange',
-  nettoyage_habitat: 'routines.types.habitatCleaning',
-  litiere: 'routines.types.litter',
-  promenade: 'routines.types.walk',
-  exercice: 'routines.types.exercise',
-  brossage: 'routines.types.brushing',
-  hygiene: 'routines.types.hygiene',
-  entrainement: 'routines.types.training',
-  controle_materiel: 'routines.types.equipmentCheck',
-};
-
-const FREQUENCIES = ['daily', 'every_2_days', 'every_3_days', 'weekly', 'monthly', 'once', 'hourly', 'custom'];
-
-function SpeciesOption({ species, onSelect }: { species: SpeciesResult; onSelect: () => void }) {
-  const t = useTranslations();
-  const ref = useRef<HTMLLIElement>(null);
-  const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined');
-  useEffect(() => {
-    if (near || !ref.current) return;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) setNear(true);
-    }, { rootMargin: '300px' });
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [near]);
-  const name = species.vernacularName || species.canonicalName || species.scientificName;
-  const photo = useSpeciesPhoto(species.key, near, { latin: species.scientificName, commonNameFr: name });
-  const credit = photo.status === 'ready' && photo.photo ? photoCredit(photo.photo) : null;
-  return (
-    <li ref={ref}>
-      <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 rounded-control px-2 py-2 hover:bg-sunken">
-        <SpeciesPhotoFigure state={photo} alt={name} fallbackKind="other" ratio="1/1" className="size-14" creditPlacement="external" />
-        <button type="button" onClick={onSelect} className="grid min-h-11 min-w-0 content-center gap-0.5 text-left">
-          <span className="truncate font-medium text-ink">{name}</span>
-          <i lang="la" className="latin truncate text-ui text-ink-2">{species.scientificName}</i>
-        </button>
-      </div>
-      {credit ? (
-        <p className="m-0 pl-[4.25rem] font-mono text-meta break-words text-ink-2">
-          {t('speciesSearch.photoBy')}{' '}
-          <ExternalLink href={credit.sourceUrl} className="text-ink-2 underline decoration-1 underline-offset-2">{credit.author}</ExternalLink>
-          {' · '}
-          <ExternalLink href={credit.licenseUrl} rel="license" className="text-ink-2 underline decoration-1 underline-offset-2">{credit.license}</ExternalLink>
-        </p>
-      ) : null}
-    </li>
-  );
-}
 
 /**
  * Ajout d'un animal en trois étapes (DESIGN.md § 5.11, `Steps`) : l'espèce, puis le nom et la
@@ -113,18 +57,16 @@ export default function AddAnimalFlow({
   className,
 }: AddAnimalFlowProps) {
   const t = useTranslations();
+  const locale = useLocale();
   const uid = useId();
   const [step, setStep] = useState(preselected ? 1 : 0);
+  /** Reprise d'un carnet exporté, à la place des trois étapes. */
+  const [importing, setImporting] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
   // Étape 1 : espèce
-  const [speciesQuery, setSpeciesQuery] = useState(preselected?.name ?? '');
-  const [speciesId, setSpeciesId] = useState<number | null>(preselected?.id ?? null);
-  const [speciesName, setSpeciesName] = useState(preselected?.name ?? '');
-  const [results, setResults] = useState<SpeciesResult[]>([]);
-  const [searching, setSearching] = useState(false);
-  const [showResults, setShowResults] = useState(false);
+  const [species, setSpecies] = useState<PickedSpecies | null>(preselected ?? null);
 
   // Étape 2 : identité
   const [name, setName] = useState('');
@@ -132,15 +74,19 @@ export default function AddAnimalFlow({
   const [sex, setSex] = useState('');
   const [notes, setNotes] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
+  const photoPick = useRef(0);
+  const [photoBusy, setPhotoBusy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; birthDate?: string }>({});
+  const nameRef = useRef<HTMLInputElement>(null);
+  const birthDateRef = useRef<HTMLInputElement>(null);
+  const [limitReached, setLimitReached] = useState(false);
 
   // Étape 3 : premier soin (routines recommandées de l'espèce, module D)
   const [createdId, setCreatedId] = useState<string | null>(null);
   const [templates, setTemplates] = useState<SpeciesRoutineTemplate[]>([]);
-  const [checked, setChecked] = useState<Set<string>>(new Set());
   const [adding, setAdding] = useState(false);
-  const [templatesError, setTemplatesError] = useState('');
 
   useEffect(() => {
     onBusyChange?.(submitting || adding);
@@ -152,66 +98,51 @@ export default function AddAnimalFlow({
       firstRender.current = false;
       return;
     }
-    headingRef.current?.focus();
-  }, [step]);
-
-  // Recherche d'espèce (300 ms après la dernière frappe, 2 caractères minimum).
-  useEffect(() => {
-    if (speciesQuery.length < 2 || speciesId) {
-      setResults([]);
-      return;
-    }
-    const timer = setTimeout(async () => {
-      setSearching(true);
-      try {
-        const data = await api.searchSpecies(speciesQuery, 10);
-        setResults((data.results || []) as SpeciesResult[]);
-        setShowResults(true);
-      } catch (error) {
-        console.error('Species search error:', error);
-      } finally {
-        setSearching(false);
-      }
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [speciesQuery, speciesId]);
-
-  const selectSpecies = (species: SpeciesResult) => {
-    setSpeciesId(species.key);
-    setSpeciesName(species.canonicalName || species.scientificName);
-    setSpeciesQuery(species.vernacularName ? `${species.vernacularName} (${species.scientificName})` : species.scientificName);
-    setShowResults(false);
-  };
+    if (!importing) headingRef.current?.focus();
+  }, [step, importing]);
 
   const handlePhotoFile = async (file: Blob) => {
+    // Deux photos choisies coup sur coup : la dernière choisie l'emporte, pas la dernière prête.
+    const pick = ++photoPick.current;
+    setPhotoBusy(true);
     try {
-      setPhotoUrl(await compressImageToDataUrl(file));
+      const url = await compressImageToDataUrl(file);
+      if (pick !== photoPick.current) return;
+      setPhotoUrl(url);
       setFormError('');
     } catch (err) {
+      if (pick !== photoPick.current) return;
       setFormError(isImageTooLargeError(err)
           ? t('animals.photoTooLarge')
           : isUnsupportedImageError(err)
             ? t('animals.photoUnsupported')
-            : t('animals.errorAdding'));
+            : t('animals.photoUpdateError'));
+    } finally {
+      if (pick === photoPick.current) setPhotoBusy(false);
     }
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).
-  const { inputRef: photoInputRef, open: openPhotoPicker, onChange: onPhotoInputChange } = usePhotoPicker({ onFile: handlePhotoFile, onError: setFormError });
+  const { inputRef: photoInputRef, open: openPhotoPicker, onChange: onPhotoInputChange } = usePhotoPicker({ onFile: handlePhotoFile, onError: setFormError, target: { kind: 'new-animal' } });
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) {
-      setFormError(t('animals.nameRequired'));
+    // Photo encore en préparation : enregistrer maintenant la perdrait.
+    if (photoBusy || submitting) return;
+    // Une date à moitié saisie arrive vide : seul le champ sait qu'elle est incomplète.
+    const birthDateError = birthDateRef.current?.validity?.badInput
+      ? t('animals.forms.dateInvalid')
+      : birthDate > localDayKey(new Date())
+        ? t('animals.forms.dateFuture')
+        : undefined;
+    const found = { name: name.trim() ? undefined : t('animals.nameRequired'), birthDate: birthDateError };
+    setFieldErrors(found);
+    if (found.name || found.birthDate) {
+      (found.name ? nameRef : birthDateRef).current?.focus();
       return;
     }
-    if (!speciesId) {
+    if (!species) {
       setFormError(t('animals.speciesRequired'));
       setStep(0);
-      return;
-    }
-    const photoCheck = checkPhotoUrl(photoUrl);
-    if (photoCheck !== 'ok') {
-      setFormError(t(photoCheck === 'insecure' ? 'animals.photoUrlInsecure' : 'animals.photoUrlInvalid'));
       return;
     }
     setSubmitting(true);
@@ -220,11 +151,11 @@ export default function AddAnimalFlow({
       const created = await api.createAnimal(
         {
           name: name.trim(),
-          speciesId,
+          speciesId: species.id,
           birthDate: birthDate || undefined,
           sex: sex || undefined,
           notes: notes || undefined,
-          photos: photoUrl.trim() ? [photoUrl.trim()] : [],
+          photos: photoUrl ? [photoUrl] : [],
         },
         token,
       );
@@ -233,16 +164,13 @@ export default function AddAnimalFlow({
       const id = (created as { id?: string })?.id;
       if (id) {
         try {
-          const list = await api.getRoutineTemplates(id, token);
-          if (list.length > 0) {
-            setCreatedId(id);
-            setTemplates(list);
-            setChecked(new Set(list.map((tpl) => tpl.id)));
-            setStep(2);
-            return;
-          }
+          const list = await api.getRoutineTemplates(id, token, locale);
+          setCreatedId(id);
+          setTemplates(list);
+          setStep(2);
+          return;
         } catch (err) {
-          // Backend sans module D (404/erreur) : le parcours se termine normalement.
+          // Soins conseillés indisponibles : l'animal est créé, le parcours s'arrête là.
           console.error('Error fetching routine templates:', err);
         }
       }
@@ -250,7 +178,7 @@ export default function AddAnimalFlow({
     } catch (error) {
       // Limite d'animaux (invité / compte gratuit) : explication, jamais de déconnexion.
       if (error instanceof ApiError && error.code === ANIMAL_LIMIT_CODE) {
-        setFormError(isGuest ? t('guest.lockedValueGuest') : t('guest.lockedValueFree'));
+        setLimitReached(true);
         return;
       }
       // Session perdue : lib/api a déjà tenté le refresh et émis `auth:logout` si elle est
@@ -260,12 +188,7 @@ export default function AddAnimalFlow({
       setFormError(
         t(
           errorKey(error, {
-            codes: {
-              SPECIES_NOT_FOUND: 'animals.speciesUnavailable',
-              SPECIES_NOT_ANIMAL: 'animals.speciesUnavailable',
-              SPECIES_UNSUPPORTED_GROUP: 'animals.speciesUnavailable',
-              SPECIES_LOOKUP_UNAVAILABLE: 'animals.speciesLookupUnavailable',
-            },
+            codes: SPECIES_ERROR_CODES,
             fallback: 'animals.errorAdding',
           }),
         ),
@@ -275,51 +198,27 @@ export default function AddAnimalFlow({
     }
   };
 
-  const handleAddRoutines = async () => {
-    if (!createdId || adding) return;
-    const selected = templates.filter((tpl) => checked.has(tpl.id));
-    if (selected.length === 0) {
-      onClose();
-      return;
-    }
-    setAdding(true);
-    setTemplatesError('');
-    try {
-      await Promise.all(
-        selected.map((tpl) =>
-          api.createRoutine(
-            createdId,
-            { type: tpl.type, frequency: tpl.frequency, schedule: tpl.schedule ?? {}, name: tpl.name || undefined, active: true },
-            token,
-          ),
-        ),
-      );
-      onRoutinesAdded?.(selected.length);
-      onClose();
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) return;
-      console.error('Error adding routine templates:', error);
-      setTemplatesError(t(errorKey(error, { fallback: 'animals.errorAdding' })));
-    } finally {
-      setAdding(false);
-    }
-  };
-
-  const toggle = (id: string) =>
-    setChecked((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-
-  const typeLabel = (type: string) => (ROUTINE_TYPE_KEYS[type] ? t(ROUTINE_TYPE_KEYS[type]) : type);
-  const frequencyLabel = (frequency: string) =>
-    FREQUENCIES.includes(frequency) ? t(`routines.frequencies.${frequency}`) : frequency;
-
   const stepLabels = [t('onboarding.stepSpecies'), t('onboarding.stepIdentity'), t('onboarding.stepCare')];
   const Heading = `h${headingLevel}` as const;
-  const listId = `${uid}-species-list`;
+
+  if (importing) {
+    return (
+      <div className={className}>
+        <ImportCarnet
+          token={token}
+          isGuest={isGuest}
+          headingRef={headingRef}
+          headingLevel={headingLevel}
+          onImported={(imported) => {
+            onCreated(imported);
+            onClose();
+          }}
+          onBack={() => setImporting(false)}
+          onBusyChange={setAdding}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={cx('grid gap-5', className)}>
@@ -338,58 +237,14 @@ export default function AddAnimalFlow({
             </Heading>
             <p className="m-0 text-ui text-ink-2">{t('onboarding.speciesText')}</p>
           </div>
-          <div className="relative">
-            <Field label={t('animals.species')} hint={speciesId ? undefined : t('onboarding.speciesHint')} required id="animal-species">
-              <input
-                type="text"
-                role="combobox"
-                aria-expanded={showResults && results.length > 0}
-                aria-controls={listId}
-                aria-autocomplete="list"
-                autoComplete="off"
-                value={speciesQuery}
-                onChange={(e) => {
-                  setSpeciesQuery(e.target.value);
-                  setSpeciesId(null);
-                  setShowResults(true);
-                }}
-                onFocus={() => results.length > 0 && setShowResults(true)}
-                placeholder={t('animals.speciesPlaceholder')}
-              />
-            </Field>
-            {searching ? (
-              <span role="status" className="absolute top-9 right-3 font-mono text-meta text-ink-2">
-                {t('onboarding.searching')}
-              </span>
-            ) : null}
-            {showResults && results.length > 0 ? (
-              <ul
-                id={listId}
-                aria-label={t('onboarding.resultsLabel')}
-                className="absolute z-20 mt-1 max-h-64 w-full list-none overflow-y-auto rounded-control border border-line-strong bg-surface p-1 shadow-overlay"
-              >
-                {results.map((species) => <SpeciesOption key={species.key} species={species} onSelect={() => selectSpecies(species)} />)}
-              </ul>
-            ) : null}
-          </div>
-          {speciesId ? (
-            <p className="m-0 flex items-center gap-2 text-ui text-ok" role="status">
-              <svg viewBox="0 0 16 16" className="size-4 shrink-0" aria-hidden="true">
-                <circle cx="8" cy="8" r="7" fill="currentColor" />
-                <path d="M4.8 8.3 7 10.4l4.2-4.6" fill="none" stroke="var(--surface)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span>
-                {t('onboarding.speciesChosen')} <i lang="la" className="latin text-ink">{speciesName}</i>
-              </span>
-            </p>
-          ) : null}
+          <SpeciesPicker id="animal-species" label={t('animals.species')} value={species} onChange={setSpecies} />
           {formError ? (
             <p role="alert" className="m-0 text-ui font-medium text-danger">
               {formError}
             </p>
           ) : null}
           <div className="flex flex-wrap gap-3">
-            <Button onClick={() => { setFormError(''); setStep(1); }} disabled={!speciesId}>
+            <Button onClick={() => { setFormError(''); setStep(1); }} disabled={!species}>
               {t('common.next')}
             </Button>
             {cancellable ? (
@@ -397,6 +252,11 @@ export default function AddAnimalFlow({
                 {t('common.cancel')}
               </Button>
             ) : null}
+          </div>
+          <div className="border-t border-line pt-3">
+            <Button variant="quiet" size="sm" onClick={() => setImporting(true)} iconStart={<FileUp size={16} strokeWidth={1.75} />}>
+              {t('animals.import.link')}
+            </Button>
           </div>
         </div>
       ) : null}
@@ -408,17 +268,21 @@ export default function AddAnimalFlow({
               {t('onboarding.identityTitle')}
             </Heading>
             <p className="m-0 text-ui text-ink-2">
-              {t('onboarding.identityText')} <i lang="la" className="latin text-ink">{speciesName}</i>
+              {t('onboarding.identityText')}{' '}
+              {species?.label && species.label !== species.name ? <span className="text-ink">{species.label} · </span> : null}
+              <i lang="la" className="latin text-ink">{species?.name}</i>
             </p>
+            {/* Venu d'une fiche espèce : l'étape du choix, qui porte ce rappel, n'a pas été vue. */}
+            {preselected && species?.id === preselected.id ? <LegalReminder speciesId={species.id} /> : null}
           </div>
-          <Field label={t('animals.animalName')} required id="animal-name">
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('animals.namePlaceholder')} autoComplete="off" maxLength={100} />
+          <Field label={t('animals.animalName')} required error={fieldErrors.name} id="animal-name">
+            <input ref={nameRef} type="text" value={name} onChange={(e) => { setName(e.target.value); setFieldErrors((found) => ({ ...found, name: undefined })); }} placeholder={t('animals.namePlaceholder')} autoComplete="off" maxLength={100} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t('animals.birthDate')} hint={t('animals.birthDateHelp')} id="animal-birthdate">
-              <input type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className="font-mono" />
+            <Field label={t('animals.birthDate')} hint={t('animals.birthDateHelp')} error={fieldErrors.birthDate} id="animal-birthdate">
+              <input ref={birthDateRef} type="date" value={birthDate} max={localDayKey(new Date())} onChange={(e) => { setBirthDate(e.target.value); setFieldErrors((found) => ({ ...found, birthDate: undefined })); }} className="font-mono" />
             </Field>
-            <fieldset className="m-0 grid min-w-0 gap-1.5 border-0 p-0">
+            <fieldset className="m-0 grid min-w-0 content-start gap-1.5 border-0 p-0">
               <legend className="mb-1.5 p-0 text-ui font-medium text-ink">{t('animals.sex')}</legend>
               <div className="grid grid-cols-3 gap-1 rounded-control border border-line-field p-1">
                 {['male', 'female', 'unknown'].map((value) => (
@@ -441,7 +305,7 @@ export default function AddAnimalFlow({
             <span className="text-ui font-medium text-ink">{t('animals.profilePhoto')}</span>
             <div className="flex flex-wrap items-center gap-3">
               {photoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL ou adresse saisie)
+                // eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL)
                 <img src={photoUrl} alt="" className="size-14 rounded-control border border-line object-cover" />
               ) : null}
               <input ref={photoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onPhotoInputChange} />
@@ -450,9 +314,6 @@ export default function AddAnimalFlow({
               </Button>
             </div>
             <p className="m-0 text-meta text-ink-2">{t('animals.photoSizeHint')}</p>
-            <Field label={t('animals.profilePhotoUrl')} hint={t('onboarding.photoHint')} id="animal-profile-photo">
-              <input type="url" value={photoUrl.startsWith('data:') ? '' : photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder={t('animals.profilePhotoPlaceholder')} maxLength={2048} />
-            </Field>
           </div>
           <Field label={t('animals.notes')} id="animal-notes">
             <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t('animals.notesPlaceholder')} rows={3} maxLength={2000} />
@@ -462,8 +323,9 @@ export default function AddAnimalFlow({
               {formError}
             </p>
           ) : null}
+          {limitReached ? <AddAnimalLockedSlot isGuest={isGuest} /> : null}
           <div className="flex flex-wrap gap-3">
-            <Button type="submit" loading={submitting}>
+            <Button type="submit" loading={submitting || photoBusy} disabled={limitReached}>
               {t('common.save')}
             </Button>
             <Button variant="secondary" onClick={() => setStep(0)} disabled={submitting}>
@@ -473,61 +335,18 @@ export default function AddAnimalFlow({
         </form>
       ) : null}
 
-      {step === 2 ? (
-        <div className="grid gap-4">
-          <div className="grid gap-1">
-            <Heading ref={headingRef} tabIndex={-1} className="m-0 font-display text-h4 font-semibold text-ink outline-none">
-              {t('onboarding.careTitle', { name })}
-            </Heading>
-            <p className="m-0 text-ui text-ink-2">{t('onboarding.careText')}</p>
-          </div>
-          <fieldset className="m-0 grid gap-2 border-0 p-0">
-            <legend className="sr-only">{t('animals.routineTemplates.title')}</legend>
-            {templates.map((tpl) => {
-              const time = (tpl.schedule as { time?: string } | null)?.time;
-              return (
-                <label
-                  key={tpl.id}
-                  className={cx(
-                    'flex cursor-pointer items-start gap-3 rounded-control border px-3 py-3 transition-colors',
-                    checked.has(tpl.id) ? 'border-accent bg-accent-soft' : 'border-line hover:bg-sunken',
-                  )}
-                >
-                  <input type="checkbox" checked={checked.has(tpl.id)} onChange={() => toggle(tpl.id)} className="mt-1 size-4 shrink-0" />
-                  <span className="grid min-w-0 gap-0.5">
-                    <span className="font-medium text-ink">{tpl.name || typeLabel(tpl.type)}</span>
-                    <span className="text-ui text-ink-2">
-                      {tpl.name ? `${typeLabel(tpl.type)} · ` : ''}
-                      {frequencyLabel(tpl.frequency)}
-                      {time ? (
-                        <>
-                          {' · '}
-                          <span className="font-mono">{time}</span>
-                        </>
-                      ) : null}
-                    </span>
-                  </span>
-                </label>
-              );
-            })}
-          </fieldset>
-          <p className="m-0 font-mono text-meta text-ink-2">
-            {t('onboarding.careCount', { checked: checked.size, total: templates.length })}
-          </p>
-          {templatesError ? (
-            <p role="alert" className="m-0 text-ui font-medium text-danger">
-              {templatesError}
-            </p>
-          ) : null}
-          <div className="flex flex-wrap gap-3">
-            <Button onClick={handleAddRoutines} loading={adding} disabled={checked.size === 0}>
-              {t('animals.routineTemplates.addSelected')}
-            </Button>
-            <Button variant="secondary" onClick={onClose} disabled={adding}>
-              {t('onboarding.careLater')}
-            </Button>
-          </div>
-        </div>
+      {step === 2 && createdId ? (
+        <FirstCareStep
+          animalId={createdId}
+          name={name}
+          token={token}
+          templates={templates}
+          headingRef={headingRef}
+          headingLevel={headingLevel}
+          onAdded={onRoutinesAdded}
+          onClose={onClose}
+          onBusyChange={setAdding}
+        />
       ) : null}
     </div>
   );

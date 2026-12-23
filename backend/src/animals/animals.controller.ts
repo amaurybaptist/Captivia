@@ -16,13 +16,17 @@ import {
   ApiOperation,
   ApiResponse,
   ApiParam,
-  ApiQuery,
   ApiBearerAuth,
 } from '@nestjs/swagger';
 import { AnimalsService } from './animals.service';
-import { CreateAnimalDto, UpdateAnimalDto } from './dto/animal.dto';
+import {
+  ArchiveAnimalDto,
+  CreateAnimalDto,
+  UpdateAnimalDto,
+} from './dto/animal.dto';
 import { UpdatePublicLinkDto } from './dto/public-link.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { GuestForbidden, NoGuestGuard } from '../common/guest';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 
 @ApiTags('animals')
@@ -65,24 +69,53 @@ export class AnimalsController {
     return this.animalsService.findAll(req.user.id, page);
   }
 
+  @Post(':id/archive')
+  @HttpCode(200)
+  @ApiOperation({
+    summary: 'Archive an animal (deceased, rehomed, other)',
+    description:
+      'The animal leaves daily views, reminders and the free limit. Its record stays readable and exportable, read-only.',
+  })
+  @ApiParam({ name: 'id', description: 'Animal ID' })
+  @ApiResponse({ status: 200, description: 'Animal archived' })
+  @ApiResponse({ status: 403, description: 'Not your animal' })
+  async archive(
+    @Request() req: { user: { id: string } },
+    @Param('id') id: string,
+    @Body() dto: ArchiveAnimalDto,
+  ) {
+    return this.animalsService.archive(id, req.user.id, dto.reason);
+  }
+
+  @Post(':id/unarchive')
+  @HttpCode(200)
+  @ApiOperation({
+    summary: 'Put an archived animal back in daily use',
+    description:
+      'Needs a free animal slot, like a creation (403 ANIMAL_LIMIT otherwise).',
+  })
+  @ApiParam({ name: 'id', description: 'Animal ID' })
+  @ApiResponse({ status: 200, description: 'Animal active again' })
+  @ApiResponse({ status: 403, description: 'Animal limit reached' })
+  async unarchive(
+    @Request() req: { user: { id: string } },
+    @Param('id') id: string,
+  ) {
+    return this.animalsService.unarchive(id, req.user.id);
+  }
+
   @Get(':id/public-link')
   @ApiOperation({
     summary:
       'Get the public sharing state of an animal (enabled, showHealth, slug, url). The URL is built server-side.',
   })
   @ApiParam({ name: 'id', description: 'Animal ID' })
-  @ApiQuery({
-    name: 'locale',
-    required: false,
-    description: 'Locale used in the public URL (fr, en, es, de, it, pt)',
-  })
   @ApiResponse({ status: 200, description: 'Public link state' })
   async getPublicLink(
     @Request() req: { user: { id: string } },
     @Param('id') id: string,
-    @Query('locale') locale?: string,
   ) {
-    return this.animalsService.getPublicLink(id, req.user.id, locale);
+    return this.animalsService.getPublicLink(id, req.user.id);
   }
 
   @Patch(':id/public-link')
@@ -91,34 +124,31 @@ export class AnimalsController {
       'Enable/disable the public page (QR) and choose whether vaccinations are shown. Enabling requires premium.',
   })
   @ApiParam({ name: 'id', description: 'Animal ID' })
-  @ApiQuery({ name: 'locale', required: false })
   @ApiResponse({ status: 200, description: 'Updated public link state' })
   @ApiResponse({ status: 403, description: 'Premium required to enable' })
   async updatePublicLink(
     @Request() req: { user: { id: string } },
     @Param('id') id: string,
     @Body() dto: UpdatePublicLinkDto,
-    @Query('locale') locale?: string,
   ) {
-    return this.animalsService.updatePublicLink(id, req.user.id, dto, locale);
+    return this.animalsService.updatePublicLink(id, req.user.id, dto);
   }
 
   @Post(':id/public-link/regenerate')
   @HttpCode(200)
+  @UseGuards(NoGuestGuard)
+  @GuestForbidden('public_link')
   @ApiOperation({
     summary:
       'Regenerate the public slug. The previous link (printed QR) stops working immediately.',
   })
   @ApiParam({ name: 'id', description: 'Animal ID' })
-  @ApiQuery({ name: 'locale', required: false })
   @ApiResponse({ status: 200, description: 'New public link state' })
-  @ApiResponse({ status: 403, description: 'Premium required' })
   async regeneratePublicLink(
     @Request() req: { user: { id: string } },
     @Param('id') id: string,
-    @Query('locale') locale?: string,
   ) {
-    return this.animalsService.regeneratePublicLink(id, req.user.id, locale);
+    return this.animalsService.regeneratePublicLink(id, req.user.id);
   }
 
   @Get(':id/offspring')

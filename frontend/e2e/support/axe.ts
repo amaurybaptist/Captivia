@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 
 /** Sous-ensemble utile du résultat de `axe.run`. */
@@ -12,23 +11,8 @@ export interface AxeViolation {
 
 let cachedSource: string | undefined;
 
-/**
- * Source d'axe-core : paquet installé (`require.resolve('axe-core')`, présent via
- * eslint-config-next), sinon copie locale `e2e/support/axe.min.js`.
- */
 function axeSource(): string {
-  if (cachedSource) return cachedSource;
-  let file: string | undefined;
-  try {
-    file = require.resolve('axe-core/axe.min.js');
-  } catch {
-    const local = path.join(__dirname, 'axe.min.js');
-    if (existsSync(local)) file = local;
-  }
-  if (!file) {
-    throw new Error("axe-core introuvable : installez-le (npm i -D axe-core) ou placez axe.min.js dans e2e/support/.");
-  }
-  cachedSource = readFileSync(file, 'utf8');
+  cachedSource ??= readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
   return cachedSource;
 }
 
@@ -42,13 +26,34 @@ export async function runAxe(page: Page): Promise<AxeViolation[]> {
   return page.evaluate(async () => {
     const axe = (window as unknown as { axe: { run: (ctx: Document, opts: object) => Promise<{ violations: AxeViolation[] }> } }).axe;
     const result = await axe.run(document, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
     });
-    return result.violations.map((v) => ({
-      id: v.id,
-      impact: v.impact,
-      help: v.help,
-      nodes: v.nodes.slice(0, 3).map((n) => ({ target: n.target, html: n.html.slice(0, 200) })),
-    }));
+
+    // Une cible à moitié passée sous la barre haute est mesurée sur sa seule partie visible. On la
+    // ramène au milieu de l'écran et on la remesure : trop petite là aussi, elle reste en échec.
+    const small = result.violations.find((v) => v.id === 'target-size');
+    if (small) {
+      const { scrollX: left, scrollY: top } = window;
+      const kept: AxeViolation['nodes'] = [];
+      for (const node of small.nodes) {
+        const selector = node.target[0];
+        const element = typeof selector === 'string' ? document.querySelector(selector) : null;
+        element?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+        const again = await axe.run(document, { runOnly: { type: 'rule', values: ['target-size'] }, elementRef: true });
+        const still = again.violations.flatMap((v) => v.nodes as { element?: Element }[]);
+        if (!element || still.some((n) => n.element === element)) kept.push(node);
+      }
+      window.scrollTo({ left, top, behavior: 'instant' });
+      small.nodes = kept;
+    }
+
+    return result.violations
+      .filter((v) => v.nodes.length > 0)
+      .map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        help: v.help,
+        nodes: v.nodes.slice(0, 3).map((n) => ({ target: n.target, html: n.html.slice(0, 200) })),
+      }));
   });
 }

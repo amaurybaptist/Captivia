@@ -95,11 +95,12 @@ backend/                      API NestJS 11 + Prisma 6 (PostgreSQL)
   src/auth, account/          sessions, invité → compte, vérification d'e-mail ; export / suppression RGPD
   src/animals, routines, medications, vaccinations, vet-appointments, animal-measurements, breeding/
                               animaux et carnet de santé
+  src/environment-readings, expenses/   relevés d'habitat, dépenses (totaux par devise)
   src/notifications/          scheduler des rappels, Web Push, push natif FCM / APNs
   src/agenda/                 agenda des soins, flux ICS
   src/subscription, entitlement/   webhook RevenueCat, droit Premium
   src/community/              volet social (404 tant que COMMUNITY_ENABLED != true)
-  src/species, external, gateway, health-content, legislation, food, equipment/   catalogue, API externes
+  src/species, external, health-content, legislation, food, equipment/   catalogue, API externes
   src/maintenance/            purges quotidiennes ; src/config/ validation des variables (Joi)
   prisma/schema.prisma, prisma/migrations/, prisma/seed-prod.ts (catalogue, idempotent)
   prisma/enrichment/          enrichissement sourcé des fiches (CONTRACT.md, check_quotes.py, out/, verify/)
@@ -118,19 +119,21 @@ frontend/                     Next.js 16 App Router + next-intl, Capacitor 7
   src/i18n/navigation.ts      Link, useRouter localisés ; i18n/routing.ts, i18n/request.ts : config next-intl
   messages/<locale>.json      textes de l'interface (6 langues)
   mobile/app/**               overlays de routes copiés dans src/app pendant `build:mobile`
-  e2e/smoke/                  Playwright sur API simulée (CI) ; e2e/integration/ : hors CI, backend réel
+  e2e/smoke/                  Playwright sur API simulée, bureau et mobile (CI)
   docs/DESIGN.md              système visuel
 docs/                         produit, message, plan, déploiement, exploitation, mobile, paiements,
                               legal/ (registre RGPD), store/ (fiches), archive/ (périmé, ne pas suivre)
-.github/workflows/            ci.yml (bloquant), security.yml, codeql.yml, mobile.yml (manuel),
-                              deploy.yml (seed manuel), backup.yml, release.yml, keep-warm.yml (manuel)
+.github/workflows/            ci.yml et security.yml (bloquants), codeql.yml, backup.yml (quotidien), uptime.yml
+                              (horaire), seed-production.yml, mobile.yml, release.yml (manuels) ; docs/CI.md
+scripts/                      sauvegarde et restauration de la base ; ci/ : scripts des workflows, testés
 render.yaml, netlify.toml, docker-compose.yml
 ```
 
 ## 4. Vérifier avant de livrer (mêmes commandes que la CI)
 
 La CI (`.github/workflows/ci.yml`) ignore les changements purement documentaires (`docs/**`,
-`**/*.md`). Son quota GitHub Actions est actuellement épuisé : **lancez ces commandes en local**.
+`**/*.md`). **Lancez ces commandes en local** avant de pousser. Détail des jobs :
+[`docs/CI.md`](docs/CI.md).
 
 **Backend** (`cd backend`, PostgreSQL local, base dédiée) :
 
@@ -201,14 +204,15 @@ Textes des stores modifiés : `npm run store:check` (longueurs, `frontend/script
   - ne pas pousser commit par commit pour « voir si la CI passe » ; regrouper les corrections ;
   - avant de fusionner, vérifier le contenu de l'aperçu Netlify (lien direct du déploiement), pas
     seulement son statut, pour ne pas devoir rouvrir une PR de correctif ;
-  - la CI ne lance que les jobs concernés (backend ou frontend, job `changes`) ; Netlify ne
-    reconstruit que si `frontend/` change ; Dependabot n'ouvre plus de PR de version (seulement
-    les correctifs de sécurité) ;
+  - sur une PR, la CI ne lance que les jobs concernés (backend ou frontend, job `changes`) ;
+    Netlify construit un aperçu à chaque push ; Dependabot n'ouvre plus de PR de version
+    (seulement les correctifs de sécurité) ;
     release-please se lance à la main (Actions → Release).
 - **CI verte obligatoire** avant fusion (`test-backend`, `lint-backend`, `build-frontend`,
   `docker-build`, `quality`, `e2e`, audit `security.yml`).
 - Après fusion sur `main` : le job `migrate-production` applique les migrations sur Neon (secret
-  `NEON_DATABASE_URL_DIRECT`), puis **Render** déploie l'API quand tous les checks sont verts
+  `NEON_DATABASE_URL_DIRECT` ; s'il manque ou si une migration échoue, le job est rouge et Render ne
+  déploie pas), puis **Render** déploie l'API quand tous les checks sont verts
   (`autoDeployTrigger: checksPass`) ; **Netlify**, relié à GitHub, construit et publie le site (et
   une preview par PR). Le seed du catalogue est manuel (workflow « Seed production »).
 - Commits en **français**, petits et clairs, au format Conventional Commits (`feat:`, `fix:`,
@@ -240,6 +244,7 @@ Textes des stores modifiés : `npm run store:check` (longueurs, `frontend/script
 | Vision, offre, ton | [`docs/PRODUCT.md`](docs/PRODUCT.md) |
 | Mots publiés | [`docs/MESSAGING.md`](docs/MESSAGING.md) |
 | Système visuel | [`frontend/docs/DESIGN.md`](frontend/docs/DESIGN.md) |
+| Hors ligne, service worker, app installable | [`frontend/docs/OFFLINE.md`](frontend/docs/OFFLINE.md) |
 | Mise en ligne, variables d'environnement, CSP | [`docs/DEPLOY.md`](docs/DEPLOY.md) |
 | Exploitation, incidents, purges, secrets | [`docs/RUNBOOK.md`](docs/RUNBOOK.md) |
 | Mobile (Capacitor, push, liens universels) | [`docs/MOBILE.md`](docs/MOBILE.md) |

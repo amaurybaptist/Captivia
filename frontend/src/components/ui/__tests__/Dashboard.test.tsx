@@ -58,7 +58,7 @@ describe('ui/MediaCard', () => {
 });
 
 describe('ui/AnimalCard', () => {
-  it('sans photo : silhouette ; nom, binôme latin, pastilles et faits chiffrés', () => {
+  it('sans photo : décor de son milieu ; nom, binôme latin, pastilles et faits chiffrés', () => {
     const { container } = render(
       <AnimalCard
         name="Kaa"
@@ -74,7 +74,7 @@ describe('ui/AnimalCard', () => {
     );
     expect(screen.getByRole('link', { name: 'Kaa' })).toHaveAttribute('href', '/mes-animaux/kaa');
     expect(screen.getByText('Boa constrictor')).toHaveAttribute('lang', 'la');
-    expect(container.querySelector('svg[data-kind="reptile"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-place="desert"] .cv-scene')).toBeInTheDocument();
     const terms = screen.getAllByRole('term').map((dt) => dt.textContent);
     expect(terms).toEqual(['Dernière pesée', 'Prochain RDV']);
     expect(screen.getByText('2 340 g · il y a 12 j')).toHaveClass('font-mono');
@@ -116,7 +116,7 @@ describe('Offre : LockedSlot, GuestBanner, Steps', () => {
         title="Ajouter un deuxième animal"
         value="Chaque animal a son carnet, ses rappels et son agenda."
         badge={<PremiumBadge label="Premium" />}
-        action={<button type="button">Découvrir Premium</button>}
+        action={<button type="button">Voir Premium</button>}
       />,
     );
     expect(screen.getByText('Ajouter un deuxième animal')).toBeInTheDocument();

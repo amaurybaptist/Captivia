@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import ExternalLink from '@/components/ui/ExternalLink';
-import { isLegalMarker } from '@/lib/legal';
 
 /** Briques de mise en forme partagées par les contenus légaux FR et EN. */
 
@@ -13,7 +12,6 @@ export interface LegalSection {
 
 export interface LegalDoc {
   title: string;
-  description: string;
   sections: LegalSection[];
 }
 
@@ -26,24 +24,27 @@ export interface LegalContent {
 
 export type LegalDocKey = keyof LegalContent;
 
+/** Section numérotée des pages d'information (accessibilité, suppression de compte), à la façon des documents légaux. */
+export function NumberedSection({ id, index, title, children }: { id: string; index: number; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="grid gap-3">
+      <h2 id={id} className="m-0 flex items-baseline gap-3 text-h3 text-ink">
+        <span aria-hidden="true" className="font-mono text-meta font-normal text-ink-2">
+          {String(index).padStart(2, '0')}
+        </span>
+        <span>{title}</span>
+      </h2>
+      {children}
+    </section>
+  );
+}
+
 export function P({ children }: { children: ReactNode }) {
   return <p className="m-0 max-w-prose leading-relaxed">{children}</p>;
 }
 
 export function UL({ children }: { children: ReactNode }) {
   return <ul className="m-0 grid max-w-prose list-disc gap-2 pl-5 leading-relaxed marker:text-ink-3">{children}</ul>;
-}
-
-/** Valeur issue de `LEGAL` : un marqueur à compléter est mis en évidence. */
-export function Field({ value }: { value: string | number }) {
-  if (isLegalMarker(value)) {
-    return (
-      <mark className="rounded-control bg-warn-soft px-1 font-medium text-ink shadow-[inset_0_-1px_0_var(--warn)]">
-        {value}
-      </mark>
-    );
-  }
-  return <>{value}</>;
 }
 
 const linkClass =

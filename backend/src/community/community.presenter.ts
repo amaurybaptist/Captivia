@@ -21,10 +21,20 @@ export const authorSelect = {
 
 export const animalSelect = {
   name: true,
-  speciesProfile: { select: { commonNameFr: true, scientificName: true } },
+  speciesProfile: {
+    select: {
+      commonNameFr: true,
+      scientificName: true,
+      names: { select: { locale: true, name: true } },
+    },
+  },
 } satisfies Prisma.AnimalSelect;
 
-export function postSelect(viewerId: string) {
+/** `countedComments` : réponses que `viewerId` peut lire, pour que le compteur dise vrai. */
+export function postSelect(
+  viewerId: string,
+  countedComments: Prisma.CommunityCommentWhereInput,
+) {
   return {
     id: true,
     type: true,
@@ -32,6 +42,7 @@ export function postSelect(viewerId: string) {
     speciesCategory: true,
     status: true,
     createdAt: true,
+    editedAt: true,
     authorId: true,
     helpfulCommentId: true,
     author: { select: authorSelect },
@@ -43,7 +54,7 @@ export function postSelect(viewerId: string) {
     _count: {
       select: {
         reactions: true,
-        comments: { where: { status: 'VISIBLE' } },
+        comments: { where: countedComments },
       },
     },
     reactions: { where: { userId: viewerId }, select: { userId: true } },
@@ -61,6 +72,7 @@ export const commentSelect = {
   body: true,
   status: true,
   createdAt: true,
+  editedAt: true,
   authorId: true,
   author: { select: authorSelect },
 } satisfies Prisma.CommunityCommentSelect;
@@ -82,8 +94,16 @@ export interface PostView {
   /** VISIBLE pour tous ; l'auteur voit aussi HIDDEN_AUTO / HIDDEN_MODERATOR. */
   status: string;
   createdAt: Date;
+  /** Dernière modification par l'auteur ; null si le texte est d'origine. */
+  editedAt: Date | null;
   author: AuthorView;
-  animal: { name: string; species: string; scientificName: string } | null;
+  animal: {
+    name: string;
+    species: string;
+    /** Noms de l'espèce dans les autres langues (`{ de: 'Haushund' }`). */
+    names: Record<string, string>;
+    scientificName: string;
+  } | null;
   media: MediaView[];
   likeCount: number;
   commentCount: number;
@@ -99,6 +119,8 @@ export interface CommentView {
   body: string;
   status: string;
   createdAt: Date;
+  /** Dernière modification par l'auteur ; null si le texte est d'origine. */
+  editedAt: Date | null;
   author: AuthorView;
   isMine: boolean;
   isHelpful: boolean;
@@ -126,11 +148,15 @@ export class CommunityPresenter {
       speciesCategory: row.speciesCategory,
       status: row.status,
       createdAt: row.createdAt,
+      editedAt: row.editedAt,
       author: this.author(row.author),
       animal: row.animal
         ? {
             name: row.animal.name,
             species: row.animal.speciesProfile.commonNameFr,
+            names: Object.fromEntries(
+              row.animal.speciesProfile.names.map((n) => [n.locale, n.name]),
+            ),
             scientificName: row.animal.speciesProfile.scientificName,
           }
         : null,
@@ -155,6 +181,7 @@ export class CommunityPresenter {
       body: row.body,
       status: row.status,
       createdAt: row.createdAt,
+      editedAt: row.editedAt,
       author: this.author(row.author),
       isMine: row.authorId === viewerId,
       isHelpful: helpfulCommentId === row.id,

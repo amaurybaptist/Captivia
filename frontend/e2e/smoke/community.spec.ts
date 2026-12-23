@@ -212,7 +212,7 @@ test.describe('Communauté', () => {
       suspendedUntil: '2031-11-02T10:00:00.000Z',
     };
     await page.goto('/communaute/profil');
-    await expect(page.getByText('Publication suspendue')).toBeVisible();
+    await expect(page.getByText('Droit de publier suspendu')).toBeVisible();
     await expect(page.getByText(/jusqu'au 2 nov\. 2031/)).toBeVisible();
     // Aucun appel d'activation : la date n'a pas besoin d'un refus de l'API.
     expect(api.callsTo('POST', '/community/profile')).toHaveLength(0);
@@ -258,7 +258,7 @@ test.describe('Communauté', () => {
     await page.goto('/communaute/nouvelle');
     const heic = Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypheic'), Buffer.alloc(64)]);
     await page.locator('input[type="file"]').setInputFiles({ name: 'IMG_4242.HEIC', mimeType: 'image/heic', buffer: heic });
-    await expect(page.getByText(/IMG_4242\.HEIC : ce format HEIC ne peut pas être lu/)).toBeVisible();
+    await expect(page.getByText(/IMG_4242\.HEIC\u00a0: ce format HEIC ne peut pas être lu/)).toBeVisible();
     expect(api.callsTo('POST', '/community/media')).toHaveLength(0);
   });
 
@@ -268,7 +268,7 @@ test.describe('Communauté', () => {
     await page.goto('/communaute');
     await expect(page.getByRole('heading', { level: 1, name: 'Communauté' })).toBeVisible();
     await expect(page.getByText('Un compte pour participer').first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Créer mon compte' }).first()).toHaveAttribute('href', '/sauvegarder');
+    await expect(page.getByRole('link', { name: 'Créer mon compte' }).first()).toHaveAttribute('href', '/sauvegarder?next=%2Fcommunaute');
     // Pas de « j'aime » cliquable en invité.
     await expect(page.getByRole('button', { name: /J'aime/ })).toHaveCount(0);
 
@@ -281,7 +281,110 @@ test.describe('Communauté', () => {
     api.community.enabled = true;
     await page.goto('/communaute');
     await expect(page.getByRole('heading', { level: 1, name: 'Des passionnés vous attendent' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Créer un compte gratuit' })).toHaveAttribute('href', '/register');
+    await expect(page.getByRole('link', { name: 'Créer un compte gratuit' })).toHaveAttribute('href', '/register?next=%2Fcommunaute');
+  });
+
+  test('recherche dans le fil : résultats, puis rien, puis retour au fil', async ({ page, api }) => {
+    await signIn(page);
+    seed(api);
+    await page.goto('/communaute');
+    const feed = page.getByRole('list', { name: 'Publications récentes' });
+    await expect(feed.getByRole('article')).toHaveCount(2);
+    const field = page.getByRole('searchbox', { name: 'Rechercher dans le fil' });
+    // Téléphone : la recherche est repliée derrière son bouton.
+    if (!(await field.isVisible())) await page.getByRole('button', { name: 'Rechercher', exact: true }).click();
+    await field.fill('sieste');
+    await field.press('Enter');
+    await expect(page).toHaveURL(/q=sieste/);
+    await expect(feed.getByRole('article')).toHaveCount(1);
+    await expectNoSeriousA11y(page);
+    await field.fill('axolotl');
+    await field.press('Enter');
+    await expect(page.getByRole('heading', { name: 'Rien pour « axolotl »' })).toBeVisible();
+    await page.getByRole('button', { name: 'Voir tout le fil' }).click();
+    await expect(feed.getByRole('article')).toHaveCount(2);
+  });
+
+  test('activité : pastille, ligne ouverte sur la publication, tout est lu', async ({ page, api }) => {
+    await signIn(page);
+    seed(api);
+    const row = {
+      kind: 'comment',
+      count: 1,
+      read: false,
+      at: new Date().toISOString(),
+      actor: { handle: 'gecko.lea', avatarUrl: null },
+      commentId: null,
+      excerpt: 'Quelle belle photo.',
+      decision: null,
+    };
+    api.community.activity = [
+      { ...row, id: 'a1', post: { id: PHOTO_ID, type: 'PHOTO', excerpt: 'Sieste au soleil', imageUrl: null } },
+      { ...row, id: 'a2', kind: 'like', count: 3, excerpt: null, post: { id: QUESTION_ID, type: 'QUESTION', excerpt: 'Mue difficile', imageUrl: null } },
+    ];
+    await page.goto('/communaute');
+    const nav = page.getByRole('navigation', { name: 'Pages de la communauté' });
+    await nav.getByRole('link', { name: 'Activité 2 nouveautés à lire' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Activité' })).toBeVisible();
+    const list = page.getByRole('list', { name: 'Activité récente' });
+    await expect(list.getByRole('link')).toHaveCount(2);
+    await expect(list).toContainText('@gecko.lea et 2 autres personnes aiment votre publication');
+    await expectNoSeriousA11y(page);
+
+    await list.getByRole('link', { name: /a répondu à votre publication/ }).click();
+    await expect(page).toHaveURL(new RegExp(`/communaute/publication/${PHOTO_ID}`));
+    await page.goto('/communaute/activite');
+    await page.getByRole('button', { name: 'Tout marquer comme lu' }).click();
+    await expect(page.getByText('Tout est lu.')).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Activité', exact: true })).toBeVisible();
+  });
+
+  test('retour au fil : filtre et position retrouvés', async ({ page, api }) => {
+    await signIn(page);
+    seed(api);
+    api.community.posts = Array.from({ length: 8 }, (_, i) => communityPost({ ...api.community.posts[0], id: `${QUESTION_ID.slice(0, -1)}${i}`, body: `Question numéro ${i + 1}` }));
+    await page.goto('/communaute?type=questions');
+    const link = page.getByRole('article').nth(6).locator('a[href*="/publication/"]').first();
+    await link.scrollIntoViewIfNeeded();
+    const left = await page.evaluate(() => window.scrollY);
+    expect(left).toBeGreaterThan(0);
+    await link.click();
+    await expect(page).toHaveURL(/\/publication\//);
+    await page.getByRole('link', { name: 'Retour au fil' }).click();
+    await expect(page).toHaveURL(/\/communaute\?type=questions$/);
+    await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - left)).toBeLessThan(4);
+  });
+
+  test('ma publication : photo entière, puis texte modifié', async ({ page, api }) => {
+    await signIn(page);
+    seed(api);
+    api.community.posts[1].isMine = true;
+    await page.goto(`/communaute/publication/${PHOTO_ID}`);
+    const thumbnail = page.getByRole('button', { name: /Voir en entier/ });
+    await thumbnail.click();
+    const viewer = page.getByRole('dialog', { name: 'Photo 1 sur 1' });
+    await expect(viewer.getByRole('img')).toBeVisible();
+    await expectNoSeriousA11y(page);
+    // Agrandie, la photo déborde de son cadre, jamais de l'écran : réduire et fermer restent à portée.
+    const zoom = viewer.getByRole('button', { name: 'Agrandir la photo' });
+    await zoom.click();
+    await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+    await expect(viewer.getByRole('button', { name: 'Fermer' })).toBeInViewport({ ratio: 1 });
+    await expectNoSeriousA11y(page);
+    await zoom.click();
+    await expect(zoom).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    await expect(thumbnail).toBeFocused();
+
+    await page.getByRole('button', { name: 'Modifier la publication', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Modifier la publication' });
+    await dialog.getByLabel('Légende').fill('Sieste au soleil, encore.');
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText('Sieste au soleil, encore.').first()).toBeVisible();
+    await expect(page.getByText('modifié').first()).toBeVisible();
+    expect(api.callsTo('PATCH', `/community/posts/${PHOTO_ID}`)[0].body).toEqual({ body: 'Sieste au soleil, encore.' });
   });
 
   test('profil public, profil communauté et règles : accessibles', async ({ page, api }) => {

@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import type { Place } from '@/lib/place';
 import { cx } from './cx';
 
 type CardElement = 'div' | 'section' | 'article' | 'li' | 'aside';
@@ -18,6 +19,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   padding?: 'none' | 'sm' | 'md' | 'lg';
   /** `surface` (défaut) ; `sunken` pour un encart secondaire ; `outline` sans fond. */
   tone?: 'surface' | 'sunken' | 'outline';
+  /** Milieu d'un animal : la carte prend sa teinte, sans filet (remplace `tone`). */
+  place?: Place;
   /** Carte cliquable (lien englobant) : la bordure se renforce au survol. */
   interactive?: boolean;
   children?: ReactNode;
@@ -37,7 +40,7 @@ const TONE = {
 } as const;
 
 /**
- * Carte du carnet : surface, filet fin, rayon 10 px, aucune ombre.
+ * Carte du carnet : surface, filet fin, rayon 16 px, aucune ombre.
  * Remplace les anciennes cartes « fond blanc, grand rayon, ombre portée » des pages historiques.
  *
  * @example
@@ -53,6 +56,7 @@ export default function Card({
   actions,
   padding = 'md',
   tone = 'surface',
+  place,
   interactive = false,
   className,
   children,
@@ -63,9 +67,10 @@ export default function Card({
 
   return (
     <Element
+      data-place={place}
       className={cx(
         'min-w-0 rounded-card border text-ink',
-        TONE[tone],
+        place ? 'border-transparent bg-tint' : TONE[tone],
         PADDING[padding],
         interactive && 'transition-colors duration-150 hover:border-line-field focus-within:border-line-field',
         className,
@@ -74,9 +79,9 @@ export default function Card({
       {...props}
     >
       {title || actions ? (
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-line pb-3">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           {title ? (
-            <Heading id={titleId} className="m-0 font-display text-h4 font-semibold text-ink">
+            <Heading id={titleId} className="m-0 font-display text-[1.375rem] leading-tight font-semibold text-ink">
               {title}
             </Heading>
           ) : null}

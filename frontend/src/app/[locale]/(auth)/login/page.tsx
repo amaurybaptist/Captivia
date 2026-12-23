@@ -1,109 +1,204 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
-import { GUEST_UPGRADE_PATH, isGuestUser } from '@/lib/guest';
+import { emailIssue } from '@/lib/email';
+import { setFlash } from '@/lib/flash';
+import { focusField } from '@/lib/focus-error';
+import { GUEST_UPGRADE_PATH, isGuestUser, type AuthPayload } from '@/lib/guest';
+import { handOverGuest, latestGuestToken } from '@/lib/guest-handover';
+import { takeLoginEmail } from '@/lib/login-email';
+import { parkGuest } from '@/lib/parked-guests';
+import { useNextPath, withNext } from '@/lib/return-path';
+import { useEarlyText } from '@/lib/use-early-input';
+import { SessionEndNotice, useSessionEnd } from '@/components/account/SessionEndNotice';
+import { ParkedGuestResume } from '@/components/guest/ParkedGuestResume';
+import { useGuestAnimalName } from '@/components/guest/useGuestAnimalName';
 import { useStartGuest } from '@/components/guest/useStartGuest';
 import { AuthFrame, OrDivider } from '@/components/auth/AuthFrame';
-import { Alert, Button, ExternalLink, Field, buttonClasses } from '@/components/ui';
+import { PasswordField } from '@/components/auth/PasswordField';
+import { Alert, Button, Field, buttonClasses } from '@/components/ui';
+
+/** Compte reconnu, mais sa formule n'a plus de place pour l'animal suivi sans compte. */
+interface PendingChoice {
+  session: AuthPayload;
+  guestRefreshToken: string;
+}
 
 export default function LoginPage() {
   const t = useTranslations();
   const router = useRouter();
-  const { login, user } = useAuth();
+  const { login, user, isLoading } = useAuth();
+  const next = useNextPath();
+  const home = next ?? '/mes-animaux';
   const tGuest = useTranslations('guest');
   const { start: startGuest, starting: guestStarting, error: guestError } = useStartGuest();
+  const animalName = useGuestAnimalName();
+  const sessionEnd = useSessionEnd();
+  const guest = isGuestUser(user);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const [loading, setLoading] = useState(false);
-  const [mobileLink, setMobileLink] = useState<string | null>(null);
+  const [choice, setChoice] = useState<PendingChoice | null>(null);
+  const emailTaken = useRef(false);
 
   useEffect(() => {
-    // Lien « test sur téléphone » : outil de développement uniquement.
-    if (process.env.NODE_ENV !== 'development' || typeof window === 'undefined') return;
-    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    if (!isLocal) return;
-    fetch('/api/mobile-link')
-      .then((r) => r.json())
-      .then((d) => setMobileLink(d.urlFr || d.url))
-      .catch(() => {});
+    // Adresse reprise de l'inscription (« Se connecter à ce compte ») : une seule lecture.
+    if (emailTaken.current) return;
+    emailTaken.current = true;
+    const known = takeLoginEmail();
+    if (known) setEmail(known);
   }, []);
+  useEarlyText('email', setEmail);
+  useEarlyText('password', setPassword);
+
+  useEffect(() => {
+    // Déjà connecté (lien ancien, retour en arrière) : rien à faire ici.
+    if (!isLoading && user && !guest) router.replace(home);
+  }, [isLoading, user, guest, router, home]);
+
+  const open = (session: AuthPayload) => {
+    login(session.accessToken, session.user, session.refreshToken, { guestSettled: true });
+    router.push(home);
+  };
+
+  const park = (guestRefreshToken: string) => {
+    parkGuest(guestRefreshToken, animalName ?? null, user?.guestRetentionDays);
+    setFlash({
+      key: animalName ? 'guest.parkedNoticeNamed' : 'guest.parkedNotice',
+      values: animalName ? { name: animalName } : undefined,
+      tone: 'info',
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    const issue = emailIssue(email);
+    const missing = { ...(issue ? { email: t(issue) } : {}), ...(password ? {} : { password: t('auth.passwordRequired') }) };
+    setErrors(missing);
+    if (Object.keys(missing).length > 0) return focusField(issue ? 'email' : 'password');
     setLoading(true);
 
     try {
-      const response = await api.login(email, password);
-
-      if (response.accessToken && response.user) {
-        login(response.accessToken, response.user, response.refreshToken);
-        router.push('/mes-animaux');
-      } else {
-        setError(t('auth.invalidCredentials'));
+      const session = await api.login(email.trim(), password);
+      const handover = guest ? await handOverGuest(session.accessToken) : null;
+      if (handover?.kind === 'full') {
+        setChoice({ session, guestRefreshToken: handover.guestRefreshToken });
+        return;
       }
+      if (handover?.kind === 'claimed') {
+        setFlash({ key: 'guest.claimed', values: { name: handover.animals.map((a) => a.name).join(', ') } });
+      }
+      if (handover?.kind === 'postponed') park(handover.guestRefreshToken);
+      open(session);
     } catch (err: unknown) {
       // Identifiants refusés : message traduit, jamais le texte brut de l'API.
-      setError(t(errorKey(err, { statuses: { 400: 'auth.invalidCredentials', 401: 'auth.invalidCredentials' } })));
+      setErrors({ form: t(errorKey(err, { statuses: { 400: 'auth.invalidCredentials', 401: 'auth.invalidCredentials' } })) });
+      focusField('password');
     } finally {
       setLoading(false);
     }
   };
 
+  if (choice) {
+    const accountEmail = choice.session.user.email ?? email;
+    return (
+      <AuthFrame
+        title={animalName ? tGuest('fullTitleNamed', { name: animalName }) : tGuest('fullTitle')}
+        lead={tGuest('fullLead', { email: accountEmail })}
+        photo="leopardGecko"
+      >
+        <div className="grid gap-4">
+          <Button
+            size="lg"
+            fullWidth
+            wrap
+            onClick={() => {
+              park(latestGuestToken(user?.id, choice.guestRefreshToken));
+              open(choice.session);
+            }}
+          >
+            {tGuest('fullPark')}
+          </Button>
+          <p className="m-0 text-ui text-ink-2">{tGuest('fullParkText')}</p>
+          <OrDivider label={t('common.or')} />
+          <Button
+            variant="secondary"
+            size="lg"
+            fullWidth
+            wrap
+            onClick={() => {
+              // La session du compte vient d'être ouverte côté serveur : elle est refermée.
+              if (choice.session.refreshToken) void api.logout(choice.session.refreshToken).catch(() => undefined);
+              setChoice(null);
+              setPassword('');
+              router.push('/mes-animaux');
+            }}
+          >
+            {tGuest('fullStay')}
+          </Button>
+          <p className="m-0 text-ui text-ink-2">{tGuest('fullStayText')}</p>
+        </div>
+      </AuthFrame>
+    );
+  }
+
   return (
-    <AuthFrame title={t('auth.loginHeading')} lead={t('auth.loginLead')}>
+    <AuthFrame title={t('auth.loginHeading')} lead={sessionEnd ? undefined : t('auth.loginLead')}>
       <div className="grid gap-8">
-        {/* Invité : se connecter ouvre un AUTRE compte (aucune fusion) ; la conversion est proposée. */}
-        {isGuestUser(user) && (
+        {!user && sessionEnd ? <SessionEndNotice note={sessionEnd} /> : null}
+
+        {/* Sans compte : l'animal est rattaché au compte à la connexion, s'il reste une place. */}
+        {guest && (
           <Alert
-            severity="warning"
-            title={tGuest('loginGuestWarning')}
+            severity="info"
+            title={animalName ? tGuest('loginGuestTitleNamed', { name: animalName }) : tGuest('loginGuestTitle')}
             action={
-              <Link href={GUEST_UPGRADE_PATH} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              <Link href={withNext(GUEST_UPGRADE_PATH, next)} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
                 {tGuest('loginGuestUpgrade')}
               </Link>
             }
-          />
+          >
+            {tGuest('loginGuestText')}
+          </Alert>
         )}
 
-        <form onSubmit={handleSubmit} className="grid gap-5">
-          <Field label={t('auth.emailLabel')} id="email">
+        <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+          <Field label={t('auth.emailLabel')} id="email" error={errors.email}>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required
               autoComplete="email"
               inputMode="email"
+              autoCapitalize="none"
+              spellCheck={false}
             />
           </Field>
 
           <div className="grid gap-2">
-            <Field label={t('auth.passwordLabel')} id="password">
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                minLength={8}
-                autoComplete="current-password"
-              />
-            </Field>
-            <Link href="/forgot-password" className="justify-self-end text-ui text-accent-text underline underline-offset-2">
+            <PasswordField
+              id="password"
+              label={t('auth.passwordLabel')}
+              value={password}
+              onChange={setPassword}
+              error={errors.password}
+              autoComplete="current-password"
+            />
+            <Link href="/forgot-password" className="-mb-2 inline-flex min-h-11 items-center justify-self-end text-ui text-accent-text underline underline-offset-2">
               {t('auth.forgotPassword')}
             </Link>
           </div>
 
-          {error && <Alert severity="urgent" title={error} />}
+          {errors.form && <Alert severity="urgent" title={errors.form} />}
 
           <Button type="submit" size="lg" fullWidth loading={loading}>
-            {loading ? t('common.loading') : t('auth.loginButton')}
+            {t('auth.loginButton')}
           </Button>
         </form>
 
@@ -111,6 +206,7 @@ export default function LoginPage() {
         {!user && (
           <section aria-labelledby="login-guest-title" className="grid gap-4">
             <OrDivider label={t('common.or')} />
+            <ParkedGuestResume onResumed={() => router.push(home)} />
             <div className="grid gap-1">
               <h2 id="login-guest-title" className="m-0 font-display text-h4 font-semibold text-ink">
                 {t('auth.guestTitle')}
@@ -123,7 +219,7 @@ export default function LoginPage() {
               fullWidth
               loading={guestStarting}
               onClick={async () => {
-                if (await startGuest()) router.push('/mes-animaux');
+                if (await startGuest()) router.push(home);
               }}
             >
               {guestStarting ? tGuest('entryStarting') : tGuest('entryTry')}
@@ -134,20 +230,10 @@ export default function LoginPage() {
 
         <p className="m-0 border-t border-line pt-6 text-ui text-ink-2">
           {t('auth.noAccount')}{' '}
-          <Link href="/register" className="font-medium text-accent-text underline underline-offset-2">
+          <Link href={withNext('/register', next)} className="font-medium text-accent-text underline underline-offset-2">
             {t('auth.createAccountLink')}
           </Link>
         </p>
-
-        {process.env.NODE_ENV === 'development' && mobileLink && (
-          <div className="grid gap-1 rounded-card border border-dashed border-line-strong p-4 text-ui text-ink-2">
-            <strong className="text-ink">Lien pour tester sur votre téléphone (même Wi‑Fi)</strong>
-            <ExternalLink href={mobileLink} className="font-mono text-meta break-all text-accent-text">
-              {mobileLink}
-            </ExternalLink>
-            <p className="m-0">Gardez le backend lancé sur ce PC (port 3001).</p>
-          </div>
-        )}
       </div>
     </AuthFrame>
   );

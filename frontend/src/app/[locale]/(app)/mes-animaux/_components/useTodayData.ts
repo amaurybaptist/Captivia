@@ -1,136 +1,147 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { api, ApiError, type Animal, type AnimalMeasurement, type Medication, type Vaccination } from '@/lib/api';
-import { fetchAgenda, rangeFromToday, type AgendaItem } from '@/lib/agenda';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { api, ApiError, type Animal } from '@/lib/api';
+import { fetchAgendaOverview, type AgendaOverview, type AgendaResponse } from '@/lib/agenda';
+import { CARE_CHANGED_EVENT, CARE_SCHEDULED_EVENT } from '@/lib/care-events';
+import { pickOfTheDay } from '@/lib/day';
 import type { SpeciesHealthSheet, SpeciesSheet } from '@/lib/today';
+import { dayInZone, deviceTimeZone, shiftDay } from '@/lib/zoned-time';
+import { useAgenda, type AgendaPatches } from '@/components/care/useAgenda';
 
-/** Fenêtre de la frise : aujourd'hui et les 7 jours suivants. */
-export const TIMELINE_DAYS = 8;
-/** Au-delà, le détail (pesées, vaccins, traitements) n'est chargé que pour les premiers animaux. */
-const DETAIL_LIMIT = 6;
-
-export interface AnimalDetail {
-  /** `null` : non chargé (échec, section refusée) — aucune alerte n'en est tirée. */
-  measurements: AnimalMeasurement[] | null;
-  vaccinations: Vaccination[] | null;
-  medications: Medication[] | null;
-}
+/** Aujourd'hui, les sept jours suivants, et un jour de marge si le compte vit dans un autre fuseau. */
+const DAYS_AHEAD = 8;
+/** Fiches espèce lues pour les noms et les silhouettes. */
+const SPECIES_LIMIT = 12;
 
 export interface TodayData {
   status: 'loading' | 'ready' | 'error';
+  /** Relecture ratée : ce qui est affiché reste, l'échec se dit à côté. */
+  refreshFailed: boolean;
+  /** Animaux du quotidien, sans ceux qui sont archivés. */
   animals: Animal[];
-  details: Record<string, AnimalDetail>;
+  archived: Animal[];
   species: Record<number, SpeciesSheet | null>;
-  speciesHealth: Record<number, SpeciesHealthSheet | null>;
-  agenda: AgendaItem[];
+  /** Espèce du conseil du jour (une par jour, à tour de rôle), avec sa fiche santé. */
+  tipSpecies: { id: number; health: SpeciesHealthSheet | null } | null;
+  overview: AgendaOverview | null;
+  agenda: AgendaResponse | null;
   agendaStatus: 'loading' | 'ready' | 'error';
+  patch: (patches: AgendaPatches) => void;
   reload: () => void;
-  reloadAgenda: () => void;
+  /** Relit les soins et les repères ; rend l'agenda à jour. */
+  reloadCares: () => Promise<AgendaResponse | null>;
 }
 
-const settledArray = <T,>(result: PromiseSettledResult<unknown>): T[] | null =>
-  result.status === 'fulfilled' && Array.isArray(result.value) ? (result.value as T[]) : null;
+const deviceDay = () => dayInZone(new Date(), deviceTimeZone() ?? 'UTC');
 
 /**
- * Données du tableau de bord « Aujourd'hui » : animaux, agenda des 8 prochains jours (API agenda
- * existante), et pour chaque animal ses pesées, vaccins et traitements, plus la fiche de son
- * espèce (nom, binôme, conseil). Une section en échec reste `null` sans bloquer le reste ; un 401
- * est laissé à lib/api (refresh puis `auth:logout` si la session est révoquée), jamais de logout ici.
+ * Données d'« Aujourd'hui » : les animaux, les soins du jour, oubliés et à venir (un appel), les
+ * repères de tous les animaux (un appel), et les fiches des espèces. Une section en échec reste vide
+ * sans bloquer le reste ; un 401 est laissé à lib/api (rafraîchissement, puis fin de session).
  */
 export function useTodayData(token: string | null, locale: string): TodayData {
   const [status, setStatus] = useState<TodayData['status']>('loading');
+  const [refreshFailed, setRefreshFailed] = useState(false);
   const [animals, setAnimals] = useState<Animal[]>([]);
-  const [details, setDetails] = useState<Record<string, AnimalDetail>>({});
+  const [archived, setArchived] = useState<Animal[]>([]);
   const [species, setSpecies] = useState<Record<number, SpeciesSheet | null>>({});
-  const [speciesHealth, setSpeciesHealth] = useState<Record<number, SpeciesHealthSheet | null>>({});
-  const [agenda, setAgenda] = useState<AgendaItem[]>([]);
-  const [agendaStatus, setAgendaStatus] = useState<TodayData['agendaStatus']>('loading');
-  const seq = useRef(0);
+  const [tipSpecies, setTipSpecies] = useState<TodayData['tipSpecies']>(null);
+  const [overview, setOverview] = useState<AgendaOverview | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [agendaAttempt, setAgendaAttempt] = useState(0);
+  const [day, setDay] = useState(deviceDay);
+  const overviewRequest = useRef(0);
+
+  // `from` absent : aujourd'hui, selon le fuseau du compte.
+  const query = useMemo(() => ({ to: shiftDay(day, DAYS_AHEAD), full: true }), [day]);
+  const { agenda, status: agendaStatus, reload: reloadAgenda, patch } = useAgenda(token, query);
+
+  useEffect(() => {
+    // Page restée ouverte pendant la nuit : la période avance avec le jour.
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') setDay(deviceDay());
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
+
+  const loadOverview = useCallback(async () => {
+    if (!token) return;
+    const current = ++overviewRequest.current;
+    try {
+      const next = await fetchAgendaOverview(token);
+      if (current === overviewRequest.current) setOverview(next);
+    } catch {
+      // Repères indisponibles : la journée reste utilisable sans eux.
+    }
+  }, [token]);
+
+  useEffect(() => {
+    const requests = overviewRequest;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- l'état change à la réponse, pas dans l'effet
+    void loadOverview();
+    const onChange = () => void loadOverview();
+    window.addEventListener(CARE_CHANGED_EVENT, onChange);
+    window.addEventListener(CARE_SCHEDULED_EVENT, onChange);
+    return () => {
+      requests.current++;
+      window.removeEventListener(CARE_CHANGED_EVENT, onChange);
+      window.removeEventListener(CARE_SCHEDULED_EVENT, onChange);
+    };
+  }, [loadOverview]);
 
   useEffect(() => {
     if (!token) return;
-    const current = ++seq.current;
-    const stale = () => current !== seq.current;
+    let stale = false;
     (async () => {
       let list: Animal[];
       try {
-        const data = await api.getMyAnimals(token);
-        if (stale()) return;
-        list = Array.isArray(data) ? (data as Animal[]) : [];
+        const data = await api.getAllAnimals(token);
+        if (stale) return;
+        const all = Array.isArray(data) ? data : [];
+        list = all.filter((animal) => !animal.archivedAt);
         setAnimals(list);
+        setArchived(all.filter((animal) => animal.archivedAt));
         setStatus('ready');
+        setRefreshFailed(false);
       } catch (err) {
-        if (stale()) return;
+        if (stale) return;
         if (!(err instanceof ApiError && err.status === 401)) console.error('Error fetching animals:', err);
-        setStatus('error');
+        setStatus((held) => (held === 'ready' ? held : 'error'));
+        setRefreshFailed(true);
         return;
       }
 
-      const shown = list.slice(0, DETAIL_LIMIT);
-      const speciesIds = [...new Set(shown.map((a) => a.speciesId))];
+      const ids = [...new Set(list.map((a) => a.speciesId))].slice(0, SPECIES_LIMIT);
+      const tipId = pickOfTheDay(ids, deviceDay());
       await Promise.all([
-        ...shown.map(async (animal) => {
-          const [m, v, d] = await Promise.allSettled([
-            api.getMeasurements(animal.id, token),
-            api.getVaccinations(animal.id, token),
-            api.getMedications(animal.id, token),
-          ]);
-          if (stale()) return;
-          setDetails((prev) => ({
-            ...prev,
-            [animal.id]: {
-              measurements: settledArray<AnimalMeasurement>(m),
-              vaccinations: settledArray<Vaccination>(v),
-              medications: settledArray<Medication>(d),
-            },
-          }));
+        ...ids.map(async (id) => {
+          const sheet = await api.getSpecies(String(id), locale).catch(() => null);
+          if (!stale) setSpecies((previous) => ({ ...previous, [id]: sheet as SpeciesSheet | null }));
         }),
-        ...speciesIds.map(async (id) => {
-          const [sheet, health] = await Promise.allSettled([
-            api.getSpecies(String(id)),
-            api.getSpeciesHealth(String(id), undefined, locale),
-          ]);
-          if (stale()) return;
-          setSpecies((prev) => ({ ...prev, [id]: sheet.status === 'fulfilled' ? (sheet.value as SpeciesSheet) : null }));
-          setSpeciesHealth((prev) => ({
-            ...prev,
-            [id]: health.status === 'fulfilled' ? (health.value as SpeciesHealthSheet) : null,
-          }));
-        }),
+        tipId === null
+          ? null
+          : api
+              .getSpeciesHealth(String(tipId), undefined, locale)
+              .catch(() => null)
+              .then((health) => {
+                if (!stale) setTipSpecies({ id: tipId, health: health as SpeciesHealthSheet | null });
+              }),
       ]);
     })();
-  }, [token, locale, attempt]);
-
-  useEffect(() => {
-    if (!token) return;
-    let cancelled = false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- nouvel essai : la frise repasse en chargement
-    setAgendaStatus('loading');
-    const { from, to } = rangeFromToday(TIMELINE_DAYS);
-    fetchAgenda(token, from, to)
-      .then((res) => {
-        if (cancelled) return;
-        setAgenda(res.items ?? []);
-        setAgendaStatus('ready');
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        console.error('Error fetching agenda:', err);
-        setAgendaStatus('error');
-      });
     return () => {
-      cancelled = true;
+      stale = true;
     };
-  }, [token, agendaAttempt]);
+  }, [token, locale, attempt, day]);
 
+  const reloadCares = useCallback(async () => {
+    void loadOverview();
+    return reloadAgenda();
+  }, [reloadAgenda, loadOverview]);
   const reload = useCallback(() => {
     setAttempt((n) => n + 1);
-    setAgendaAttempt((n) => n + 1);
-  }, []);
-  const reloadAgenda = useCallback(() => setAgendaAttempt((n) => n + 1), []);
+    void reloadCares();
+  }, [reloadCares]);
 
-  return { status, animals, details, species, speciesHealth, agenda, agendaStatus, reload, reloadAgenda };
+  return { status, refreshFailed, animals, archived, species, tipSpecies, overview, agenda, agendaStatus, patch, reload, reloadCares };
 }

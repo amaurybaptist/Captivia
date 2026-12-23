@@ -31,6 +31,7 @@ jest.mock('../platform', () => ({
   isNative: () => mockIsNative(),
   getPlatform: () => mockPlatform(),
   animalDetailPath: (id: string) => `/mes-animaux/detail?id=${encodeURIComponent(id)}`,
+  communityPostPath: (id: string) => `/communaute/publication?id=${encodeURIComponent(id)}`,
   tokenStorage: {
     getItem: (k: string) => localStorage.getItem(k),
     setItem: (k: string, v: string) => localStorage.setItem(k, v),
@@ -39,7 +40,7 @@ jest.mock('../platform', () => ({
 }));
 jest.mock('../config', () => ({ API_URL: 'https://api.test' }));
 
-const mockAuthFetch = jest.fn(async (..._args: unknown[]) => ({ ok: true, status: 200 }) as Response);
+const mockAuthFetch = jest.fn<Promise<Response>, unknown[]>(async () => ({ ok: true, status: 200 }) as Response);
 jest.mock('../api', () => ({ authFetch: (...args: unknown[]) => mockAuthFetch(...args) }));
 
 import {
@@ -176,7 +177,7 @@ describe('unregisterNativePush', () => {
     await unregisterNativePush('jwt');
     const [del] = calls('DELETE');
     expect(bodyOf(del)).toEqual({ token: 'fcm-1' });
-    expect(del[2]).toEqual({ logoutOn401: false });
+    expect(del[2]).toEqual({ logoutOn401: false, quiet: true });
     expect(plugin.unregister).toHaveBeenCalledTimes(1);
     expect(currentNativePushToken()).toBeNull();
     // Plus de session : un rafraîchissement spontané n'est plus transmis.
@@ -296,12 +297,25 @@ describe('syncNativePush', () => {
 });
 
 describe('pushNotificationRoute', () => {
-  it('fiche de l’animal, sinon agenda ; ignore les notifications étrangères', () => {
-    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, animalId: 'a 1' })).toBe('/mes-animaux/detail?id=a%201');
-    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, animalId: '' })).toBe('/agenda');
-    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND })).toBe('/agenda');
-    expect(pushNotificationRoute({ kind: 'autre', animalId: 'a1' })).toBeNull();
+  it('ouvre le soin dans l’agenda ; ignore les notifications étrangères', () => {
+    const at = '2026-10-04T06:00:00.000Z';
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, eventId: 'ev 1', careType: 'routine', sourceId: 'r1', occurrenceAt: at, animalId: 'a1' })).toBe(
+      `/agenda?soin=ev+1&soinType=routine&source=r1&heure=${encodeURIComponent(at)}`,
+    );
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, animalId: 'a1' })).toBe('/agenda');
+    expect(pushNotificationRoute({ kind: 'autre', eventId: 'ev1' })).toBeNull();
     expect(pushNotificationRoute(null)).toBeNull();
     expect(pushNotificationRoute('x')).toBeNull();
+  });
+
+  it('réponse dans la communauté : la publication, jamais une adresse fournie par la charge utile', () => {
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, communityPostId: 'p1' })).toBe('/communaute/publication?id=p1');
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, communityPostId: '../x' })).toBe('/communaute/publication?id=..%2Fx');
+    expect(pushNotificationRoute({ kind: 'autre', communityPostId: 'p1' })).toBeNull();
+  });
+
+  it('nouvelles de la garde : la page des gardes, quelle que soit la valeur reçue', () => {
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, careShareId: '../x' })).toBe('/mes-animaux/garde');
+    expect(pushNotificationRoute({ kind: 'autre', careShareId: 's1' })).toBeNull();
   });
 });

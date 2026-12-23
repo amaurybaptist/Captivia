@@ -1,11 +1,13 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { randomUUID } from 'crypto';
 import * as request from 'supertest';
-import { AuthBody, ErrorBody, bodyOf, httpServer } from './utils/http';
+import { ErrorBody, bodyOf, httpServer } from './utils/http';
 import { AppModule } from '../src/app.module';
 import { CacheModule } from '../src/cache/cache.module';
 import { TestCacheModule } from './test-cache.module';
+import { MailService } from '../src/mail/mail.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 
 /** W6-08 — Webhook RevenueCat (achats intégrés App Store / Google Play). */
@@ -23,25 +25,18 @@ interface WebhookOutcome {
 describe('IAP RevenueCat webhook (W6-08)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
+  let jwt: JwtService;
   const stamp = Date.now();
   const SECRET = 'rc-webhook-secret-test-0123456789abcdef';
   const previousSecret = process.env.REVENUECAT_WEBHOOK_SECRET;
   const DAY = 24 * 3600 * 1000;
 
+  /** Compte créé en base : l'inscription par l'API est limitée à quelques-unes par minute. */
   const register = async (email: string) => {
-    const res = await request(httpServer(app))
-      .post('/auth/register')
-      .send({
-        email,
-        password: 'password123',
-        acceptTerms: true,
-        ageConfirmed: true,
-      })
-      .expect(201);
-    return {
-      token: bodyOf<AuthBody>(res).accessToken,
-      id: bodyOf<AuthBody>(res).user.id,
-    };
+    const user = await prisma.user.create({
+      data: { email, passwordHash: 'x', emailVerifiedAt: new Date() },
+    });
+    return { token: jwt.sign({ sub: user.id, email }), id: user.id };
   };
 
   const send = (event: Record<string, unknown>, auth = `Bearer ${SECRET}`) =>
@@ -96,6 +91,7 @@ describe('IAP RevenueCat webhook (W6-08)', () => {
     );
     await app.init();
     prisma = app.get(PrismaService);
+    jwt = app.get(JwtService);
   });
 
   afterAll(async () => {
@@ -193,6 +189,191 @@ describe('IAP RevenueCat webhook (W6-08)', () => {
     const s2 = await status(u.token);
     expect(s2.premium).toBe(false);
     expect(s2.status).toBe('REFUNDED');
+  });
+
+  describe('paiement refusé par la banque', () => {
+    const GRACE = 16 * DAY;
+    /** Les deux avis d'un même incident, à une seconde d'écart. */
+    const incident = async (name: string, periodEnd: number) => {
+      const u = await register(`iap-${name}-${stamp}@captivia.com`);
+      const at = Date.now();
+      await send(
+        rcEvent(u.id, 'INITIAL_PURCHASE', {
+          event_timestamp_ms: at - DAY,
+          expiration_at_ms: at + 1000,
+        }),
+      ).expect(200);
+      const period = { expiration_at_ms: at + periodEnd };
+      return {
+        u,
+        issue: (over = {}) =>
+          rcEvent(u.id, 'BILLING_ISSUE', {
+            ...period,
+            event_timestamp_ms: at,
+            grace_period_expiration_at_ms: at + GRACE,
+            ...over,
+          }),
+        cancellation: () =>
+          rcEvent(u.id, 'CANCELLATION', {
+            ...period,
+            event_timestamp_ms: at + 1,
+            cancel_reason: 'BILLING_ERROR',
+          }),
+      };
+    };
+    const inGrace = async (token: string) => {
+      const s = await status(token);
+      expect(s).toMatchObject({
+        premium: true,
+        status: 'IN_GRACE_PERIOD',
+        willRenew: true,
+      });
+      const end = (s as unknown as { currentPeriodEnd: string })
+        .currentPeriodEnd;
+      expect(Date.parse(end)).toBeGreaterThan(Date.now() + GRACE - DAY);
+    };
+
+    it('l’annulation qui suit ne coupe pas le délai de grâce', async () => {
+      const { u, issue, cancellation } = await incident('grace-a', -1000);
+      await send(issue()).expect(200);
+      await send(cancellation()).expect(200);
+      await inGrace(u.token);
+    });
+
+    it('le délai de grâce s’applique même arrivé après l’annulation', async () => {
+      const { u, issue, cancellation } = await incident('grace-b', -1000);
+      await send(cancellation()).expect(200);
+      expect(await status(u.token)).toMatchObject({
+        premium: false,
+        status: 'BILLING_ISSUE',
+      });
+      await send(issue()).expect(200);
+      await inGrace(u.token);
+    });
+
+    it('les deux avis reçus ensemble donnent le délai de grâce', async () => {
+      const { u, issue, cancellation } = await incident('grace-c', -1000);
+      await Promise.all([
+        send(issue()).expect(200),
+        send(cancellation()).expect(200),
+      ]);
+      await inGrace(u.token);
+    });
+
+    it('sans délai de grâce, la période déjà payée reste due', async () => {
+      const { u, issue } = await incident('paid', DAY);
+      await send(issue({ grace_period_expiration_at_ms: null })).expect(200);
+      expect(await status(u.token)).toMatchObject({
+        premium: true,
+        status: 'BILLING_ISSUE',
+      });
+    });
+
+    it('puis le paiement passe, ou l’abonnement prend fin', async () => {
+      const { u, issue, cancellation } = await incident('after', -1000);
+      await send(issue()).expect(200);
+      await send(cancellation()).expect(200);
+      await send(rcEvent(u.id, 'RENEWAL')).expect(200);
+      expect(await status(u.token)).toMatchObject({
+        premium: true,
+        status: 'ACTIVE',
+        willRenew: true,
+      });
+      await send(
+        rcEvent(u.id, 'EXPIRATION', { expiration_at_ms: Date.now() - 1000 }),
+      ).expect(200);
+      expect(await status(u.token)).toMatchObject({
+        premium: false,
+        status: 'EXPIRED',
+      });
+      // Un avis de grâce attardé ne rouvre pas un abonnement terminé.
+      const late = await send(issue()).expect(200);
+      expect(bodyOf<WebhookOutcome>(late).outcome).toBe('ignored_stale');
+    });
+  });
+
+  describe('e-mails à l’abonné', () => {
+    let sent: { to: string; subject: string }[];
+    let spy: jest.SpyInstance;
+    beforeEach(() => {
+      sent = [];
+      spy = jest.spyOn(app.get(MailService), 'send').mockImplementation((m) => {
+        sent.push({ to: m.to, subject: m.subject });
+        return Promise.resolve({ sent: true, simulated: true, attempts: 1 });
+      });
+    });
+    afterEach(() => spy.mockRestore());
+
+    const live = { environment: 'PRODUCTION' };
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 300));
+
+    it('un seul avis de paiement par incident, un seul avis de fin', async () => {
+      const email = `iap-mail-${stamp}@captivia.com`;
+      const u = await register(email);
+      await prisma.user.update({
+        where: { id: u.id },
+        data: { locale: 'fr' },
+      });
+      sent.length = 0;
+      await send(rcEvent(u.id, 'INITIAL_PURCHASE', live)).expect(200);
+      await settle();
+      expect(sent).toEqual([]);
+
+      const issue = rcEvent(u.id, 'BILLING_ISSUE', {
+        ...live,
+        grace_period_expiration_at_ms: Date.now() + 5 * DAY,
+      });
+      await send(issue).expect(200);
+      await send(issue).expect(200);
+      await send(
+        rcEvent(u.id, 'CANCELLATION', {
+          ...live,
+          cancel_reason: 'BILLING_ERROR',
+        }),
+      ).expect(200);
+      await settle();
+      expect(sent).toEqual([
+        {
+          to: email,
+          subject: 'Captivia Premium\u00a0: votre paiement n’est pas passé',
+        },
+      ]);
+
+      sent.length = 0;
+      const over = { ...live, expiration_at_ms: Date.now() - 1000 };
+      await send(rcEvent(u.id, 'EXPIRATION', over)).expect(200);
+      await send(rcEvent(u.id, 'EXPIRATION', over)).expect(200);
+      await settle();
+      expect(sent).toEqual([
+        { to: email, subject: 'Votre abonnement Captivia Premium a pris fin' },
+      ]);
+    });
+
+    it('rien pour un achat d’essai, ni si Premium reste ouvert autrement', async () => {
+      const trial = await register(`iap-mail-test-${stamp}@captivia.com`);
+      const given = await register(`iap-mail-given-${stamp}@captivia.com`);
+      await prisma.user.update({
+        where: { id: given.id },
+        data: { isPremium: true },
+      });
+      sent.length = 0;
+      for (const [id, environment] of [
+        [trial.id, 'SANDBOX'],
+        [given.id, 'PRODUCTION'],
+      ]) {
+        await send(rcEvent(id, 'INITIAL_PURCHASE', { environment })).expect(
+          200,
+        );
+        await send(
+          rcEvent(id, 'EXPIRATION', {
+            environment,
+            expiration_at_ms: Date.now() - 1000,
+          }),
+        ).expect(200);
+      }
+      await settle();
+      expect(sent).toEqual([]);
+    });
   });
 
   it('un événement plus ancien que le dernier appliqué est ignoré', async () => {

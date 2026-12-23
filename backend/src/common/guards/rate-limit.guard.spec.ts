@@ -5,7 +5,7 @@ function contextFor(ip: string): ExecutionContext {
   const response = { setHeader: jest.fn() };
   return {
     switchToHttp: () => ({
-      getRequest: () => ({ ip }),
+      getRequest: () => ({ ip, headers: {} }),
       getResponse: () => response,
     }),
   } as unknown as ExecutionContext;

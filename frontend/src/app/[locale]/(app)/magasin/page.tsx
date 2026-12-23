@@ -6,8 +6,8 @@ import { api } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { Link } from '@/i18n/navigation';
 import {
+  Button,
   Alert,
-  AnimalSilhouette,
   Badge,
   Card,
   EmptyState,
@@ -79,6 +79,8 @@ export default function MagasinPage() {
   const requestedCategory = new URLSearchParams(locationSearch).get('category') ?? '';
   const selectedCategory = manualCategory ?? (CATEGORY_OPTIONS.some((option) => option.value === requestedCategory) ? requestedCategory : '');
 
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let cancelled = false;
     api
@@ -99,7 +101,7 @@ export default function MagasinPage() {
     return () => {
       cancelled = true;
     };
-  }, [t]);
+  }, [t, attempt]);
 
   const stores = selectedCategory
     ? allStores.filter((store) => store.categories.includes(selectedCategory))
@@ -135,14 +137,30 @@ export default function MagasinPage() {
           <Skeleton shape="block" height={200} />
         </SkeletonGroup>
       ) : error ? (
-        <Alert severity="urgent" title={t('store.loadError')}>
+        <Alert
+          severity="urgent"
+          title={t('store.loadError')}
+          action={
+            <Button
+              variant="secondary"
+              size="sm"
+              className="min-h-11"
+              onClick={() => {
+                setError(null);
+                setLoading(true);
+                setAttempt((n) => n + 1);
+              }}
+            >
+              {t('common.retry')}
+            </Button>
+          }
+        >
           {error}
         </Alert>
       ) : catalogEmpty ? (
         <EmptyState
           size="page"
           headingLevel={2}
-          illustration={<AnimalSilhouette kind="other" size={72} />}
           title={t('store.emptyTitle')}
           benefit={t('store.emptyBenefit')}
           action={

@@ -23,11 +23,13 @@ export const ENTITLED_SUBSCRIPTION_STATUSES: readonly SubscriptionStatus[] = [
   SubscriptionStatus.ACTIVE,
   SubscriptionStatus.IN_GRACE_PERIOD,
   SubscriptionStatus.CANCELLED,
+  SubscriptionStatus.BILLING_ISSUE,
 ];
 
 /**
  * Filtre Prisma des abonnements store qui ouvrent le premium à l'instant `now` :
- * statut ACTIVE / IN_GRACE_PERIOD / CANCELLED (résilié mais payé jusqu'à l'échéance)
+ * statut ACTIVE / IN_GRACE_PERIOD / CANCELLED (résilié mais payé jusqu'à l'échéance) /
+ * BILLING_ISSUE (le store tente le renouvellement avant l'échéance : la période payée reste due)
  * ET currentPeriodEnd strictement dans le futur.
  */
 export function activeSubscriptionWhere(
@@ -63,7 +65,7 @@ export function isEntitledSubscription(
 
 /**
  * Premium effectif (W6-08) : rôle OPERATOR OU activation manuelle (`User.isPremium`)
- * OU abonnement store ACTIVE / IN_GRACE_PERIOD / CANCELLED non échu.
+ * OU abonnement store ACTIVE / IN_GRACE_PERIOD / CANCELLED / BILLING_ISSUE non échu.
  * `subscriptions` : abonnements chargés avec `entitledSubscriptionsSelect()` (ou tous) ;
  * absent = pas d'abonnement store connu. Pour un simple userId, utiliser
  * `EntitlementService.isPremium(userId)` (requête unique).

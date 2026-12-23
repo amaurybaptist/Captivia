@@ -23,7 +23,7 @@ import { HabitatsService } from './habitats.service';
 type AuthRequest = { user: { id: string } };
 @ApiTags('habitats')
 @ApiBearerAuth()
-@UseGuards(JwtAuthGuard, PremiumGuard)
+@UseGuards(JwtAuthGuard)
 @Controller('users/me/habitats')
 export class HabitatsController {
   constructor(private readonly service: HabitatsService) {}
@@ -33,10 +33,12 @@ export class HabitatsController {
     return this.service.list(req.user.id);
   }
   @Post()
+  @UseGuards(PremiumGuard)
   create(@Request() req: AuthRequest, @Body() dto: CreateHabitatDto) {
     return this.service.create(req.user.id, dto);
   }
   @Patch(':id')
+  @UseGuards(PremiumGuard)
   update(
     @Request() req: AuthRequest,
     @Param('id', ParseUUIDPipe) id: string,

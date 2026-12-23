@@ -61,13 +61,56 @@ export interface MockAgendaItem {
   date: string;
   day: string;
   allDay: boolean;
-  type: 'routine' | 'medication' | 'vaccination' | 'vet_appointment';
-  animalId: string;
-  animalName: string;
+  type: 'routine' | 'medication' | 'vaccination' | 'vet_appointment' | 'reminder';
+  kind?: string | null;
+  animalId: string | null;
+  animalName: string | null;
   title: string;
   detail: string | null;
   status: 'pending' | 'done' | 'skipped' | 'cancelled';
+  late?: boolean;
   sourceId: string;
+}
+
+/** Repères de santé d'un animal (GET /users/me/agenda/overview). */
+export interface MockOverviewAnimal {
+  id: string;
+  name: string;
+  measurements: { id: string; weightKg: number | null; measuredAt: string }[];
+  medications: Record<string, unknown>[];
+  vaccinations: { id: string; name: string; date: string; nextDueDate: string | null }[];
+  nextAppointment: Record<string, unknown> | null;
+}
+
+/** Fuseau du compte simulé : celui du navigateur des tests, pour que la page ne propose pas d'en changer. */
+const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+/** Jour `YYYY-MM-DD` du compte, décalé de `offset` jours. */
+export function mockDay(offset = 0): string {
+  const now = new Date();
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, 12);
+  return new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(day);
+}
+
+/** Soin de l'agenda à `time` heures, `offset` jours après aujourd'hui ; identifiant comme ceux de l'API. */
+export function mockCare(offset: number, time: string, over: Partial<MockAgendaItem> & { title: string }): MockAgendaItem {
+  const day = mockDay(offset);
+  const date = new Date(`${day}T${time}:00`).toISOString();
+  const type = over.type ?? 'routine';
+  const sourceId = over.sourceId ?? over.title;
+  return {
+    id: `${type}:${sourceId}:${date}`, date, day, allDay: false, type, animalId: 'animal-e2e-1', animalName: 'Kaa',
+    detail: null, status: 'pending', sourceId, ...over,
+  };
+}
+
+/** Projet d'habitat enregistré (GET /users/me/habitats), cf. src/lib/habitat/studio/projects.ts. */
+export interface MockHabitatProject {
+  id: string;
+  name: string;
+  revision: number;
+  updatedAt: string;
+  snapshot: unknown;
 }
 
 /** Publication de la communauté telle que la renvoie l'API (src/lib/community.ts, `CommunityPost`). */
@@ -78,6 +121,7 @@ export interface MockCommunityPost {
   speciesCategory: string | null;
   status: string;
   createdAt: string;
+  editedAt?: string | null;
   author: { handle: string | null; avatarUrl: string | null };
   animal: { name: string; species: string; scientificName: string } | null;
   media: { id: string; url: string; width: number; height: number; alt?: string | null }[];
@@ -95,6 +139,7 @@ export interface MockCommunityComment {
   body: string;
   status: string;
   createdAt: string;
+  editedAt?: string | null;
   author: { handle: string | null; avatarUrl: string | null };
   isMine: boolean;
   isHelpful: boolean;
@@ -109,7 +154,17 @@ export interface MockCommunity {
   enabled: boolean;
   /** Profil de la session (`GET /community/profile`). */
   me: {
-    profile: { handle: string; avatarUrl: string | null; rulesVersion: string; rulesAcceptedAt: string; suspendedUntil: string | null; createdAt: string } | null;
+    profile: {
+      handle: string;
+      avatarUrl: string | null;
+      rulesVersion: string;
+      rulesAcceptedAt: string;
+      suspendedUntil: string | null;
+      createdAt: string;
+      notifyReplies: boolean;
+      notifyReactions: boolean;
+      notifyPush: boolean;
+    } | null;
     currentRulesVersion: string;
     canPublish: boolean;
     reasons: string[];
@@ -124,6 +179,8 @@ export interface MockCommunity {
   blocks: { handle: string; avatarUrl: string | null; blockedAt: string }[];
   /** `GET /community/me/reports` ; null = route absente (API antérieure au contrat F3) → 404. */
   reports: Record<string, unknown>[] | null;
+  /** `GET /community/me/notifications` : lignes déjà regroupées, la plus récente d'abord. */
+  activity: ({ id: string; read: boolean; post: { id: string } | null } & Record<string, unknown>)[];
 }
 
 /** Profil communautaire actif par défaut (compte du fixture, e-mail vérifié). */
@@ -151,24 +208,102 @@ export function communityPost(overrides: Partial<MockCommunityPost> & { id: stri
   };
 }
 
+export interface MockExpense {
+  id: string;
+  category: string;
+  amountCents: number;
+  currency: string;
+  /** `YYYY-MM-DD` */
+  spentAt: string;
+  label: string | null;
+  createdAt: string;
+  animal: { id: string; name: string } | null;
+}
+
+/** GET /users/me/expenses/summary : un bloc par devise, douze mois finissant au mois demandé. */
+function expensesSummary(expenses: MockExpense[], query: URLSearchParams) {
+  const year = Number(query.get('year'));
+  const month = Number(query.get('month'));
+  const window = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(year, month - 12 + i, 1)).toISOString().slice(0, 7));
+  const sum = (list: MockExpense[]) => list.reduce((total, e) => total + e.amountCents, 0);
+  return {
+    year,
+    month,
+    years: [...new Set(expenses.map((e) => Number(e.spentAt.slice(0, 4))))],
+    currencies: [...new Set(expenses.map((e) => e.currency))].map((currency) => {
+      const own = expenses.filter((e) => e.currency === currency);
+      const ofYear = own.filter((e) => e.spentAt.startsWith(`${year}-`));
+      const categories = [...new Set(ofYear.map((e) => e.category))];
+      return {
+        currency,
+        yearCents: sum(ofYear),
+        count: ofYear.length,
+        monthCents: sum(own.filter((e) => e.spentAt.startsWith(window[11]))),
+        twelveMonthsCents: sum(own.filter((e) => window.includes(e.spentAt.slice(0, 7)))),
+        byCategory: categories.map((category) => {
+          const list = ofYear.filter((e) => e.category === category);
+          return { category, cents: sum(list), count: list.length };
+        }),
+        months: window.map((key) => ({ month: key, cents: sum(own.filter((e) => e.spentAt.startsWith(key))) })),
+      };
+    }),
+  };
+}
+
 export interface MockApi {
+  /** Profil du compte connecté (fixture `user` ; modifiable avant la navigation). */
+  user: Record<string, unknown>;
+  /** Calendrier des soins ; un soin ajouté y apparaît, comme après un vrai enregistrement. */
+  /** Projets d'habitat du compte (Premium). */
+  habitats: MockHabitatProject[];
+  /** Classement du quiz ; null = service indisponible (503). */
+  quizLeaderboard: { entries: { rank: number; code: string; score: number; total: number }[]; totalPlayers: number } | null;
   /** Animaux de l'utilisateur (modifiable avant la navigation). */
   animals: MockAnimal[];
   /** Soins renvoyés par l'agenda (vide par défaut ; modifiable avant la navigation). */
   agenda: MockAgendaItem[];
+  /** Soins des jours passés restés à faire. */
+  missed: MockAgendaItem[];
+  /** Repères de santé ; sans entrée, un animal a une pesée du jour et rien d'autre. */
+  overview: MockOverviewAnimal[];
+  /** Préférences de rappel du compte. */
+  preferences: Record<string, unknown>;
+  /** Rien n'arrive nulle part : les écrans des soins le signalent. */
+  unreachable: boolean;
   /** Sous-collections d'un animal (`measurements`, `vaccinations`…), vides par défaut. */
   collections: Record<string, unknown[]>;
+  /** Relevés d'habitat et dépenses, du plus récent au plus ancien ; les ajouts s'y inscrivent. */
+  readings: Array<Record<string, unknown>>;
+  expenses: MockExpense[];
   /** Toutes les requêtes reçues, dans l'ordre. */
   calls: RecordedCall[];
   /** Requêtes sans route simulée (doit rester vide). */
   unmocked: string[];
   /** Requêtes reçues pour `METHOD /chemin` (le chemin exclut la query string). */
   callsTo: (method: string, pathname: string) => RecordedCall[];
+  /** Liens de garde du compte, et ce que voit la personne qui garde (null : lien inconnu). */
+  careShares: Array<Record<string, unknown>>;
+  sharedView: Record<string, unknown> | null;
   /** Profil de l'invité converti par POST /auth/upgrade (null avant). */
   upgradedUser: Record<string, unknown> | null;
   /** Communauté (désactivée par défaut, comme en production). */
   community: MockCommunity;
+  /** Appareils connectés (GET /auth/sessions) ; en déconnecter un le retire. */
+  devices: MockDevice[];
+  /** Le compte n'a plus de place : POST /auth/claim-guest répond 403 `ANIMAL_LIMIT`. */
+  accountFull: boolean;
 }
+
+/** Appareil connecté au compte, cf. `DeviceSession` (src/lib/api.ts). */
+export interface MockDevice {
+  id: string;
+  device: { os: string | null; browser: string | null; app: boolean };
+  lastActiveAt: string;
+  current: boolean;
+}
+
+/** Jeton de confirmation accepté par POST /auth/confirm-email-change. */
+export const EMAIL_CHANGE_TOKEN = 'e2e-changement-adresse';
 
 const CORS_HEADERS = {
   'access-control-allow-origin': '*',
@@ -189,13 +324,28 @@ const EMPTY_ANIMAL_COLLECTIONS =
   /^\/users\/me\/animals\/[^/]+\/(routines|routine-templates|offspring|medications|vet-appointments|health-records|measurements|vaccinations|breeding|history)$/;
 
 export async function installMockApi(page: Page): Promise<MockApi> {
+  const user = fixture<Record<string, unknown>>('user');
   const api: MockApi = {
+    user,
+    habitats: [],
+    quizLeaderboard: { entries: [{ rank: 1, code: '00FA3B12CD', score: 17, total: 20 }], totalPlayers: 1 },
     animals: [],
     agenda: [],
+    missed: [],
+    overview: [],
+    preferences: {
+      types: {}, typeSchedules: {}, snooze: 10, deliveryChannel: 'push', emailFallback: true, quietHours: null, medicationsAnytime: true,
+      timeZone: TIME_ZONE,
+    },
+    unreachable: false,
     collections: {},
+    readings: [],
+    expenses: [],
     calls: [],
     unmocked: [],
     upgradedUser: null,
+    careShares: [],
+    sharedView: null,
     community: {
       enabled: false,
       me: {
@@ -206,6 +356,9 @@ export async function installMockApi(page: Page): Promise<MockApi> {
           rulesAcceptedAt: '2026-09-01T10:00:00.000Z',
           suspendedUntil: null,
           createdAt: '2026-09-01T10:00:00.000Z',
+          notifyReplies: true,
+          notifyReactions: true,
+          notifyPush: false,
         },
         currentRulesVersion: COMMUNITY_RULES,
         canPublish: true,
@@ -218,10 +371,15 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       comments: {},
       blocks: [],
       reports: null,
+      activity: [],
     },
+    devices: [
+      { id: 'session-ici', device: { os: 'windows', browser: 'chrome', app: false }, lastActiveAt: new Date().toISOString(), current: true },
+      { id: 'session-tel', device: { os: 'android', browser: null, app: true }, lastActiveAt: '2026-09-02T10:00:00.000Z', current: false },
+    ],
+    accountFull: false,
     callsTo: (method, pathname) => api.calls.filter((c) => c.method === method && c.path === pathname),
   };
-  const user = fixture<Record<string, unknown>>('user');
 
   // Hébergeur des photos d'espèces (URL des médias GBIF simulés) : servi localement, hors réseau.
   await page.route(`${PHOTO_ORIGIN}/**`, (route) =>
@@ -255,6 +413,8 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       bearer === GUEST_TOKEN ? GUEST_USER : bearer === UPGRADED_TOKEN && api.upgradedUser ? api.upgradedUser : user;
 
     // --- Espèces (public) ---
+    // L'application vérifie que l'API est réveillée avant d'ouvrir un essai ou de relire après un 503.
+    if (method === 'GET' && pathname === '/health') return json(route, 200, { status: 'ok' });
     if (method === 'GET' && pathname === '/species/search') {
       return json(route, 200, fixture('species-search'));
     }
@@ -292,6 +452,11 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         photo: null,
         vaccinations: [{ name: 'Vermifuge', date: '2026-07-07T00:00:00.000Z' }],
       });
+    }
+
+    // --- Quiz : classement public (les parties libres se jouent sans l'API) ---
+    if (method === 'GET' && pathname === '/quiz/leaderboard') {
+      return api.quizLeaderboard ? json(route, 200, api.quizLeaderboard) : json(route, 503, { statusCode: 503, message: 'Service unavailable' });
     }
 
     // --- Authentification ---
@@ -348,7 +513,17 @@ export async function installMockApi(page: Page): Promise<MockApi> {
           if (handle === 'pris') return json(route, 409, { statusCode: 409, code: 'HANDLE_TAKEN', message: 'taken' });
           c.me = {
             ...c.me,
-            profile: { handle: handle ?? 'membre', avatarUrl: null, rulesVersion: COMMUNITY_RULES, rulesAcceptedAt: now(), suspendedUntil: null, createdAt: now() },
+            profile: {
+              handle: handle ?? 'membre',
+              avatarUrl: null,
+              rulesVersion: COMMUNITY_RULES,
+              rulesAcceptedAt: now(),
+              suspendedUntil: null,
+              createdAt: now(),
+              notifyReplies: true,
+              notifyReactions: true,
+              notifyPush: false,
+            },
             canPublish: true,
             reasons: [],
           };
@@ -365,6 +540,14 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       if (method === 'GET' && pathname === '/community/me/reports') {
         return c.reports ? json(route, 200, { items: c.reports, nextCursor: null, contactEmail: null }) : notFound();
       }
+      // Activité : la lecture rend le nombre restant, comme l'API.
+      if (method === 'GET' && pathname === '/community/me/notifications') return json(route, 200, { items: c.activity, nextCursor: null });
+      if (method === 'GET' && pathname === '/community/me/notifications/unread') return json(route, 200, { count: c.activity.filter((a) => !a.read).length });
+      if (method === 'POST' && pathname === '/community/me/notifications/read') {
+        const { ids, postId } = (body ?? {}) as { ids?: string[]; postId?: string };
+        for (const row of c.activity) if (ids ? ids.includes(row.id) : !postId || row.post?.id === postId) row.read = true;
+        return json(route, 200, { count: c.activity.filter((a) => !a.read).length });
+      }
       if (method === 'GET' && pathname === '/community/blocks') return json(route, 200, { items: c.blocks });
 
       if (pathname === '/community/media' && method === 'POST') {
@@ -378,7 +561,10 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         if (method === 'GET') {
           const type = url.searchParams.get('type');
           const category = url.searchParams.get('category');
-          const items = c.posts.filter((p) => p.status === 'VISIBLE' && (!type || p.type === type) && (!category || p.speciesCategory === category));
+          const q = url.searchParams.get('q')?.toLowerCase();
+          const items = c.posts.filter(
+            (p) => p.status === 'VISIBLE' && (!type || p.type === type) && (!category || p.speciesCategory === category) && (!q || p.body.toLowerCase().includes(q)),
+          );
           const start = Number(url.searchParams.get('cursor') ?? 0) || 0;
           const limit = Number(url.searchParams.get('limit') ?? 20) || 20;
           const page = items.slice(start, start + limit);
@@ -409,6 +595,11 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         if (!c.comments[target.id]) c.comments[target.id] = [];
         const comments = c.comments[target.id];
         if (!sub && method === 'GET') return json(route, 200, { ...target, comments: { items: comments, nextCursor: null } });
+        if (!sub && method === 'PATCH') {
+          const { body: text } = (body ?? {}) as { body?: string };
+          Object.assign(target, { body: text ?? target.body, editedAt: now() });
+          return json(route, 200, target);
+        }
         if (sub === 'comments' && method === 'GET') return json(route, 200, { items: comments, nextCursor: null });
         if (sub === 'comments' && method === 'POST') {
           if (isGuest) return forbiddenGuest();
@@ -441,6 +632,9 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         }
       }
       if (method === 'POST' && /^\/community\/comments\/[^/]+\/report$/.test(pathname)) {
+        return json(route, 200, { reported: true, alreadyReported: false });
+      }
+      if (method === 'POST' && /^\/community\/users\/[^/]+\/report$/.test(pathname)) {
         return json(route, 200, { reported: true, alreadyReported: false });
       }
       const userMatch = /^\/community\/users\/([^/]+)(\/posts)?$/.exec(pathname);
@@ -513,28 +707,119 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         active: data.active ?? true,
       };
       api.collections.routines = [...(api.collections.routines ?? []), routine];
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      tomorrow.setHours(8, 0, 0, 0);
-      const day = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
-      api.agenda.push({
-        id: `agenda-${routine.id}`,
-        date: tomorrow.toISOString(),
-        day,
-        allDay: false,
-        type: 'routine',
-        animalId: animal.id,
-        animalName: animal.name,
-        title: String(data.name || 'Promenade'),
-        detail: null,
-        status: 'pending',
-        sourceId: routine.id,
-      });
+      const { time } = (data.schedule ?? {}) as { time?: string };
+      api.agenda.push(
+        mockCare(1, time ?? '08:00', {
+          kind: String(data.type), animalId: animal.id, animalName: animal.name, title: String(data.name || 'Soin'), sourceId: routine.id,
+        }),
+      );
       return json(route, 201, routine);
     }
-    // Agenda agrégé (tableau de bord « Aujourd'hui », page Agenda).
+    // Relevés d'habitat.
+    if (/^\/users\/me\/animals\/[^/]+\/readings$/.test(pathname)) {
+      if (method === 'GET') return json(route, 200, { items: api.readings, nextCursor: null });
+      if (method === 'POST') {
+        const fields = ['temperatureC', 'hotspotC', 'humidity', 'ph', 'salinity', 'ammonia', 'nitrite', 'nitrate', 'gh', 'kh', 'waterChangePercent', 'notes'];
+        const empty = Object.fromEntries(fields.map((field) => [field, null]));
+        const created = { ...empty, id: `reading-e2e-${api.readings.length + 1}`, takenAt: new Date().toISOString(), ...((body ?? {}) as object) };
+        api.readings.unshift(created);
+        return json(route, 201, created);
+      }
+    }
+    // Dépenses.
+    if (pathname === '/users/me/expenses/summary' && method === 'GET') return json(route, 200, expensesSummary(api.expenses, url.searchParams));
+    if (pathname === '/users/me/expenses') {
+      if (method === 'GET') {
+        const year = url.searchParams.get('year') ?? '';
+        return json(route, 200, { items: api.expenses.filter((e) => e.spentAt.startsWith(year)), nextCursor: null });
+      }
+      if (method === 'POST') {
+        const { animalId, ...data } = (body ?? {}) as Omit<MockExpense, 'createdAt' | 'animal'> & { animalId: string | null; createdAt?: string };
+        const animal = api.animals.find((a) => a.id === animalId);
+        const created = { createdAt: new Date().toISOString(), ...data, animal: animal ? { id: animal.id, name: animal.name } : null };
+        api.expenses.unshift(created);
+        return json(route, 201, created);
+      }
+    }
+    // Lien de garde : côté compte, puis côté personne qui garde (sans session, jeton dans le corps).
+    if (method === 'GET' && pathname === '/users/me/care-shares') return json(route, 200, api.careShares);
+    if (pathname.startsWith('/public/care-shares/') && method === 'POST') {
+      const view = api.sharedView as { cares: Array<Record<string, unknown>>; notes: Array<Record<string, unknown>> } | null;
+      if (!view) return json(route, 404, { statusCode: 404, code: 'CARE_SHARE_UNKNOWN', message: 'Not found' });
+      const sent = body as { itemId?: string; done?: boolean; note?: string; animalId?: string };
+      if (pathname.endsWith('/view')) return json(route, 200, view);
+      if (pathname.endsWith('/check')) {
+        const care = view.cares.find((item) => item.id === sent.itemId)!;
+        Object.assign(care, { status: sent.done ? 'done' : 'pending', mine: sent.done });
+        return json(route, 200, { id: care.id, status: care.status, late: false, mine: care.mine });
+      }
+      if (pathname.endsWith('/notes')) {
+        const note = { id: `note-${view.notes.length + 1}`, note: sent.note, animalId: sent.animalId ?? null, createdAt: new Date().toISOString() };
+        view.notes.unshift(note);
+        return json(route, 200, note);
+      }
+    }
+    // Agenda des soins (« Aujourd'hui » et Agenda) : bornes et animal filtrés comme par l'API.
     if (method === 'GET' && pathname === '/users/me/agenda') {
-      return json(route, 200, { from: url.searchParams.get('from'), to: url.searchParams.get('to'), items: api.agenda, truncated: false });
+      const today = mockDay();
+      const [from, to, animalId] = ['from', 'to', 'animalId'].map((name) => url.searchParams.get(name));
+      const items = api.agenda.filter((item) => (!from || item.day >= from) && (!to || item.day <= to) && (!animalId || item.animalId === animalId));
+      return json(route, 200, {
+        from: from ?? today, to: to ?? today, today, timeZone: TIME_ZONE, generatedAt: new Date().toISOString(), truncated: false,
+        items, missed: api.missed, reminders: [],
+      });
+    }
+    if (method === 'GET' && pathname === '/users/me/agenda/overview') {
+      const now = new Date().toISOString();
+      const animals = api.animals.map(
+        (animal) =>
+          api.overview.find((entry) => entry.id === animal.id) ?? {
+            id: animal.id, name: animal.name, measurements: [{ id: `m-${animal.id}`, weightKg: 1, measuredAt: now }], medications: [], vaccinations: [], nextAppointment: null,
+          },
+      );
+      return json(route, 200, { generatedAt: now, today: mockDay(), timeZone: TIME_ZONE, animals });
+    }
+    // Soin coché, passé, reporté ou remis à faire : l'état est gardé, une relecture le montre.
+    if (method === 'PUT' && /^\/users\/me\/agenda\/occurrences(\/batch)?$/.test(pathname)) {
+      type Sent = { type: string; sourceId: string; scheduledAt: string; status: MockAgendaItem['status']; snoozeMinutes?: number };
+      const batch = pathname.endsWith('/batch');
+      const sent = batch ? (body as { occurrences: Sent[] }).occurrences : [body as Sent];
+      const results = sent.map(({ type, sourceId, scheduledAt, status, snoozeMinutes }) => {
+        const id = `${type}:${sourceId}:${scheduledAt}`;
+        for (const item of [...api.agenda, ...api.missed]) if (item.id === id) item.status = status;
+        if (status !== 'pending') api.missed = api.missed.filter((item) => item.id !== id);
+        const snoozedUntil = snoozeMinutes ? new Date(Date.now() + snoozeMinutes * 60_000).toISOString() : null;
+        return { id, type, sourceId, scheduledAt, status, eventId: `event-${sourceId}`, snoozedUntil, pointsAwarded: 0 };
+      });
+      return json(route, 200, batch ? { occurrences: results } : { occurrence: results[0] });
+    }
+    // Entrée du carnet de santé : ajoutée à la collection, comme l'API.
+    const healthRecordsMatch = pathname.match(/^\/users\/me\/animals\/([^/]+)\/health-records$/);
+    if (method === 'POST' && healthRecordsMatch) {
+      const records = api.collections['health-records'] ?? [];
+      const record = { ...(body as Record<string, unknown>), id: `sante-e2e-${records.length + 1}`, animalId: healthRecordsMatch[1] };
+      api.collections['health-records'] = [...records, record];
+      return json(route, 201, record);
+    }
+    // Projets d'habitat : réservés à Premium, avec la révision attendue par l'API.
+    if (pathname === '/users/me/habitats' || pathname.startsWith('/users/me/habitats/')) {
+      if (sessionUser().isPremium !== true) return json(route, 403, { statusCode: 403, code: 'PREMIUM_REQUIRED', message: 'Premium required' });
+      const id = pathname.split('/')[4];
+      const data = (body ?? {}) as { name?: string; snapshot?: unknown };
+      const updatedAt = new Date().toISOString();
+      if (!id && method === 'GET') return json(route, 200, api.habitats);
+      if (!id && method === 'POST') {
+        const created = { id: `habitat-e2e-${api.habitats.length + 1}`, name: data.name ?? '', revision: 1, updatedAt, snapshot: data.snapshot };
+        api.habitats.push(created);
+        return json(route, 201, created);
+      }
+      const project = api.habitats.find((entry) => entry.id === id);
+      if (!project) return json(route, 404, { statusCode: 404, message: 'Projet introuvable' });
+      if (method === 'PATCH') return json(route, 200, Object.assign(project, { ...data, revision: project.revision + 1, updatedAt }));
+      if (method === 'DELETE') {
+        api.habitats = api.habitats.filter((entry) => entry.id !== id);
+        return route.fulfill({ status: 204, headers: CORS_HEADERS });
+      }
     }
     // Carnet imprimable : l'export reprend l'animal et ses sous-collections simulées.
     const carnetMatch = /^\/users\/me\/animals\/([^/]+)\/carnet\/export$/.exec(pathname);
@@ -556,18 +841,49 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     if (method === 'GET' && /^\/users\/me\/animals\/[^/]+\/public-link$/.test(pathname)) {
       return json(route, 200, { enabled: false, showHealth: false, slug: null, url: null });
     }
+    // Avis de recherche : aucun avis en cours.
+    if (method === 'GET' && /^\/users\/me\/animals\/[^/]+\/lost-notice$/.test(pathname)) {
+      return json(route, 200, {
+        active: false,
+        lapsed: false,
+        askStillLost: false,
+        onlineUntil: null,
+        online: false,
+        slug: null,
+        url: null,
+        since: null,
+        place: null,
+        message: null,
+        contact: null,
+        distinctiveMarks: null,
+        sterilized: false,
+        identified: false,
+        relay: true,
+        relayOffered: true,
+        species: null,
+      });
+    }
 
     // --- Outils (agenda, paramètres, abonnement, magasin) : états par défaut d'un compte gratuit ---
     if (method === 'GET' && pathname === '/users/me/agenda/calendar-token') return json(route, 200, { active: false });
     if (method === 'GET' && pathname === '/users/me/subscription') return json(route, 200, { premium: false, isPremium: false });
-    if (method === 'GET' && pathname === '/users/me/notification-preferences') {
-      return json(route, 200, { types: {}, typeSchedules: {}, schedule: { start: '08:00', end: '22:00' }, snooze: 15, deliveryChannel: 'push' });
+    if (pathname === '/users/me/notification-preferences') {
+      if (method === 'PATCH') api.preferences = { ...api.preferences, ...(body as object) };
+      return json(route, 200, api.preferences);
+    }
+    if (method === 'GET' && pathname === '/users/me/notification-capabilities') {
+      return json(route, 200, {
+        push: false, nativePush: false, email: true, publicKey: null,
+        reachability: {
+          reachable: !api.unreachable, channel: 'push', effectiveChannel: api.unreachable ? 'push' : 'email', browsers: 0, phones: 0,
+          email: api.unreachable ? 'unverified' : 'verified', emailFallback: true,
+        },
+      });
     }
     if (method === 'GET' && pathname === '/notifications/vapid-public-key') return json(route, 200, { publicKey: '' });
     if (method === 'GET' && pathname === '/users/me/grade') {
       return json(route, 200, { points: 0, grade: 'bronze', nextGrade: 'silver', pointsInCurrent: 0, pointsNeededForNext: 500, progressPercent: 0 });
     }
-    if (method === 'GET' && pathname === '/users/me/notification-events') return json(route, 200, []);
     // Aucune boutique partenaire référencée (seed de production vide).
     if (method === 'GET' && pathname === '/affiliate-stores') return json(route, 200, []);
 
@@ -581,7 +897,32 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       const { password } = (body ?? {}) as { password?: string };
       return password === VALID_PASSWORD
         ? route.fulfill({ status: 204, headers: CORS_HEADERS })
-        : json(route, 401, { statusCode: 401, message: 'Invalid password' });
+        : json(route, 401, { statusCode: 401, code: 'INVALID_PASSWORD', message: 'Invalid password' });
+    }
+    if (method === 'PATCH' && pathname === '/users/me') return json(route, 200, Object.assign(user, body));
+
+    // --- Session : appareils, nouvelle adresse, animal suivi sans compte ---
+    if (method === 'GET' && pathname === '/auth/sessions') return authorized ? json(route, 200, api.devices) : unauthorized();
+    if (method === 'DELETE' && pathname.startsWith('/auth/sessions/')) {
+      api.devices = api.devices.filter((d) => d.id !== pathname.split('/').pop());
+      return route.fulfill({ status: 204, headers: CORS_HEADERS });
+    }
+    if (method === 'POST' && pathname === '/auth/logout') return json(route, 200, { message: 'ok' });
+    if (method === 'POST' && pathname === '/auth/change-email') {
+      const { newEmail, password } = (body ?? {}) as { newEmail?: string; password?: string };
+      return password === VALID_PASSWORD
+        ? json(route, 200, { pendingEmail: newEmail })
+        : json(route, 401, { statusCode: 401, code: 'INVALID_PASSWORD', message: 'Invalid password' });
+    }
+    if (method === 'POST' && pathname === '/auth/confirm-email-change') {
+      return (body as { token?: string } | null)?.token === EMAIL_CHANGE_TOKEN
+        ? json(route, 200, { email: 'neuve@captivia.test', alreadyConfirmed: false })
+        : json(route, 400, { statusCode: 400, message: 'Invalid or expired token' });
+    }
+    if (method === 'POST' && pathname === '/auth/claim-guest') {
+      return api.accountFull
+        ? json(route, 403, { statusCode: 403, code: 'ANIMAL_LIMIT', message: 'Free users can only have 1 animal.' })
+        : json(route, 200, { animals: api.animals.map(({ id, name }) => ({ id, name })) });
     }
 
     api.unmocked.push(`${method} ${pathname}`);
@@ -601,9 +942,10 @@ function fakeJwt(): string {
  * Ouvre une session : pose `token` + `user` dans localStorage avant le premier script de la page
  * (comme après une connexion). Une seule fois par contexte : une déconnexion ou une suppression
  * de compte ne doit pas être « annulée » par une navigation ultérieure.
+ * `profile` : champs du compte à changer (à reporter dans `api.user` si l'API doit les renvoyer).
  */
-export async function signIn(page: Page): Promise<void> {
-  const session = { token: fakeJwt(), user: JSON.stringify(fixture('user')) };
+export async function signIn(page: Page, profile: Record<string, unknown> = {}): Promise<void> {
+  const session = { token: fakeJwt(), user: JSON.stringify({ ...fixture<Record<string, unknown>>('user'), ...profile }) };
   await page.addInitScript((s) => {
     try {
       if (localStorage.getItem('__e2e_signed_in')) return;

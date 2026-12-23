@@ -191,8 +191,8 @@ export function assertSafeDimensions(width: number, height: number): void {
  *    file pleine ou attente trop longue → 503 MEDIA_BUSY) ;
  * 4. dimensions lues dans l'en-tête (`metadata()`, aucun décodage des pixels) : refus des images
  *    trop grandes ou trop allongées AVANT tout décodage (anti « bombe de décompression ») ;
- * 5. décodage borné (pixels, durée), orientation EXIF appliquée, redimensionnement à 1 600 px de
- *    large au plus (jamais d'agrandissement), ré-encodage WebP ;
+ * 5. décodage borné (pixels, durée), orientation EXIF appliquée, réduction pour tenir dans
+ *    1 080 × 1 920 px (jamais d'agrandissement), ré-encodage WebP ;
  * 6. aucune métadonnée conservée : sharp n'écrit ni EXIF (dont GPS), ni XMP, ni IPTC tant que
  *    `keepMetadata()` / `withMetadata()` n'est pas appelé — ce module ne l'appelle jamais.
  */

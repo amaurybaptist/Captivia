@@ -1,0 +1,2138 @@
+{
+  "locale": "en",
+  "sourceSha256": "f7c3458079b2d61530db5a981c3bd022aeb119a0726215605679d57a52c542ef",
+  "riddles": {
+    "dog": {
+      "name": "Dog",
+      "aliases": [
+        "domestic dog"
+      ],
+      "broad": [
+        "canine",
+        "canid"
+      ],
+      "clues": {
+        "habitat": "You’ll find me all over the world, in all sorts of surroundings, wherever people live.",
+        "size": "We come in wildly different sizes: fully grown, one of our smallest breeds weighs 0.5 to 3 kg, one of our largest 50 to 79 kg.",
+        "lifespan": "Well cared for, I can live for 12 years or more. As a rule, the biggest of us have shorter lives than the small ones.",
+        "behaviour": "Scent, posture, voice, touch: I have many ways of communicating. Over the centuries I’ve been bred to guard flocks, hunt or pull loads.",
+        "feature": "My wild ancestor is the grey wolf. Today I can guide blind people, or sniff out explosives with my keen nose."
+      }
+    },
+    "cat": {
+      "name": "Cat",
+      "aliases": [
+        "domestic cat",
+        "house cat",
+        "pet cat"
+      ],
+      "broad": [
+        "feline",
+        "felid"
+      ],
+      "clues": {
+        "habitat": "I live on every continent except Antarctica, usually close to people’s homes.",
+        "size": "As an adult, I usually weigh between 4 and 5.5 kg, about as much as a small watermelon.",
+        "lifespan": "Living with people, I can be expected to reach about 14 years of age.",
+        "behaviour": "I mark my territory by rubbing against things and scratching them, which leaves my scent behind.",
+        "feature": "My claws tuck away when I walk, I can squeeze through narrow gaps and, when I’m content, I may purr."
+      }
+    },
+    "rabbit": {
+      "name": "Rabbit",
+      "aliases": [
+        "domestic rabbit",
+        "pet rabbit",
+        "wild rabbit",
+        "European rabbit",
+        "dwarf rabbit",
+        "bunny",
+        "bunny rabbit",
+        "coney"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "I like dry, sandy ground covered in scrub, but I also make myself at home in city parks.",
+        "size": "Out in nature, I weigh 1.5 to 2.5 kg and measure 38 to 50 cm. My cousins kept by people can be bigger.",
+        "lifespan": "With good housing, good food and good company, I generally live for 8 to 12 years.",
+        "behaviour": "I enjoy the company of my own kind. In nature I often live in a colony, in a vast network of burrows dug into the ground.",
+        "feature": "To signal danger, I thump the ground with my back feet. In my free-living ancestors, the underside of the tail is white."
+      }
+    },
+    "guinea-pig": {
+      "name": "Guinea pig",
+      "aliases": [
+        "cavy",
+        "domestic cavy",
+        "domestic guinea pig"
+      ],
+      "broad": [
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "My ancestors lived in grasslands. These days, I live alongside people.",
+        "size": "As an adult, I weigh 700 to 1,100 g and measure 20 to 25 cm: barely longer than a 20 cm ruler, but a great deal plumper.",
+        "lifespan": "I generally live for 5 to 6 years, sometimes longer.",
+        "behaviour": "I seek out the company of my own kind. If a strange noise worries me, I freeze on the spot until the danger has passed.",
+        "feature": "I’m a stocky rodent with no tail and small, petal-shaped ears. I whistle and chirrup when there’s food about."
+      }
+    },
+    "syrian-hamster": {
+      "name": "Syrian hamster",
+      "aliases": [
+        "golden hamster",
+        "teddy bear hamster"
+      ],
+      "broad": [
+        "hamster",
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "My wild ancestors live on dry, rocky steppes in the Middle East.",
+        "size": "As an adult, I measure 17 to 18 cm and weigh 110 to 140 g, about as much as a small orange.",
+        "lifespan": "My life is a short one: 2 to 3 years.",
+        "behaviour": "I live alone and defend my territory against others of my kind. I stay in my burrow by day; at night, I go out to stock up on food.",
+        "feature": "Once full, my enormous cheek pouches more than double the width of my head. In the wild, I have a light reddish-brown back and a tail barely 1 cm long."
+      }
+    },
+    "winter-white-hamster": {
+      "name": "Winter white hamster",
+      "aliases": [
+        "winter white dwarf hamster",
+        "winter white Russian dwarf hamster",
+        "Djungarian hamster",
+        "Djungarian dwarf hamster",
+        "Siberian hamster",
+        "Siberian dwarf hamster"
+      ],
+      "broad": [
+        "hamster",
+        "dwarf hamster",
+        "Russian dwarf hamster",
+        "Russian hamster",
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "In the wild, I live on dry Asian steppes that lie under snow in the cold season, and sometimes in semi-deserts.",
+        "size": "I measure 7 to 9 cm and weigh 19 to 45 g: I’d fit inside a coffee cup.",
+        "lifespan": "In captivity, I live for 1 to 3 years on average, sometimes longer.",
+        "behaviour": "I dig tunnels that go down a metre below ground. In the cold months, I block every entrance to my burrow except one.",
+        "feature": "A dark stripe runs along my back. In the wild, when the days grow shorter, almost all my coat turns the colour of snow."
+      }
+    },
+    "roborovski-hamster": {
+      "name": "Roborovski hamster",
+      "aliases": [
+        "Roborovski’s hamster",
+        "Roborovski dwarf hamster",
+        "Roborovski’s dwarf hamster",
+        "robo hamster",
+        "robo dwarf hamster",
+        "robo",
+        "desert hamster"
+      ],
+      "broad": [
+        "hamster",
+        "dwarf hamster",
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "I come from dry parts of Asia, where summers and winters are harsh and plants are few and far between.",
+        "size": "I measure 7 to 10.6 cm and weigh roughly 17 to 27 g, less than a small hen’s egg.",
+        "lifespan": "In the laboratory, others of my kind have lived for 26 months on average. The longest life on record in captivity is 4.8 years.",
+        "behaviour": "I’m shy and come out at night. In the wild, I dig my burrow into the side of sand dunes.",
+        "feature": "I have a white patch above each eye, like an eyebrow, and no stripe down my back. In my cheek-pouched family, I’m the smallest."
+      }
+    },
+    "mouse": {
+      "name": "Mouse",
+      "aliases": [
+        "house mouse",
+        "domestic mouse",
+        "pet mouse",
+        "fancy mouse",
+        "white mouse"
+      ],
+      "broad": [
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "My ancestors are thought to have lived from the Mediterranean to China. I’ve followed people all over the world.",
+        "size": "Not counting my tail, I measure 6.5 to 9.5 cm and weigh 12 to 30 g: far less than a tennis ball.",
+        "lifespan": "Living with people, I reach 2 years of age on average.",
+        "behaviour": "Mostly active at night, I climb, jump and swim well. I make nests out of paper or scraps of cloth, and rarely stray far from home.",
+        "feature": "I’m a small rodent with a long, almost hairless tail covered in rings of scales. Males sing ultrasonic songs to females."
+      }
+    },
+    "rat": {
+      "name": "Rat",
+      "aliases": [
+        "domestic rat",
+        "pet rat",
+        "fancy rat",
+        "brown rat",
+        "common rat",
+        "Norway rat",
+        "Norwegian rat",
+        "sewer rat"
+      ],
+      "broad": [
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "My wild ancestors lived in the forests and scrubland of Asia. They then reached almost every part of the world, sometimes as stowaways on ships.",
+        "size": "From my nose to the tip of my tail, I measure almost 40 cm. I weigh 140 to 500 g, at most as much as a small bottle of water.",
+        "lifespan": "Living with people, I reach about 2 to 3 years, sometimes a little more.",
+        "behaviour": "I live in a group and come out mainly at dusk and during the night. My wild ancestors dig burrows and are excellent swimmers.",
+        "feature": "I’m a rodent with bare ears and a bare tail, which is shorter than my body. Psychologists have long studied how easily I learn."
+      }
+    },
+    "mongolian-gerbil": {
+      "name": "Mongolian gerbil",
+      "aliases": [
+        "gerbil",
+        "pet gerbil",
+        "Mongolian jird",
+        "clawed jird"
+      ],
+      "broad": [
+        "jird",
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "I come from the steppes and deserts of Asia, where winters are long and freezing and summers scorching.",
+        "size": "My body measures about 12 cm. My tail can be just as long.",
+        "lifespan": "The longest life on record in captivity is 6.3 years, but we generally live for far less than that.",
+        "behaviour": "I live with my family in a small burrow dug in loose soil. I roll in sand to keep my coat in good condition.",
+        "feature": "I drum my feet to warn my family of danger. My fur is yellow with black tips, and my tail is hairy, with longer hairs towards the end."
+      }
+    },
+    "chinchilla": {
+      "name": "Chinchilla",
+      "aliases": [
+        "long-tailed chinchilla",
+        "Chilean chinchilla"
+      ],
+      "broad": [
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "I come from dry, almost bare mountains in South America, more than 3,000 m up.",
+        "size": "From nose to rump, I measure 22.5 to 38 cm. Females can weigh 800 g, whereas males only reach about 500 g.",
+        "lifespan": "For a small rodent, I reach a grand old age: up to 20 years.",
+        "behaviour": "I live in a colony and come out mainly at night. I shelter in cracks in the rocks, where I climb and leap with ease.",
+        "feature": "My fur is so dense that a single follicle can hold up to 60 hairs. I have large ears, and I take my baths in dust."
+      }
+    },
+    "degu": {
+      "name": "Degu",
+      "aliases": [
+        "common degu",
+        "Chilean degu"
+      ],
+      "broad": [
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "I come from South America, from a fairly dry, shrubby region with a Mediterranean climate.",
+        "size": "I generally weigh 170 to 300 g: as much as a grapefruit at most.",
+        "lifespan": "In the laboratory, I generally live for 5 to 8 years.",
+        "behaviour": "Mostly active by day, I live in a small group. Together we dig extensive burrows, and the females help one another to raise the young.",
+        "feature": "I’m a yellowish-brown rodent with a pale ring around each eye and an obvious tuft at the tip of my tail. My feet are cream-coloured."
+      }
+    },
+    "ferret": {
+      "name": "Ferret",
+      "aliases": [
+        "domestic ferret",
+        "pet ferret"
+      ],
+      "broad": [
+        "mustelid",
+        "polecat"
+      ],
+      "clues": {
+        "habitat": "My species originally comes from wooded areas near water. These days, I live alongside people.",
+        "size": "Not counting my tail, I measure 33 to 40.6 cm. Males are bigger and heavier than females.",
+        "lifespan": "Living with people, I generally reach 6 to 10 years of age.",
+        "behaviour": "I’m a champion sleeper, often managing 18 to 20 hours a day. Awake, I’m playful and curious, and I slip into every tunnel I find.",
+        "feature": "A meat-eater with a long, slim body, I’m probably descended from the polecat. When I’m excited, I hop about in all directions as if dancing, chuckling as I go."
+      }
+    },
+    "african-pygmy-hedgehog": {
+      "name": "African pygmy hedgehog",
+      "aliases": [
+        "pygmy hedgehog",
+        "African hedgehog",
+        "four-toed hedgehog",
+        "white-bellied hedgehog"
+      ],
+      "broad": [
+        "hedgehog"
+      ],
+      "clues": {
+        "habitat": "I come from the continent south of the Mediterranean, where I live in warm, dry places.",
+        "size": "As an adult, I measure about 18 to 23 cm and weigh 300 to 600 g, less than a litre of milk.",
+        "lifespan": "On average, I live for 4 to 6 years.",
+        "behaviour": "A loner, I can travel several kilometres in a single night. I eat mostly insects and spiders.",
+        "feature": "I roll into a ball and raise my spines, which are brown or grey with cream tips. My face and underside are covered in soft, pale fur."
+      }
+    },
+    "horse": {
+      "name": "Horse",
+      "aliases": [
+        "domestic horse",
+        "mare",
+        "stallion",
+        "gelding"
+      ],
+      "broad": [
+        "equine",
+        "equid",
+        "pony"
+      ],
+      "clues": {
+        "habitat": "In the wild, I prefer cool grasslands, steppes and savannahs. People have taken me almost everywhere.",
+        "size": "My weight depends a lot on my breed: from 227 to 900 kg. The heaviest of us weigh almost as much as a small car.",
+        "lifespan": "In human care, I generally live for 25 to 30 years.",
+        "behaviour": "I like living in a herd. I sleep in short spells spread through the day, and I can sleep standing up.",
+        "feature": "I have just one toe on each foot, protected by an oval hoof. My long mane falls over my neck."
+      }
+    },
+    "donkey": {
+      "name": "Donkey",
+      "aliases": [
+        "ass",
+        "domestic ass",
+        "domestic donkey",
+        "jackass",
+        "burro",
+        "moke"
+      ],
+      "broad": [
+        "equine",
+        "equid"
+      ],
+      "clues": {
+        "habitat": "My wild ancestors come from Africa, from desert and mountain regions. People then took me all over the world.",
+        "size": "I stand 110 to 140 cm at the withers, in other words above the shoulders: roughly the height of a primary school child.",
+        "lifespan": "I can live for a very long time: in captivity, the oldest of us are said to have reached 47 to 50 years.",
+        "behaviour": "Cautious by nature, I size up whatever worries me before I react. My small hooves make me sure-footed in the mountains, where I often carry loads.",
+        "feature": "I have very big ears, and my call often lasts around twenty seconds. It can be heard more than 3 km away."
+      }
+    },
+    "sheep": {
+      "name": "Sheep",
+      "aliases": [
+        "domestic sheep",
+        "ewe",
+        "ram"
+      ],
+      "broad": [
+        "ovine"
+      ],
+      "clues": {
+        "habitat": "I live almost everywhere people do, from mountain forests to desert regions.",
+        "size": "I stand 65 to 127 cm at the shoulder, depending on my breed, and weigh 20 to 200 kg.",
+        "lifespan": "I generally live for 10 to 12 years, and some of us reach 20.",
+        "behaviour": "I eat mostly grass and move around in a flock. Separated from the others, I get very stressed: I call out and paw the ground.",
+        "feature": "My curly hair is the most widely used animal fibre in the world: it is shorn to make clothes. My baby is called a lamb."
+      }
+    },
+    "alpaca": {
+      "name": "Alpaca",
+      "aliases": [],
+      "broad": [
+        "camelid"
+      ],
+      "clues": {
+        "habitat": "I come from the high plateaus of South America, where it can freeze at night. I like places close to wetlands.",
+        "size": "As an adult, I weigh 55 to 65 kg, about the same as a fairly light human adult.",
+        "lifespan": "In captivity, I live for about 20 years.",
+        "behaviour": "I live in a herd, sometimes with goats and sheep. If danger takes me by surprise, I stand tall and turn my ears towards it.",
+        "feature": "I’m the smallest of the domestic camelids, and I have no hump. My prized fleece is crimped in the huacaya breed and silky in the suri breed."
+      }
+    },
+    "llama": {
+      "name": "Llama",
+      "aliases": [],
+      "broad": [
+        "camelid"
+      ],
+      "clues": {
+        "habitat": "I come from the high mountains and plateaus of South America, where grass and shrubs grow.",
+        "size": "I stand about 1.21 m at the shoulder and weigh 130 to 155 kg, about as much as two adult humans.",
+        "lifespan": "Well cared for, I can live beyond 20 years, but most of us live for about 15.",
+        "behaviour": "I live in a group of up to twenty or so. Faced with a predator, I may charge, kick, bite and spit.",
+        "feature": "I’m the largest of South America’s camelids. My ears are banana-shaped, and I’ve long carried loads in the Andes."
+      }
+    },
+    "sugar-glider": {
+      "name": "Sugar glider",
+      "aliases": [
+        "sugar bear"
+      ],
+      "broad": [
+        "glider",
+        "gliding possum",
+        "possum",
+        "marsupial"
+      ],
+      "clues": {
+        "habitat": "I come from Australia and New Guinea, where I live in all kinds of forest.",
+        "size": "My body measures 12 to 32 cm, and my tail 15 to 48 cm.",
+        "lifespan": "I weigh about 160 g at most, yet I can live for 4 to 15 years.",
+        "behaviour": "I come out at night and live in the trees with my family: up to seven adults and their young share one nest. I can’t resist eucalyptus sap.",
+        "feature": "A thin membrane links my front legs to my back legs, letting me sail up to 45 m through the air. Females of my kind have a pouch on their belly for their young."
+      }
+    },
+    "capybara": {
+      "name": "Capybara",
+      "aliases": [
+        "greater capybara"
+      ],
+      "broad": [
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "I live in flooded grasslands, on the edges of marshes or in forests close to water.",
+        "size": "I weigh 35 to 66 kg, and I’m about 1.2 m long and up to 0.6 m tall at the shoulder, like a large dog.",
+        "lifespan": "In the wild, I live for about 6 years on average. In captivity, I can reach 12.",
+        "behaviour": "I live in a group of around ten adults. In the heat of the day I stay in the water, and I bark to warn the others of danger.",
+        "feature": "I’m the biggest rodent of them all. I have a barrel-shaped body, no tail and partly webbed feet."
+      }
+    },
+    "meerkat": {
+      "name": "Meerkat",
+      "aliases": [
+        "suricate",
+        "slender-tailed meerkat"
+      ],
+      "broad": [
+        "mongoose"
+      ],
+      "clues": {
+        "habitat": "I live on dry, open plains covered in grass and shrubs.",
+        "size": "From nose to rump, I measure 24.5 to 29 cm, and I weigh a little over 700 g, less than a full carton of milk.",
+        "lifespan": "In the wild, I live for 5 to 15 years. In captivity, the record is 20.6 years.",
+        "behaviour": "I live in a group, sometimes up to 50 strong. I dig in the ground to find my prey, scorpions included.",
+        "feature": "While my gang looks for food, one of us stands guard, upright on a high spot. I have black rings around my eyes."
+      }
+    },
+    "red-squirrel": {
+      "name": "Red squirrel",
+      "aliases": [
+        "Eurasian red squirrel",
+        "European red squirrel"
+      ],
+      "broad": [
+        "squirrel",
+        "tree squirrel",
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "I live in forests on two neighbouring continents, only in the north of the larger one, and have a soft spot for tall, old trees.",
+        "size": "I weigh 250 to 340 g, about as much as a small tin of food. My tail is almost as long as my body.",
+        "lifespan": "In captivity, I can live for 10 to 12 years. In the wild, most of us live for far less.",
+        "behaviour": "I spend almost all my time up in the branches, and I don’t hibernate. I bury acorns and nuts to build up my stores.",
+        "feature": "I have a long, bushy tail and tufts of hair on the tips of my ears. My back ranges from light fawn to black, and my underside is white or cream."
+      }
+    },
+    "raccoon": {
+      "name": "Raccoon",
+      "aliases": [
+        "racoon",
+        "common raccoon",
+        "northern raccoon",
+        "North American raccoon"
+      ],
+      "broad": [
+        "procyonid"
+      ],
+      "clues": {
+        "habitat": "I like damp woodland, but I adapt to many other places, including those where people live.",
+        "size": "I generally weigh 6 to 7 kg, about as much as a big watermelon. Males are often heavier.",
+        "lifespan": "In the wild, I can reach 16 years, but most of us die very young. One captive animal lived for 21 years.",
+        "behaviour": "I’m mostly solitary and active at night. I’m an agile climber, and I always need a source of water nearby.",
+        "feature": "I have a black mask over my eyes and black rings on my bushy tail. My front paws look like slender human hands."
+      }
+    },
+    "eurasian-otter": {
+      "name": "Eurasian otter",
+      "aliases": [
+        "otter",
+        "European otter",
+        "common otter",
+        "Eurasian river otter"
+      ],
+      "broad": [
+        "river otter",
+        "mustelid"
+      ],
+      "clues": {
+        "habitat": "I’m found across much of two neighbouring continents, as well as in North Africa, and always near water.",
+        "size": "My body can measure 90 cm, plus a tail of up to 45 cm. On average, I weigh 7 to 12 kg.",
+        "lifespan": "In the wild, I often live for 3 to 4 years on average. The record in captivity is 18.2 years.",
+        "behaviour": "Something of a loner, I come out mostly at dusk and at night. I hunt fish, and I sometimes slide on my belly through mud or snow.",
+        "feature": "I have webbed toes and very dense fur that keeps my skin dry. Underwater, I close my nose and my ears."
+      }
+    },
+    "ring-tailed-lemur": {
+      "name": "Ring-tailed lemur",
+      "aliases": [
+        "ringtail lemur",
+        "ringtailed lemur"
+      ],
+      "broad": [
+        "lemur",
+        "primate"
+      ],
+      "clues": {
+        "habitat": "I live on a large island, in forests and thickets, often close to rivers.",
+        "size": "My body measures 39 to 46 cm, and what I trail behind me is longer still, at 56 to 63 cm. I weigh about 2.2 kg.",
+        "lifespan": "I generally live for up to 16 years, and the oldest of us reached 33 in captivity.",
+        "behaviour": "I live in a troop of 15 to 20. Among my kind, every female ranks above the males.",
+        "feature": "From base to tip, the long, furry appendage behind me alternates black bands and white bands. To take on a rival, I scent it and wave it at him."
+      }
+    },
+    "crested-porcupine": {
+      "name": "Crested porcupine",
+      "aliases": [
+        "porcupine",
+        "African crested porcupine",
+        "African porcupine",
+        "North African crested porcupine"
+      ],
+      "broad": [
+        "Old World porcupine",
+        "rodent"
+      ],
+      "clues": {
+        "habitat": "You can find me in forests as well as in rocky areas, fields or sandy deserts.",
+        "size": "My body measures 60 to 93 cm, and my tail only 8 to 17 cm.",
+        "lifespan": "I can live for up to 28 years in captivity, one of the longest lives on record for a rodent.",
+        "behaviour": "I only come out at night. My small family, a pair and its young, shares a large burrow. I gnaw bones to sharpen my front teeth.",
+        "feature": "My long quills, striped light and dark, grow to about 35 cm. When threatened, I raise them, rattle them and charge backwards."
+      }
+    },
+    "budgerigar": {
+      "name": "Budgerigar",
+      "aliases": [
+        "budgie",
+        "shell parakeet",
+        "common parakeet"
+      ],
+      "broad": [
+        "parakeet",
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "In the wild, I live mainly in Australia’s dry interior, among scrub and grassland.",
+        "size": "I measure 18 to 20 cm including my tail, and my wild cousins weigh only 30 to 40 g.",
+        "lifespan": "The longest life reported in captivity is 21 years, an age most of us never reach.",
+        "behaviour": "I travel in large flocks, following the food. I nibble seeds, and I can learn to imitate the human voice.",
+        "feature": "In the wild, I’m green and yellow, with black scalloping on my nape, back and wings. Above the beak, my skin is often blue if I’m male."
+      }
+    },
+    "cockatiel": {
+      "name": "Cockatiel",
+      "aliases": [
+        "quarrion",
+        "weiro",
+        "weero"
+      ],
+      "broad": [
+        "parrot",
+        "cockatoo",
+        "parakeet"
+      ],
+      "clues": {
+        "habitat": "I come from Australia. I like open landscapes with fresh water close by.",
+        "size": "I measure 30 to 33 cm, but half of that is tail. I weigh about 80 g.",
+        "lifespan": "In the wild, I live for 10 to 14 years. In captivity I can live longer: the record quoted is 36 years.",
+        "behaviour": "I feed and travel in a group. Shy by nature, I always choose to flee from danger, and I fly at more than 64 km/h.",
+        "feature": "I have a round orange patch on each cheek, a pointed tail and a crest that gives away my mood: bolt upright, it shows I’m startled."
+      }
+    },
+    "canary": {
+      "name": "Canary",
+      "aliases": [
+        "domestic canary",
+        "Atlantic canary",
+        "island canary",
+        "common canary"
+      ],
+      "broad": [
+        "songbird",
+        "finch",
+        "serin"
+      ],
+      "clues": {
+        "habitat": "My wild ancestors live on islands in the Atlantic Ocean. As for me, I’ve lived close to people for centuries.",
+        "size": "I usually measure 13 to 15 cm and weigh 15 to 20 g, as much as three or four sheets of paper.",
+        "lifespan": "Well housed and well looked after, I generally live for 7 to 15 years.",
+        "behaviour": "I’m rather solitary and not one for cuddles. If I’m male, I defend my territory with music from first thing in the morning.",
+        "feature": "I used to be taken down coal mines to detect toxic gases. My best-known colour, a bright yellow, bears my name."
+      }
+    },
+    "african-grey": {
+      "name": "African grey parrot",
+      "aliases": [
+        "African grey",
+        "African gray parrot",
+        "African gray",
+        "grey parrot",
+        "gray parrot",
+        "Congo African grey",
+        "Congo African grey parrot",
+        "Congo grey"
+      ],
+      "broad": [
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "My usual home is lowland rainforest in the tropics. I’m also seen in mangroves and gardens.",
+        "size": "I measure about 33 cm from head to tail, slightly more than a long school ruler, and weigh about 400 g.",
+        "lifespan": "In captivity, I live for 45 years on average and can reach 60: taking me in is a commitment for decades.",
+        "behaviour": "I roost in trees, in large, noisy flocks. I mimic sounds, and my abilities go far beyond simply repeating words.",
+        "feature": "My plumage is the colour of ash, my face is white and bare, and my red tail stands out against all the rest."
+      }
+    },
+    "fischer-lovebird": {
+      "name": "Fischer’s lovebird",
+      "aliases": [
+        "Fischer lovebird"
+      ],
+      "broad": [
+        "lovebird",
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "I live in the savannahs and dry woodlands of eastern Africa, between 1,100 and 2,000 m above sea level.",
+        "size": "I measure about 13 to 15 cm and weigh 42 to 58 g, about the same as a small hen’s egg.",
+        "lifespan": "In captivity, I can live for 15 years or more.",
+        "behaviour": "I fly fast, in a tight group, with high-pitched calls. Paired for life, my partner and I are always seeking contact with each other.",
+        "feature": "A ring of white skin surrounds each of my eyes. I have a red beak, an orange face, an olive-green crown and a bright green body."
+      }
+    },
+    "rosy-faced-lovebird": {
+      "name": "Rosy-faced lovebird",
+      "aliases": [
+        "peach-faced lovebird",
+        "rosy-collared lovebird"
+      ],
+      "broad": [
+        "lovebird",
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "I come from dry parts of south-western Africa, sometimes at the desert’s edge, but never far from water.",
+        "size": "I measure about 15 to 18 cm, far less than a long school ruler, and weigh around 55 g.",
+        "lifespan": "An age of 34 has been reported in captivity, though never confirmed. That is far beyond what most of us ever reach.",
+        "behaviour": "I’m out by day in small flocks of 5 to 20, and I climb walls with my beak and feet. When it’s cold, we huddle up against one another.",
+        "feature": "Around my beak, I’m the colour of a ripe apricot, and my rump is bright blue. Females tuck strips of bark into their feathers to carry them to the nest."
+      }
+    },
+    "ring-necked-parakeet": {
+      "name": "Ring-necked parakeet",
+      "aliases": [
+        "rose-ringed parakeet",
+        "ringneck parakeet",
+        "Indian ringneck",
+        "Indian ringneck parakeet",
+        "Indian ring-necked parakeet",
+        "ring-necked parrot"
+      ],
+      "broad": [
+        "parakeet",
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "I’m native to Africa and Asia, and I adapt to almost anything: forests, savannahs, farmland and even big cities.",
+        "size": "I measure 37 to 43 cm in length, but my pointed tail alone makes up more than half of that.",
+        "lifespan": "In captivity, I can live for a long time: up to 34 years.",
+        "behaviour": "I live in a group and nest in ready-made holes, often the work of woodpeckers. After escaping from cages, my species has settled in France and Belgium.",
+        "feature": "My whole body is green and my beak is reddish. The adult male wears a dark collar; the female doesn’t."
+      }
+    },
+    "blue-yellow-macaw": {
+      "name": "Blue-and-yellow macaw",
+      "aliases": [
+        "blue-and-gold macaw"
+      ],
+      "broad": [
+        "macaw",
+        "blue macaw",
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "I live in South America, mainly in tropical forests, near swamps and rivers.",
+        "size": "I measure 81 to 91 cm from beak to tail tip and weigh between 0.9 and 1.8 kg.",
+        "lifespan": "I can live for up to 50 years, in the wild and in captivity alike.",
+        "behaviour": "I fly as a pair, so close to my partner that our wings almost touch. At the slightest danger, I take off with very loud screams.",
+        "feature": "My back is azure and my belly the colour of sunflowers. I have a green forehead, a black throat and fine lines of feathers on my white face."
+      }
+    },
+    "scarlet-macaw": {
+      "name": "Scarlet macaw",
+      "aliases": [
+        "red-and-yellow macaw",
+        "red macaw"
+      ],
+      "broad": [
+        "macaw",
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "I live right at the top of tropical rainforests, from southern Mexico to South America.",
+        "size": "I measure about 89 cm, a third to a half of it tail, and weigh roughly 1.2 kg.",
+        "lifespan": "I generally live for 40 to 50 years. In captivity, the largest members of my family can reach 75.",
+        "behaviour": "I stay with the same partner all my life. To show our affection, we lick each other’s faces and preen each other’s feathers.",
+        "feature": "My head and shoulders are vermilion. A band the colour of ripe lemons crosses my wings, and their tips are blue."
+      }
+    },
+    "zebra-finch": {
+      "name": "Zebra finch",
+      "aliases": [
+        "Australian zebra finch",
+        "chestnut-eared finch"
+      ],
+      "broad": [
+        "finch",
+        "grassfinch",
+        "songbird"
+      ],
+      "clues": {
+        "habitat": "I come from an island continent in the Southern Hemisphere, where I occupy vast stretches of dry country with a few bushes and small trees.",
+        "size": "I measure 10 to 11 cm and weigh about 12 g, roughly the same as two and a half sheets of paper.",
+        "lifespan": "In the wild, I live for 2 to 3 years. In captivity, it’s more like 5 to 7.",
+        "behaviour": "I live in flocks of around a hundred birds and peck at seeds. I recognise members of my group by their song.",
+        "feature": "The male has a red beak, vivid orange cheeks and black-and-white markings. He slips little beeps into his song."
+      }
+    },
+    "gouldian-finch": {
+      "name": "Gouldian finch",
+      "aliases": [
+        "Lady Gouldian finch",
+        "Gould’s finch",
+        "Lady Gould’s finch",
+        "rainbow finch",
+        "Gouldian"
+      ],
+      "broad": [
+        "finch",
+        "grassfinch",
+        "songbird"
+      ],
+      "clues": {
+        "habitat": "I come from the tropical savannahs of northern Australia, with their tall grasses and scattered trees.",
+        "size": "I measure between 12 and 15 cm and weigh 12 to 16 g: a handful of birds like me doesn’t add up to 100 g.",
+        "lifespan": "In the wild, I live for 4 to 6 years. In captivity, I can reach 8 to 10.",
+        "behaviour": "A seed-eater, I join large flocks mixed with other species. In the dry season, I move towards water and food.",
+        "feature": "In my species, the head can be red, black or yellow. The male has a purple breast, set against plumage that mixes green, yellow and black."
+      }
+    },
+    "hen": {
+      "name": "Hen",
+      "aliases": [
+        "chicken",
+        "domestic chicken",
+        "domestic hen",
+        "laying hen",
+        "chook"
+      ],
+      "broad": [
+        "poultry",
+        "fowl",
+        "domestic fowl",
+        "cockerel",
+        "rooster"
+      ],
+      "clues": {
+        "habitat": "My wild ancestor lives in the forests of South and South-East Asia. I share people’s lives almost everywhere in the world.",
+        "size": "My weight varies a lot with my breed. On average, my species weighs about 2.6 kg, a little less than two large bottles of water.",
+        "lifespan": "I generally live for 5 to 10 years, depending on my breed.",
+        "behaviour": "I live in a group with a well-established order: those at the top go first when it comes to food and the best nesting spots.",
+        "feature": "I have a fleshy comb on my head and two flaps of skin under my beak. Some of us produce more than 300 eggs a year."
+      }
+    },
+    "japanese-quail": {
+      "name": "Japanese quail",
+      "aliases": [
+        "coturnix quail",
+        "domestic quail"
+      ],
+      "broad": [
+        "quail",
+        "Old World quail"
+      ],
+      "clues": {
+        "habitat": "I come from East Asia. I like grassy meadows, riverbanks and cultivated fields.",
+        "size": "In the wild, I weigh 90 to 100 g, as much as a bar of chocolate. Raised by people, I’m often a little heavier.",
+        "lifespan": "My life is fairly short: in captivity, the average quoted is 6 years.",
+        "behaviour": "I live on the ground, hidden in dense vegetation. I take lots of dust baths every day, then shake out my feathers.",
+        "feature": "A small, speckled brown ball, I’m kept for my marbled eggs of about 10 g. In the breeding season, the male’s throat is rust-coloured, unlike that of my European cousin."
+      }
+    },
+    "mandarin-duck": {
+      "name": "Mandarin duck",
+      "aliases": [
+        "mandarin"
+      ],
+      "broad": [
+        "duck",
+        "perching duck",
+        "waterfowl"
+      ],
+      "clues": {
+        "habitat": "I’m native to East Asia. I favour ponds surrounded by forest, and rocky streams.",
+        "size": "I’m 41 to 49 cm long, with a wingspan of 65 to 75 cm, and I weigh roughly 430 to 690 g.",
+        "lifespan": "I often live for 6 to 7 years. In the wild, the known record, from a bird wearing a leg ring, is a little over 10.",
+        "behaviour": "Shy by nature, I shelter under branches and roost by day. I nest in a tree hole, and my young jump out of it soon after hatching.",
+        "feature": "In breeding plumage, the male raises two orange, sail-shaped feathers on his back. He has a red beak and a broad white crescent above each eye."
+      }
+    },
+    "blue-peafowl": {
+      "name": "Peacock",
+      "aliases": [
+        "peafowl",
+        "Indian peafowl",
+        "Indian peacock",
+        "blue peafowl",
+        "blue peacock",
+        "common peafowl",
+        "peahen"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "I come from southern Asia, mainly from open forests where the trees shed their leaves. I’m kept in many countries.",
+        "size": "I weigh between 2.7 and 6 kg, and my open wings measure 1.4 to 1.6 m from tip to tip.",
+        "lifespan": "In captivity, I live for about 16 years on average, and 23 at most.",
+        "behaviour": "Active by day, I escape by running into the undergrowth. In the evening, I climb from branch to branch to sleep safely, right at the top.",
+        "feature": "As a male, I have a sapphire neck and a long train dotted with eye-shaped spots, which I spread into a great fan."
+      }
+    },
+    "golden-pheasant": {
+      "name": "Golden pheasant",
+      "aliases": [
+        "red golden pheasant"
+      ],
+      "broad": [
+        "pheasant",
+        "ruffed pheasant"
+      ],
+      "clues": {
+        "habitat": "I come from the mountain forests of western China. Since then, I’ve been introduced to many other countries.",
+        "size": "As a male, I measure about 100 cm, two thirds of it tail, yet weigh only 500 to 700 g. The female is smaller.",
+        "lifespan": "In the wild, I’m thought to live for 5 to 6 years. In captivity, with good care, it’s often 10 to 15.",
+        "behaviour": "I fly clumsily, in short bursts: I’d rather run and hide. I feed on the ground, but at night I sleep perched up high.",
+        "feature": "As a male, I have a bright scarlet body, a crest the colour of ripe wheat and an orange and black cape I open like a fan, until only my eyes show."
+      }
+    },
+    "galah": {
+      "name": "Galah",
+      "aliases": [
+        "galah cockatoo",
+        "rose-breasted cockatoo",
+        "pink and grey cockatoo",
+        "pink and grey galah",
+        "pink and grey",
+        "roseate cockatoo"
+      ],
+      "broad": [
+        "cockatoo",
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "I live almost everywhere in Australia, in open country with a few trees, and even in the big cities.",
+        "size": "I measure about 35 cm and weigh between 270 and 350 g, roughly the same as a full can of drink.",
+        "lifespan": "In the wild, I rarely reach 20. In captivity, one of us lived for 40 years, and even 72 has been claimed, though not for certain.",
+        "behaviour": "I feed on seeds on the ground, in the morning and late afternoon, in flocks of 10 to 1,000 birds. To pass the time, I strip leaves off trees.",
+        "feature": "My back is silvery. My face and chest are the colour of a strawberry sweet, beneath a short, paler crest that I can raise."
+      }
+    },
+    "green-cheeked-conure": {
+      "name": "Green-cheeked conure",
+      "aliases": [
+        "green-cheeked parakeet",
+        "green cheek conure",
+        "green cheek"
+      ],
+      "broad": [
+        "conure",
+        "parakeet",
+        "parrot",
+        "pyrrhura"
+      ],
+      "clues": {
+        "habitat": "I live all year round in dense South American forests, from Bolivia to Argentina.",
+        "size": "I measure 25 to 26 cm and weigh 62 to 81 g: less than a bar of chocolate.",
+        "lifespan": "Well looked after, I can live for 25 to 30 years in captivity. All too often, the average drops to around 10, for want of care and good food.",
+        "behaviour": "I live in flocks of 10 to 20, and I’m rarely seen alone. Active by day, I spend most of my time at the top of tall trees.",
+        "feature": "A brown or grey forehead, a white ring around each eye, a long red tail: I’m said to be the quietest of my family of small parrots."
+      }
+    },
+    "sulphur-crested-cockatoo": {
+      "name": "Sulphur-crested cockatoo",
+      "aliases": [
+        "sulfur-crested cockatoo",
+        "greater sulphur-crested cockatoo",
+        "greater sulfur-crested cockatoo"
+      ],
+      "broad": [
+        "cockatoo",
+        "parrot"
+      ],
+      "clues": {
+        "habitat": "I live in the forests and savannahs of northern and eastern Australia, and in city parks too.",
+        "size": "I measure 44 to 55 cm and weigh 800 g on average, a little less than a one-litre carton of milk.",
+        "lifespan": "In the wild, I live for about 40 years on average. In captivity, one of us passed 57 at London Zoo.",
+        "behaviour": "While my flock feeds on the ground, lookouts keep watch from the trees. My harsh call carries a very long way.",
+        "feature": "I’m white all over, with long lemon-coloured feathers on my head that I raise at will. In Sydney, I’ve learnt to open wheelie bins."
+      }
+    },
+    "senegal-parrot": {
+      "name": "Senegal parrot",
+      "aliases": [
+        "Senegal"
+      ],
+      "broad": [
+        "parrot",
+        "poicephalus"
+      ],
+      "clues": {
+        "habitat": "I live on the edges of savannahs in western and central Africa. I nest in trees.",
+        "size": "I measure 20 to 25 cm and weigh about 150 g, roughly the same as an apple.",
+        "lifespan": "I live for 25 to 30 years on average. In captivity, one of us reached 40.",
+        "behaviour": "I’m seen alone, in a pair or in a small flock. Around people, I can imitate a creaking door or a ringing telephone.",
+        "feature": "I have a grey head and yellow eyes. The green of my breast forms a V, like a waistcoat, over a yellow to orange belly."
+      }
+    },
+    "diamond-dove": {
+      "name": "Diamond dove",
+      "aliases": [],
+      "broad": [
+        "dove",
+        "pigeon"
+      ],
+      "clues": {
+        "habitat": "I live in Australia, in fairly dry regions, but always close to water.",
+        "size": "I measure 19 to 21 cm including my tail and weigh about 35 g: the weight of a few biscuits.",
+        "lifespan": "In the wild, I live for about 3 to 5 years. In captivity, with good care, I can go on to 10.",
+        "behaviour": "I waddle briskly over the ground in search of seeds, in a pair or a small group. My slow cooing has a melancholy air.",
+        "feature": "My grey wings are sprinkled with white dots, and an orange to red ring surrounds my red eyes. I’m one of Australia’s smallest pigeons."
+      }
+    },
+    "emu": {
+      "name": "Emu",
+      "aliases": [
+        "Australian emu",
+        "common emu"
+      ],
+      "broad": [
+        "ratite",
+        "flightless bird"
+      ],
+      "clues": {
+        "habitat": "I roam the savannahs and grasslands of the Southern Hemisphere. I avoid thick forests and stay close to water.",
+        "size": "I stand 1.75 m tall on average, the height of an adult human, and weigh 36 to 40 kg.",
+        "lifespan": "In the wild, I live for 5 to 10 years. In captivity, with regular food and water, I can reach 20.",
+        "behaviour": "Curious and playful, I sometimes peck another animal and then run away. Among my kind, the father sits on the eggs, hardly eating or drinking.",
+        "feature": "I can’t take to the air, but I run at 48 km/h on my three-toed feet. Only the ostrich is taller than me."
+      }
+    },
+    "toco-toucan": {
+      "name": "Toco toucan",
+      "aliases": [
+        "common toucan",
+        "giant toucan",
+        "toco"
+      ],
+      "broad": [
+        "toucan"
+      ],
+      "clues": {
+        "habitat": "I live in South America, mostly in fairly dry, half-open landscapes: savannahs, woodland and plantations.",
+        "size": "I measure 61 cm on average and weigh between 592 and 760 g, less than a litre of milk.",
+        "lifespan": "In the wild, I generally live for around twenty years; the longest life recorded is 26 years.",
+        "behaviour": "Fleshy fruits make up most of my meals. When courting, my partner and I toss fruit to each other.",
+        "feature": "My enormous orange beak, blotched with black at the tip, makes up a third of my length but only a twentieth of my weight."
+      }
+    },
+    "european-eagle-owl": {
+      "name": "Eurasian eagle-owl",
+      "aliases": [
+        "European eagle-owl",
+        "eagle-owl"
+      ],
+      "broad": [
+        "owl",
+        "bird of prey",
+        "raptor"
+      ],
+      "clues": {
+        "habitat": "I’m found from North Africa to Siberia, in forests, mountains or even deserts. Above all, I like rocky places.",
+        "size": "I measure 56 to 75 cm, and my open wings can span 1.88 m, more than the height of many adults.",
+        "lifespan": "In the wild, I live for about 20 years. In captivity, I can live past 60.",
+        "behaviour": "Solitary, I defend my territory fiercely. I spend the day perched, almost motionless, and stir at dusk for the night ahead.",
+        "feature": "I have big orange eyes and, on my head, two feather tufts often mistaken for ears. I’m a giant among nocturnal birds of prey."
+      }
+    },
+    "mute-swan": {
+      "name": "Mute swan",
+      "aliases": [],
+      "broad": [
+        "swan",
+        "waterfowl"
+      ],
+      "clues": {
+        "habitat": "I come from Europe and Asia. I live on lakes, ponds, open marshes and sheltered bays.",
+        "size": "I’m 144 to 158 cm long, with a wingspan of 2 to 2.5 m. The biggest males weigh more than 14 kg.",
+        "lifespan": "In the wild, the oldest of us tracked by a leg ring was 19. In captivity, some have lived for 30 to 40 years.",
+        "behaviour": "I defend my territory and don’t make much noise. On the water, I hold my long neck in a curve, with my beak pointing down.",
+        "feature": "As an adult, I’m white all over, with a black-edged orange beak topped by a black knob at its base."
+      }
+    },
+    "leopard-gecko": {
+      "name": "Leopard gecko",
+      "aliases": [
+        "common leopard gecko"
+      ],
+      "broad": [
+        "gecko",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I come from Asia, from desert or semi-dry regions and arid grasslands.",
+        "size": "As an adult, I’m 17 to 25 cm long, and females are generally smaller.",
+        "lifespan": "In captivity, I live for a long time for my size: 15 to 20 years on average.",
+        "behaviour": "By day, I shelter under a stone or in a burrow. At night, I go exploring, and when I shed my skin I eat the old one.",
+        "feature": "Unlike many of my cousins, I have movable eyelids and no sticky pads on my toes. My skin is usually yellow with black dots."
+      }
+    },
+    "bearded-dragon": {
+      "name": "Bearded dragon",
+      "aliases": [
+        "central bearded dragon",
+        "inland bearded dragon",
+        "beardie",
+        "pogona"
+      ],
+      "broad": [
+        "dragon lizard",
+        "agama",
+        "agamid",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "My homeland has deserts, dry forests and scrubland, and I feel at home in all of them.",
+        "size": "From the tip of my nose to the tip of my tail, I can reach 45 to 56 cm.",
+        "lifespan": "I usually live for 10 to 15 years, sometimes longer.",
+        "behaviour": "I like to bask in the sun on a fallen branch, a fence post or even a picnic table.",
+        "feature": "I lift a front leg and turn it slowly in a circle, as if to say hello. To look impressive, I puff out my spiky throat, which turns black."
+      }
+    },
+    "ball-python": {
+      "name": "Royal python",
+      "aliases": [
+        "ball python"
+      ],
+      "broad": [
+        "python",
+        "snake"
+      ],
+      "clues": {
+        "habitat": "I live in Africa, in grassy savannahs and open forests, sometimes close to farmland.",
+        "size": "I generally measure between 109 and 136 cm, and females are bigger than males.",
+        "lifespan": "In captivity, I can keep you company for a very long time: I live for 15 to 30 years.",
+        "behaviour": "I spend almost all my time on the ground or in a burrow, and I’m most active at dawn and dusk.",
+        "feature": "I have no legs. When I’m frightened, I coil up into a tight knot with my head hidden in the middle."
+      }
+    },
+    "corn-snake": {
+      "name": "Corn snake",
+      "aliases": [
+        "cornsnake",
+        "red rat snake",
+        "red cornsnake",
+        "eastern corn snake"
+      ],
+      "broad": [
+        "rat snake",
+        "colubrid",
+        "snake"
+      ],
+      "clues": {
+        "habitat": "I come from North America. I like broadleaved forests and rocky spots, but I’m also found near houses.",
+        "size": "As an adult, I measure about 90 cm to 1.5 m.",
+        "lifespan": "In captivity, I can live for up to 15 or 20 years.",
+        "behaviour": "I climb trees and bushes to hunt. My eyesight is rather poor, so I rely mostly on my sense of smell.",
+        "feature": "I have neither legs nor venom. My orange or brown back carries large brick-coloured blotches edged in black, and my belly is a black and white chequerboard."
+      }
+    },
+    "boa-constrictor": {
+      "name": "Boa constrictor",
+      "aliases": [
+        "common boa",
+        "red-tailed boa",
+        "red-tailed boa constrictor"
+      ],
+      "broad": [
+        "boa",
+        "snake"
+      ],
+      "clues": {
+        "habitat": "I live in the Americas, from Mexico to Argentina: rainforest edges, woodland, grassland and even semi-desert areas.",
+        "size": "The record for my species is just over 4 metres, but some island populations often stay under 2 metres.",
+        "lifespan": "I live for perhaps 20 years on average. One individual passed 40 in captivity.",
+        "behaviour": "I live alone and tend to come out at night or at dusk. When it’s cool, I warm up in the sun. When young, I climb trees more often.",
+        "feature": "People wrongly take me for one of the very largest snakes. My cream or brown back has dark, saddle-shaped bands that often turn brick-coloured towards the rear."
+      }
+    },
+    "green-iguana": {
+      "name": "Green iguana",
+      "aliases": [
+        "common iguana",
+        "common green iguana"
+      ],
+      "broad": [
+        "iguana",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I live in Central America, South America and on Caribbean islands, high in the trees and preferably near water.",
+        "size": "As an adult, I usually measure 1.2 to 1.7 m, and my tail accounts for much of that length.",
+        "lifespan": "One of my kind is known to have almost reached 20 years in captivity.",
+        "behaviour": "I eat plants and spend long spells in the sun, which helps me digest. If danger approaches, I dive into the water and swim.",
+        "feature": "A row of spines runs down my back, a flap of skin hangs beneath my chin and a large round scale adorns my jaw."
+      }
+    },
+    "red-eared-slider": {
+      "name": "Red-eared slider",
+      "aliases": [
+        "red-eared terrapin",
+        "red-eared turtle",
+        "red-eared slider turtle"
+      ],
+      "broad": [
+        "terrapin",
+        "turtle",
+        "slider",
+        "pond slider",
+        "freshwater turtle"
+      ],
+      "clues": {
+        "habitat": "I come from North America: ponds, lakes, marshes and slow rivers with plenty of plants.",
+        "size": "Adult females measure about 25 cm and can weigh up to 3.2 kg. Males are smaller.",
+        "lifespan": "I can live for up to 30 years in the wild. The record in captivity is about 41 years.",
+        "behaviour": "I spend a lot of time basking on a log or a stone, often with others of my kind. My shell goes everywhere with me.",
+        "feature": "A scarlet, perfectly horizontal stripe starts just behind each of my eyes. Released by people, my kind has invaded many parts of the world."
+      }
+    },
+    "veiled-chameleon": {
+      "name": "Veiled chameleon",
+      "aliases": [
+        "Yemen chameleon",
+        "Yemeni chameleon",
+        "cone-head chameleon"
+      ],
+      "broad": [
+        "chameleon",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I come from the Arabian Peninsula: high plateaus, valleys and forests, in trees and bushes.",
+        "size": "Males measure 45 to 60 cm, tail included. Females rarely exceed 35 cm.",
+        "behaviour": "I prefer to live alone and can hardly bear others of my kind. When I’m scared, I may roll into a ball, darken and play dead.",
+        "feature": "I change colour, and a tall bump of about 5 cm rises above my eyes. It channels dew and rain down to my mouth."
+      }
+    },
+    "panther-chameleon": {
+      "name": "Panther chameleon",
+      "aliases": [],
+      "broad": [
+        "chameleon",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I come from a large tropical island. There I live in lowland forests, near rivers and roads, where the light gets through.",
+        "size": "I can be 40 to 51 cm long. Females are generally smaller than males.",
+        "lifespan": "In captivity, with good care, males can live for 5 to 7 years, and females for up to 3.",
+        "behaviour": "I live alone and defend my own bush. I move slowly and often stay still for a long while so as not to be noticed.",
+        "feature": "My skin changes colour, and my dazzling shades vary depending on which part of Madagascar I come from. When a male loses a fight, his colours turn dull."
+      }
+    },
+    "crested-gecko": {
+      "name": "Crested gecko",
+      "aliases": [
+        "eyelash gecko",
+        "New Caledonian crested gecko",
+        "crestie"
+      ],
+      "broad": [
+        "gecko",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I come from a Pacific archipelago, where I live in a very rainy tropical forest.",
+        "size": "I measure about 20 cm from my snout to the tip of my tail, and weigh 35 to 45 g.",
+        "lifespan": "I may be small, but I live for 15 to 20 years.",
+        "behaviour": "By day, I rest in thick vegetation. After that, I leap from branch to branch, thanks to toes and a tail that cling.",
+        "feature": "I was thought to be extinct until 1994. Tiny points, like hairs, line my brow, and my tail never grows back if I lose it."
+      }
+    },
+    "hermanns-tortoise": {
+      "name": "Hermann’s tortoise",
+      "aliases": [
+        "Hermann tortoise"
+      ],
+      "broad": [
+        "tortoise",
+        "Mediterranean tortoise",
+        "turtle"
+      ],
+      "clues": {
+        "habitat": "I live near the Mediterranean, in Europe, in forests and also in dry grassland and farmland.",
+        "size": "I measure 12 to 23 cm and weigh 2 to 2.5 kg. Females are often bigger than males.",
+        "lifespan": "My verified record is almost 32 years, but I probably live far longer: there is even talk of more than 90 years.",
+        "behaviour": "I’m active by day and sleep all winter. When danger threatens, I withdraw into my shell.",
+        "feature": "The tip of my tail carries a horny spur, and the plate of my shell just above it is split in two."
+      }
+    },
+    "tokay-gecko": {
+      "name": "Tokay gecko",
+      "aliases": [
+        "tokay"
+      ],
+      "broad": [
+        "gecko",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I live in Asia, in tropical rainforests and sometimes even inside houses.",
+        "size": "I measure 25 to 30 cm on average, tail included, and some of us reach 40 cm.",
+        "lifespan": "If I’m well looked after, I can live for 10 to 20 years.",
+        "behaviour": "At night, I roam walls and ceilings hunting for insects. I defend my territory, and I can give a nasty bite.",
+        "feature": "My blue-grey skin is dotted with red or orange spots. The male’s powerful call, two syllables repeated over and over, gave me my name."
+      }
+    },
+    "western-hognose-snake": {
+      "name": "Western hognose snake",
+      "aliases": [
+        "western hog-nosed snake",
+        "western hognose",
+        "hognose snake",
+        "hog-nosed snake",
+        "hognose",
+        "plains hognose snake",
+        "plains hog-nosed snake"
+      ],
+      "broad": [
+        "colubrid",
+        "snake"
+      ],
+      "clues": {
+        "habitat": "I come from North America, from southern Canada to northern Mexico: short-grass prairies and dry, sandy ground.",
+        "size": "I measure about 50 cm on average and weigh 80 to 350 g.",
+        "lifespan": "In captivity, I usually live for 15 to 20 years.",
+        "behaviour": "I’m most active early in the morning and late in the evening. I dig in the sand to find food, and I sleep through the winter, from September to March.",
+        "feature": "My upturned snout serves as a shovel. When threatened, I flatten my neck and hiss very loudly. If that isn’t enough, I roll onto my back and play dead."
+      }
+    },
+    "milk-snake": {
+      "name": "Milk snake",
+      "aliases": [
+        "milksnake",
+        "eastern milk snake",
+        "eastern milksnake"
+      ],
+      "broad": [
+        "king snake",
+        "kingsnake",
+        "colubrid",
+        "snake"
+      ],
+      "clues": {
+        "habitat": "I live in the Americas, from Canada to Central America: forest edges, grassland, rocky hills and even farms.",
+        "size": "My size depends a lot on where I’m from: 35 cm to 1.75 m. The biggest of my kind live in the tropics.",
+        "lifespan": "One of my kind, already adult when caught, lived for another 21 years in captivity.",
+        "behaviour": "I’m seldom seen by day, as I tend to come out at night. When I’m worried, I vibrate my tail, and you’d swear you could hear a rattler.",
+        "feature": "I have no venom, but my colours often mimic those of venomous relatives. An old fable claims that I suckle from cows: it isn’t true."
+      }
+    },
+    "green-anole": {
+      "name": "Green anole",
+      "aliases": [
+        "Carolina anole",
+        "Carolina green anole",
+        "American green anole",
+        "American anole",
+        "American chameleon"
+      ],
+      "broad": [
+        "anole",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I come from the south-eastern United States. I live in trees and bushes, but also on fences and house walls.",
+        "size": "An adult male measures 12.5 to 20 cm, more than half of it tail, and weighs only 3 to 7 g.",
+        "lifespan": "I live for 2 to 8 years, depending mostly on my luck in escaping predators.",
+        "behaviour": "I’m active by day and spend most of my time looking for food. My neighbours and I talk to each other by bobbing our heads.",
+        "feature": "My skin shifts from the shade of a fresh leaf to brown. The male unfolds a fan of skin under his throat, usually a pink one."
+      }
+    },
+    "green-basilisk": {
+      "name": "Green basilisk",
+      "aliases": [
+        "plumed basilisk",
+        "double-crested basilisk",
+        "green crested basilisk",
+        "Jesus lizard",
+        "Jesus Christ lizard"
+      ],
+      "broad": [
+        "basilisk",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I live in Central America, in warm, humid forests crossed by streams and rivers.",
+        "size": "Including my tail, I can reach 91 cm. Without it, I only measure about 25 cm.",
+        "lifespan": "The longest life on record for my species is 13 years, in captivity.",
+        "behaviour": "I’m active by day, and as much at ease in the trees as in the water. Males don’t get on together: we defend our territory fiercely.",
+        "feature": "To escape, I run across the surface of the water without sinking. I’m the colour of a young leaf, and the male has three sails: on his head, back and tail."
+      }
+    },
+    "argentine-tegu": {
+      "name": "Argentine black and white tegu",
+      "aliases": [
+        "black and white tegu",
+        "Argentine tegu",
+        "Argentinian tegu",
+        "Argentine giant tegu",
+        "Argentinian black and white tegu"
+      ],
+      "broad": [
+        "tegu",
+        "giant tegu",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I come from South America, where I adapt just as well to tropical forests as to savannahs and semi-desert land.",
+        "size": "Males can exceed 1.2 m in length, tail included. Females are smaller and can reach 1 m.",
+        "lifespan": "I can live for 12 to 15 years in the wild, and perhaps more than 20 in captivity with excellent care.",
+        "behaviour": "I eat all sorts: fruit, insects, small animals, and eggs stolen from nests too. In autumn, when it turns colder, I settle down to rest.",
+        "feature": "A big lizard, with bulging jowls if I’m male, I look like a monitor but I’m not one. In the mating season, my body produces some of its own heat."
+      }
+    },
+    "komodo-dragon": {
+      "name": "Komodo dragon",
+      "aliases": [
+        "Komodo monitor",
+        "ora"
+      ],
+      "broad": [
+        "monitor lizard",
+        "monitor",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I live in the tropics, in wooded savannahs with tall grass. You may also come across me on beaches and in dry riverbeds.",
+        "size": "I can grow to more than 3 metres long and reach 165 kg: heavier than two adult humans of 80 kg each.",
+        "lifespan": "In captivity, I can live for at least 25 years, and probably much longer.",
+        "behaviour": "I spend the day patrolling my home range. I often eat dead animals, but I can also run fast and hunt. When young, I live in the trees.",
+        "feature": "I’m the largest lizard in the world, and I live only on a few islands in Indonesia. I pick up smells mainly with the tip of my tongue."
+      }
+    },
+    "frilled-lizard": {
+      "name": "Frilled lizard",
+      "aliases": [
+        "frill-necked lizard",
+        "frillneck lizard",
+        "frilled-neck lizard",
+        "frilled dragon",
+        "frilled agama"
+      ],
+      "broad": [
+        "dragon lizard",
+        "agama",
+        "agamid",
+        "lizard"
+      ],
+      "clues": {
+        "habitat": "I live in Oceania, in grassy woodland and dry forests.",
+        "size": "I’m 85 cm long on average, tail included.",
+        "lifespan": "The longest life on record for my species is almost 10 years, in captivity.",
+        "behaviour": "By day, I mostly rest on a trunk or a low branch. If I’m disturbed, I often dash to the nearest tree, up on two legs.",
+        "feature": "When I’m alarmed, a large flap of skin snaps open all around my head, like an umbrella almost 30 cm across."
+      }
+    },
+    "axolotl": {
+      "name": "Axolotl",
+      "aliases": [
+        "Mexican axolotl",
+        "Mexican salamander",
+        "Mexican walking fish"
+      ],
+      "broad": [
+        "salamander",
+        "mole salamander"
+      ],
+      "clues": {
+        "habitat": "I come from high-altitude freshwater lakes in the Americas.",
+        "size": "Most of us grow to 23 to 25 cm long.",
+        "lifespan": "I live for about 10 to 15 years on average.",
+        "behaviour": "I live alone and can be active at any hour. To find my prey, I can even sense electric fields.",
+        "feature": "Even as an adult, I keep my baby looks, with feathery gills on either side of my head. If I lose a leg, it can grow back."
+      }
+    },
+    "american-bullfrog": {
+      "name": "American bullfrog",
+      "aliases": [
+        "bullfrog",
+        "North American bullfrog"
+      ],
+      "broad": [
+        "frog"
+      ],
+      "clues": {
+        "habitat": "I come from the northern part of the New World, and I always live near water: a lake, pond, river or marsh.",
+        "size": "I usually measure 9 to 15 cm, and I can reach 20 cm and 500 g.",
+        "lifespan": "I live for 7 to 9 years on average in the wild. The record in captivity is 16 years.",
+        "behaviour": "I hunt by ambush: I wait for ages without moving, then my tongue shoots out like lightning. In winter, I may bury myself in the mud.",
+        "feature": "Back home, none of my cousins is as big as me. The male’s deep, rumbling song can be heard more than a kilometre away."
+      }
+    },
+    "red-eyed-tree-frog": {
+      "name": "Red-eyed tree frog",
+      "aliases": [
+        "red-eyed treefrog",
+        "red-eyed leaf frog",
+        "red-eyed frog",
+        "gaudy leaf frog"
+      ],
+      "broad": [
+        "tree frog",
+        "leaf frog",
+        "frog"
+      ],
+      "clues": {
+        "habitat": "I live in tropical parts of the Americas, in very humid forests, close to a pond.",
+        "size": "I’m on the small side: 4 to 7 cm. Females are often bigger than males.",
+        "lifespan": "In the wild, I live for about 5 years on average. Ages of more than 8 years are also quoted.",
+        "behaviour": "I’m active at night. To send my neighbours a message, I shake the branches and make them vibrate.",
+        "feature": "Asleep, I blend into the foliage. Disturbed, I suddenly flash a scarlet stare, orange feet and flanks striped with blue and yellow."
+      }
+    },
+    "whites-tree-frog": {
+      "name": "White’s tree frog",
+      "aliases": [
+        "White’s treefrog",
+        "Australian green tree frog",
+        "green tree frog",
+        "dumpy tree frog",
+        "dumpy frog"
+      ],
+      "broad": [
+        "tree frog",
+        "frog"
+      ],
+      "clues": {
+        "habitat": "I come from an island continent in the Southern Hemisphere and from southern New Guinea. I like humid forests, but I can cope with drier places too.",
+        "size": "I measure 7 to 11.5 cm. Females are generally a little bigger than males.",
+        "lifespan": "In captivity, I live for 16 years on average, and some of us have passed 20.",
+        "behaviour": "I’m very calm and have little fear of people. In summer, I may come into their homes in search of moisture, and I’ve even been spotted in their toilets.",
+        "feature": "A plump ridge sits above my eyes. In the dry season, I wrap myself in a cocoon of dead skin and mucus."
+      }
+    },
+    "dyeing-poison-frog": {
+      "name": "Dyeing poison dart frog",
+      "aliases": [
+        "dyeing dart frog",
+        "dyeing poison frog",
+        "dyeing poison arrow frog",
+        "tinctorius",
+        "tinc",
+        "blue poison dart frog",
+        "blue poison frog",
+        "blue dart frog"
+      ],
+      "broad": [
+        "poison dart frog",
+        "dart frog",
+        "poison frog",
+        "poison arrow frog",
+        "frog"
+      ],
+      "clues": {
+        "habitat": "I live in forests in north-eastern South America, usually on the ground.",
+        "size": "I measure roughly 5 cm, from my snout to the base of my back.",
+        "lifespan": "In captivity, I live for about 10 years on average, and I can go on to 12.",
+        "behaviour": "I’m active in broad daylight and always on the move, in little hops. I defend my territory by chasing and wrestling.",
+        "feature": "My bright colours are a warning that my skin is toxic. I’m one of the largest among my cousins, and I’m known in more than 30 different outfits."
+      }
+    },
+    "ornate-horned-frog": {
+      "name": "Ornate horned frog",
+      "aliases": [
+        "Argentine horned frog",
+        "Argentinian horned frog",
+        "Argentine wide-mouthed frog",
+        "Bell’s horned frog",
+        "Pacman frog",
+        "Pac-Man frog",
+        "ornate Pacman frog",
+        "Pacman"
+      ],
+      "broad": [
+        "horned frog",
+        "South American horned frog",
+        "frog"
+      ],
+      "clues": {
+        "habitat": "I come from South America, where I live in grasslands.",
+        "size": "Females can reach 16.5 cm, males only 11.5 cm.",
+        "lifespan": "I live for 6 to 7 years on average, but I can reach 10 or more in captivity.",
+        "behaviour": "I sit still and wait for prey to pass. I try to swallow almost anything that moves in front of me: insect, mouse, bird, lizard or snake.",
+        "feature": "My gape makes up about half of me. I’m round and plump, with short back legs, and I share a nickname with a greedy video game hero."
+      }
+    },
+    "fire-salamander": {
+      "name": "Fire salamander",
+      "aliases": [
+        "common fire salamander"
+      ],
+      "broad": [
+        "salamander"
+      ],
+      "clues": {
+        "habitat": "I live mainly in Europe, in shady woods with a running stream or a quiet pool.",
+        "size": "I measure 15 to 25 cm, and a few individuals exceed 30 cm.",
+        "lifespan": "I can live for a very long time: one of my kind spent more than 50 years in a German museum.",
+        "behaviour": "I hide under stones and logs, and come out mostly on mild nights. I may return to the same winter hideaway year after year.",
+        "feature": "I have a tail and four stocky legs. My black skin, marked with bright yellow and sometimes orange, warns predators that I’m toxic."
+      }
+    },
+    "tomato-frog": {
+      "name": "Tomato frog",
+      "aliases": [
+        "Madagascar tomato frog",
+        "Madagascan tomato frog"
+      ],
+      "broad": [
+        "frog",
+        "toad"
+      ],
+      "clues": {
+        "habitat": "I come from a large island in the Indian Ocean. I’m found there in forests, near coasts and even in towns, as long as I can burrow.",
+        "size": "Females measure 8.5 to 10.5 cm. Males are smaller, between 6 and 6.5 cm.",
+        "lifespan": "In the wild, females can live for up to 11 years and males for 7. In captivity, we can live past 12.",
+        "behaviour": "I like to bury myself in soft soil. To breed, I need still water, and a ditch near a house will do nicely.",
+        "feature": "My skin is a brilliant orange verging on scarlet, especially in females. If I’m attacked, it oozes a white substance that sticks like glue."
+      }
+    },
+    "common-toad": {
+      "name": "Common toad",
+      "aliases": [
+        "European toad",
+        "European common toad"
+      ],
+      "broad": [
+        "toad"
+      ],
+      "clues": {
+        "habitat": "I live across much of the continent north of the Mediterranean: forests, fields, parks and gardens.",
+        "size": "I can measure up to about 15 cm. Females are generally stockier than males.",
+        "lifespan": "In the wild, I’m thought to live for about 10 to 12 years. In captivity, some have reached 50.",
+        "behaviour": "By day, I stay hidden. At dusk, I set off to hunt. In spring, huge numbers of us walk to the same ponds to breed.",
+        "feature": "I walk more than I hop. My grey-brown skin is covered in bumps, my eyes are coppery with horizontal pupils, and my glands contain a poison."
+      }
+    },
+    "great-crested-newt": {
+      "name": "Great crested newt",
+      "aliases": [
+        "crested newt",
+        "northern crested newt",
+        "warty newt",
+        "great warty newt"
+      ],
+      "broad": [
+        "newt",
+        "salamander"
+      ],
+      "clues": {
+        "habitat": "I live from Britain to western Siberia. I spend a good part of the year on land, mostly in woodland.",
+        "size": "Females can reach 16 cm. Males generally measure 13.5 cm.",
+        "lifespan": "I can live for up to 16 years in the wild. In captivity, some have lived for 28 years.",
+        "behaviour": "In spring, I make for a pond, preferably one without fish. There the female lays about 200 eggs, which she wraps in the leaves of plants.",
+        "feature": "I have a tail, rough skin and an orange-yellow belly marked with black. In spring, a tall, jagged frill rises along the male’s back, like a little dragon’s."
+      }
+    },
+    "japanese-giant-salamander": {
+      "name": "Japanese giant salamander",
+      "aliases": [
+        "hanzaki"
+      ],
+      "broad": [
+        "giant salamander",
+        "salamander"
+      ],
+      "clues": {
+        "habitat": "I live in cold, fast-flowing mountain streams, on islands in Asia.",
+        "size": "I can grow to about 1.5 metres long and weigh up to 25 kg.",
+        "lifespan": "I can live for more than 50 years, although most of my kind probably die long before that.",
+        "behaviour": "By day, I sleep under rocks in the stream. At night, I walk along the bottom, guided by smell and touch, because my eyesight is very poor.",
+        "feature": "I breathe through my wrinkled, warty skin, and my head is broad and flat. When alarmed, I release a peppery-smelling fluid that soon hardens in the air."
+      }
+    },
+    "goldfish": {
+      "name": "Goldfish",
+      "aliases": [
+        "common goldfish"
+      ],
+      "broad": [
+        "carp"
+      ],
+      "clues": {
+        "habitat": "I come from East Asia. I live in fresh water, in rivers, lakes, ponds and ditches.",
+        "size": "As an adult, I often measure 10 to 20 cm. Some of us grow well beyond that.",
+        "lifespan": "Well cared for, I can live for at least 15 years.",
+        "behaviour": "I swim slowly, and I like company and calm water. Over time, I can come to recognise the person who feeds me and eat from their hand.",
+        "feature": "In China, I’ve been bred for my colours for more than a thousand years. My body is short and rounded. My cousin from Japanese ponds has whiskers; I don’t."
+      }
+    },
+    "betta": {
+      "name": "Siamese fighting fish",
+      "aliases": [
+        "betta",
+        "betta fish",
+        "Siamese fighter",
+        "fighting fish",
+        "fighter fish"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "I come from South-East Asia. I live in shallow, almost still fresh water, such as rice paddies and ponds choked with plants.",
+        "size": "As an adult, my body measures about 6 to 8 cm. With my fins, I can look bigger.",
+        "lifespan": "With good care, I live for 3 to 5 years.",
+        "behaviour": "I regularly come up to the surface to breathe air. There the male builds a nest of bubbles and carries the eggs to it in his mouth.",
+        "feature": "As a captive-bred male, I have long fins and vivid colours. If I meet another male, it turns into a duel."
+      }
+    },
+    "guppy": {
+      "name": "Guppy",
+      "aliases": [
+        "millionfish",
+        "million fish"
+      ],
+      "broad": [
+        "livebearer",
+        "poecilia"
+      ],
+      "clues": {
+        "habitat": "I come from northern South America. Ponds, canals, mountain streams: I adapt to all kinds of water.",
+        "size": "I’m tiny: about 3 to 5 cm when fully grown.",
+        "lifespan": "With good care, I generally live for 2 to 3 years.",
+        "behaviour": "I live in a group and I don’t lay eggs: I give birth to live young, 20 to 40 at a time.",
+        "feature": "The male is half the size of the female, with a very colourful tail. A female can have babies every four weeks."
+      }
+    },
+    "neon-tetra": {
+      "name": "Neon tetra",
+      "aliases": [
+        "neon"
+      ],
+      "broad": [
+        "tetra",
+        "characin"
+      ],
+      "clues": {
+        "habitat": "I come from South America, from small freshwater streams that feed a great river in Amazonia.",
+        "size": "I measure 3.8 cm on average once fully grown.",
+        "behaviour": "I move around in a group with others of my kind, and I only thrive in their company.",
+        "feature": "A turquoise line glows along my side. The red band below it only starts halfway along my body. In my close cousin, the red goes further."
+      }
+    },
+    "cardinal-tetra": {
+      "name": "Cardinal tetra",
+      "aliases": [
+        "cardinal",
+        "red neon tetra",
+        "red neon"
+      ],
+      "broad": [
+        "tetra",
+        "neon",
+        "characin"
+      ],
+      "clues": {
+        "habitat": "I come from South America, from forest streams with slow and often acidic water.",
+        "size": "In the wild, the male reaches about 2.5 cm. In an aquarium, I can grow to 5 cm.",
+        "lifespan": "In the wild, I live for about a year. In an aquarium, it’s more like 5 years, and some reach 10.",
+        "behaviour": "Active by day, I swim in shoals of several thousand in my natural home.",
+        "feature": "A blue-green line shimmers along my side. Below it, my scarlet band is longer than that of the close cousin I’m often mistaken for."
+      }
+    },
+    "angelfish": {
+      "name": "Angelfish",
+      "aliases": [
+        "freshwater angelfish",
+        "freshwater angel",
+        "scalare"
+      ],
+      "broad": [
+        "cichlid"
+      ],
+      "clues": {
+        "habitat": "I come from South America. I live in swamps and flooded areas, where the plants grow thick.",
+        "size": "My body can reach 15 cm in length. With my fins, I’m taller than I am long: 20 cm or more.",
+        "lifespan": "Well cared for, I live for around 5 to 10 years, sometimes longer.",
+        "behaviour": "As a pair, we stick our eggs onto plants and guard them together. I’m fairly peaceful, but a very small tankmate may end up as a meal.",
+        "feature": "Flat as a plate and silver with dark vertical bars, I have very tall fins that make me look like a sailing boat."
+      }
+    },
+    "zebrafish": {
+      "name": "Zebrafish",
+      "aliases": [
+        "zebra danio",
+        "zebra fish",
+        "danio rerio"
+      ],
+      "broad": [
+        "danio"
+      ],
+      "clues": {
+        "habitat": "I come from South Asia. Streams, ditches, ponds, rice paddies: I live in fresh water that is still or gently moving.",
+        "size": "I stay small: about 5 cm in an aquarium.",
+        "lifespan": "Raised by people, I live for 3 and a half years on average. The longest life on record is 5 and a half years.",
+        "behaviour": "Active by day, I live in a shoal where everyone has their rank. Laboratories also breed me for research.",
+        "feature": "Five neat horizontal stripes run along my sides, right to the end of my tail."
+      }
+    },
+    "discus": {
+      "name": "Discus",
+      "aliases": [
+        "discus fish",
+        "Heckel discus",
+        "Heckel’s discus",
+        "red discus",
+        "pompadour fish"
+      ],
+      "broad": [
+        "cichlid"
+      ],
+      "clues": {
+        "habitat": "I come from the Amazon basin, in Brazil. I live in warm, calm fresh water.",
+        "size": "My body measures about 12 cm without the tail. With it, some of us reach 20 cm.",
+        "lifespan": "With good care, I can live for 10 to 15 years in an aquarium.",
+        "behaviour": "I lay several hundred eggs on stones or plants. My partner and I defend the eggs together, and then the young.",
+        "feature": "My body is round and flat. At first, my young feed on the mucus on my skin. Three of my nine vertical bars are much bolder than the others."
+      }
+    },
+    "orange-clownfish": {
+      "name": "Clownfish",
+      "aliases": [
+        "clown fish",
+        "common clownfish",
+        "ocellaris clownfish",
+        "false percula clownfish",
+        "false clownfish",
+        "clown anemonefish",
+        "false clown anemonefish"
+      ],
+      "broad": [
+        "anemonefish"
+      ],
+      "clues": {
+        "habitat": "I live in the warm waters of the Indian and Pacific Oceans, near reefs and in calm lagoons.",
+        "size": "I measure 8 cm on average and can grow to 11 cm.",
+        "lifespan": "I’m thought to live for 6 to 10 years.",
+        "behaviour": "The female is bigger than the male. He is the one who guards the eggs and carefully fans them.",
+        "feature": "Orange with three white bands, I lodge among stinging tentacles on the seabed: my mucus protects me. My 11 dorsal spines help tell me from my lookalike."
+      }
+    },
+    "koi": {
+      "name": "Koi",
+      "aliases": [
+        "koi carp",
+        "nishikigoi"
+      ],
+      "broad": [
+        "carp"
+      ],
+      "clues": {
+        "habitat": "My wild ancestors live in Asia, in fresh water. I live alongside people, usually outdoors.",
+        "size": "I can grow to 90 cm long, almost a metre.",
+        "lifespan": "I live for a long time: often 25 to 50 years if the water and the care are good.",
+        "behaviour": "I eat all sorts, at every depth. I was selectively bred in Japan, from fish raised by rice farmers.",
+        "feature": "I come in dozens of colour varieties. Barbels, a kind of whisker, frame my mouth: my smaller, golden cousin has none."
+      }
+    },
+    "oscar": {
+      "name": "Oscar",
+      "aliases": [
+        "oscar fish",
+        "oscar cichlid",
+        "tiger oscar",
+        "velvet cichlid",
+        "marble cichlid"
+      ],
+      "broad": [
+        "cichlid"
+      ],
+      "clues": {
+        "habitat": "I come from South America. I live in fresh water, in shallow, calm, wooded areas.",
+        "size": "For an aquarium, I’m big: usually 24 cm, and up to 45 cm.",
+        "lifespan": "In captivity, I’m estimated to live for 8 to 10 years.",
+        "behaviour": "I dig up the bottom. A real glutton, I soon learn to beg as soon as the person who feeds me comes up to the glass.",
+        "feature": "I have a thick, dark body blotched with orange. A round black mark ringed with orange often forms a false eye at the base of my tail."
+      }
+    },
+    "swordtail": {
+      "name": "Swordtail",
+      "aliases": [
+        "green swordtail",
+        "swordtail fish"
+      ],
+      "broad": [
+        "livebearer",
+        "xiphophorus"
+      ],
+      "clues": {
+        "habitat": "I come from Central America and Mexico. I like rivers and streams where plenty of plants grow.",
+        "size": "I can reach 14 cm if I’m male, 16 cm if I’m female.",
+        "lifespan": "On average, I live for 3 to 5 years.",
+        "behaviour": "I don’t lay eggs: the female gives birth to 20 to 200 young after 24 to 30 days. Males can be aggressive towards one another.",
+        "feature": "In the male, the lower edge of the rearmost fin stretches into a long, straight point. The female doesn’t have one."
+      }
+    },
+    "dwarf-gourami": {
+      "name": "Dwarf gourami",
+      "aliases": [
+        "colisa lalia"
+      ],
+      "broad": [
+        "gourami"
+      ],
+      "clues": {
+        "habitat": "I come from South Asia. I live in slow, thickly planted fresh water: ponds, ditches, streams, canals.",
+        "size": "As a female, I measure 6 cm at most. As a male, I often reach 8.8 cm.",
+        "lifespan": "Well cared for, I generally live for two to three years at most.",
+        "behaviour": "I breathe air as well. The male builds a nest of bubbles, strengthens it with bits of plant and guards it.",
+        "feature": "My belly fins are two sensitive threads, which I use to touch what’s around me. The male is striped in blue and orange."
+      }
+    },
+    "glass-catfish": {
+      "name": "Glass catfish",
+      "aliases": [
+        "ghost catfish",
+        "phantom catfish",
+        "Asian glass catfish",
+        "glass cat"
+      ],
+      "broad": [
+        "catfish",
+        "glassfish",
+        "kryptopterus"
+      ],
+      "clues": {
+        "habitat": "I come from Thailand. I live in rivers near the coast, in slow or still fresh water that is often brown.",
+        "size": "Without my tail, I measure about 6.5 cm.",
+        "lifespan": "On average, I live for six to eight years.",
+        "behaviour": "I swim in a tight group with others of my kind. Shy by nature, I prefer soft light and peaceful tankmates.",
+        "feature": "My skin has no pigment: right through my body, you can see my bones and my organs, packed in close to my head."
+      }
+    },
+    "banded-archerfish": {
+      "name": "Banded archerfish",
+      "aliases": [
+        "archerfish",
+        "archer fish",
+        "banded archer fish"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "I live from India to northern Australia, mainly in mangroves and estuaries, where fresh water meets the sea.",
+        "size": "I often measure 20 cm, and up to 30 cm.",
+        "lifespan": "In the wild, I live for about two years. Well cared for in captivity, I can reach 10.",
+        "behaviour": "I live in small groups. By day, I look for food at the surface: mostly insects, which don’t always fall into the water by chance.",
+        "feature": "My silvery body has 4 to 5 black bars. I spit a jet of water to knock down insects resting above the surface."
+      }
+    },
+    "elephantnose-fish": {
+      "name": "Elephantnose fish",
+      "aliases": [
+        "elephant-nose fish",
+        "elephantnose",
+        "elephant nose",
+        "Peters’ elephantnose fish",
+        "Peters’s elephantnose fish",
+        "Peters’ elephant-nose fish"
+      ],
+      "broad": [
+        "mormyrid",
+        "elephantfish"
+      ],
+      "clues": {
+        "habitat": "I come from Africa. I live at the bottom of slow, dark, muddy rivers, among the plants.",
+        "size": "I can reach 35 cm, not counting my tail. In aquariums, I’m often seen smaller.",
+        "lifespan": "I live for about 6 to 10 years.",
+        "behaviour": "I come out mostly at night. I find my way in the dark using a weak electric field that I produce myself.",
+        "feature": "My lower jaw extends into a long point. I use it to rummage in the sand and find worms."
+      }
+    },
+    "ancistrus": {
+      "name": "Bristlenose pleco",
+      "aliases": [
+        "bristlenose",
+        "bristlenose catfish",
+        "bristlenose plec",
+        "bristlenose plecostomus",
+        "bushynose pleco",
+        "bushynose catfish",
+        "bushynose",
+        "ancistrus"
+      ],
+      "broad": [
+        "pleco",
+        "plec",
+        "plecostomus",
+        "catfish",
+        "suckermouth catfish"
+      ],
+      "clues": {
+        "habitat": "I come from South America. I live on the bottom of freshwater streams and rivers, on clay or gravel.",
+        "size": "In the wild, I measure about 9 cm at most, not counting my tail.",
+        "lifespan": "With good care, I often live for 5 to 10 years.",
+        "behaviour": "I’m mostly active at night, and I eat algae. By day, I hide in a cave or among stones. The male guards the eggs.",
+        "feature": "My body is covered in bony plates and my mouth works like a suction cup. The adult male has a clump of fleshy tentacles on his head."
+      }
+    },
+    "bronze-corydoras": {
+      "name": "Bronze corydoras",
+      "aliases": [
+        "bronze cory",
+        "bronze cory catfish",
+        "bronze catfish",
+        "corydoras aeneus"
+      ],
+      "broad": [
+        "corydoras",
+        "cory",
+        "cory catfish",
+        "catfish"
+      ],
+      "clues": {
+        "habitat": "I come from South America and the island of Trinidad. I like calm, shallow fresh water with a soft bottom.",
+        "size": "As an adult, I measure about 6.5 to 7 cm. The female is slightly bigger.",
+        "lifespan": "In a well-kept aquarium, I can live for up to 5 years.",
+        "behaviour": "I live on the bottom, in a group of 20 to 30. Now and then I dart to the surface for a gulp of air, which I absorb through my gut.",
+        "feature": "I have barbels around my mouth and a suit of armour made of bony plates. My body has a metallic, greenish-gold sheen."
+      }
+    },
+    "cherry-shrimp": {
+      "name": "Cherry shrimp",
+      "aliases": [
+        "red cherry shrimp",
+        "red cherry",
+        "neocaridina",
+        "neocaridina shrimp"
+      ],
+      "broad": [
+        "shrimp",
+        "dwarf shrimp",
+        "freshwater shrimp"
+      ],
+      "clues": {
+        "habitat": "I come from East Asia. I live in fresh water, in lakes, ponds, rivers and streams.",
+        "size": "I’m minute: 2 cm on average for a male, 2.5 cm for a female.",
+        "lifespan": "My life is short: about 10 to 15 months.",
+        "behaviour": "I spend almost all my time looking for food: algae, debris, the thin living film on surfaces. As I grow, I shed my shell.",
+        "feature": "My wild form is brown, but breeding has given me the colour of a ripe strawberry. The female carries her eggs under her abdomen and fans them with her little legs."
+      }
+    },
+    "indian-stick-insect": {
+      "name": "Indian stick insect",
+      "aliases": [
+        "laboratory stick insect",
+        "common stick insect",
+        "Indian walking stick"
+      ],
+      "broad": [
+        "stick insect",
+        "walking stick",
+        "phasmid"
+      ],
+      "clues": {
+        "habitat": "I come from the south of a large South Asian country. I live on the plants I feed on.",
+        "size": "The adult female can reach 10 cm in length, about the same as a piece of blackboard chalk.",
+        "lifespan": "My life generally lasts about a year.",
+        "behaviour": "By day, I keep still. I eat mostly between dusk and dawn. Males are very rare: the female reproduces on her own.",
+        "feature": "Slim and wingless, I look like a twig, and I sway as if in the wind. Red patches are hidden at the base of my front legs."
+      }
+    },
+    "leaf-insect": {
+      "name": "Leaf insect",
+      "aliases": [
+        "Philippine leaf insect",
+        "walking leaf",
+        "Philippine walking leaf"
+      ],
+      "broad": [
+        "phasmid",
+        "stick insect"
+      ],
+      "clues": {
+        "habitat": "I come from the tropical forests of an archipelago in South-East Asia, where I live in trees and shrubs.",
+        "size": "The adult female measures about 8 cm. The male is smaller: about 5.5 cm.",
+        "lifespan": "I live for roughly a year. The male doesn’t live as long as the female.",
+        "behaviour": "Very quiet by day, I become active at night. I move in jerks, as if pushed by the wind, and I eat bramble or oak.",
+        "feature": "My green body is broad and flat, with veins and even fake bite marks: I’m taken for a piece of plant."
+      }
+    },
+    "hissing-cockroach": {
+      "name": "Madagascar hissing cockroach",
+      "aliases": [
+        "Madagascan hissing cockroach",
+        "hissing cockroach",
+        "Madagascar cockroach",
+        "Madagascar hissing roach",
+        "hissing roach",
+        "hisser"
+      ],
+      "broad": [
+        "cockroach",
+        "roach"
+      ],
+      "clues": {
+        "habitat": "I live on a large island with a tropical climate, on the floor of humid forests, in the dry leaf litter.",
+        "size": "I’m one of the largest species in my family: about 5 to 10 cm as an adult.",
+        "lifespan": "I generally live for 2 to 5 years.",
+        "behaviour": "I shun the light and come out at night. I eat mostly rotting plants and fallen fruit.",
+        "feature": "Brown to black and wingless, I force air out through holes in my abdomen, and it sounds like a snake. The male has two bumps behind his head."
+      }
+    },
+    "praying-mantis": {
+      "name": "Praying mantis",
+      "aliases": [
+        "mantis",
+        "European mantis",
+        "European praying mantis"
+      ],
+      "broad": [
+        "mantid"
+      ],
+      "clues": {
+        "habitat": "I’m found in Asia, in Africa and on the continent north of the Mediterranean. I also live in North America, where humans introduced me.",
+        "size": "As a female, I measure 6 to 8 cm. The male is slightly smaller: 5 to 7 cm.",
+        "lifespan": "I live for about a year. I hatch in spring and die with the frost.",
+        "behaviour": "I wait, motionless and well camouflaged, for an insect to pass close by. Then I seize it in a flash.",
+        "feature": "My triangular head swivels, and I hold my front legs folded. On the inside of each is a black spot, sometimes with a white centre, that sets me apart."
+      }
+    },
+    "emperor-scorpion": {
+      "name": "Emperor scorpion",
+      "aliases": [],
+      "broad": [
+        "scorpion",
+        "pandinus"
+      ],
+      "clues": {
+        "habitat": "I come from West Africa. I live in warm, humid forests, and on the savannah too.",
+        "size": "I’m about 20 cm long, much more than the width of a hand. I’m among the largest of my family.",
+        "lifespan": "In captivity, I generally live for 5 to 8 years.",
+        "behaviour": "I dig burrows, sometimes in a termite mound, and come out at night. Termites are a big part of my diet.",
+        "feature": "I’m black and shiny, with two enormous pincers and a sting at the end of my tail. Under an ultraviolet lamp, I turn blue-green."
+      }
+    },
+    "caribbean-hermit-crab": {
+      "name": "Caribbean hermit crab",
+      "aliases": [
+        "Caribbean land hermit crab",
+        "purple pincher",
+        "purple pincher crab",
+        "purple pincher hermit crab",
+        "purple claw hermit crab",
+        "purple-clawed hermit crab"
+      ],
+      "broad": [
+        "hermit crab",
+        "land hermit crab",
+        "crab"
+      ],
+      "clues": {
+        "habitat": "I come from the warm coasts and islands of the western Atlantic. I need to be able to reach both dry ground and water.",
+        "size": "I measure about 10 cm and weigh 15 to 30 g.",
+        "lifespan": "One zoo says that I live for 15 to 20 years.",
+        "behaviour": "As an adult, I hide under tree roots, sometimes far from the shore. I eat fruit, plants and dead animals.",
+        "feature": "My belly is soft, so I shelter it in an empty shell that I carry everywhere. My big left nipper is the colour of an aubergine."
+      }
+    },
+    "burgundy-snail": {
+      "name": "Roman snail",
+      "aliases": [
+        "Burgundy snail",
+        "edible snail",
+        "escargot",
+        "vineyard snail",
+        "vine snail"
+      ],
+      "broad": [
+        "snail",
+        "land snail"
+      ],
+      "clues": {
+        "habitat": "I come from Europe. I live in woods, bushes, parks and gardens, wherever the air is moist.",
+        "size": "At rest, safely tucked away, I measure 3 to 5 cm across.",
+        "lifespan": "In the wild, I often live for around five years. In captivity, I can live past ten.",
+        "behaviour": "I eat mostly between sunset and midnight. I leave a trail of mucus behind me, which I can follow to get home.",
+        "feature": "My shell ranges from cream to light brown. Before winter, I bury myself and seal its entrance with a chalky plug."
+      }
+    },
+    "goliath-tarantula": {
+      "name": "Goliath birdeater",
+      "aliases": [
+        "Goliath bird-eater",
+        "Goliath bird-eating spider",
+        "Goliath bird-eating tarantula",
+        "Goliath birdeater tarantula",
+        "Goliath tarantula",
+        "Goliath spider"
+      ],
+      "broad": [
+        "tarantula",
+        "spider",
+        "birdeater",
+        "bird-eating spider"
+      ],
+      "clues": {
+        "habitat": "I come from northern South America. I live on the ground in the rainforest, often near swampy areas.",
+        "size": "My body can reach 13 cm and weigh up to 175 g: I’m one of the giants of my family.",
+        "lifespan": "As a female, I live for 15 to 25 years on average. The male only lives for three to six years.",
+        "behaviour": "At night, I leave my deep burrow. I hunt large insects, worms and frogs, and drag my prey back home.",
+        "feature": "I’m brown, and none of my relatives anywhere in the world is heavier than me. When threatened, I rub my hairs: it makes a rasping sound, and some irritate the skin."
+      }
+    },
+    "mexican-red-knee-tarantula": {
+      "name": "Mexican red-knee tarantula",
+      "aliases": [
+        "Mexican redknee tarantula",
+        "Mexican red-kneed tarantula",
+        "Mexican redknee",
+        "red-knee tarantula",
+        "red-kneed tarantula",
+        "redknee tarantula"
+      ],
+      "broad": [
+        "tarantula",
+        "spider"
+      ],
+      "clues": {
+        "habitat": "I come from the Pacific coast of the country just south of the United States. I live there on wooded hillsides, under rocks or roots.",
+        "size": "My body measures about 4.5 to 6 cm. My longest leg is longer than that: almost 7 cm.",
+        "lifespan": "As a female, I generally live for 25 to 30 years. The male rarely lives past 10.",
+        "behaviour": "I’m fairly calm and spend a lot of time in my burrow, from which I ambush passing prey: large insects, frogs, mice.",
+        "feature": "I have eight dark legs with bright orange rings at the joints. When threatened, I flick the prickly hairs off my abdomen."
+      }
+    }
+  }
+}

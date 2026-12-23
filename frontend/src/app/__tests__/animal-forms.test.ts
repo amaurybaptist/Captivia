@@ -6,7 +6,7 @@ import {
   parseIntervalHours,
   parseOffspringCount,
 } from '@/app/[locale]/(app)/mes-animaux/[id]/_components/formValues';
-import { buildAnimalUpdate, parentCandidates } from '@/app/[locale]/(app)/mes-animaux/[id]/_components/animalEdit';
+import { animalEditValues, buildAnimalUpdate, parentCandidates } from '@/app/[locale]/(app)/mes-animaux/[id]/_components/animalEdit';
 
 /** Formulaires de la fiche animal : valeurs envoyées à l'API, bornes des DTO. */
 describe('valeurs des formulaires', () => {
@@ -28,10 +28,12 @@ describe('valeurs des formulaires', () => {
     expect(parseDecimal('-2')).toBeNaN();
   });
 
-  it('nombre de petits : entier de 0 à 100', () => {
+  // L'ancienne borne (100) refusait une ponte de poisson ou d'amphibien, qui en compte des milliers.
+  it('nombre d’œufs ou de petits : entier de 0 à 100 000', () => {
     expect(parseOffspringCount('0')).toBe(0);
-    expect(parseOffspringCount('100')).toBe(100);
-    expect(parseOffspringCount('101')).toBeNull();
+    expect(parseOffspringCount('4200')).toBe(4200);
+    expect(parseOffspringCount('100000')).toBe(100_000);
+    expect(parseOffspringCount('100001')).toBeNull();
     expect(parseOffspringCount('')).toBeNull();
     expect(parseOffspringCount('2.5')).toBeNull();
   });
@@ -62,16 +64,7 @@ describe('modification d’un animal', () => {
     motherId: null,
     father: { id: 'p1', name: 'Rex' },
   };
-  const values = {
-    name: ' Nala ',
-    birthDate: '2020-05-01',
-    sex: 'female',
-    notes: 'Calme',
-    photoUrl: '',
-    fatherId: 'p1',
-    motherId: '',
-    groupName: '',
-  };
+  const values = { ...animalEditValues(animal), name: ' Nala ' };
 
   it('parents inchangés : non envoyés (un lien devenu incohérent ne bloque pas l’enregistrement)', () => {
     const body = buildAnimalUpdate(animal, values);
@@ -92,6 +85,40 @@ describe('modification d’un animal', () => {
     expect(body.groupName).toBeNull();
   });
 
+  it('identité : le type n’accompagne qu’un numéro, « ne sais pas » efface la stérilisation (CARNET-19)', () => {
+    expect(buildAnimalUpdate(animal, { ...values, identificationNumber: ' 250 ', identificationType: 'tattoo', sterilized: 'no', allergies: ' Pénicilline ' })).toMatchObject({
+      identificationNumber: '250',
+      identificationType: 'tattoo',
+      sterilized: false,
+      allergies: 'Pénicilline',
+      distinctiveMarks: null,
+    });
+    expect(buildAnimalUpdate({ ...animal, sterilized: true }, values)).toMatchObject({ sterilized: null, identificationNumber: null, identificationType: null });
+  });
+
+  it('photo retirée : liste vide envoyée (CARNET-22)', () => {
+    const withPhoto = { ...animal, photos: ['data:image/png;base64,xx'] };
+    expect(buildAnimalUpdate(withPhoto, { ...animalEditValues(withPhoto), photoUrl: '' }).photos).toEqual([]);
+  });
+
+  it('espèce corrigée : envoyée seulement si elle change (CRIT-06)', () => {
+    expect(buildAnimalUpdate(animal, values)).not.toHaveProperty('speciesId');
+    expect(buildAnimalUpdate(animal, { ...values, speciesId: 2000000111 })).toHaveProperty('speciesId', 2000000111);
+  });
+
+  it('parents proposés : ni descendant, ni animal né après, ni espèce quittée (CRIT-10)', () => {
+    const own = { ...animal, id: 'x', fatherId: null, motherId: null, father: null, mother: null, birthDate: '2020-05-01T00:00:00.000Z' };
+    const others = [
+      { ...own, id: 'daughter', name: 'Fille', sex: 'female', motherId: 'x', birthDate: null },
+      { ...own, id: 'granddaughter', name: 'Petite-fille', sex: 'female', motherId: 'daughter', birthDate: null },
+      { ...own, id: 'younger', name: 'Cadette', sex: 'female', birthDate: '2023-01-01T00:00:00.000Z' },
+      { ...own, id: 'elder', name: 'Aînée', sex: 'female', birthDate: '2015-01-01T00:00:00.000Z' },
+      { ...own, id: 'other', name: 'Autre espèce', sex: 'female', speciesId: 999, birthDate: null },
+    ];
+    expect(parentCandidates(own, others, 'mother').map((p) => p.id)).toEqual(['elder']);
+    expect(parentCandidates(own, others, 'mother', { speciesId: 999, birthDate: '' }).map((p) => p.id)).toEqual(['other']);
+  });
+
   it('parents proposés : même espèce, sexe compatible ; parent actuel conservé ; rien avant chargement', () => {
     const others: Animal[] = [
       { id: 'a1', name: 'Nala', speciesId: 10, sex: 'female' },
@@ -105,5 +132,28 @@ describe('modification d’un animal', () => {
     expect(parentCandidates(animal, others, 'father').map((a) => a.id)).toEqual(['p1', 'u1', 'p2']);
     expect(parentCandidates(animal, null, 'father').map((a) => a.id)).toEqual(['p1']);
     expect(parentCandidates(animal, null, 'mother')).toEqual([]);
+  });
+
+  it('races et espèces proches proposées ensuite, nommées ; les lointaines jamais', () => {
+    const sheet = (scientificName: string, commonNameFr: string, subcategory?: string) => ({ scientificName, commonNameFr, subcategory });
+    const puppy: Animal = { id: 'pup', name: 'Oslo', speciesId: 1, birthDate: '2026-05-01T00:00:00.000Z' };
+    const animals: Animal[] = [
+      { ...puppy, speciesProfile: sheet('Canis lupus familiaris', 'Beagle') },
+      { id: 'lab', name: 'Iris', speciesId: 2, sex: 'female', speciesProfile: sheet('Canis familiaris', 'Labrador') },
+      { id: 'same', name: 'Uma', speciesId: 1, sex: 'female', speciesProfile: sheet('Canis lupus familiaris', 'Beagle') },
+      { id: 'cat', name: 'Mia', speciesId: 3, sex: 'female', speciesProfile: sheet('Felis catus', 'Chat domestique') },
+    ];
+    expect(parentCandidates(puppy, animals, 'mother').map((p) => [p.id, p.relatedSpecies?.commonNameFr])).toEqual([
+      ['same', undefined],
+      ['lab', 'Labrador'],
+    ]);
+    // Déjà choisie comme père (sexe inconnu) : plus proposée comme mère.
+    const values = { ...animalEditValues(puppy), fatherId: 'same' };
+    expect(parentCandidates(puppy, animals, 'mother', values).map((p) => p.id)).toEqual(['lab']);
+    // Espèce corrigée dans le formulaire : les parents proposés suivent le nouveau choix.
+    expect(parentCandidates(puppy, animals, 'mother', { speciesId: 77, birthDate: '' }, 'Felis silvestris').map((p) => p.id)).toEqual(['cat']);
+    const duck: Animal = { id: 'duck', name: 'Colvert', speciesId: 5, speciesProfile: sheet('Anas platyrhynchos', 'Canard colvert') };
+    const rouen: Animal = { id: 'rouen', name: 'Rosa', speciesId: 6, sex: 'female', speciesProfile: sheet('Canard de Rouen', 'Canard de Rouen', 'Anatiné') };
+    expect(parentCandidates(duck, [duck, rouen, ...animals], 'mother').map((p) => p.id)).toEqual(['rouen']);
   });
 });

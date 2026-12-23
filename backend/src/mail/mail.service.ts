@@ -4,9 +4,18 @@ import type { Transporter } from 'nodemailer';
 import {
   CareReminderData,
   RenderedMail,
+  renderAccountDeleted,
   renderCareReminder,
+  renderEmailAlreadyUsed,
+  renderEmailChangeConfirmation,
+  renderEmailChangeRequested,
+  renderEmailChanged,
   renderEmailVerification,
+  renderPasswordChanged,
   renderPasswordReset,
+  renderPaymentProblem,
+  renderSubscriptionEnded,
+  renderTestReminder,
 } from './mail.templates';
 
 export interface MailMessage extends RenderedMail {
@@ -44,7 +53,7 @@ export class MailService {
 
   constructor() {
     const host = process.env.MAIL_HOST?.trim();
-    this.from = process.env.MAIL_FROM || 'Captivia <noreply@captivia.com>';
+    this.from = process.env.MAIL_FROM || 'Captivia <noreply@captivia.net>';
     this.simulated = !host;
     if (host) {
       this.transporter = nodemailer.createTransport({
@@ -123,6 +132,89 @@ export class MailService {
     data: CareReminderData,
   ): Promise<MailResult> {
     return this.send({ to, ...renderCareReminder(locale, data) });
+  }
+
+  /** Essai d'un rappel par e-mail (réglages de notification). */
+  sendTestReminder(
+    to: string,
+    locale: string | null | undefined,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderTestReminder(locale) });
+  }
+
+  sendEmailChangeConfirmation(
+    to: string,
+    locale: string | null | undefined,
+    confirmLink: string,
+  ): Promise<MailResult> {
+    return this.send({
+      to,
+      ...renderEmailChangeConfirmation(locale, confirmLink),
+    });
+  }
+
+  sendEmailChangeRequested(
+    to: string,
+    locale: string | null | undefined,
+    newEmail: string,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderEmailChangeRequested(locale, newEmail) });
+  }
+
+  sendEmailChanged(
+    to: string,
+    locale: string | null | undefined,
+    newEmail: string,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderEmailChanged(locale, newEmail) });
+  }
+
+  sendEmailAlreadyUsed(
+    to: string,
+    locale: string | null | undefined,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderEmailAlreadyUsed(locale) });
+  }
+
+  sendPasswordChanged(
+    to: string,
+    locale: string | null | undefined,
+    at: Date,
+    timezone: string,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderPasswordChanged(locale, at, timezone) });
+  }
+
+  sendAccountDeleted(
+    to: string,
+    locale: string | null | undefined,
+    at: Date,
+    timezone: string,
+    storeSubscription: boolean,
+  ): Promise<MailResult> {
+    return this.send({
+      to,
+      ...renderAccountDeleted(locale, at, timezone, storeSubscription),
+    });
+  }
+
+  /** Fin d'un abonnement : ce qui reste, ce qui s'arrête. */
+  sendSubscriptionEnded(
+    to: string,
+    locale: string | null | undefined,
+    at: Date,
+    timezone: string,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderSubscriptionEnded(locale, at, timezone) });
+  }
+
+  /** Renouvellement refusé : `manageUrl` est la page du store où changer de moyen de paiement. */
+  sendPaymentProblem(
+    to: string,
+    locale: string | null | undefined,
+    manageUrl: string | null,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderPaymentProblem(locale, manageUrl) });
   }
 
   private logSimulated(serialized: unknown): void {

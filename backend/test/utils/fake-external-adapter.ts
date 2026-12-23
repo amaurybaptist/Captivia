@@ -169,6 +169,7 @@ const OPFF_PRODUCT = {
   product_name: 'Croquettes test (fixture)',
   brands: 'Marque test',
   categories: 'Dog food',
+  categories_tags: ['en:pet-food', 'en:dog-food'],
   quantity: '1 kg',
 };
 
@@ -245,9 +246,9 @@ const routes: FakeRoute[] = [
   // --- Open Pet Food Facts ---------------------------------------------------
   (url, params) => {
     if (url.hostname !== 'world.openpetfoodfacts.org') return undefined;
-    if (url.pathname === '/cgi/search.pl') {
-      const terms = String(params.search_terms ?? '').toLowerCase();
-      const products = terms.includes('dog') ? [OPFF_PRODUCT] : [];
+    if (url.pathname === '/api/v2/search') {
+      const products =
+        params.categories_tags_en === 'dog-foods' ? [OPFF_PRODUCT] : [];
       return {
         status: 200,
         data: { products, count: products.length, page: 1 },
@@ -268,7 +269,7 @@ const routes: FakeRoute[] = [
     return { status: 404, data: {} };
   },
 
-  // --- Wikipedia / Wikidata (sondes de santé de /gateway/health) ---------------
+  // --- Wikipedia / Wikidata ----------------------------------------------------
   (url) => {
     if (url.hostname.endsWith('wikipedia.org')) {
       return url.pathname === '/api/rest_v1/page/summary/Panthera_leo'

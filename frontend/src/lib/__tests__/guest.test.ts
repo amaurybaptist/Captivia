@@ -9,6 +9,9 @@ import {
 } from '../guest';
 import { REFRESH_TOKEN_KEY, TOKEN_KEY } from '../session';
 
+// L'attente du réveil a ses tests (wake.test.ts) : ici l'API répond.
+jest.mock('../wake', () => ({ ...jest.requireActual('../wake'), waitUntilAwake: async () => true }));
+
 global.fetch = jest.fn();
 const fetchMock = () => global.fetch as jest.Mock;
 
@@ -38,7 +41,10 @@ describe('lib/guest', () => {
     const [url, init] = fetchMock().mock.calls[0] as [string, RequestInit];
     expect(url).toMatch(/\/auth\/guest$/);
     expect(init.method).toBe('POST');
-    expect(JSON.parse(String(init.body))).toEqual({ locale: 'de' });
+    expect(JSON.parse(String(init.body))).toEqual({
+      locale: 'de',
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
     expect(session).toMatchObject({ accessToken: 'guest-access', refreshToken: 'guest-refresh' });
     expect(isGuestUser(session.user)).toBe(true);
   });
@@ -63,7 +69,10 @@ describe('lib/guest', () => {
     const [url, init] = fetchMock().mock.calls[0] as [string, RequestInit];
     expect(url).toMatch(/\/auth\/upgrade$/);
     expect((init.headers as Record<string, string>).Authorization).toBe('Bearer guest-access');
-    expect(JSON.parse(String(init.body))).toEqual(input);
+    expect(JSON.parse(String(init.body))).toEqual({
+      ...input,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
     expect(session.user).toMatchObject({ email: 'kaa@example.com', isGuest: false });
   });
 

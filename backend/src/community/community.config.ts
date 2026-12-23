@@ -56,11 +56,3 @@ export function communityContactEmail(): string | null {
   const value = process.env.COMMUNITY_CONTACT_EMAIL?.trim();
   return value ? value : null;
 }
-
-/** URL du frontend (liens des notifications), sans barre finale. */
-export function frontendUrl(): string {
-  return (process.env.FRONTEND_URL || 'http://localhost:3000').replace(
-    /\/+$/,
-    '',
-  );
-}

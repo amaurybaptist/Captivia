@@ -37,7 +37,7 @@ describe('Public animal link (W0-06)', () => {
       .post('/auth/register')
       .send({
         email,
-        password: 'password123',
+        password: 'gecko-lent-42',
         acceptTerms: true,
         ageConfirmed: true,
       })
@@ -196,7 +196,8 @@ describe('Public animal link (W0-06)', () => {
 
   let slug: string;
 
-  it('enables the link; URL is built server-side and ignores the client baseUrl', async () => {
+  // Sans langue dans l'adresse : le site sert celle de la personne qui scanne, pas du propriétaire.
+  it('enables the link; URL is built server-side, without a locale, and ignores the client baseUrl', async () => {
     const res = await request(httpServer(app))
       .patch(
         `/users/me/animals/${animalId}/public-link?locale=en&baseUrl=https://evil.test`,
@@ -209,7 +210,7 @@ describe('Public animal link (W0-06)', () => {
     slug = bodyOf<PublicLinkBody>(res).slug;
     expect(slug).toMatch(/^[A-Za-z0-9_-]{16,64}$/);
     expect(bodyOf<UrlBody>(res).url).toBe(
-      `https://app.example.test/en/animal-public/${slug}`,
+      `https://app.example.test/animal-public/${slug}`,
     );
 
     const get = await request(httpServer(app))
@@ -219,7 +220,7 @@ describe('Public animal link (W0-06)', () => {
       .set(auth(premiumToken))
       .expect(200);
     expect(bodyOf<UrlBody>(get).url).toBe(
-      `https://app.example.test/fr/animal-public/${slug}`,
+      `https://app.example.test/animal-public/${slug}`,
     );
   });
 
@@ -235,7 +236,7 @@ describe('Public animal link (W0-06)', () => {
       sex: 'female',
       birthYear: 2021,
       photo: 'https://img.example.test/gecko.jpg',
-      species: { commonName: 'Gecko Léopard' },
+      species: { commonName: 'Gecko léopard', names: {}, group: 'lizard' },
     });
     const raw = JSON.stringify(res.body);
     for (const forbidden of [
@@ -286,6 +287,21 @@ describe('Public animal link (W0-06)', () => {
     expect(bodyOf<PublicLinkBody>(hidden).vaccinations).toBeUndefined();
   });
 
+  it('regenerate stays possible without premium: it is how a shared link is cut', async () => {
+    const { speciesId } = await prisma.animal.findUniqueOrThrow({
+      where: { id: animalId },
+      select: { speciesId: true },
+    });
+    const { id } = await prisma.animal.create({
+      data: { name: 'Libre', userId: freeId, speciesId },
+    });
+    const res = await request(httpServer(app))
+      .post(`/users/me/animals/${id}/public-link/regenerate`)
+      .set(auth(freeToken))
+      .expect(200);
+    expect(bodyOf<PublicLinkBody>(res).slug).toEqual(expect.any(String));
+  });
+
   it('regenerate invalidates the old slug immediately', async () => {
     const res = await request(httpServer(app))
       .post(`/users/me/animals/${animalId}/public-link/regenerate?locale=de`)
@@ -293,7 +309,7 @@ describe('Public animal link (W0-06)', () => {
       .expect(200);
     expect(bodyOf<PublicLinkBody>(res).slug).not.toBe(slug);
     expect(bodyOf<UrlBody>(res).url).toBe(
-      `https://app.example.test/de/animal-public/${bodyOf<PublicLinkBody>(res).slug}`,
+      `https://app.example.test/animal-public/${bodyOf<PublicLinkBody>(res).slug}`,
     );
 
     await request(httpServer(app)).get(`/public/animal/${slug}`).expect(404);

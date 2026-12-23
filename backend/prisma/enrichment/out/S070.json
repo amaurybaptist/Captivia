@@ -237,25 +237,7 @@
         }
       ]
     },
-    "habitat": {
-      "habitatType": "terrarium",
-      "tempMin": null,
-      "tempMax": null,
-      "humidityMin": null,
-      "humidityMax": null,
-      "minSpaceSize": "Terrarium offrant des surfaces verticales : l'espèce se rencontre en milieu urbain, boisé et herbeux, sur les arbres, clôtures et murs",
-      "lightNeeds": null,
-      "activityEnrichment": "Branches, écorce, cachettes multiples",
-      "hygieneNotes": "Nettoyage régulier du terrarium et des gamelles",
-      "costEstimate": "moyen",
-      "sources": [
-        {
-          "type": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Cryptoblepharus_virgatus",
-          "title": "Cryptoblepharus virgatus"
-        }
-      ]
-    },
+    "habitat": null,
     "behavior": {
       "generalBehavior": "Petit scinque se rencontrant sur les surfaces verticales (arbres, clôtures, murs). Lorsqu'il est menacé, il fait souvent le mort pour dérouter l'agresseur",
       "sociability": null,

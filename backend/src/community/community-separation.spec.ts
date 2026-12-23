@@ -85,7 +85,7 @@ describe('Séparation communauté / carnet de santé', () => {
         presenter,
       )?.[1] ?? '';
     expect(block.replace(/\s+/g, ' ').trim()).toBe(
-      'name: true, speciesProfile: { select: { commonNameFr: true, scientificName: true } },',
+      'name: true, speciesProfile: { select: { commonNameFr: true, scientificName: true, names: { select: { locale: true, name: true } }, }, },',
     );
   });
 

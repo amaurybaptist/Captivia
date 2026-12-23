@@ -11,7 +11,12 @@ import {
   scientificNameVariants,
   type ParentLookupDb,
 } from './species-parent';
-import { matchAliases, SPECIES_ALIASES } from './species-aliases';
+import { SPECIES_DATABASE } from '../../prisma/species-data';
+import { MASSIVE_SPECIES_DATABASE } from '../../prisma/species-massive-data';
+import {
+  catalogDescription,
+  catalogProfile,
+} from '../../prisma/catalog-profile';
 
 /** B1 / M10 — données du catalogue : validation des races, espèce parente, alias de recherche. */
 describe('Validation des fiches races (prisma/validation.ts)', () => {
@@ -115,7 +120,9 @@ describe('Espèce parente d’une race (species-parent.ts)', () => {
     expect(scientificNameVariants('Canis lupus familiaris')).toEqual(
       expect.arrayContaining(['canis familiaris']),
     );
-    expect(scientificNameVariants('  Felis   Catus ')).toEqual(['felis catus']);
+    expect(scientificNameVariants('  Vulpes   Zerda ')).toEqual([
+      'vulpes zerda',
+    ]);
   });
 
   it('cherche la fiche non-race du même nom scientifique, jamais pour une espèce', async () => {
@@ -143,24 +150,45 @@ describe('Espèce parente d’une race (species-parent.ts)', () => {
   });
 });
 
-describe('Alias de recherche (species-aliases.ts)', () => {
-  it('trouve les noms courants dans les autres langues', () => {
-    expect(matchAliases('dog').get(5287871)).toBe(0);
-    expect(matchAliases('cat').get(5281802)).toBe(0);
-    expect(matchAliases('Katze').get(5281802)).toBe(0);
-    expect(matchAliases('chat').get(5281802)).toBe(0);
-    expect(matchAliases('lapin').get(5283399)).toBe(0);
-    expect(matchAliases('guinea').get(5281775)).toBe(1);
+describe('Textes des fiches (species-data, species-massive-data, breeds-data)', () => {
+  const all: {
+    speciesId: number;
+    description?: string | null;
+    sourceUrl?: string | null;
+  }[] = [...SPECIES_DATABASE, ...MASSIVE_SPECIES_DATABASE];
+
+  it('chaque description finit par une phrase entière, sans reste de mise en forme Wikipédia', () => {
+    const bad = all.filter(
+      (s) =>
+        s.description &&
+        (!/[.!?»)]$/.test(s.description) ||
+          /…$|\[réf|\((en|de|es|ja)\)|\uFFFD|[\u3040-\u30ff\u4e00-\u9fff]/.test(
+            s.description,
+          )),
+    );
+    expect(bad.map((s) => [s.speciesId, s.description])).toEqual([]);
   });
 
-  it('ne fait pas de correspondance « contient » (« at » ne remonte pas « cat »)', () => {
-    expect(matchAliases('at').has(5281802)).toBe(false);
-    expect(matchAliases('a').size).toBe(0);
+  it('un texte des fiches courantes cite toujours sa page', () => {
+    expect(
+      SPECIES_DATABASE.filter((s) => s.description && !s.sourceUrl),
+    ).toEqual([]);
   });
 
-  it('les alias sont en minuscules', () => {
-    for (const names of Object.values(SPECIES_ALIASES)) {
-      for (const n of names) expect(n).toBe(n.toLowerCase());
-    }
+  it('catalogDescription : phrase complète, ou rien quand le texte ne dit que « race de chien »', () => {
+    expect(catalogDescription('race de chien')).toBeNull();
+    expect(catalogDescription("race de chien d'origine allemande")).toMatch(
+      /^Race .*\.$/,
+    );
+  });
+
+  it('catalogProfile : nom corrigé et nom latin valide', () => {
+    expect(
+      catalogProfile({
+        speciesId: 2000000967,
+        commonNameFr: 'Cinta Senese AOP',
+        scientificName: 'Sus scrofa domesticus',
+      }).commonNameFr,
+    ).toBe('Cinta Senese');
   });
 });

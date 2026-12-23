@@ -207,21 +207,6 @@ describe('CacheService', () => {
     });
   });
 
-  describe('getCacheStats', () => {
-    it('should return cache statistics', () => {
-      const stats = service.getCacheStats();
-
-      expect(stats).toHaveProperty('size');
-      expect(stats).toHaveProperty('ttl');
-      expect(stats).toHaveProperty('defaultTtl');
-      expect(stats).toHaveProperty('ttlConfig');
-      expect(typeof stats.size).toBe('number');
-      expect(typeof stats.ttl).toBe('number');
-      expect(typeof stats.defaultTtl).toBe('number');
-      expect(typeof stats.ttlConfig).toBe('object');
-    });
-  });
-
   describe('TTL configuration', () => {
     it('should use default TTL when CACHE_TTL not set', () => {
       const mockConfig = {
@@ -234,11 +219,15 @@ describe('CacheService', () => {
       const testService = new CacheService(
         mockConfig as unknown as ConfigService,
       );
-      const stats = testService.getCacheStats();
+      const start = 1_000_000_000_000;
+      const now = jest.spyOn(Date, 'now').mockReturnValue(start);
+      testService.set('sans-prefixe', 'v');
 
-      // Default TTL should be 86400 seconds (24 hours) from CACHE_CONFIG.species
-      expect(stats.ttl).toBe(86400);
-      expect(stats.defaultTtl).toBe(86400);
+      now.mockReturnValue(start + 86_399_000);
+      expect(testService.get('sans-prefixe')).toBe('v');
+      now.mockReturnValue(start + 86_401_000);
+      expect(testService.get('sans-prefixe')).toBeNull();
+      now.mockRestore();
     });
   });
   describe('TTL personnalisé (en secondes)', () => {

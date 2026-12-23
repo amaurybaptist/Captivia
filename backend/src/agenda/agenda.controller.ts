@@ -1,9 +1,12 @@
 import {
+  BadRequestException,
+  Body,
   Controller,
   Delete,
   Get,
   HttpCode,
   Post,
+  Put,
   Query,
   Request,
   Res,
@@ -19,13 +22,21 @@ import {
 import type { Response } from 'express';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { GuestForbidden, NoGuestGuard } from '../common/guest';
+import { GradeService } from '../grade/grade.service';
 import { AgendaService } from './agenda.service';
 import { AgendaFeedQueryDto, AgendaQueryDto } from './dto/agenda-query.dto';
+import {
+  OccurrenceStatusBatchDto,
+  OccurrenceStatusDto,
+} from './dto/occurrence-status.dto';
 
 @ApiTags('agenda')
 @Controller('users/me')
 export class AgendaController {
-  constructor(private readonly agendaService: AgendaService) {}
+  constructor(
+    private readonly agendaService: AgendaService,
+    private readonly gradeService: GradeService,
+  ) {}
 
   @Get('agenda')
   @UseGuards(JwtAuthGuard)
@@ -33,7 +44,7 @@ export class AgendaController {
   @ApiOperation({
     summary: 'Agenda des soins',
     description:
-      'Soins à venir de tous les animaux (routines, médicaments en cours, rappels de vaccin, RDV vétérinaires), triés par date. Période max 366 jours.',
+      "Soins de tous les animaux suivis (routines, médicaments en cours, rappels de vaccin, RDV vétérinaires), triés par date, avec leur statut. Période max 366 jours. `view=full` ajoute les rappels personnels et les soins oubliés des 7 derniers jours ; `reminders=1` la liste des rappels à programmer sur l'appareil.",
   })
   @ApiQuery({
     name: 'from',
@@ -46,6 +57,13 @@ export class AgendaController {
     required: false,
     description: 'YYYY-MM-DD inclus (défaut : from + 29 jours)',
   })
+  @ApiQuery({
+    name: 'animalId',
+    required: false,
+    description: 'Un seul animal',
+  })
+  @ApiQuery({ name: 'view', required: false, enum: ['full'] })
+  @ApiQuery({ name: 'reminders', required: false, enum: ['1'] })
   @ApiResponse({ status: 200, description: "Éléments de l'agenda" })
   @ApiResponse({
     status: 400,
@@ -55,7 +73,81 @@ export class AgendaController {
     @Request() req: { user: { id: string } },
     @Query() query: AgendaQueryDto,
   ) {
-    return this.agendaService.getAgenda(req.user.id, query.from, query.to);
+    return this.agendaService.getAgenda(
+      req.user.id,
+      query.from,
+      query.to,
+      new Date(),
+      {
+        animalId: query.animalId,
+        full: query.view === 'full',
+        reminders: query.reminders === '1',
+        locale: query.locale,
+      },
+    );
+  }
+
+  @Get('agenda/overview')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Repères de santé de tous les animaux suivis',
+    description:
+      'Deux dernières pesées, traitements en cours, dernière injection de chaque vaccin et prochain rendez-vous (sans limite de date), pour tous les animaux non archivés.',
+  })
+  async getOverview(@Request() req: { user: { id: string } }) {
+    return this.agendaService.getOverview(req.user.id);
+  }
+
+  @Put('agenda/occurrences')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Statut d’un soin : fait, ignoré, ou de nouveau à faire',
+    description:
+      'Idempotent. Le soin est désigné par `type`, `sourceId` et `date` de l’élément d’agenda ; points et historique suivent dans la même transaction et sont repris par `pending`.',
+  })
+  @ApiResponse({ status: 200, description: 'Statut enregistré' })
+  @ApiResponse({ status: 404, description: 'Aucun soin prévu à cet instant' })
+  async setOccurrence(
+    @Request() req: { user: { id: string } },
+    @Body() body: OccurrenceStatusDto,
+  ) {
+    const [occurrence] = await this.changeStatuses(req.user.id, [body]);
+    return { occurrence, grade: await this.gradeService.getGrade(req.user.id) };
+  }
+
+  @Put('agenda/occurrences/batch')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Statut de plusieurs soins (100 au plus), tout ou rien',
+  })
+  async setOccurrences(
+    @Request() req: { user: { id: string } },
+    @Body() body: OccurrenceStatusBatchDto,
+  ) {
+    const occurrences = await this.changeStatuses(
+      req.user.id,
+      body.occurrences,
+    );
+    return {
+      occurrences,
+      grade: await this.gradeService.getGrade(req.user.id),
+    };
+  }
+
+  private changeStatuses(userId: string, changes: OccurrenceStatusDto[]) {
+    if (
+      changes.some(
+        (c) => typeof c.snoozeMinutes === 'number' && c.status !== 'pending',
+      )
+    ) {
+      throw new BadRequestException(
+        'snoozeMinutes requires the status "pending"',
+      );
+    }
+    return this.gradeService.setOccurrenceStatuses(userId, changes);
   }
 
   @Get('agenda.ics')
@@ -65,6 +157,12 @@ export class AgendaController {
       "Authentifié par le jeton personnel `token` (révocable), pour l'abonnement depuis un calendrier externe.",
   })
   @ApiQuery({ name: 'token', required: true })
+  @ApiQuery({
+    name: 'alarms',
+    required: false,
+    enum: ['0', '1'],
+    description: '0 : sans alerte sur les rendez-vous et les vaccins',
+  })
   @ApiResponse({ status: 200, description: 'text/calendar' })
   @ApiResponse({
     status: 401,
@@ -74,7 +172,11 @@ export class AgendaController {
     @Query() query: AgendaFeedQueryDto,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const ics = await this.agendaService.getFeedByToken(query.token);
+    const ics = await this.agendaService.getFeedByToken(
+      query.token,
+      new Date(),
+      { alarms: query.alarms !== '0' },
+    );
     res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
     res.setHeader(
       'Content-Disposition',

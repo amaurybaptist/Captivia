@@ -1,23 +1,8 @@
 /**
- * Garde-fous communs aux appels sortants vers des API tierces : validation des
- * identifiants interpolés dans des URLs / requêtes, et description sûre des erreurs.
+ * Garde-fou commun aux appels sortants vers des API tierces : description sûre des erreurs.
  * Le client HTTP lui-même (timeout, redirections, taille, retry, disjoncteur) est dans
  * `./http/external-http.service.ts`.
  */
-
-/** Code-barres produit (EAN-8 à GTIN-14). */
-export const BARCODE_REGEX = /^\d{8,14}$/;
-
-/** Identifiant d'entité Wikidata (ex. Q140). */
-export const QID_REGEX = /^Q\d+$/;
-
-export function isValidBarcode(value: unknown): value is string {
-  return typeof value === 'string' && BARCODE_REGEX.test(value);
-}
-
-export function isValidQid(value: unknown): value is string {
-  return typeof value === 'string' && QID_REGEX.test(value);
-}
 
 /**
  * Description sûre d'une erreur d'appel externe : message + statut HTTP uniquement.

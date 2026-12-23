@@ -27,20 +27,36 @@ export interface AppLinksEnv {
 
 /**
  * Chemins du site ouverts dans l'app (sans locale ; chaque chemin est aussi déclaré sous
- * `/<locale>/`). Les autres pages (landing, pages légales…) restent dans le navigateur.
+ * `/<locale>/`). Les autres pages (accueil du site, pages légales, connexion, abonnement réglé sur le
+ * site…) restent dans le navigateur. Même liste dans l'AndroidManifest (testé) et `docs/MOBILE.md` § 8.
  */
 export const APP_LINK_PATHS = [
   '/mes-animaux',
   '/mes-animaux/*',
+  // Lien de la personne qui garde : le jeton est dans le fragment, que l'app reçoit tel quel.
+  '/garde',
   '/animal-public/*',
   '/species/*',
   '/especes',
+  '/agenda',
+  '/agenda/*',
+  '/depenses',
+  '/habitat',
+  '/guide',
+  '/dangers',
+  '/guides',
+  '/jeu',
+  '/jeu/habitat',
+  '/jeu/dangers',
+  '/jeu/qui-suis-je',
+  '/parametres/notifications',
   '/communaute',
   '/communaute/*',
   // Lien des notifications de modération envoyées par le backend (redirigé vers /communaute/decisions).
   '/community/decisions/*',
   '/reset-password',
   '/verifier-email',
+  '/confirmer-adresse',
 ] as const;
 
 const TEAM_ID = /^[A-Z0-9]{10}$/;
@@ -108,6 +124,19 @@ export interface WellKnownPayload {
   status: 200 | 404;
   headers: Record<string, string>;
   body: string;
+}
+
+/**
+ * Éléments `<data>` de l'intent-filter `autoVerify` de l'AndroidManifest pour ces mêmes chemins.
+ * `pathPattern` : « . » vaut un caractère et « .* » n'importe quelle suite, d'où `/../` pour la locale.
+ */
+export function androidPathData(): string[] {
+  return [
+    ...APP_LINK_PATHS.map((path) =>
+      path.endsWith('/*') ? `<data android:pathPrefix="${path.slice(0, -1)}" />` : `<data android:path="${path}" />`,
+    ),
+    ...APP_LINK_PATHS.map((path) => `<data android:pathPattern="/..${path.replace(/\*$/, '.*')}" />`),
+  ];
 }
 
 /** Contenu d'une route `/.well-known/…` : JSON valide, ou 404 sans contenu exploitable. */

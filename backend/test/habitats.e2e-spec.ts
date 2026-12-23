@@ -8,6 +8,7 @@ import * as request from 'supertest';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { PrismaModule } from '../src/prisma/prisma.module';
 import { AuthModule } from '../src/auth/auth.module';
+import { EntitlementModule } from '../src/entitlement/entitlement.module';
 import { HabitatsModule } from '../src/habitats/habitats.module';
 import { assertIsolatedDatabase } from './isolated-database';
 
@@ -83,6 +84,7 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
       imports: [
         ConfigModule.forRoot({ isGlobal: true }),
         PrismaModule,
+        EntitlementModule,
         AuthModule,
         HabitatsModule,
       ],
@@ -159,7 +161,6 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
     });
     const forgedClaim = jwt.sign({ sub: b.id, isPremium: true });
     for (const call of [
-      () => request(app.getHttpServer() as Server).get(api),
       () =>
         request(app.getHttpServer() as Server)
           .post(api)
@@ -168,21 +169,27 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
         request(app.getHttpServer() as Server)
           .patch(`${api}/${body(project).id}`)
           .send({ name: 'Gratuit', snapshot: snapshot(), revision: 1 }),
-      () =>
-        request(app.getHttpServer() as Server).delete(
-          `${api}/${body(project).id}?revision=1`,
-        ),
     ]) {
       const response = await call()
         .set('Authorization', auth(forgedClaim))
         .expect(403);
       expect(response.body).toMatchObject({ code: 'PREMIUM_REQUIRED' });
     }
+    // Lecture et suppression n'ouvrent que ses propres projets.
+    const mine = await request(app.getHttpServer() as Server)
+      .get(api)
+      .set('Authorization', auth(forgedClaim))
+      .expect(200);
+    expect(JSON.stringify(mine.body)).not.toContain(body(project).id);
+    await request(app.getHttpServer() as Server)
+      .delete(`${api}/${body(project).id}?revision=1`)
+      .set('Authorization', auth(forgedClaim))
+      .expect(404);
     expect(await prisma.habitatProject.count({ where: { userId: b.id } })).toBe(
       0,
     );
   });
-  it('une révocation bloque immédiatement le même JWT sans effacer les projets', async () => {
+  it('une révocation bloque immédiatement l’écriture du même JWT ; les projets restent lisibles', async () => {
     const project = await createProject();
     await prisma.user.update({
       where: { id: a.id },
@@ -191,15 +198,11 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
     await request(app.getHttpServer() as Server)
       .get(api)
       .set('Authorization', auth(tokenA))
-      .expect(403);
+      .expect(200);
     await request(app.getHttpServer() as Server)
       .patch(`${api}/${body(project).id}`)
       .set('Authorization', auth(tokenA))
       .send({ name: 'Non autorisé', snapshot: snapshot(), revision: 1 })
-      .expect(403);
-    await request(app.getHttpServer() as Server)
-      .delete(`${api}/${body(project).id}?revision=1`)
-      .set('Authorization', auth(tokenA))
       .expect(403);
     expect(await prisma.habitatProject.count({ where: { userId: a.id } })).toBe(
       1,
@@ -223,6 +226,28 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
       .get(api)
       .set('Authorization', auth(tokenB))
       .expect(200);
+  });
+  it('enregistre et relit un projet de l’atelier (version 3)', async () => {
+    const studio = {
+      version: 3,
+      speciesId: 'leopard',
+      dimensions: { width: 90, depth: 45, height: 45 },
+      variant: 1,
+      animalId: '',
+      notes: '',
+      checked: ['terrarium'],
+      items: null,
+    };
+    await request(app.getHttpServer() as Server)
+      .post(api)
+      .set('Authorization', auth(tokenA))
+      .send({ name: 'Terrarium', snapshot: studio })
+      .expect(201);
+    const list = await request(app.getHttpServer() as Server)
+      .get(api)
+      .set('Authorization', auth(tokenA))
+      .expect(200);
+    expect((list.body as { snapshot: unknown }[])[0].snapshot).toEqual(studio);
   });
   it('crée, relit, modifie et supprime un projet sans perte de notes', async () => {
     const first = await createProject();

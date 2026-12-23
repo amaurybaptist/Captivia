@@ -5,7 +5,12 @@ import { PassportModule } from '@nestjs/passport';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { AttemptLimiterService } from './attempt-limiter.service';
+import { EmailChangeService } from './email-change.service';
+import { GuestClaimService } from './guest-claim.service';
 import { GuestPurgeService } from './guest-purge.service';
+import { PasswordCheckService } from './password-check.service';
+import { SessionsService } from './sessions.service';
 import { ACCESS_TOKEN_TTL, JWT_ALGORITHM } from './auth.constants';
 import { MailModule } from '../mail/mail.module';
 
@@ -32,7 +37,16 @@ import { MailModule } from '../mail/mail.module';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, GuestPurgeService],
-  exports: [AuthService, GuestPurgeService],
+  providers: [
+    AuthService,
+    JwtStrategy,
+    AttemptLimiterService,
+    PasswordCheckService,
+    EmailChangeService,
+    GuestClaimService,
+    SessionsService,
+    GuestPurgeService,
+  ],
+  exports: [AuthService, GuestPurgeService, PasswordCheckService],
 })
 export class AuthModule {}

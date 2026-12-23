@@ -1,0 +1,482 @@
+{
+ "birds-easy-01": {
+  "prompt": "Quel est le plus grand oiseau vivant ?",
+  "options": [
+   "L’autruche",
+   "L’émeu d’Australie",
+   "Le casoar à casque",
+   "Le manchot empereur"
+  ],
+  "explanation": "Une autruche mâle peut dépasser 2,50 m et 120 kg. Elle ne vole pas, mais court à environ 70 km/h."
+ },
+ "birds-easy-02": {
+  "prompt": "D’où vient la couleur rose du flamant ?",
+  "options": [
+   "De sa nourriture",
+   "De l’eau salée",
+   "De l’exposition au soleil",
+   "De la terre où il niche"
+  ],
+  "explanation": "Les petits crustacés et les algues qu’il filtre contiennent des caroténoïdes, des pigments qui se déposent dans ses plumes. Le poussin naît gris."
+ },
+ "birds-easy-03": {
+  "prompt": "Où le coucou gris pond-il ses œufs ?",
+  "options": [
+   "Dans le nid d’un autre oiseau",
+   "Dans un trou creusé au sol",
+   "Sur un radeau de roseaux",
+   "Dans une tour de boue séchée"
+  ],
+  "explanation": "La femelle dépose un œuf par nid, chez une rousserolle ou un pipit par exemple. Les parents adoptifs élèvent ensuite le jeune coucou."
+ },
+ "birds-easy-04": {
+  "prompt": "Où vivent les manchots empereurs ?",
+  "options": [
+   "En Antarctique",
+   "En Arctique",
+   "En Alaska",
+   "Au Groenland"
+  ],
+  "explanation": "Ils se reproduisent sur la banquise autour de l’Antarctique. Aucun manchot ne vit à l’état sauvage dans l’Arctique."
+ },
+ "birds-easy-05": {
+  "prompt": "Quel record le faucon pèlerin détient-il ?",
+  "options": [
+   "Le piqué le plus rapide",
+   "Le plus long vol sans escale",
+   "La plus grande envergure",
+   "Le nid le plus lourd"
+  ],
+  "explanation": "En piqué sur un autre oiseau, il dépasse 300 km/h. C’est l’animal le plus rapide que l’on connaisse."
+ },
+ "birds-easy-06": {
+  "prompt": "De quel pays le kiwi est-il l’emblème ?",
+  "options": [
+   "De la Nouvelle-Zélande",
+   "De l’Australie",
+   "De l’Afrique du Sud",
+   "De Madagascar"
+  ],
+  "explanation": "Toutes les espèces de kiwis ne vivent qu’en Nouvelle-Zélande. Ces oiseaux nocturnes ont des ailes minuscules et ne volent pas."
+ },
+ "birds-easy-07": {
+  "prompt": "Avec quoi l’hirondelle rustique bâtit-elle son nid ?",
+  "options": [
+   "De la boue et des herbes",
+   "Des branches épineuses",
+   "De la salive durcie",
+   "Des galets"
+  ],
+  "explanation": "Elle apporte dans son bec des centaines de boulettes de boue, mêlées de brins d’herbe, et les colle sur une poutre ou un mur."
+ },
+ "birds-easy-08": {
+  "prompt": "Que fait le paon mâle de sa longue traîne ?",
+  "options": [
+   "Il la déploie pour séduire",
+   "Il s’en sert pour nager",
+   "Il y cache ses œufs",
+   "Il balaie son nid avec"
+  ],
+  "explanation": "Il la dresse en éventail et la fait vibrer devant les femelles. Il la perd à la mue, après la saison des amours."
+ },
+ "birds-easy-09": {
+  "prompt": "Sur quelle île vivait le dodo ?",
+  "options": [
+   "L’île Maurice",
+   "Madagascar",
+   "Zanzibar",
+   "Sainte-Hélène"
+  ],
+  "explanation": "Cet oiseau incapable de voler a disparu au XVIIe siècle, moins de cent ans après l’arrivée des marins, de leurs rats et de leurs porcs."
+ },
+ "birds-easy-10": {
+  "prompt": "Pourquoi le pic épeiche tambourine-t-il au printemps ?",
+  "options": [
+   "Pour marquer son territoire",
+   "Pour user son bec",
+   "Pour effrayer les écureuils",
+   "Pour ramollir l’écorce"
+  ],
+  "explanation": "Il frappe une branche sèche dix à vingt fois par seconde. Ce signal éloigne les rivaux et attire une partenaire."
+ },
+ "birds-easy-11": {
+  "prompt": "Pourquoi la chouette effraie vole-t-elle presque sans bruit ?",
+  "options": [
+   "Ses plumes ont des bords souples",
+   "Elle ne bat jamais des ailes",
+   "Ses ailes sont huilées",
+   "Elle vole les pattes tendues"
+  ],
+  "explanation": "Le bord frangé de ses plumes étouffe le bruit de l’air. Elle entend mieux sa proie, et sa proie ne l’entend pas venir."
+ },
+ "birds-easy-12": {
+  "prompt": "Que mange surtout le martin-pêcheur d’Europe ?",
+  "options": [
+   "De petits poissons",
+   "Des graines de roseau",
+   "Des abeilles",
+   "Des grenouilles"
+  ],
+  "explanation": "Perché au-dessus de l’eau, il plonge tête la première, puis assomme sa prise contre une branche avant de l’avaler."
+ },
+ "birds-easy-13": {
+  "prompt": "De quel continent la perruche ondulée est-elle originaire ?",
+  "options": [
+   "L’Océanie",
+   "L’Amérique du Sud",
+   "L’Afrique",
+   "L’Asie"
+  ],
+  "explanation": "Elle vit en grands groupes nomades dans l’intérieur sec de l’Australie, où elle suit les pluies et les graines."
+ },
+ "birds-easy-14": {
+  "prompt": "Comment la cigogne blanche salue-t-elle son partenaire au nid ?",
+  "options": [
+   "En claquant du bec",
+   "En sifflant",
+   "En hululant",
+   "En tapant des pieds"
+  ],
+  "explanation": "Adulte, elle n’a presque pas de voix. Elle rejette la tête en arrière et fait claquer ses mandibules à grande vitesse."
+ },
+ "birds-easy-15": {
+  "prompt": "De quelle couleur est la tête du canard colvert mâle ?",
+  "options": [
+   "Verte",
+   "Bleue",
+   "Rouge",
+   "Noire et blanche"
+  ],
+  "explanation": "Ses plumes vertes à reflets ne se voient qu’une partie de l’année. En été, le mâle mue et ressemble à la femelle, brune."
+ },
+ "birds-easy-16": {
+  "prompt": "Que cache le geai des chênes à l’automne ?",
+  "options": [
+   "Des glands",
+   "Des plumes",
+   "Des escargots",
+   "Des pièces brillantes"
+  ],
+  "explanation": "Il en enterre des milliers pour l’hiver. Ceux qu’il ne retrouve pas germent : le geai plante ainsi des chênes."
+ },
+ "birds-medium-01": {
+  "prompt": "Combien de doigts une autruche a-t-elle à chaque pied ?",
+  "options": [
+   "Deux",
+   "Trois",
+   "Quatre",
+   "Cinq"
+  ],
+  "explanation": "C’est le seul oiseau à deux doigts par pied. Le plus grand porte un ongle épais qui accroche le sol pendant la course."
+ },
+ "birds-medium-02": {
+  "prompt": "Quel sens aide l’urubu à tête rouge à trouver une carcasse sous les arbres ?",
+  "options": [
+   "L’odorat",
+   "L’ouïe",
+   "Le goût",
+   "Le toucher"
+  ],
+  "explanation": "Peu d’oiseaux ont un aussi bon odorat. Il repère de très loin les gaz d’une carcasse, même cachée par la forêt."
+ },
+ "birds-medium-03": {
+  "prompt": "Que fait le martinet noir en vol, en plus de manger et de boire ?",
+  "options": [
+   "Il dort",
+   "Il pond",
+   "Il mue d’un seul coup",
+   "Il nourrit son petit"
+  ],
+  "explanation": "Hors de la nidification, certains martinets restent près de dix mois sans se poser. Ils dorment par courtes phases, à haute altitude."
+ },
+ "birds-medium-04": {
+  "prompt": "Quel voyage la sterne arctique fait-elle chaque année ?",
+  "options": [
+   "De l’Arctique à l’Antarctique",
+   "De l’Europe au Sahara",
+   "De la Sibérie à l’Inde",
+   "Du Canada au Mexique"
+  ],
+  "explanation": "Elle parcourt souvent plus de 70 000 km par an, aller et retour. Elle connaît deux étés et voit plus de jour que tout autre animal."
+ },
+ "birds-medium-05": {
+  "prompt": "De quelle couleur sont les œufs d’émeu ?",
+  "options": [
+   "Vert foncé",
+   "Blanc pur",
+   "Jaune pâle",
+   "Rose"
+  ],
+  "explanation": "Ils ressemblent à de gros avocats et foncent avec le temps. Le mâle les couve seul pendant environ huit semaines, presque sans manger."
+ },
+ "birds-medium-06": {
+  "prompt": "Que fait la femelle du calao rhinocéros pendant la couvaison ?",
+  "options": [
+   "Elle s’enferme dans un tronc",
+   "Elle couve sur la plage",
+   "Elle change de nid chaque nuit",
+   "Elle porte l’œuf sous son aile"
+  ],
+  "explanation": "L’entrée du trou est murée de boue et de fruits. Il reste une fente par laquelle le mâle nourrit la femelle et les petits."
+ },
+ "birds-medium-07": {
+  "prompt": "Comment les œufs du dindon des broussailles restent-ils au chaud ?",
+  "options": [
+   "Enfouis dans un tas de feuilles",
+   "Serrés sous les deux parents",
+   "Posés sur une pierre au soleil",
+   "Collés sous une branche"
+  ],
+  "explanation": "Les feuilles chauffent en pourrissant, comme un compost. Le mâle en ajoute ou en retire pour garder environ 34 °C."
+ },
+ "birds-medium-08": {
+  "prompt": "Qu’est-ce qui rend l’oiseau-lyre superbe célèbre ?",
+  "options": [
+   "Il imite les sons qu’il entend",
+   "Il vit sans jamais boire",
+   "Il change de couleur",
+   "Il chasse la nuit en groupe"
+  ],
+  "explanation": "Le mâle mêle à son chant les cris de nombreux autres oiseaux. En captivité, certains ont repris des bruits humains."
+ },
+ "birds-medium-09": {
+  "prompt": "Comment le lagopède alpin se cache-t-il en hiver ?",
+  "options": [
+   "Son plumage devient blanc",
+   "Il part vivre sous terre",
+   "Il se couvre de mousse",
+   "Il se teint avec de la boue"
+  ],
+  "explanation": "Il mue plusieurs fois par an : gris-brun parmi les pierres en été, blanc sur la neige. Ses pattes emplumées lui servent de raquettes."
+ },
+ "birds-medium-10": {
+  "prompt": "Comment la grive musicienne ouvre-t-elle un escargot ?",
+  "options": [
+   "En le frappant sur une pierre",
+   "En le laissant sécher au soleil",
+   "En le jetant dans l’eau",
+   "En perçant la coquille à la patte"
+  ],
+  "explanation": "Elle réutilise souvent la même pierre, son « enclume », entourée de coquilles brisées."
+ },
+ "birds-medium-11": {
+  "prompt": "De combien un harfang des neiges peut-il tourner la tête ?",
+  "options": [
+   "Environ 270 degrés",
+   "Environ 90 degrés",
+   "Environ 180 degrés",
+   "Un tour complet, 360 degrés"
+  ],
+  "explanation": "Ses yeux ne bougent presque pas dans leurs orbites. Quatorze vertèbres dans le cou, deux fois plus que nous, compensent."
+ },
+ "birds-medium-12": {
+  "prompt": "Comment le messager sagittaire tue-t-il un serpent ?",
+  "options": [
+   "À coups de pied",
+   "En le noyant",
+   "En l’étouffant de ses ailes",
+   "D’un ergot venimeux"
+  ],
+  "explanation": "Ce rapace marcheur frappe avec une force égale à plusieurs fois son poids. Ses longues pattes écailleuses le protègent des morsures."
+ },
+ "birds-medium-13": {
+  "prompt": "À quoi sert le bec croisé du bec-croisé des sapins ?",
+  "options": [
+   "À ouvrir les cônes",
+   "À boire dans les fissures",
+   "À couper des feuilles",
+   "À peigner ses plumes"
+  ],
+  "explanation": "Il glisse ses pointes croisées sous une écaille, l’écarte, puis attrape la graine avec sa langue."
+ },
+ "birds-medium-14": {
+  "prompt": "Où voyagent les poussins du grèbe huppé leurs premiers jours ?",
+  "options": [
+   "Sur le dos d’un parent",
+   "Dans une poche ventrale",
+   "Sous une feuille de nénuphar",
+   "Dans le bec du père"
+  ],
+  "explanation": "Ils grimpent parmi les plumes d’un parent dès l’éclosion, au chaud et hors d’atteinte des brochets."
+ },
+ "birds-medium-15": {
+  "prompt": "Comment les jeunes huppes fasciées défendent-elles leur nid ?",
+  "options": [
+   "Par une odeur infecte",
+   "Par des décharges électriques",
+   "En faisant longtemps le mort",
+   "Par des coups de griffes"
+  ],
+  "explanation": "Elles produisent une sécrétion malodorante, projettent leurs fientes et sifflent comme un serpent."
+ },
+ "birds-medium-16": {
+  "prompt": "De quoi le balbuzard pêcheur se nourrit-il presque uniquement ?",
+  "options": [
+   "De poissons",
+   "De lapins",
+   "De fruits de mer",
+   "De canards"
+  ],
+  "explanation": "Il plonge pattes en avant. Un doigt réversible et des coussinets rugueux l’aident à tenir une prise glissante."
+ },
+ "birds-hard-01": {
+  "prompt": "Quel massif l’oie à tête barrée franchit-elle en migration ?",
+  "options": [
+   "L’Himalaya",
+   "Les Andes",
+   "L’Oural",
+   "Les Rocheuses"
+  ],
+  "explanation": "Son hémoglobine capte bien l’oxygène, même rare. Des oies équipées de balises ont été suivies à plus de 7 000 m."
+ },
+ "birds-hard-02": {
+  "prompt": "Quelle distance une barge rousse peut-elle voler sans se poser ?",
+  "options": [
+   "Plus de 11 000 km",
+   "Environ 1 000 km",
+   "Environ 3 000 km",
+   "Environ 6 000 km"
+  ],
+  "explanation": "Certaines relient l’Alaska à la Nouvelle-Zélande ou à l’Australie en huit à onze jours, sans manger ni boire."
+ },
+ "birds-hard-03": {
+  "prompt": "Quel métal contient le pigment rouge des plumes du touraco violet ?",
+  "options": [
+   "Du cuivre",
+   "Du fer",
+   "Du zinc",
+   "De l’argent"
+  ],
+  "explanation": "La turacine n’existe que chez les touracos. Elle contient environ 6 % de cuivre, puisé dans les fruits et les bourgeons."
+ },
+ "birds-hard-04": {
+  "prompt": "Où le hoazin fait-il fermenter les feuilles qu’il mange ?",
+  "options": [
+   "Dans son jabot",
+   "Dans ses poumons",
+   "Dans son foie",
+   "Dans son gésier"
+  ],
+  "explanation": "Des bactéries y dégradent les feuilles, un peu comme dans la panse d’une vache. Cela lui vaut une forte odeur de fumier."
+ },
+ "birds-hard-05": {
+  "prompt": "À quoi sert le grand bec du toucan toco, en plus d’attraper des fruits ?",
+  "options": [
+   "À évacuer la chaleur",
+   "À stocker de l’eau",
+   "À nager plus vite",
+   "À détecter les odeurs"
+  ],
+  "explanation": "En ouvrant ou en fermant les vaisseaux de son bec, le toucan règle sa température. Il le glisse dans ses plumes pour dormir."
+ },
+ "birds-hard-06": {
+  "prompt": "Quelle disposition des doigts n’existe que chez les trogons ?",
+  "options": [
+   "Les 1er et 2e vers l’arrière",
+   "Tous les quatre vers l’avant",
+   "Trois devant et un derrière",
+   "Deux doigts soudés par pied"
+  ],
+  "explanation": "C’est la patte dite hétérodactyle. Les pics et les perroquets ont aussi deux doigts en arrière, mais ce sont le premier et le quatrième."
+ },
+ "birds-hard-07": {
+  "prompt": "Où se trouvent les narines du kiwi ?",
+  "options": [
+   "Au bout du bec",
+   "À la base du bec",
+   "Entre les yeux",
+   "Sous les ailes"
+  ],
+  "explanation": "Il enfonce le bec dans le sol et sent les vers qu’il ne voit pas. Les autres oiseaux ont les narines à la base du bec."
+ },
+ "birds-hard-08": {
+  "prompt": "Dans le nid de quel oiseau le coucou geai pond-il souvent en Europe ?",
+  "options": [
+   "La pie bavarde",
+   "Le merle noir",
+   "Le pigeon ramier",
+   "La cigogne blanche"
+  ],
+  "explanation": "Les pies qui rejettent l’œuf voient parfois leur nid saccagé par les coucous. Beaucoup finissent par élever l’intrus."
+ },
+ "birds-hard-09": {
+  "prompt": "Où la harpie féroce chasse-t-elle ?",
+  "options": [
+   "Sous la canopée des forêts",
+   "Au-dessus des glaciers",
+   "En haute mer",
+   "Dans les déserts de sable"
+  ],
+  "explanation": "Ses ailes courtes et sa longue queue lui permettent de slalomer entre les arbres. Elle y capture surtout des paresseux et des singes."
+ },
+ "birds-hard-10": {
+  "prompt": "Quelle forme a l’œuf du guillemot de Troïl ?",
+  "options": [
+   "Celle d’une poire",
+   "Celle d’une bille",
+   "Celle d’un cylindre",
+   "Celle d’un œuf de poule"
+  ],
+  "explanation": "Il est posé à même la corniche rocheuse, sans nid. Sa forme pointue l’aiderait à rester en place sur la pente."
+ },
+ "birds-hard-11": {
+  "prompt": "Combien d’oiseaux un nid de républicain social peut-il abriter ?",
+  "options": [
+   "Plus de deux cents",
+   "Un seul couple",
+   "Une dizaine environ",
+   "Une trentaine"
+  ],
+  "explanation": "Ce toit de paille commun, percé de chambres, est entretenu par la colonie. Certains nids servent depuis des décennies."
+ },
+ "birds-hard-12": {
+  "prompt": "Avec quoi le cacatoès noir mâle rythme-t-il sa parade ?",
+  "options": [
+   "Un bâton qu’il a taillé",
+   "Deux coquillages",
+   "Une pierre plate et sonore",
+   "Un os d’oiseau"
+  ],
+  "explanation": "Il frappe le bâton contre un tronc, avec un rythme propre à chaque oiseau. Peu d’animaux fabriquent un outil pour la musique."
+ },
+ "birds-hard-13": {
+  "prompt": "Où la perruche à ventre orange se reproduit-elle à l’état sauvage ?",
+  "options": [
+   "En Tasmanie",
+   "En Nouvelle-Guinée",
+   "Aux îles Fidji",
+   "En Nouvelle-Calédonie"
+  ],
+  "explanation": "Elle hiverne sur la côte sud-est de l’Australie. C’est l’un des rares perroquets migrateurs, et l’un des plus menacés."
+ },
+ "birds-hard-14": {
+  "prompt": "Pourquoi le calao à casque est-il braconné ?",
+  "options": [
+   "Son casque se sculpte",
+   "Ses œufs sont très prisés",
+   "Ses pattes sont en corne",
+   "Son chant est recherché"
+  ],
+  "explanation": "Le casque de cette espèce est plein, contrairement à celui des autres calaos. On en fait des objets sculptés, d’où l’effondrement de ses effectifs."
+ },
+ "birds-hard-15": {
+  "prompt": "Où des fauvettes à tête noire d’Europe centrale hivernent-elles depuis les années 1960 ?",
+  "options": [
+   "En Grande-Bretagne",
+   "En Islande",
+   "Au Kenya",
+   "Au nord de la Finlande"
+  ],
+  "explanation": "Les hivers doux et les mangeoires des jardins y ont favorisé une nouvelle route de migration, transmise génétiquement."
+ },
+ "birds-hard-16": {
+  "prompt": "Comment la bécassine des marais produit-elle son bêlement en vol ?",
+  "options": [
+   "Avec les plumes de sa queue",
+   "En soufflant dans son bec",
+   "En frottant ses pattes",
+   "Avec un sac sous la gorge"
+  ],
+  "explanation": "Le mâle pique, queue écartée : l’air fait vibrer les deux rectrices externes. Le son s’entend de loin au crépuscule."
+ }
+}

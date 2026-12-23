@@ -24,6 +24,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
     // transmis tels quels pour que le client adapte son message (jamais de détail interne).
     let code: string | undefined;
     let action: string | undefined;
+    // 429 : secondes à attendre, dans le corps et l'en-tête Retry-After.
+    let retryAfter: number | undefined;
 
     // Erreurs « client » levées avant Nest par l'analyseur de corps (body-parser / http-errors) :
     // corps trop gros (413), JSON invalide (400)… Elles portent un statut 4xx et `expose: true`.
@@ -42,10 +44,16 @@ export class HttpExceptionFilter implements ExceptionFilter {
       message = exception.message;
       const body = exception.getResponse();
       if (body && typeof body === 'object') {
-        const { code: c, action: a } = body as Record<string, unknown>;
+        const {
+          code: c,
+          action: a,
+          retryAfter: wait,
+        } = body as Record<string, unknown>;
         if (typeof c === 'string' && /^[A-Z][A-Z0-9_]{0,63}$/.test(c)) code = c;
         if (typeof a === 'string' && /^[a-z][a-z0-9_]{0,63}$/.test(a))
           action = a;
+        if (typeof wait === 'number' && Number.isSafeInteger(wait) && wait > 0)
+          retryAfter = wait;
       }
     }
 
@@ -73,11 +81,13 @@ export class HttpExceptionFilter implements ExceptionFilter {
       }
     }
 
+    if (retryAfter) response.setHeader('Retry-After', String(retryAfter));
     response.status(status).json({
       statusCode: status,
       message,
       ...(code ? { code } : {}),
       ...(action ? { action } : {}),
+      ...(retryAfter ? { retryAfter } : {}),
       timestamp: new Date().toISOString(),
       path: request.url,
     });

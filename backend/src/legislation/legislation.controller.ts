@@ -1,5 +1,3 @@
-import { Throttle } from '@nestjs/throttler';
-import { EXTERNAL_API_THROTTLE } from '../config/throttle.config';
 import {
   Controller,
   Get,
@@ -22,10 +20,10 @@ import { LegislationService } from './legislation.service';
 import {
   CreateLegislationDto,
   LegislationQueryDto,
-  SpeciesPlusSearchDto,
 } from './dto/legislation.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { OperatorGuard } from '../common/guards/operator.guard';
+import { PublicCache } from '../common/http/public-cache.interceptor';
 
 @ApiTags('legislation')
 @Controller('species/:speciesId/legislation')
@@ -33,6 +31,7 @@ export class LegislationController {
   constructor(private readonly legislationService: LegislationService) {}
 
   @Get()
+  @PublicCache()
   @ApiOperation({
     summary: 'Get legislation information for a species',
     description:
@@ -91,51 +90,5 @@ export class LegislationController {
       body.details ?? {},
       body.sources ?? [],
     );
-  }
-}
-
-@ApiTags('speciesplus')
-@Controller('speciesplus')
-@Throttle(EXTERNAL_API_THROTTLE)
-export class SpeciesPlusController {
-  constructor(private readonly legislationService: LegislationService) {}
-
-  @Get('search')
-  @ApiOperation({
-    summary: 'Search Species+ database',
-    description: 'Search for species in Species+ (CITES/EU database)',
-  })
-  @ApiQuery({ name: 'name', description: 'Scientific name' })
-  @ApiResponse({ status: 200, description: 'Species+ search results' })
-  @ApiResponse({
-    status: 503,
-    description:
-      'Integration not configured (SPECIESPLUS_API_TOKEN missing) or Species+ unavailable',
-  })
-  async searchSpeciesPlus(@Query() query: SpeciesPlusSearchDto) {
-    return this.legislationService.searchSpeciesPlus(query.name);
-  }
-
-  @Get('taxon/:taxonId/cites')
-  @ApiOperation({
-    summary: 'Get CITES legislation for a taxon',
-    description: 'Returns CITES appendix listings for a Species+ taxon',
-  })
-  @ApiParam({ name: 'taxonId', description: 'Species+ taxon ID' })
-  @ApiResponse({ status: 200, description: 'CITES legislation' })
-  async getCitesLegislation(@Param('taxonId', ParseIntPipe) taxonId: number) {
-    return this.legislationService.getCitesLegislation(taxonId);
-  }
-
-  @Get('taxon/:taxonId/eu')
-  @ApiOperation({
-    summary: 'Get EU legislation for a taxon',
-    description:
-      'Returns EU Wildlife Trade Regulation annexes for a Species+ taxon',
-  })
-  @ApiParam({ name: 'taxonId', description: 'Species+ taxon ID' })
-  @ApiResponse({ status: 200, description: 'EU legislation' })
-  async getEULegislation(@Param('taxonId', ParseIntPipe) taxonId: number) {
-    return this.legislationService.getEULegislation(taxonId);
   }
 }

@@ -228,8 +228,8 @@ describe('NativePushSender', () => {
       now: () => NOW,
     });
 
-    const localReminder = { at, sourceUpdatedAt: new Date(asOf.getTime()) };
-    const res = await sender.deliver('u1', { ...payload, localReminder });
+    const localReminders = [{ at, sourceUpdatedAt: new Date(asOf.getTime()) }];
+    const res = await sender.deliver('u1', { ...payload, localReminders });
     expect(res).toEqual({ sent: 3, failed: 0, removed: 0, covered: 1 });
     expect(sent.map((s) => s.message.token).sort()).toEqual([
       'tok-none',
@@ -241,13 +241,35 @@ describe('NativePushSender', () => {
     sent.length = 0;
     const stale = await sender.deliver('u1', {
       ...payload,
-      localReminder: { at, sourceUpdatedAt: new Date(asOf.getTime() + 1) },
+      localReminders: [{ at, sourceUpdatedAt: new Date(asOf.getTime() + 1) }],
     });
     expect(stale).toEqual({ sent: 4, failed: 0, removed: 0, covered: 0 });
 
-    // Sans `localReminder` (RDV, vaccin, type personnalisé, test) : tous les appareils.
+    // Sans `localReminders` (rappel d'essai) : tous les appareils.
     sent.length = 0;
     expect((await sender.deliver('u1', payload)).sent).toBe(4);
+  });
+
+  it('sans FCM : un téléphone qui a programmé le rappel est tout de même atteint', async () => {
+    jest.spyOn(Logger.prototype, 'log').mockImplementation();
+    const asOf = new Date(NOW);
+    const { service } = prismaWith([
+      {
+        id: 'd1',
+        token: 'a',
+        platform: 'ios',
+        localRemindersUntil: new Date(NOW + 86_400_000),
+        localRemindersAsOf: asOf,
+      },
+      { id: 'd2', token: 'b', platform: 'ios', localRemindersUntil: null },
+    ]);
+    const sender = new NativePushSender(service, { env: {}, now: () => NOW });
+    await expect(
+      sender.deliver('u1', {
+        ...payload,
+        localReminders: [{ at: new Date(NOW), sourceUpdatedAt: asOf }],
+      }),
+    ).resolves.toEqual({ sent: 0, failed: 0, removed: 0, covered: 1 });
   });
 
   it('jeton d’accès refusé : un seul journal d’erreur, rien n’est purgé', async () => {
@@ -368,7 +390,8 @@ describe('NativePushSender', () => {
     });
     expect(
       await sender.deliver('u1', { ...payload, nativeDeadline: NOW }),
-    ).toEqual({ sent: 0, failed: 0, removed: 0, covered: 0 });
+    ).toEqual({ sent: 0, failed: 1, removed: 0, covered: 0 });
+    // Un échec et non « aucun appareil » : le rappel repassera, au lieu d'être tenu pour donné.
     expect(prisma.deviceToken.findMany).not.toHaveBeenCalled();
     expect(impl).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledTimes(1);
@@ -449,7 +472,7 @@ describe('buildFcmMessage', () => {
         notification: {
           channel_id: ANDROID_CHANNEL_ID,
           icon: 'ic_stat_captivia',
-          color: '#0aa678',
+          color: '#2F5D46',
           sound: 'default',
           tag: 'ev-1',
         },
@@ -485,33 +508,47 @@ describe('buildFcmMessage', () => {
 describe('coveredLocally', () => {
   const at = new Date(NOW);
   const asOf = new Date(NOW - 1000);
-  const localReminder = { at, sourceUpdatedAt: asOf };
+  const localReminders = [{ at, sourceUpdatedAt: asOf }];
   const device = (until: Date | null, state: Date | null = asOf) => ({
     localRemindersUntil: until,
     localRemindersAsOf: state,
   });
   it('vrai seulement si le soin précède la fin de la couverture et que la source n’a pas changé depuis', () => {
     expect(
-      coveredLocally(device(new Date(NOW + 1)), { ...payload, localReminder }),
+      coveredLocally(device(new Date(NOW + 1)), { ...payload, localReminders }),
     ).toBe(true);
     expect(
-      coveredLocally(device(new Date(NOW)), { ...payload, localReminder }),
+      coveredLocally(device(new Date(NOW)), { ...payload, localReminders }),
     ).toBe(false);
-    expect(coveredLocally(device(null), { ...payload, localReminder })).toBe(
+    expect(coveredLocally(device(null), { ...payload, localReminders })).toBe(
       false,
     );
     expect(
       coveredLocally(device(new Date(NOW + 1), null), {
         ...payload,
-        localReminder,
+        localReminders,
       }),
     ).toBe(false);
     expect(
       coveredLocally(device(new Date(NOW + 1), new Date(NOW - 1001)), {
         ...payload,
-        localReminder,
+        localReminders,
       }),
     ).toBe(false);
     expect(coveredLocally(device(new Date(NOW + 1)), payload)).toBe(false);
+  });
+
+  it('message groupé : couvert seulement si TOUS ses rappels le sont', () => {
+    const both = [
+      ...localReminders,
+      { at: new Date(NOW + 5000), sourceUpdatedAt: asOf },
+    ];
+    const until = (ms: number) =>
+      coveredLocally(device(new Date(NOW + ms)), {
+        ...payload,
+        localReminders: both,
+      });
+    expect(until(1)).toBe(false);
+    expect(until(5001)).toBe(true);
   });
 });

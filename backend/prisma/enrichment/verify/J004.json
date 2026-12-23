@@ -1,0 +1,1328 @@
+[
+ {
+  "speciesId": 5209105,
+  "evidence": [
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit dans l’eau toute sa vie. Dans la nature, il se cache le jour dans les plantes et la vase, puis s’anime la nuit. Il lui arrive de monter prendre une gorgée d’air à la surface.",
+    "quote": "Axolotls remain aquatic (like larvae) their entire life.",
+    "url": "https://animals.sandiegozoo.org/animals/axolotl"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit dans l’eau toute sa vie. Dans la nature, il se cache le jour dans les plantes et la vase, puis s’anime la nuit. Il lui arrive de monter prendre une gorgée d’air à la surface.",
+    "quote": "During the day, they burrow into aquatic vegetation and mud to avoid being eaten, and at night they become animated",
+    "url": "https://animals.sandiegozoo.org/animals/axolotl"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit dans l’eau toute sa vie. Dans la nature, il se cache le jour dans les plantes et la vase, puis s’anime la nuit. Il lui arrive de monter prendre une gorgée d’air à la surface.",
+    "quote": "they may pop up to the surface for a quick gulp of air from time to time",
+    "url": "https://animals.sandiegozoo.org/animals/axolotl"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Axolotls are solitary and may be active at any time of the day.",
+    "url": "https://animaldiversity.org/accounts/Ambystoma_mexicanum/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un animal à regarder. Évitez de le tenir : sa peau et ses branchies externes sont délicates et s’abîment.",
+    "quote": "Physical restraint should be avoided whenever possible to prevent damage to the delicate skin and exterior gills of this species",
+    "url": "https://lafeber.com/vet/basic-information-sheet-axolotl/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un aquarium réservé aux axolotls, sans poissons : les petits seraient mangés, les gros peuvent blesser ses branchies. Il n’a pas besoin de compagnie. Les jeunes se dévorent parfois entre eux. Des adultes peuvent parfois cohabiter avec beaucoup de place ; séparez les mâles s’ils manquent de cachettes.",
+    "quote": "Species-only aquarium; juveniles known for cannibalism; small fish may be consumed, large/aggressive fish may damage external gills; given plenty of space adults may be okay sharing an aquarium",
+    "url": "https://lafeber.com/vet/basic-information-sheet-axolotl/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un aquarium réservé aux axolotls, sans poissons : les petits seraient mangés, les gros peuvent blesser ses branchies. Il n’a pas besoin de compagnie. Les jeunes se dévorent parfois entre eux. Des adultes peuvent parfois cohabiter avec beaucoup de place ; séparez les mâles s’ils manquent de cachettes.",
+    "quote": "Males should not be housed together unless there is ample space to hide",
+    "url": "https://lafeber.com/vet/basic-information-sheet-axolotl/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un aquarium réservé aux axolotls, sans poissons : les petits seraient mangés, les gros peuvent blesser ses branchies. Il n’a pas besoin de compagnie. Les jeunes se dévorent parfois entre eux. Des adultes peuvent parfois cohabiter avec beaucoup de place ; séparez les mâles s’ils manquent de cachettes.",
+    "quote": "axolotls are not social animals and do not benefit from having a companion axolotl",
+    "url": "https://reptilesmagazine.com/axolotl-care-sheet/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un aquarium réservé aux axolotls, sans poissons : les petits seraient mangés, les gros peuvent blesser ses branchies. Il n’a pas besoin de compagnie. Les jeunes se dévorent parfois entre eux. Des adultes peuvent parfois cohabiter avec beaucoup de place ; séparez les mâles s’ils manquent de cachettes.",
+    "quote": "fish should not be kept with axolotls. In fact, an axolotl aquarium should contain only axolotls!",
+    "url": "https://reptilesmagazine.com/axolotl-care-sheet/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5218025,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "insectivore",
+    "quote": "Dendrobates azureus is an insectivore, but also eats non-insect arthropods as well",
+    "url": "https://animaldiversity.org/accounts/Dendrobates_tinctorius/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Petites mouches des fruits (drosophiles) | adulte : 3 à 4 fois par semaine ; jeune : tous les jours si possible | L’aliment de base le plus courant chez les dendrobates. Choisissez des mouches qui ne volent pas.",
+    "quote": "Feed poison frogs small insects like fruit flies, termites, aphids, and pinhead crickets.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Petites mouches des fruits (drosophiles) | adulte : 3 à 4 fois par semaine ; jeune : tous les jours si possible | L’aliment de base le plus courant chez les dendrobates. Choisissez des mouches qui ne volent pas.",
+    "quote": "Feeding for adult dart frogs is between three to four times per week. Juvenile frogs should be fed daily if possible.",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Petites mouches des fruits (drosophiles) | adulte : 3 à 4 fois par semaine ; jeune : tous les jours si possible | L’aliment de base le plus courant chez les dendrobates. Choisissez des mouches qui ne volent pas.",
+    "quote": "The most common staple food for poison frogs is flightless fruit flies",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Grillons tout juste nés | Toujours vivants et de très petite taille.",
+    "quote": "Feed poison frogs small insects like fruit flies, termites, aphids, and pinhead crickets.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Grillons tout juste nés | Toujours vivants et de très petite taille.",
+    "quote": "small, live insects such as flightless fruit flies, pinhead crickets (baby crickets), and springtails",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Collemboles | De très petites proies, à donner vivantes.",
+    "quote": "small, live insects such as flightless fruit flies, pinhead crickets (baby crickets), and springtails",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "Feeding for adult dart frogs is between three to four times per week. Juvenile frogs should be fed daily if possible.",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Poudrez les proies de calcium à chaque repas. Ajoutez des vitamines et des minéraux : une fois par semaine pour un adulte, deux fois pour un jeune. Faites valider ce programme par un vétérinaire. Sans complément, la plupart des insectes n’apportent pas assez de calcium pour les os.",
+    "quote": "Dust foods for juveniles with a vitamin/mineral supplement twice weekly. Dust food items for adults once weekly.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Poudrez les proies de calcium à chaque repas. Ajoutez des vitamines et des minéraux : une fois par semaine pour un adulte, deux fois pour un jeune. Faites valider ce programme par un vétérinaire. Sans complément, la plupart des insectes n’apportent pas assez de calcium pour les os.",
+    "quote": "Dust fruit flies with a high-quality calcium supplement at every feeding.",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Poudrez les proies de calcium à chaque repas. Ajoutez des vitamines et des minéraux : une fois par semaine pour un adulte, deux fois pour un jeune. Faites valider ce programme par un vétérinaire. Sans complément, la plupart des insectes n’apportent pas assez de calcium pour les os.",
+    "quote": "Most invertebrates do not have the right calcium-to-phosphorus ratio to support healthy bone growth in amphibians",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Poudrez les proies de calcium à chaque repas. Ajoutez des vitamines et des minéraux : une fois par semaine pour un adulte, deux fois pour un jeune. Faites valider ce programme par un vétérinaire. Sans complément, la plupart des insectes n’apportent pas assez de calcium pour les os.",
+    "quote": "Pet owners should consult a vet for appropriate supplementation guidelines for their pet.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/diet-for-amphibians"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "House one to four frogs in a heavily planted 20-gallon (75-L) terrarium.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 18,
+    "quote": "At night the temperature may fall to 65-70°F (18-21°C).",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 26,
+    "quote": "Provide a temperature gradient of 72-80°F (22-27°C) during the day.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/",
+    "converted": "80 °F = 26,7 °C, abaissé à 26 : une limite ne s’arrondit pas vers le haut"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 80,
+    "quote": "Strive for a relative humidity of 80-100%.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 100,
+    "quote": "Strive for a relative humidity of 80-100%.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un terrarium très planté d’au moins 46 × 46 × 46 cm, pour un couple ou un seul animal : cette espèce défend son territoire. Prévoyez une bonne aération.",
+    "quote": "House one to four frogs in a heavily planted 20-gallon (75-L) terrarium.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un terrarium très planté d’au moins 46 × 46 × 46 cm, pour un couple ou un seul animal : cette espèce défend son territoire. Prévoyez une bonne aération.",
+    "quote": "while others, like Dendrobates tinctorius, are better kept in pairs or individually due to territorial aggression",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un terrarium très planté d’au moins 46 × 46 × 46 cm, pour un couple ou un seul animal : cette espèce défend son territoire. Prévoyez une bonne aération.",
+    "quote": "For a small group of frogs (two to three), an 18x18x18-inch terrarium is a good starting size",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/",
+    "converted": "18 pouces = 45,7 cm, arrondi à 46 cm"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un terrarium très planté d’au moins 46 × 46 × 46 cm, pour un couple ou un seul animal : cette espèce défend son territoire. Prévoyez une bonne aération.",
+    "quote": "Again, ventilation is key",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Un éclairage doux, avec un vrai rythme jour et nuit. Les amphibiens ont besoin d’UVB pour des os solides, et les lampes « à spectre complet » n’en donnent pas toutes assez : demandez conseil à un vétérinaire pour le modèle. Pas de lampe chauffante, qui dessèche le terrarium. Comptez 22 à 26 °C le jour et 18 à 21 °C la nuit.",
+    "quote": "Provide low-intensity full-spectrum lighting for optimal absorption of dietary calcium.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Un éclairage doux, avec un vrai rythme jour et nuit. Les amphibiens ont besoin d’UVB pour des os solides, et les lampes « à spectre complet » n’en donnent pas toutes assez : demandez conseil à un vétérinaire pour le modèle. Pas de lampe chauffante, qui dessèche le terrarium. Comptez 22 à 26 °C le jour et 18 à 21 °C la nuit.",
+    "quote": "Do not use a radiant heat source as these tend to dry amphibian environments.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Un éclairage doux, avec un vrai rythme jour et nuit. Les amphibiens ont besoin d’UVB pour des os solides, et les lampes « à spectre complet » n’en donnent pas toutes assez : demandez conseil à un vétérinaire pour le modèle. Pas de lampe chauffante, qui dessèche le terrarium. Comptez 22 à 26 °C le jour et 18 à 21 °C la nuit.",
+    "quote": "Provide a temperature gradient of 72-80°F (22-27°C) during the day. At night the temperature may fall to 65-70°F (18-21°C).",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Un éclairage doux, avec un vrai rythme jour et nuit. Les amphibiens ont besoin d’UVB pour des os solides, et les lampes « à spectre complet » n’en donnent pas toutes assez : demandez conseil à un vétérinaire pour le modèle. Pas de lampe chauffante, qui dessèche le terrarium. Comptez 22 à 26 °C le jour et 18 à 21 °C la nuit.",
+    "quote": "lighting should replicate a day-night cycle",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Un éclairage doux, avec un vrai rythme jour et nuit. Les amphibiens ont besoin d’UVB pour des os solides, et les lampes « à spectre complet » n’en donnent pas toutes assez : demandez conseil à un vétérinaire pour le modèle. Pas de lampe chauffante, qui dessèche le terrarium. Comptez 22 à 26 °C le jour et 18 à 21 °C la nuit.",
+    "quote": "Ultraviolet B (UVB) lighting is required to prevent metabolic bone disease in amphibians",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/housing-for-amphibians"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Un éclairage doux, avec un vrai rythme jour et nuit. Les amphibiens ont besoin d’UVB pour des os solides, et les lampes « à spectre complet » n’en donnent pas toutes assez : demandez conseil à un vétérinaire pour le modèle. Pas de lampe chauffante, qui dessèche le terrarium. Comptez 22 à 26 °C le jour et 18 à 21 °C la nuit.",
+    "quote": "provide the right UVB levels, so pet owners should ask a knowledgeable vet or breeder which type of bulb to use",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/housing-for-amphibians"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des plantes et des écrans pour se soustraire aux regards, une ou deux branches en diagonale, des broméliacées à escalader et des abris en noix de coco.",
+    "quote": "Provide plants and other visual barriers, as well as one or two tree limbs arranged diagonally.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des plantes et des écrans pour se soustraire aux regards, une ou deux branches en diagonale, des broméliacées à escalader et des abris en noix de coco.",
+    "quote": "Dart frogs particularly enjoy commercially available huts made from coconut and bromeliads for climbing.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Une coupelle d’eau peu profonde et de légères brumisations régulières. Le sol reste humide, jamais détrempé. Laissez reposer l’eau du robinet 24 à 48 heures dans un récipient ouvert pour que le chlore s’évapore. Si elle contient des chloramines, il faut d’abord un produit adapté.",
+    "quote": "Provide a shallow water dish and lightly mist the enclosure regularly. Between misting the substrate should remain damp, but not water logged.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Une coupelle d’eau peu profonde et de légères brumisations régulières. Le sol reste humide, jamais détrempé. Laissez reposer l’eau du robinet 24 à 48 heures dans un récipient ouvert pour que le chlore s’évapore. Si elle contient des chloramines, il faut d’abord un produit adapté.",
+    "quote": "Allow chlorinated water to sit in an open container for 24-48 hours so chlorine can dissipate",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Une coupelle d’eau peu profonde et de légères brumisations régulières. Le sol reste humide, jamais détrempé. Laissez reposer l’eau du robinet 24 à 48 heures dans un récipient ouvert pour que le chlore s’évapore. Si elle contient des chloramines, il faut d’abord un produit adapté.",
+    "quote": "If tap water contains chloramines (disinfectants used to treat drinking water), specific dechlorinating agents should be used first",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/housing-for-amphibians"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active le jour, elle se déplace sans cesse par petits bonds, surtout au sol et près de l’eau. Hardie, elle défend son territoire. Elle est aujourd’hui classée comme une forme de couleur de Dendrobates tinctorius.",
+    "quote": "is active during the day, moving constantly in short leaps, but always remaining close to a water source",
+    "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/blue_poison_dart_frog"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active le jour, elle se déplace sans cesse par petits bonds, surtout au sol et près de l’eau. Hardie, elle défend son territoire. Elle est aujourd’hui classée comme une forme de couleur de Dendrobates tinctorius.",
+    "quote": "the Blue Poison Dart Frog is usually a ground dweller",
+    "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/blue_poison_dart_frog"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active le jour, elle se déplace sans cesse par petits bonds, surtout au sol et près de l’eau. Hardie, elle défend son territoire. Elle est aujourd’hui classée comme une forme de couleur de Dendrobates tinctorius.",
+    "quote": "This species is also bold, aggressive, and very territorial",
+    "url": "https://animaldiversity.org/accounts/Dendrobates_tinctorius/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active le jour, elle se déplace sans cesse par petits bonds, surtout au sol et près de l’eau. Hardie, elle défend son territoire. Elle est aujourd’hui classée comme une forme de couleur de Dendrobates tinctorius.",
+    "quote": "Today it is classified as a form or color morph of Dendrobates tinctorius",
+    "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/blue_poison_dart_frog"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Dendrobates azureus are solitary animals, interacting with others only during territorial fighting and breeding",
+    "url": "https://animaldiversity.org/accounts/Dendrobates_tinctorius/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un animal à regarder, pas à toucher. Sa peau est très sensible. Les dendrobates nées en élevage depuis plusieurs générations perdent leur poison, mais considérez toute grenouille comme toxique tant que le contraire n’est pas établi.",
+    "quote": "making excellent “look but don’t touch” pets",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un animal à regarder, pas à toucher. Sa peau est très sensible. Les dendrobates nées en élevage depuis plusieurs générations perdent leur poison, mais considérez toute grenouille comme toxique tant que le contraire n’est pas établi.",
+    "quote": "Amphibian skin is very sensitive so handle the poison frog as little as possible.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un animal à regarder, pas à toucher. Sa peau est très sensible. Les dendrobates nées en élevage depuis plusieurs générations perdent leur poison, mais considérez toute grenouille comme toxique tant que le contraire n’est pas établi.",
+    "quote": "Frogs bred for several generations in captivity fail to synthesize skin alkaloid toxins because of differences in diet. However all specimens should be considered to be wearing noxious alkaloids on their skin until demonstrated otherwise.",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Mâles et femelles défendent leur territoire, contre leurs semblables comme contre d’autres espèces de grenouilles. Un couple ou un animal seul convient mieux qu’un groupe.",
+    "quote": "both sexes are known to defend their territories from frogs of the same species as well as those of other species",
+    "url": "https://animaldiversity.org/accounts/Dendrobates_tinctorius/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Mâles et femelles défendent leur territoire, contre leurs semblables comme contre d’autres espèces de grenouilles. Un couple ou un animal seul convient mieux qu’un groupe.",
+    "quote": "while others, like Dendrobates tinctorius, are better kept in pairs or individually due to territorial aggression",
+    "url": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose (champignon de la peau) | Chez les amphibiens : perte d’appétit, amaigrissement, mues trop fréquentes, peau pâle ou grisâtre. | Une bonne hygiène, une eau de qualité, pas de surpeuplement et peu de manipulations. | Tout de suite : cette maladie est grave et peut faire disparaître tout un groupe en quelques jours.",
+    "quote": "Chytridiomycosis",
+    "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose (champignon de la peau) | Chez les amphibiens : perte d’appétit, amaigrissement, mues trop fréquentes, peau pâle ou grisâtre. | Une bonne hygiène, une eau de qualité, pas de surpeuplement et peu de manipulations. | Tout de suite : cette maladie est grave et peut faire disparaître tout un groupe en quelques jours.",
+    "quote": "Loss of appetite, weight loss, excessive shedding, pale or grayish skin",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/common-infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose (champignon de la peau) | Chez les amphibiens : perte d’appétit, amaigrissement, mues trop fréquentes, peau pâle ou grisâtre. | Une bonne hygiène, une eau de qualité, pas de surpeuplement et peu de manipulations. | Tout de suite : cette maladie est grave et peut faire disparaître tout un groupe en quelques jours.",
+    "quote": "Poor water quality, bad diet, improper setup, crowding, and excessive handling can lead to illness. Good sanitation and hygiene are essential.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/common-infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose (champignon de la peau) | Chez les amphibiens : perte d’appétit, amaigrissement, mues trop fréquentes, peau pâle ou grisâtre. | Une bonne hygiène, une eau de qualité, pas de surpeuplement et peu de manipulations. | Tout de suite : cette maladie est grave et peut faire disparaître tout un groupe en quelques jours.",
+    "quote": "Antifungals prescribed by a veterinarian. Consult a vet immediately.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/common-infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose (champignon de la peau) | Chez les amphibiens : perte d’appétit, amaigrissement, mues trop fréquentes, peau pâle ou grisâtre. | Une bonne hygiène, une eau de qualité, pas de surpeuplement et peu de manipulations. | Tout de suite : cette maladie est grave et peut faire disparaître tout un groupe en quelques jours.",
+    "quote": "Severe disease that can wipe out an entire amphibian population in days",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/common-infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie des pattes rouges (infection bactérienne) | Chez les amphibiens : pattes et parfois ventre rouges, gonflement, abattement, amaigrissement, plaies de la peau. | Une eau propre, une alimentation adaptée et un terrarium bien réglé : les animaux mal nourris ou tout juste arrivés sont les plus fragiles. | Dès les premiers signes : le vétérinaire recherche l’infection et vérifie avec vous l’eau, la température et le nombre d’animaux.",
+    "quote": "Redness of legs and sometimes the abdomen, swelling",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/common-infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie des pattes rouges (infection bactérienne) | Chez les amphibiens : pattes et parfois ventre rouges, gonflement, abattement, amaigrissement, plaies de la peau. | Une eau propre, une alimentation adaptée et un terrarium bien réglé : les animaux mal nourris ou tout juste arrivés sont les plus fragiles. | Dès les premiers signes : le vétérinaire recherche l’infection et vérifie avec vous l’eau, la température et le nombre d’animaux.",
+    "quote": "Clinical signs include lethargy, emaciation, ulcerations of the skin",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie des pattes rouges (infection bactérienne) | Chez les amphibiens : pattes et parfois ventre rouges, gonflement, abattement, amaigrissement, plaies de la peau. | Une eau propre, une alimentation adaptée et un terrarium bien réglé : les animaux mal nourris ou tout juste arrivés sont les plus fragiles. | Dès les premiers signes : le vétérinaire recherche l’infection et vérifie avec vous l’eau, la température et le nombre d’animaux.",
+    "quote": "Malnourished, newly acquired amphibians that are maintained in poor-quality water or other inappropriate environmental conditions are particularly susceptible.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie des pattes rouges (infection bactérienne) | Chez les amphibiens : pattes et parfois ventre rouges, gonflement, abattement, amaigrissement, plaies de la peau. | Une eau propre, une alimentation adaptée et un terrarium bien réglé : les animaux mal nourris ou tout juste arrivés sont les plus fragiles. | Dès les premiers signes : le vétérinaire recherche l’infection et vérifie avec vous l’eau, la température et le nombre d’animaux.",
+    "quote": "Preventing disease or treating it early is the best way to combat illness in amphibians.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/common-infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie des pattes rouges (infection bactérienne) | Chez les amphibiens : pattes et parfois ventre rouges, gonflement, abattement, amaigrissement, plaies de la peau. | Une eau propre, une alimentation adaptée et un terrarium bien réglé : les animaux mal nourris ou tout juste arrivés sont les plus fragiles. | Dès les premiers signes : le vétérinaire recherche l’infection et vérifie avec vous l’eau, la température et le nombre d’animaux.",
+    "quote": "Blood or, if present, coelomic fluid should be taken for culture",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Maladie des pattes rouges (infection bactérienne) | Chez les amphibiens : pattes et parfois ventre rouges, gonflement, abattement, amaigrissement, plaies de la peau. | Une eau propre, une alimentation adaptée et un terrarium bien réglé : les animaux mal nourris ou tout juste arrivés sont les plus fragiles. | Dès les premiers signes : le vétérinaire recherche l’infection et vérifie avec vous l’eau, la température et le nombre d’animaux.",
+    "quote": "A thorough review of husbandry practices, including water testing, environment temperature testing, and assessment for overcrowding, must be completed.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers des poumons (Rhabdias) | Chez les amphibiens : respiration difficile, perte d’appétit, maigreur, faiblesse générale. | Retirez régulièrement les mues, les déjections et les restes de nourriture : les larves peuvent vivre dans le sol du terrarium. | Rapidement : une mort soudaine n’est pas rare. Le vétérinaire recherche les larves dans des déjections fraîches.",
+    "quote": "Breathing difficulty",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/common-infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers des poumons (Rhabdias) | Chez les amphibiens : respiration difficile, perte d’appétit, maigreur, faiblesse générale. | Retirez régulièrement les mues, les déjections et les restes de nourriture : les larves peuvent vivre dans le sol du terrarium. | Rapidement : une mort soudaine n’est pas rare. Le vétérinaire recherche les larves dans des déjections fraîches.",
+    "quote": "Affected animals may appear anorectic, thin, and generally debilitated. Acute death is not uncommon.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers des poumons (Rhabdias) | Chez les amphibiens : respiration difficile, perte d’appétit, maigreur, faiblesse générale. | Retirez régulièrement les mues, les déjections et les restes de nourriture : les larves peuvent vivre dans le sol du terrarium. | Rapidement : une mort soudaine n’est pas rare. Le vétérinaire recherche les larves dans des déjections fraîches.",
+    "quote": "Excellent hygiene is essential for parasite control and includes the routine removal of sloughed skin, fecal material, uneaten food, and carcasses from animal enclosures.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers des poumons (Rhabdias) | Chez les amphibiens : respiration difficile, perte d’appétit, maigreur, faiblesse générale. | Retirez régulièrement les mues, les déjections et les restes de nourriture : les larves peuvent vivre dans le sol du terrarium. | Rapidement : une mort soudaine n’est pas rare. Le vétérinaire recherche les larves dans des déjections fraîches.",
+    "quote": "This nematode has a direct life cycle with free-living phases that can occur in enclosure substrate.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers des poumons (Rhabdias) | Chez les amphibiens : respiration difficile, perte d’appétit, maigreur, faiblesse générale. | Retirez régulièrement les mues, les déjections et les restes de nourriture : les larves peuvent vivre dans le sol du terrarium. | Rapidement : une mort soudaine n’est pas rare. Le vétérinaire recherche les larves dans des déjections fraîches.",
+    "quote": "Infection should be suspected when nematode larva and larvated eggs are found in fresh feces from an animal with clinical signs.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   }
+  ]
+ },
+ {
+  "speciesId": 5217264,
+  "evidence": [
+   {
+    "field": "behavior.generalBehavior",
+    "value": "À l’arrivée de la mousson, les mâles quittent leur cachette en fin d’après-midi et se rassemblent près de l’eau pour appeler les femelles, cachés dans l’herbe ou à demi immergés. Leur chant annonce aussi aux autres mâles que la place est prise. Hors de la saison des amours, la plupart des grenouilles vivent seules.",
+    "quote": "At the first shower of the onset of monsoon, advertisement calls of male attract females to breeding areas and announce other males that a given territory is occupied",
+    "url": "https://sciencevision.org/storage/journal-articles/February2019/hhxmLoj4e1tz8Ez58EfZ.pdf"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "À l’arrivée de la mousson, les mâles quittent leur cachette en fin d’après-midi et se rassemblent près de l’eau pour appeler les femelles, cachés dans l’herbe ou à demi immergés. Leur chant annonce aussi aux autres mâles que la place est prise. Hors de la saison des amours, la plupart des grenouilles vivent seules.",
+    "quote": "multiple males aggregate and produce advertisement call while hiding behind the grasses, some damp places near the breeding site, or while sub-merging on the water surface",
+    "url": "https://sciencevision.org/storage/journal-articles/February2019/hhxmLoj4e1tz8Ez58EfZ.pdf"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "À l’arrivée de la mousson, les mâles quittent leur cachette en fin d’après-midi et se rassemblent près de l’eau pour appeler les femelles, cachés dans l’herbe ou à demi immergés. Leur chant annonce aussi aux autres mâles que la place est prise. Hors de la saison des amours, la plupart des grenouilles vivent seules.",
+    "quote": "their hiding places during the evening (ca. 3:35 PM) and make advertisement calls onwards",
+    "url": "https://sciencevision.org/storage/journal-articles/February2019/hhxmLoj4e1tz8Ez58EfZ.pdf"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "À l’arrivée de la mousson, les mâles quittent leur cachette en fin d’après-midi et se rassemblent près de l’eau pour appeler les femelles, cachés dans l’herbe ou à demi immergés. Leur chant annonce aussi aux autres mâles que la place est prise. Hors de la saison des amours, la plupart des grenouilles vivent seules.",
+    "quote": "Although most anurans are normally solitary, they often come together in large breeding aggregations during the spring or rainy season.",
+    "url": "https://sciencevision.org/storage/journal-articles/February2019/hhxmLoj4e1tz8Ez58EfZ.pdf"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "semi-grégaire",
+    "quote": "Although most anurans are normally solitary, they often come together in large breeding aggregations during the spring or rainy season.",
+    "url": "https://sciencevision.org/storage/journal-articles/February2019/hhxmLoj4e1tz8Ez58EfZ.pdf"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "semi-grégaire",
+    "quote": "multiple males aggregate and produce advertisement call",
+    "url": "https://sciencevision.org/storage/journal-articles/February2019/hhxmLoj4e1tz8Ez58EfZ.pdf"
+   }
+  ]
+ },
+ {
+  "speciesId": 2429295,
+  "evidence": [
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "Eggs are deposited on the underside of the leaves that are hanging over the water surface of streams and creeks.",
+    "url": "https://link.springer.com/article/10.1007/s00265-025-03617-0"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : les feuilles suspendues au-dessus des ruisseaux, où les œufs sont collés sur la face inférieure. On la trouve notamment en forêt tropicale humide de plaine. Son aire va du centre du Costa Rica au sud-ouest de l’Équateur, du niveau de la mer à 1 500 m.",
+    "quote": "Eggs are deposited on the underside of the leaves that are hanging over the water surface of streams and creeks.",
+    "url": "https://link.springer.com/article/10.1007/s00265-025-03617-0"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : les feuilles suspendues au-dessus des ruisseaux, où les œufs sont collés sur la face inférieure. On la trouve notamment en forêt tropicale humide de plaine. Son aire va du centre du Costa Rica au sud-ouest de l’Équateur, du niveau de la mer à 1 500 m.",
+    "quote": "in the lowland tropical rainforest of Southwestern Costa Rica",
+    "url": "https://link.springer.com/article/10.1007/s00265-025-03617-0"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : les feuilles suspendues au-dessus des ruisseaux, où les œufs sont collés sur la face inférieure. On la trouve notamment en forêt tropicale humide de plaine. Son aire va du centre du Costa Rica au sud-ouest de l’Équateur, du niveau de la mer à 1 500 m.",
+    "quote": "Central Costa Rica to western Panama; western slope of the Western Andes, Colombia, to southwestern Ecuador (see comment), sea level to 1500 m elevation.",
+    "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Centrolenidae/Hyalinobatrachinae/Hyalinobatrachium/Hyalinobatrachium-valerioi"
+   }
+  ]
+ },
+ {
+  "speciesId": 2424499,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "stomach analyses showed that amphipods and snails were the most common food item present",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Other prey found include tadpoles and fish",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Petits crustacés du lac (amphipodes)",
+    "quote": "stomach analyses showed that amphipods and snails were the most common food item present",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Escargots d’eau",
+    "quote": "stomach analyses showed that amphipods and snails were the most common food item present",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Têtards",
+    "quote": "Other prey found include tadpoles and fish",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Poissons du lac",
+    "quote": "Other prey found include tadpoles and fish",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "stomach analyses showed that amphipods and snails were the most common food item present",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "Other prey found include tadpoles and fish",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5209234,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Bullfrogs are predators.",
+    "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "In general, foods include insects, spiders, crayfish, fish, amphibians, and even birds and small mammals.",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Insectes et araignées",
+    "quote": "In general, foods include insects, spiders, crayfish, fish, amphibians, and even birds and small mammals.",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Écrevisses et autres crustacés",
+    "quote": "In general, foods include insects, spiders, crayfish, fish, amphibians, and even birds and small mammals.",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Écrevisses et autres crustacés",
+    "quote": "crustaceans and insects make up most of the diet",
+    "url": "https://dnr.illinois.gov/education/wildaboutpages/wildaboutfrogs/waftamericanbullfrog.html"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Grenouilles, y compris de sa propre espèce",
+    "quote": "Bullfrogs commonly eat other frogs, and they don’t hesitate to eat their own kind.",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Poissons",
+    "quote": "In general, foods include insects, spiders, crayfish, fish, amphibians, and even birds and small mammals.",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "feeding.recommendedFoods[4]",
+    "value": "Petits oiseaux et petits mammifères, à l’occasion",
+    "quote": "In general, foods include insects, spiders, crayfish, fish, amphibians, and even birds and small mammals.",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "feeding.recommendedFoods[4]",
+    "value": "Petits oiseaux et petits mammifères, à l’occasion",
+    "quote": "allow them to eat nearly any animal small enough to be captured and swallowed",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "The diet varies with what kinds of foods are available in particular habitats",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "North American bullfrogs must live in water and are therefore usually found near some source of water, such as a lake, pond, river, or bog.",
+    "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lacs, étangs, rivières et marais, toujours près de l’eau. Elle préfère les eaux chaudes, calmes et peu profondes. Originaire de l’est et du centre des États-Unis et du sud-est du Canada, elle a été introduite dans l’Ouest américain, en Europe du Sud, en Amérique du Sud et en Asie.",
+    "quote": "North American bullfrogs must live in water and are therefore usually found near some source of water, such as a lake, pond, river, or bog. Warm, still, shallow waters are preferred.",
+    "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lacs, étangs, rivières et marais, toujours près de l’eau. Elle préfère les eaux chaudes, calmes et peu profondes. Originaire de l’est et du centre des États-Unis et du sud-est du Canada, elle a été introduite dans l’Ouest américain, en Europe du Sud, en Amérique du Sud et en Asie.",
+    "quote": "It lives in lakes, rivers, marshes, ponds and creeks.",
+    "url": "https://dnr.illinois.gov/education/wildaboutpages/wildaboutfrogs/waftamericanbullfrog.html"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lacs, étangs, rivières et marais, toujours près de l’eau. Elle préfère les eaux chaudes, calmes et peu profondes. Originaire de l’est et du centre des États-Unis et du sud-est du Canada, elle a été introduite dans l’Ouest américain, en Europe du Sud, en Amérique du Sud et en Asie.",
+    "quote": "Native to the central and eastern United States",
+    "url": "https://wildlife.ca.gov/Conservation/Invasives/Species/Bullfrog"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lacs, étangs, rivières et marais, toujours près de l’eau. Elle préfère les eaux chaudes, calmes et peu profondes. Originaire de l’est et du centre des États-Unis et du sud-est du Canada, elle a été introduite dans l’Ouest américain, en Europe du Sud, en Amérique du Sud et en Asie.",
+    "quote": "They are found from Nova Scotia to central Florida",
+    "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lacs, étangs, rivières et marais, toujours près de l’eau. Elle préfère les eaux chaudes, calmes et peu profondes. Originaire de l’est et du centre des États-Unis et du sud-est du Canada, elle a été introduite dans l’Ouest américain, en Europe du Sud, en Amérique du Sud et en Asie.",
+    "quote": "many areas of the western United States where they have been introduced",
+    "url": "https://wildlife.ca.gov/Conservation/Invasives/Species/Bullfrog"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lacs, étangs, rivières et marais, toujours près de l’eau. Elle préfère les eaux chaudes, calmes et peu profondes. Originaire de l’est et du centre des États-Unis et du sud-est du Canada, elle a été introduite dans l’Ouest américain, en Europe du Sud, en Amérique du Sud et en Asie.",
+    "quote": "The species has also been introduced (accidentally or on purpose) into southern Europe, South America, and Asia.",
+    "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle chasse à l’affût : elle attend longtemps, puis attrape sa proie d’un coup de langue. Active de jour comme de nuit, surtout par temps chaud et humide, elle passe l’hiver enfouie dans la vase. Les mâles défendent leur bout de rive avec vigueur.",
+    "quote": "Bullfrogs can wait for a long time for some type of prey to come by, then, with a flash of the tongue, they grab it",
+    "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle chasse à l’affût : elle attend longtemps, puis attrape sa proie d’un coup de langue. Active de jour comme de nuit, surtout par temps chaud et humide, elle passe l’hiver enfouie dans la vase. Les mâles défendent leur bout de rive avec vigueur.",
+    "quote": "Bullfrogs are active both during the day and at night; they are most active when the weather is moist and warm.",
+    "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle chasse à l’affût : elle attend longtemps, puis attrape sa proie d’un coup de langue. Active de jour comme de nuit, surtout par temps chaud et humide, elle passe l’hiver enfouie dans la vase. Les mâles défendent leur bout de rive avec vigueur.",
+    "quote": "To overwinter, bullfrogs burrow into the mud at the bottom of rivers or ponds.",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle chasse à l’affût : elle attend longtemps, puis attrape sa proie d’un coup de langue. Active de jour comme de nuit, surtout par temps chaud et humide, elle passe l’hiver enfouie dans la vase. Les mâles défendent leur bout de rive avec vigueur.",
+    "quote": "Adult males are very aggressive and defend their territories, which can range from 3 to 25 meters of shoreline",
+    "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "The adult bullfrog is solitary and wary.",
+    "url": "https://dnr.illinois.gov/education/wildaboutpages/wildaboutfrogs/waftamericanbullfrog.html"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Là où elle a été introduite, elle mange les grenouilles locales et leur prend leurs ressources. Elle peut aussi leur transmettre des maladies.",
+    "quote": "all lifestages of bullfrogs prey upon and are able to out-compete native frogs and other aquatic species",
+    "url": "https://wildlife.ca.gov/Conservation/Invasives/Species/Bullfrog"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Là où elle a été introduite, elle mange les grenouilles locales et leur prend leurs ressources. Elle peut aussi leur transmettre des maladies.",
+    "quote": "Due to their voracious appetites and ability to spread diseases to other amphibians, their presence threatens native amphibians in places where they have been introduced",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose (champignon de la peau) | La grenouille taureau y résiste mieux que d’autres et porte souvent le champignon. Chez les amphibiens touchés : perte d’appétit, amaigrissement, mues trop fréquentes, peau pâle ou grisâtre.",
+    "quote": "Some amphibians, including the bullfrog (Rana catesbeiana) and the African clawed frog (Xenopus laevis), are less susceptible to Bd and may serve as reservoirs for the disease",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose (champignon de la peau) | La grenouille taureau y résiste mieux que d’autres et porte souvent le champignon. Chez les amphibiens touchés : perte d’appétit, amaigrissement, mues trop fréquentes, peau pâle ou grisâtre.",
+    "quote": "bullfrogs appear to be resistant to infectious diseases (such as amphibian chytrid fungus) that are often lethal to other amphibians, though bullfrogs are often carriers of such diseases",
+    "url": "https://mdc.mo.gov/discover-nature/field-guide/american-bullfrog"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose (champignon de la peau) | La grenouille taureau y résiste mieux que d’autres et porte souvent le champignon. Chez les amphibiens touchés : perte d’appétit, amaigrissement, mues trop fréquentes, peau pâle ou grisâtre.",
+    "quote": "Loss of appetite, weight loss, excessive shedding, pale or grayish skin",
+    "url": "https://www.merckvetmanual.com/all-other-pets/amphibians/common-infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Ranavirose (virus) | Chez les amphibiens sauvages : nage anormale, membres ou corps gonflés, rougeurs, parfois plaies de la peau. Le virus peut provoquer des morts en masse.",
+    "quote": "Iridoviruses, which are DNA-based viruses in the genus Ranavirus, family Iridoviridae, have been identified as the cause of mass mortality in wild populations of anurans and caudates across the world",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Ranavirose (virus) | Chez les amphibiens sauvages : nage anormale, membres ou corps gonflés, rougeurs, parfois plaies de la peau. Le virus peut provoquer des morts en masse.",
+    "quote": "Clinical signs of ranavirus are nonspecific, develop rapidly in a large number of cohorts, and include abnormal swimming behavior, swelling of the limbs or body, edema, hydrocoelom, erythema, ventral skin hemorrhage (especially in the hind region), and occasionally skin ulcerations",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   }
+  ]
+ },
+ {
+  "speciesId": 5784980,
+  "evidence": [
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Surtout active le jour, elle prend de longs bains de soleil et reste presque toujours dans l’eau ou tout près. Elle vient chasser à terre, surtout la nuit. Elle passe l’hiver le plus souvent enfouie dans le sol, parfois sous l’eau.",
+    "quote": "Mainly diurnal, but in the breeding season also active at night. Basks extensively during the day. Stays mostly in the water, but goes on land to forage, mainly at night.",
+    "url": "https://reptiles-and-amphibians.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=98994"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Surtout active le jour, elle prend de longs bains de soleil et reste presque toujours dans l’eau ou tout près. Elle vient chasser à terre, surtout la nuit. Elle passe l’hiver le plus souvent enfouie dans le sol, parfois sous l’eau.",
+    "quote": "In the summer, these amphibians are almost always found in the immediate vicinity of water.",
+    "url": "https://www.donauauen.at/en/facts/nature-science/fauna-engl/edible-frog"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Surtout active le jour, elle prend de longs bains de soleil et reste presque toujours dans l’eau ou tout près. Elle vient chasser à terre, surtout la nuit. Elle passe l’hiver le plus souvent enfouie dans le sol, parfois sous l’eau.",
+    "quote": "Usually hibernates dug into the soil on land, sometimes under water.",
+    "url": "https://reptiles-and-amphibians.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=98994"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Often occurs in mixed colonies with Pool Frogs",
+    "url": "https://reptiles-and-amphibians.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=98994"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "The animals gather together and form large, dense and loud associations.",
+    "url": "https://reptiles-and-amphibians.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=98994"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle partage souvent ses points d’eau avec la petite grenouille verte (Pelophylax lessonae). À la saison de reproduction, surtout en mai et juin, les mâles se rassemblent et chantent en chœur, plutôt le soir.",
+    "quote": "Often occurs in mixed colonies with Pool Frogs",
+    "url": "https://reptiles-and-amphibians.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=98994"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle partage souvent ses points d’eau avec la petite grenouille verte (Pelophylax lessonae). À la saison de reproduction, surtout en mai et juin, les mâles se rassemblent et chantent en chœur, plutôt le soir.",
+    "quote": "the Pool Frog (Pelophylax lessonae)",
+    "url": "https://www.donauauen.at/en/facts/nature-science/fauna-engl/edible-frog"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle partage souvent ses points d’eau avec la petite grenouille verte (Pelophylax lessonae). À la saison de reproduction, surtout en mai et juin, les mâles se rassemblent et chantent en chœur, plutôt le soir.",
+    "quote": "In the breeding season (highest activity in May and June), the males often call in dense associations.",
+    "url": "https://reptiles-and-amphibians.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=98994"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle partage souvent ses points d’eau avec la petite grenouille verte (Pelophylax lessonae). À la saison de reproduction, surtout en mai et juin, les mâles se rassemblent et chantent en chœur, plutôt le soir.",
+    "quote": "Calls mainly in the evening",
+    "url": "https://reptiles-and-amphibians.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=98994"
+   }
+  ]
+ },
+ {
+  "speciesId": 5209145,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "insectivore",
+    "quote": "Green treefrogs are insectivores that commonly consume",
+    "url": "https://animaldiversity.org/accounts/Hyla_cinerea/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Grillons | adulte : un jour sur deux ; jeune : tous les jours | Pas plus larges que la tête de la grenouille, et bien nourris avant d’être donnés.",
+    "quote": "insects and worms, including crickets, roaches, mealworms, waxworms, calci-worms, and small hornworms",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Grillons | adulte : un jour sur deux ; jeune : tous les jours | Pas plus larges que la tête de la grenouille, et bien nourris avant d’être donnés.",
+    "quote": "Juvenile frogs should be fed daily, while adults should be fed every other day.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Grillons | adulte : un jour sur deux ; jeune : tous les jours | Pas plus larges que la tête de la grenouille, et bien nourris avant d’être donnés.",
+    "quote": "Prey should be no larger than the width of the frog’s head.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Grillons | adulte : un jour sur deux ; jeune : tous les jours | Pas plus larges que la tête de la grenouille, et bien nourris avant d’être donnés.",
+    "quote": "live insects must be ‘gut-loaded’ with a nutrient-dense insect supplement",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Blattes d’élevage et vers de farine | À alterner avec les grillons : toujours le même insecte peut mener à la malnutrition.",
+    "quote": "insects and worms, including crickets, roaches, mealworms, waxworms, calci-worms, and small hornworms",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Blattes d’élevage et vers de farine | À alterner avec les grillons : toujours le même insecte peut mener à la malnutrition.",
+    "quote": "Feeding a frog the same food every day can lead to malnutrition.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Teignes de ruche, larves de mouche soldat et petites chenilles de sphinx | Pour varier les repas.",
+    "quote": "insects and worms, including crickets, roaches, mealworms, waxworms, calci-worms, and small hornworms",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Teignes de ruche, larves de mouche soldat et petites chenilles de sphinx | Pour varier les repas.",
+    "quote": "feed a variety of insects rather than the same ones every day",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Eau distillée | Elle ne contient pas les sels et minéraux dont la grenouille a besoin pour rester hydratée.",
+    "quote": "Do not use distilled water, which doesn’t include any of the vitamins, salts, or minerals that frogs need to stay hydrated.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "every_2_days",
+    "quote": "Juvenile frogs should be fed daily, while adults should be fed every other day.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Donnez ce qu’elle mange en 15 minutes. Poudrez les insectes : pour un adulte, calcium avec vitamine D à chaque repas et multivitamines deux à trois fois par semaine ; pour un jeune, les deux chaque jour. Laissez toujours une coupelle d’eau déchlorée.",
+    "quote": "Only feed your frog as many insects and worms as it can eat within 15 minutes.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Donnez ce qu’elle mange en 15 minutes. Poudrez les insectes : pour un adulte, calcium avec vitamine D à chaque repas et multivitamines deux à trois fois par semaine ; pour un jeune, les deux chaque jour. Laissez toujours une coupelle d’eau déchlorée.",
+    "quote": "Juvenile frogs should be given multivitamins and a calcium supplement with vitamin D every day. Adult frogs should be given a calcium supplement at each feeding session and a multivitamin two to three times a week.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Donnez ce qu’elle mange en 15 minutes. Poudrez les insectes : pour un adulte, calcium avec vitamine D à chaque repas et multivitamines deux à trois fois par semaine ; pour un jeune, les deux chaque jour. Laissez toujours une coupelle d’eau déchlorée.",
+    "quote": "Frogs should always have access to a shallow bowl of clean, dechlorinated water.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Donnez ce qu’elle mange en 15 minutes. Poudrez les insectes : pour un adulte, calcium avec vitamine D à chaque repas et multivitamines deux à trois fois par semaine ; pour un jeune, les deux chaque jour. Laissez toujours une coupelle d’eau déchlorée.",
+    "quote": "Green tree frogs need a calcium supplement with vitamin D and a multivitamin powder designed for amphibians.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "A 15-gallon glass tank is the minimum recommended habitat size for up to four adult frogs.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 18,
+    "quote": "At nighttime, a green tree frog’s habitat should be 65–68 F",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet",
+    "converted": "65 °F = 18,3 °C"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 26,
+    "quote": "during the day, temperatures should be between 72–80 F",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet",
+    "converted": "80 °F = 26,7 °C, limite de sécurité arrondie vers le bas à 26 °C"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 70,
+    "quote": "Humidity levels should be maintained between 70–90%",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 90,
+    "quote": "Humidity levels should be maintained between 70–90%",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un terrarium de 57 litres au moins, pour quatre adultes au plus. Choisissez-le haut, pour grimper, bien aéré et fermé par un couvercle grillagé.",
+    "quote": "A 15-gallon glass tank is the minimum recommended habitat size for up to four adult frogs. Enclosures should be tall with plenty of vertical space to allow for climbing. All habitats should be well-ventilated and secured with a screened lid",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet",
+    "converted": "15 gallons = 56,8 litres"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "10 à 12 heures de lumière par jour, avec une lampe UVB faible (2.0 ou 5.0), changée tous les six mois. 22 à 26 °C le jour, 18 à 20 °C la nuit. Ne dépassez pas 26 °C : au-delà de 26,7 °C, même peu de temps, sa vie peut être en danger. Contrôlez la température chaque jour, côté chaud et côté frais.",
+    "quote": "Pet parents should use a low-level (2.0 or 5.0) UVB bulb to provide their frog with 10– 12 hours of UVB light daily",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "10 à 12 heures de lumière par jour, avec une lampe UVB faible (2.0 ou 5.0), changée tous les six mois. 22 à 26 °C le jour, 18 à 20 °C la nuit. Ne dépassez pas 26 °C : au-delà de 26,7 °C, même peu de temps, sa vie peut être en danger. Contrôlez la température chaque jour, côté chaud et côté frais.",
+    "quote": "Replace bulbs every six months",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "10 à 12 heures de lumière par jour, avec une lampe UVB faible (2.0 ou 5.0), changée tous les six mois. 22 à 26 °C le jour, 18 à 20 °C la nuit. Ne dépassez pas 26 °C : au-delà de 26,7 °C, même peu de temps, sa vie peut être en danger. Contrôlez la température chaque jour, côté chaud et côté frais.",
+    "quote": "a green tree frog’s habitat should be 65–68 F; during the day, temperatures should be between 72–80 F. As frogs overheat easily, even short periods of exposure to temperatures over 80 F can be life-threatening.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet",
+    "converted": "65–68 °F = 18,3–20 °C ; 72–80 °F = 22,2–26,7 °C"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "10 à 12 heures de lumière par jour, avec une lampe UVB faible (2.0 ou 5.0), changée tous les six mois. 22 à 26 °C le jour, 18 à 20 °C la nuit. Ne dépassez pas 26 °C : au-delà de 26,7 °C, même peu de temps, sa vie peut être en danger. Contrôlez la température chaque jour, côté chaud et côté frais.",
+    "quote": "Pet parents must check the temperatures of their frog’s habitat daily. Two thermometers—one in the warm area and one in the cool area—should be placed in the enclosure",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches en diagonale, du liège et des plantes pour grimper et sauter. Au moins deux cachettes, l’une côté chaud, l’autre côté frais.",
+    "quote": "Pet parents should arrange live or artificial plants, driftwood, cork bark, or other types of branches at a diagonal to create places for their frog to leap from and climb.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches en diagonale, du liège et des plantes pour grimper et sauter. Au moins deux cachettes, l’une côté chaud, l’autre côté frais.",
+    "quote": "Frogs need at least two hiding areas in their habitat—one kept on the warmer side of the enclosure and one on the cooler side.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, retirez restes et déjections, lavez et remplissez la coupelle d’eau. Nettoyage complet au moins une fois par mois. Brumisez une à deux fois par jour. Pas de gravier fin : avalé, il peut bloquer l’intestin.",
+    "quote": "Spot-clean your frog’s habitat daily, removing any discarded food or droppings. Food and water dishes should also be cleaned and disinfected daily.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, retirez restes et déjections, lavez et remplissez la coupelle d’eau. Nettoyage complet au moins une fois par mois. Brumisez une à deux fois par jour. Pas de gravier fin : avalé, il peut bloquer l’intestin.",
+    "quote": "Water bowls should be cleaned, disinfected, and refilled daily.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, retirez restes et déjections, lavez et remplissez la coupelle d’eau. Nettoyage complet au moins une fois par mois. Brumisez une à deux fois par jour. Pas de gravier fin : avalé, il peut bloquer l’intestin.",
+    "quote": "A frog’s habitat needs to be thoroughly cleaned and disinfected at least once a month",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, retirez restes et déjections, lavez et remplissez la coupelle d’eau. Nettoyage complet au moins une fois par mois. Brumisez une à deux fois par jour. Pas de gravier fin : avalé, il peut bloquer l’intestin.",
+    "quote": "mist your frog’s habitat once or twice a day",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, retirez restes et déjections, lavez et remplissez la coupelle d’eau. Nettoyage complet au moins une fois par mois. Brumisez une à deux fois par jour. Pas de gravier fin : avalé, il peut bloquer l’intestin.",
+    "quote": "Do not use gravel or pieces of bark that are small enough to be swallowed by a frog. They can cause a life-threatening gastrointestinal tract obstruction if ingested.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active surtout la nuit, elle dort le jour et aime grimper. Les mâles lancent un appel sonore en forme de cloche le soir et la nuit, plus souvent en saison de reproduction et avant la pluie.",
+    "quote": "They are primarily nocturnal (more active at night) and will sleep during daylight hours. As an arboreal (or “tree-dwelling”) species, these frogs love to climb!",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active surtout la nuit, elle dort le jour et aime grimper. Les mâles lancent un appel sonore en forme de cloche le soir et la nuit, plus souvent en saison de reproduction et avant la pluie.",
+    "quote": "Male green tree frogs have a loud, bell-like call that can be heard during the evening and night. Green tree frogs croak more frequently during their mating season and before rainy weather.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "semi-grégaire",
+    "quote": "During most of the year green treefrogs are solitary.",
+    "url": "https://animaldiversity.org/accounts/Hyla_cinerea/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "semi-grégaire",
+    "quote": "Green treefrogs are mobile and can be found in large groups during the breeding season",
+    "url": "https://animaldiversity.org/accounts/Hyla_cinerea/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "semi-grégaire",
+    "quote": "They are friendly, social animals that can live happily in small groups.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "débutant",
+    "quote": "Green tree frogs can be kept as pets and are a great choice for beginner frog keepers.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "À observer plutôt qu’à tenir. S’il faut la déplacer, portez des gants humides sans poudre : la peau humaine peut l’irriter. Ses sécrétions ne doivent toucher ni les yeux, ni la bouche, ni une plaie. Elle peut transmettre des salmonelles ; lavez-vous les mains avant et après chaque contact avec elle ou son terrarium.",
+    "quote": "Green tree frogs should only be handled when necessary.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "À observer plutôt qu’à tenir. S’il faut la déplacer, portez des gants humides sans poudre : la peau humaine peut l’irriter. Ses sécrétions ne doivent toucher ni les yeux, ni la bouche, ni une plaie. Elle peut transmettre des salmonelles ; lavez-vous les mains avant et après chaque contact avec elle ou son terrarium.",
+    "quote": "All frogs are potential carriers of infectious diseases, including Salmonella bacteria, which is zoonotic (transmittable to humans). Pet parents should always wash their hands before and after handling their frog or the habitat’s contents.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "À observer plutôt qu’à tenir. S’il faut la déplacer, portez des gants humides sans poudre : la peau humaine peut l’irriter. Ses sécrétions ne doivent toucher ni les yeux, ni la bouche, ni une plaie. Elle peut transmettre des salmonelles ; lavez-vous les mains avant et après chaque contact avec elle ou son terrarium.",
+    "quote": "Pet parents should always use moistened, powder-free latex gloves when handling their frog. Human skin has bacteria and oils that amphibians can absorb through their skin, leading to irritation and illness.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "À observer plutôt qu’à tenir. S’il faut la déplacer, portez des gants humides sans poudre : la peau humaine peut l’irriter. Ses sécrétions ne doivent toucher ni les yeux, ni la bouche, ni une plaie. Elle peut transmettre des salmonelles ; lavez-vous les mains avant et après chaque contact avec elle ou son terrarium.",
+    "quote": "Never let a frog’s secretions contact your eyes, mouth, or open wounds.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle peut vivre en petit groupe si le terrarium est assez grand. Présentez les grenouilles peu à peu et séparez celles qui se battent. Jamais d’autre espèce d’amphibien ou de reptile avec elle.",
+    "quote": "can be housed together in small groups if the habitat is large enough. Frogs should be introduced to each other gradually and under close supervision to ensure they are compatible. If two frogs fight, separate them.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Elle peut vivre en petit groupe si le terrarium est assez grand. Présentez les grenouilles peu à peu et séparez celles qui se battent. Jamais d’autre espèce d’amphibien ou de reptile avec elle.",
+    "quote": "Never keep different species of amphibians or reptiles in the same habitat.",
+    "url": "https://www.petmd.com/exotic/green-tree-frog-care-sheet"
+   }
+  ]
+ },
+ {
+  "speciesId": 104041498,
+  "evidence": []
+ },
+ {
+  "speciesId": 165617687,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Japanese giant salamanders are carnivorous",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Poissons",
+    "quote": "eat a variety of animals, including fish, insects, crayfish, snails and small mammals",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Écrevisses",
+    "quote": "eat a variety of animals, including fish, insects, crayfish, snails and small mammals",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Insectes",
+    "quote": "eat a variety of animals, including fish, insects, crayfish, snails and small mammals",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Escargots",
+    "quote": "eat a variety of animals, including fish, insects, crayfish, snails and small mammals",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "feeding.recommendedFoods[4]",
+    "value": "Vers",
+    "quote": "Giant Japanese salamanders also eat worms",
+    "url": "https://animaldiversity.org/accounts/Andrias_japonicus/"
+   },
+   {
+    "field": "feeding.recommendedFoods[5]",
+    "value": "Petits mammifères",
+    "quote": "eat a variety of animals, including fish, insects, crayfish, snails and small mammals",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "They have extremely slow metabolisms and can go weeks without eating, if necessary.",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle ne quitte presque jamais l’eau. Le jour, elle se cache sous de gros rochers ; la nuit, elle chasse à l’odorat et aux vibrations, car elle voit mal. À la saison de reproduction, un mâle dominant occupe un terrier et le défend.",
+    "quote": "Giant salamanders are mostly aquatic and live in cold, fast-flowing water",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle ne quitte presque jamais l’eau. Le jour, elle se cache sous de gros rochers ; la nuit, elle chasse à l’odorat et aux vibrations, car elle voit mal. À la saison de reproduction, un mâle dominant occupe un terrier et le défend.",
+    "quote": "During the day, Japanese giant salamanders hide under large rocks along the water's edge to stay concealed.",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle ne quitte presque jamais l’eau. Le jour, elle se cache sous de gros rochers ; la nuit, elle chasse à l’odorat et aux vibrations, car elle voit mal. À la saison de reproduction, un mâle dominant occupe un terrier et le défend.",
+    "quote": "They have poor eyesight, so they rely on smell and vibrations in the water when hunting.",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle ne quitte presque jamais l’eau. Le jour, elle se cache sous de gros rochers ; la nuit, elle chasse à l’odorat et aux vibrations, car elle voit mal. À la saison de reproduction, un mâle dominant occupe un terrier et le défend.",
+    "quote": "These salamanders are nocturnal, meaning they are generally active at night.",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle ne quitte presque jamais l’eau. Le jour, elle se cache sous de gros rochers ; la nuit, elle chasse à l’odorat et aux vibrations, car elle voit mal. À la saison de reproduction, un mâle dominant occupe un terrier et le défend.",
+    "quote": "The largest, most dominant male in a territory of river will occupy the den and defend it.",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle ne quitte presque jamais l’eau. Le jour, elle se cache sous de gros rochers ; la nuit, elle chasse à l’odorat et aux vibrations, car elle voit mal. À la saison de reproduction, un mâle dominant occupe un terrier et le défend.",
+    "quote": "tends not to leave the water",
+    "url": "https://animaldiversity.org/accounts/Andrias_japonicus/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Males and females have overlapping home ranges and are more or less sedentary and solitary except during the breeding season",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Mâles et femelles se rassemblent près des nids en août et septembre. Les grands mâles tuent souvent leurs rivaux plus petits pour garder leur place.",
+    "quote": "In August to September, both sexes congregate at underwater nest sites",
+    "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Mâles et femelles se rassemblent près des nids en août et septembre. Les grands mâles tuent souvent leurs rivaux plus petits pour garder leur place.",
+    "quote": "Andrias japonicus is territorial, with large males often killing smaller rivals in defense of spawning pits",
+    "url": "https://animaldiversity.org/accounts/Andrias_japonicus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2431885,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Feed mainly on invertebrates and tadpoles.",
+    "url": "https://www.froglife.org/info-advice/amphibians-and-reptiles/great-crested-newt/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Vers et larves",
+    "quote": "Les adultes se nourrissent aussi bien dans l’eau que sur la terre ferme, à la recherche de proies variées : petits mollusques, vers, larves, mais aussi têtards de grenouille ou de triton.",
+    "url": "https://ofb.gouv.fr/especes/triton-crete-triturus-cristatus"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Petits mollusques",
+    "quote": "Les adultes se nourrissent aussi bien dans l’eau que sur la terre ferme, à la recherche de proies variées : petits mollusques, vers, larves, mais aussi têtards de grenouille ou de triton.",
+    "url": "https://ofb.gouv.fr/especes/triton-crete-triturus-cristatus"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Têtards de grenouille ou de triton",
+    "quote": "Les adultes se nourrissent aussi bien dans l’eau que sur la terre ferme, à la recherche de proies variées : petits mollusques, vers, larves, mais aussi têtards de grenouille ou de triton.",
+    "url": "https://ofb.gouv.fr/especes/triton-crete-triturus-cristatus"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Têtards de grenouille ou de triton",
+    "quote": "At this time of year adult newts will hang around in and around the pond and will hunt frog tadpoles.",
+    "url": "https://www.froglife.org/info-advice/amphibians-and-reptiles/great-crested-newt/"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "variable",
+    "quote": "La période d'alimentation du Triton crêté s'échelonne de février à octobre.",
+    "url": "https://ofb.gouv.fr/especes/triton-crete-triturus-cristatus"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "The great crested newt spends most of its life on land, though it must return to small freshwater ponds to breed.",
+    "url": "https://www.nature.scot/plants-animals-and-fungi/amphibians-and-reptiles/great-crested-newt"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : des mares sans poissons, avec des bois, des haies et des fourrés tout près. Une population a besoin d’au moins 5 à 6 mares, à moins d’un kilomètre l’une de l’autre. Il vit surtout à terre, le plus souvent à moins de 250 m de sa mare. L’hiver, il s’abrite dans des galeries, sous des pierres ou des souches.",
+    "quote": "La conservation d’une population de Triton crêté est liée à la possibilité d’utiliser un minimum de 5 à 6 mares séparées par des distances inférieures à un kilomètre.",
+    "url": "https://ofb.gouv.fr/especes/triton-crete-triturus-cristatus"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : des mares sans poissons, avec des bois, des haies et des fourrés tout près. Une population a besoin d’au moins 5 à 6 mares, à moins d’un kilomètre l’une de l’autre. Il vit surtout à terre, le plus souvent à moins de 250 m de sa mare. L’hiver, il s’abrite dans des galeries, sous des pierres ou des souches.",
+    "quote": "Favour large ponds with abundant weeds and no fish.",
+    "url": "https://www.froglife.org/info-advice/amphibians-and-reptiles/great-crested-newt/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : des mares sans poissons, avec des bois, des haies et des fourrés tout près. Une population a besoin d’au moins 5 à 6 mares, à moins d’un kilomètre l’une de l’autre. Il vit surtout à terre, le plus souvent à moins de 250 m de sa mare. L’hiver, il s’abrite dans des galeries, sous des pierres ou des souches.",
+    "quote": "Son habitat terrestre se compose de boisements, de haies et de fourrés, à proximité des sites de reproduction.",
+    "url": "https://ofb.gouv.fr/especes/triton-crete-triturus-cristatus"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : des mares sans poissons, avec des bois, des haies et des fourrés tout près. Une population a besoin d’au moins 5 à 6 mares, à moins d’un kilomètre l’une de l’autre. Il vit surtout à terre, le plus souvent à moins de 250 m de sa mare. L’hiver, il s’abrite dans des galeries, sous des pierres ou des souches.",
+    "quote": "The great crested newt spends most of its life on land",
+    "url": "https://www.nature.scot/plants-animals-and-fungi/amphibians-and-reptiles/great-crested-newt"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : des mares sans poissons, avec des bois, des haies et des fourrés tout près. Une population a besoin d’au moins 5 à 6 mares, à moins d’un kilomètre l’une de l’autre. Il vit surtout à terre, le plus souvent à moins de 250 m de sa mare. L’hiver, il s’abrite dans des galeries, sous des pierres ou des souches.",
+    "quote": "It usually lives within 250m of a breeding pond.",
+    "url": "https://www.nature.scot/plants-animals-and-fungi/amphibians-and-reptiles/great-crested-newt"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Dans la nature : des mares sans poissons, avec des bois, des haies et des fourrés tout près. Une population a besoin d’au moins 5 à 6 mares, à moins d’un kilomètre l’une de l’autre. Il vit surtout à terre, le plus souvent à moins de 250 m de sa mare. L’hiver, il s’abrite dans des galeries, sous des pierres ou des souches.",
+    "quote": "Pour l’hivernage, les jeunes et adultes du Triton crêté utiliseront des galeries du sol (micromammifères notamment), des pierres ou des souches dans les haies.",
+    "url": "https://ofb.gouv.fr/especes/triton-crete-triturus-cristatus"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "Bsal is pathogenic for most western Palaearctic salamander and newt taxa, including the GB protected species the great crested newt.",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "Chytrid disease is characterised by multifocal superficial erosions and extensive epidermal ulcerations all over the body.",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "excessive shedding of the skin",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "anorexia",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "apathy",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "ataxia",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "causes the lethal skin disease chytridiomycosis",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "contaminated materials, such as water, equipment, soil, gravel and aquatic plants",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "cleanse and disinfect people and equipment which have been in contact with amphibians or their habitats",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Chytridiomycose à Bsal (champignon des salamandres et des tritons) | Plaies et ulcères sur tout le corps, mues excessives, perte d’appétit, apathie, mouvements mal coordonnés. Elle peut être mortelle. | Le champignon voyage par l’eau, la terre, le matériel et les plantes aquatiques. Nettoyez et désinfectez tout ce qui a touché des amphibiens ou leur milieu. | Les signes ne suffisent pas pour reconnaître la maladie : il faut une analyse en laboratoire.",
+    "quote": "Confirmatory laboratory tests are needed to confirm the presence of Bsal - you cannot confirm from clinical signs alone.",
+    "url": "https://www.gov.uk/guidance/batrachochytrium-salamandrivorans"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Ranavirose (virus) | Chez les amphibiens sauvages, tritons compris : nage anormale, corps ou membres gonflés, rougeurs, parfois plaies de la peau. Le virus peut provoquer des morts en masse. | Le virus peut persister des semaines dans l’eau : ne déplacez pas d’amphibiens d’un point d’eau à l’autre sans précautions d’hygiène.",
+    "quote": "Iridoviruses, which are DNA-based viruses in the genus Ranavirus, family Iridoviridae, have been identified as the cause of mass mortality in wild populations of anurans and caudates across the world",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Ranavirose (virus) | Chez les amphibiens sauvages, tritons compris : nage anormale, corps ou membres gonflés, rougeurs, parfois plaies de la peau. Le virus peut provoquer des morts en masse. | Le virus peut persister des semaines dans l’eau : ne déplacez pas d’amphibiens d’un point d’eau à l’autre sans précautions d’hygiène.",
+    "quote": "Clinical signs of ranavirus are nonspecific, develop rapidly in a large number of cohorts, and include abnormal swimming behavior, swelling of the limbs or body, edema, hydrocoelom, erythema, ventral skin hemorrhage (especially in the hind region), and occasionally skin ulcerations",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Ranavirose (virus) | Chez les amphibiens sauvages, tritons compris : nage anormale, corps ou membres gonflés, rougeurs, parfois plaies de la peau. Le virus peut provoquer des morts en masse. | Le virus peut persister des semaines dans l’eau : ne déplacez pas d’amphibiens d’un point d’eau à l’autre sans précautions d’hygiène.",
+    "quote": "Ranaviruses can persist in the aquatic environment without a host for weeks",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Ranavirose (virus) | Chez les amphibiens sauvages, tritons compris : nage anormale, corps ou membres gonflés, rougeurs, parfois plaies de la peau. Le virus peut provoquer des morts en masse. | Le virus peut persister des semaines dans l’eau : ne déplacez pas d’amphibiens d’un point d’eau à l’autre sans précautions d’hygiène.",
+    "quote": "emphasizes the need for biosecurity measures when transporting amphibians",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/infectious-diseases-of-amphibians"
+   }
+  ]
+ }
+]

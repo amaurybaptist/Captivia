@@ -1,0 +1,482 @@
+{
+ "reptiles-easy-01": {
+  "prompt": "Pourquoi le mâle de la tortue d’Hermann cogne-t-il la carapace d’une femelle ?",
+  "options": [
+   "Il la courtise",
+   "Il réclame à manger",
+   "Il cherche de l’ombre",
+   "Il aiguise sa carapace"
+  ],
+  "explanation": "Il la poursuit, la heurte et la mord avant l’accouplement. Dans un petit enclos, elle n’a nulle part où lui échapper."
+ },
+ "reptiles-easy-02": {
+  "prompt": "Avec quoi le caméléon panthère attrape-t-il un insecte ?",
+  "options": [
+   "Sa langue",
+   "Sa queue",
+   "Ses griffes",
+   "Ses cornes"
+  ],
+  "explanation": "Il la projette plus loin que la longueur de son corps en une fraction de seconde. Le bout, collant et creux, saisit la proie."
+ },
+ "reptiles-easy-03": {
+  "prompt": "Comment un boa constricteur tue-t-il sa proie ?",
+  "options": [
+   "En la serrant",
+   "En l’empoisonnant",
+   "En la noyant",
+   "En la secouant"
+  ],
+  "explanation": "À chaque expiration de la proie, il resserre ses anneaux. Le sang cesse de circuler et l’animal meurt en peu de temps."
+ },
+ "reptiles-easy-04": {
+  "prompt": "Quel est le plus grand lézard du monde ?",
+  "options": [
+   "Le dragon de Komodo",
+   "L’iguane marin",
+   "Le monstre de Gila",
+   "Le basilic vert"
+  ],
+  "explanation": "Il peut atteindre 3 m de long et vit sur quelques îles d’Indonésie. Il chasse des cerfs et des sangliers, et mange aussi des carcasses."
+ },
+ "reptiles-easy-05": {
+  "prompt": "Qu’est-ce qu’un orvet ?",
+  "options": [
+   "Un lézard sans pattes",
+   "Un jeune serpent",
+   "Un gros ver de terre",
+   "Une anguille de rivière"
+  ],
+  "explanation": "Il cligne des yeux, ce qu’aucun serpent ne peut faire, et abandonne parfois sa queue pour s’échapper. Au jardin, il mange des limaces."
+ },
+ "reptiles-easy-06": {
+  "prompt": "Comment le gecko tokay tient-il sur une vitre ?",
+  "options": [
+   "Grâce à des poils minuscules",
+   "Grâce à une sorte de colle",
+   "Grâce à ses griffes",
+   "Grâce à des ventouses"
+  ],
+  "explanation": "Des millions de poils microscopiques couvrent ses doigts. Ils touchent la surface de si près qu’ils y adhèrent."
+ },
+ "reptiles-easy-07": {
+  "prompt": "Où la tortue verte pond-elle ses œufs ?",
+  "options": [
+   "Dans le sable d’une plage",
+   "Sur un récif",
+   "Dans les algues qui flottent",
+   "Au fond de la mer"
+  ],
+  "explanation": "La femelle rejoint souvent la région où elle est née. Elle creuse de nuit, enfouit une centaine d’œufs, puis retourne à la mer."
+ },
+ "reptiles-easy-08": {
+  "prompt": "À quoi sert la sonnette du crotale ?",
+  "options": [
+   "À avertir",
+   "À attirer ses proies",
+   "À appeler ses petits",
+   "À creuser un terrier"
+  ],
+  "explanation": "Des anneaux de kératine emboîtés s’entrechoquent quand la queue vibre. Le serpent évite ainsi de gaspiller son venin."
+ },
+ "reptiles-easy-09": {
+  "prompt": "De quel pays l’agame barbu est-il originaire ?",
+  "options": [
+   "L’Australie",
+   "Le Mexique",
+   "Le Maroc",
+   "L’Inde"
+  ],
+  "explanation": "Il vit dans l’intérieur semi-aride. Sa « barbe » se gonfle et noircit quand il se sent menacé ou parade."
+ },
+ "reptiles-easy-10": {
+  "prompt": "Quelle forme ont les pupilles de la vipère péliade ?",
+  "options": [
+   "Une fente verticale",
+   "Un rond",
+   "Une étoile",
+   "Une fente horizontale"
+  ],
+  "explanation": "Les couleuvres d’Europe ont en général des pupilles rondes. Pour le vérifier, une photo prise de loin suffit : on ne s’approche pas."
+ },
+ "reptiles-easy-11": {
+  "prompt": "Pourquoi un serpent change-t-il de peau ?",
+  "options": [
+   "L’ancienne ne grandit pas",
+   "Pour se rafraîchir",
+   "Pour perdre du poids",
+   "Pour attirer des insectes"
+  ],
+  "explanation": "Le serpent des blés frotte son museau sur une surface rugueuse et sort de sa vieille peau, retournée comme une chaussette."
+ },
+ "reptiles-easy-12": {
+  "prompt": "Comment distingue-t-on un alligator d’un crocodile ?",
+  "options": [
+   "À son museau large et arrondi",
+   "À sa queue bien plus courte",
+   "À ses pattes palmées",
+   "À ses yeux rouges"
+  ],
+  "explanation": "Gueule fermée, on ne voit que les dents du haut chez l’alligator. Chez le crocodile, la quatrième dent du bas reste visible."
+ },
+ "reptiles-easy-13": {
+  "prompt": "Que fait la femelle du crocodile du Nil après la ponte ?",
+  "options": [
+   "Elle garde le nid",
+   "Elle mange les œufs",
+   "Elle quitte la rivière",
+   "Elle porte les œufs sur son dos"
+  ],
+  "explanation": "Elle surveille le nid environ trois mois, répond aux cris des petits, les déterre et les porte à l’eau dans sa gueule."
+ },
+ "reptiles-easy-14": {
+  "prompt": "Où la couleuvre à collier chasse-t-elle souvent ?",
+  "options": [
+   "Près de l’eau",
+   "Dans les dunes",
+   "En haut des falaises",
+   "Dans les greniers"
+  ],
+  "explanation": "Bonne nageuse, elle mange surtout des grenouilles et des crapauds. Elle n’est pas dangereuse pour l’homme."
+ },
+ "reptiles-easy-15": {
+  "prompt": "Où vivent les tortues géantes que Darwin a observées en 1835 ?",
+  "options": [
+   "Aux Galápagos",
+   "Aux Antilles",
+   "À Madagascar",
+   "Aux Canaries"
+  ],
+  "explanation": "La forme de la carapace varie selon les îles : en dôme là où l’herbe abonde, relevée à l’avant là où il faut tendre le cou."
+ },
+ "reptiles-easy-16": {
+  "prompt": "Que fait la tortue-boîte de Caroline quand elle a peur ?",
+  "options": [
+   "Elle ferme sa carapace",
+   "Elle crache de l’eau",
+   "Elle grimpe à un arbre",
+   "Elle change de couleur"
+  ],
+  "explanation": "Son plastron est articulé. Elle rentre tête et pattes, puis referme les deux moitiés comme un couvercle."
+ },
+ "reptiles-medium-01": {
+  "prompt": "Comment l’iguane marin se débarrasse-t-il du sel ?",
+  "options": [
+   "Il l’expulse par le nez",
+   "Il le stocke dans sa crête",
+   "Il transpire abondamment",
+   "Il lèche de l’eau douce"
+  ],
+  "explanation": "Des glandes près des narines filtrent le sel avalé avec les algues. Il éternue, et une croûte blanche se forme sur sa tête."
+ },
+ "reptiles-medium-02": {
+  "prompt": "Comment le basilic vert fuit-il sur une rivière ?",
+  "options": [
+   "En courant sur l’eau",
+   "En planant d’arbre en arbre",
+   "En nageant sur le dos",
+   "En flottant sur une feuille"
+  ],
+  "explanation": "Ses longs orteils frangés frappent l’eau et emprisonnent de l’air. Il court ainsi plusieurs mètres avant de s’enfoncer."
+ },
+ "reptiles-medium-03": {
+  "prompt": "Comment le diable cornu australien boit-il ?",
+  "options": [
+   "L’eau glisse jusqu’à sa bouche",
+   "Il croque des racines juteuses",
+   "Il lèche ses propres yeux",
+   "Il aspire la rosée par le nez"
+  ],
+  "explanation": "Entre ses écailles, de fines rainures conduisent jusqu’à sa bouche l’eau de pluie ou celle du sable humide. Il lui suffit de déglutir."
+ },
+ "reptiles-medium-04": {
+  "prompt": "Que projette le lézard cornu du Texas quand un canidé l’attaque ?",
+  "options": [
+   "Du sang par les yeux",
+   "De l’eau par la bouche",
+   "Du sable avec sa queue",
+   "Du venin par ses cornes"
+  ],
+  "explanation": "Le jet peut porter à plus d’un mètre. Le goût de ce sang rebute les coyotes et les renards."
+ },
+ "reptiles-medium-05": {
+  "prompt": "Où vit le tuatara, seul survivant de son ordre ?",
+  "options": [
+   "En Nouvelle-Zélande",
+   "Au Mexique",
+   "À Bornéo",
+   "En Afrique du Sud"
+  ],
+  "explanation": "Il ressemble à un lézard, mais sa lignée s’en est séparée il y a environ 250 millions d’années."
+ },
+ "reptiles-medium-06": {
+  "prompt": "Comment la tortue alligator attire-t-elle les poissons ?",
+  "options": [
+   "Avec un leurre sur sa langue",
+   "En agitant la queue",
+   "En émettant de la lumière",
+   "En remuant la vase"
+  ],
+  "explanation": "Gueule ouverte au fond de l’eau, elle fait bouger un petit appendice rose qui ressemble à un ver."
+ },
+ "reptiles-medium-07": {
+  "prompt": "Comment le serpent mangeur d’œufs d’Afrique casse-t-il la coquille ?",
+  "options": [
+   "Avec ses vertèbres",
+   "Avec ses crocs",
+   "En serrant ses anneaux",
+   "Contre une pierre"
+  ],
+  "explanation": "Presque sans dents, il avale l’œuf d’oiseau entier, le fend dans sa gorge contre des saillies osseuses, puis recrache la coquille."
+ },
+ "reptiles-medium-08": {
+  "prompt": "De quelle couleur naît un python vert ?",
+  "options": [
+   "Jaune ou rouge",
+   "Déjà vert vif",
+   "Bleu nuit",
+   "Tout blanc"
+  ],
+  "explanation": "Les jeunes sont jaunes ou rouge brique. Ils deviennent verts en grandissant, au bout de quelques mois à quelques années."
+ },
+ "reptiles-medium-09": {
+  "prompt": "Avec quoi le dragon volant plane-t-il d’un arbre à l’autre ?",
+  "options": [
+   "Une peau tendue sur ses côtes",
+   "Des plumes sur les pattes",
+   "Une queue en parachute",
+   "Des doigts palmés géants"
+  ],
+  "explanation": "Il écarte des côtes très longues, qui déploient une membrane colorée. Il peut parcourir plusieurs dizaines de mètres."
+ },
+ "reptiles-medium-10": {
+  "prompt": "Que mange surtout le gavial du Gange ?",
+  "options": [
+   "Des poissons",
+   "Des antilopes",
+   "Des fruits tombés",
+   "Des tortues adultes"
+  ],
+  "explanation": "Son museau long et étroit fend l’eau d’un coup de tête latéral. Une centaine de dents fines retiennent la prise."
+ },
+ "reptiles-medium-11": {
+  "prompt": "Pourquoi le crotale cornu avance-t-il de côté dans le désert ?",
+  "options": [
+   "Pour ne pas glisser sur le sable",
+   "Pour cacher sa tête",
+   "Pour voir ce qui arrive derrière lui",
+   "Pour refroidir son venin"
+  ],
+  "explanation": "Il ne pose que deux ou trois points du corps à la fois. Il prend ainsi appui sur le sable mou et brûlant."
+ },
+ "reptiles-medium-12": {
+  "prompt": "Pourquoi la tortue imbriquée a-t-elle été tant chassée ?",
+  "options": [
+   "Pour ses écailles",
+   "Pour ses dents",
+   "Pour son cuir tanné",
+   "Pour son venin"
+  ],
+  "explanation": "L’« écaille » des peignes et des lunettes anciennes vient de sa carapace. Son commerce international est interdit."
+ },
+ "reptiles-medium-13": {
+  "prompt": "Quel est le plus grand reptile vivant ?",
+  "options": [
+   "Le crocodile marin",
+   "La tortue luth",
+   "Le python birman",
+   "Le dragon de Komodo"
+  ],
+  "explanation": "Les plus grands mâles dépassent 6 m et approchent une tonne. L’espèce nage en mer, de l’Inde à l’Australie."
+ },
+ "reptiles-medium-14": {
+  "prompt": "Avec quoi le fouette-queue d’Égypte se défend-il à l’entrée de son terrier ?",
+  "options": [
+   "Sa queue épineuse",
+   "Un jet de venin",
+   "Ses cornes",
+   "Son cri strident"
+  ],
+  "explanation": "Il bouche l’entrée avec sa queue hérissée d’épines et en donne de grands coups. Il se nourrit surtout de plantes."
+ },
+ "reptiles-medium-15": {
+  "prompt": "Comment le poisson des sables se déplace-t-il sous le sable ?",
+  "options": [
+   "Il ondule comme un poisson",
+   "Il creuse avec son nez",
+   "Il pousse avec sa langue",
+   "Il roule sur lui-même"
+  ],
+  "explanation": "Ce scinque plaque ses pattes contre son corps et nage dans le sable. Ses écailles lisses réduisent le frottement."
+ },
+ "reptiles-medium-16": {
+  "prompt": "Que fait le scinque à langue bleue quand un prédateur l’approche ?",
+  "options": [
+   "Il lui montre sa langue",
+   "Il lui crache du venin",
+   "Il grimpe dans un arbre",
+   "Il se roule en boule"
+  ],
+  "explanation": "Il ouvre grand la gueule et étale sa langue. La surprise lui laisse le temps de s’éloigner."
+ },
+ "reptiles-hard-01": {
+  "prompt": "Quelle est la particularité du lézard Aspidoscelis uniparens ?",
+  "options": [
+   "Il n’existe que des femelles",
+   "Il vit plus de deux cents ans",
+   "Il naît sans pattes",
+   "Il respire par la peau"
+  ],
+  "explanation": "Les femelles pondent sans fécondation, et leurs filles sont des copies d’elles-mêmes."
+ },
+ "reptiles-hard-02": {
+  "prompt": "Qu’est-ce que l’œil pariétal du tuatara ?",
+  "options": [
+   "Un organe sensible à la lumière",
+   "Un faux œil dessiné sur la nuque",
+   "Une narine supplémentaire",
+   "Une oreille recouverte de peau"
+  ],
+  "explanation": "Placé sur le sommet du crâne, il a une lentille et une rétine. Il se couvre d’écailles quand le jeune grandit."
+ },
+ "reptiles-hard-03": {
+  "prompt": "Comment le caméléon panthère change-t-il de couleur ?",
+  "options": [
+   "En écartant de minuscules cristaux",
+   "En buvant davantage que d’habitude",
+   "En perdant des écailles",
+   "En rougissant comme nous"
+  ],
+  "explanation": "Des cristaux de guanine, dans la peau, réfléchissent d’autres couleurs selon leur espacement. Un mâle excité les écarte."
+ },
+ "reptiles-hard-04": {
+  "prompt": "Que se passe-t-il dans le corps d’un python birman après un grand repas ?",
+  "options": [
+   "Son cœur grossit",
+   "Son sang devient bleu",
+   "Ses os rétrécissent",
+   "Sa peau durcit"
+  ],
+  "explanation": "En deux ou trois jours, le cœur, le foie et l’intestin gagnent en volume, puis reviennent à leur taille une fois la digestion finie."
+ },
+ "reptiles-hard-05": {
+  "prompt": "Quel organe des crocodiles ressemble à celui des oiseaux ?",
+  "options": [
+   "Le cœur à quatre cavités",
+   "La langue très extensible",
+   "Le bec corné",
+   "Le jabot, qui stocke les graines"
+  ],
+  "explanation": "Les autres reptiles ont en général un cœur à trois cavités. Crocodiles et oiseaux partagent un ancêtre proche des dinosaures."
+ },
+ "reptiles-hard-06": {
+  "prompt": "Que fait la tortue crêpe quand un danger approche ?",
+  "options": [
+   "Elle se glisse dans une fissure",
+   "Elle plonge dans un étang",
+   "Elle se gonfle comme un gros ballon",
+   "Elle crache un liquide amer"
+  ],
+  "explanation": "Sa carapace plate et souple lui permet de courir vers les rochers et de s’y coincer."
+ },
+ "reptiles-hard-07": {
+  "prompt": "Pourquoi la vipère péliade vit-elle plus au nord que tout autre serpent ?",
+  "options": [
+   "Ses œufs éclosent dans son corps",
+   "Son sang contient de l’alcool",
+   "Elle chasse tout l’hiver",
+   "Elle passe l’hiver au sud"
+  ],
+  "explanation": "La femelle se chauffe au soleil avec ses petits en elle, puis met au monde des vipéreaux formés. L’espèce dépasse le cercle polaire."
+ },
+ "reptiles-hard-08": {
+  "prompt": "Comment la tortue à long cou d’Australie rentre-t-elle sa tête ?",
+  "options": [
+   "En la repliant sur le côté",
+   "En la tirant droit en arrière",
+   "En la glissant sous une patte",
+   "Elle ne peut pas la rentrer"
+  ],
+  "explanation": "Les tortues dites pleurodires replient ainsi leur cou sous le bord de la carapace. La plupart des autres le rentrent en S."
+ },
+ "reptiles-hard-09": {
+  "prompt": "Que peut faire le cobra cracheur d’Indochine avec son venin ?",
+  "options": [
+   "Le projeter vers les yeux",
+   "Le transformer en fil collant",
+   "Le verser dans l’eau",
+   "Le vaporiser sur ses œufs"
+  ],
+  "explanation": "L’orifice de ses crochets est tourné vers l’avant. Le venin provoque une forte douleur et peut abîmer la cornée."
+ },
+ "reptiles-hard-10": {
+  "prompt": "Où l’alligator de Chine passe-t-il l’hiver ?",
+  "options": [
+   "Dans un terrier qu’il creuse",
+   "Sur la glace des lacs",
+   "Dans des sources chaudes",
+   "En mer, loin des côtes"
+  ],
+  "explanation": "Ses galeries, près de l’eau, le protègent du froid. À l’état sauvage, il ne reste que dans une petite zone du bas Yangzi."
+ },
+ "reptiles-hard-11": {
+  "prompt": "À quoi servent les franges de peau du gecko volant de Kuhl ?",
+  "options": [
+   "À planer et à se camoufler",
+   "À nager entre les récifs",
+   "À capter les ultrasons",
+   "À conserver ses œufs au chaud"
+  ],
+  "explanation": "Dans le vide, elles freinent la chute. Plaquées contre l’écorce, elles effacent son ombre."
+ },
+ "reptiles-hard-12": {
+  "prompt": "Pourquoi le serpent-roi de Californie peut-il manger des crotales ?",
+  "options": [
+   "Il résiste à leur venin",
+   "Il les attaque endormis",
+   "Il leur arrache les crochets",
+   "Il ne mange que leurs œufs"
+  ],
+  "explanation": "Des composés de son sang neutralisent une bonne part du venin. Il tue sa proie en la serrant."
+ },
+ "reptiles-hard-13": {
+  "prompt": "Que fait le chuckwalla quand il se réfugie dans une fissure ?",
+  "options": [
+   "Il gonfle son corps",
+   "Il ferme l’entrée avec une pierre",
+   "Il lâche sa queue",
+   "Il se couvre de sable"
+  ],
+  "explanation": "Rempli d’air, il se coince si bien qu’un prédateur ne peut plus l’en tirer."
+ },
+ "reptiles-hard-14": {
+  "prompt": "D’où vient l’iguane à bandes Brachylophus fasciatus ?",
+  "options": [
+   "D’îles du Pacifique",
+   "De la côte du Chili",
+   "Du désert du Sonora",
+   "Des forêts de Madagascar"
+  ],
+  "explanation": "Ses plus proches parents vivent en Amérique. Comment ses ancêtres ont franchi l’océan reste débattu."
+ },
+ "reptiles-hard-15": {
+  "prompt": "Qu’est-ce qui recouvre la carapace de la tortue molle à épines ?",
+  "options": [
+   "Une peau souple",
+   "Des plaques d’os visibles",
+   "Des coquillages",
+   "Un duvet serré"
+  ],
+  "explanation": "Sans écailles dures, elle est plate, légère et nage vite. Elle respire en partie par la peau quand elle reste sous l’eau."
+ },
+ "reptiles-hard-16": {
+  "prompt": "Qu’a-t-on observé chez des boas constricteurs femelles élevés en captivité ?",
+  "options": [
+   "Des petits nés sans mâle",
+   "Un chant pour les petits",
+   "Des pontes sous l’eau",
+   "Des nids en branches"
+  ],
+  "explanation": "Cette reproduction sans fécondation, la parthénogenèse, a été confirmée par des analyses génétiques en 2010."
+ }
+}

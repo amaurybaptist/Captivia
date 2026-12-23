@@ -16,7 +16,7 @@ test.describe('Reconnaître les espèces', () => {
   });
 
   test('catalogue : les photos du chien, du chat et du gecko se chargent avec leurs crédits', async ({ page, api }) => {
-    await page.goto('/especes');
+    await page.goto('/especes?q=animal');
     const cards = page.getByTestId('species-card');
     await expect(cards).toHaveCount(3);
     for (const animal of animals) {
@@ -35,28 +35,32 @@ test.describe('Reconnaître les espèces', () => {
     await signIn(page);
     await page.goto('/mes-animaux');
     await page.locator('#animal-species').fill('gecko');
-    const choice = page.getByRole('button', { name: /Gecko Léopard/ });
-    const photo = page.getByRole('img', { name: 'Gecko Léopard', exact: true });
+    const choice = page.getByRole('option', { name: /Gecko Léopard/ });
+    // L'image est décorative : le nom est écrit à côté.
+    const photo = choice.locator('img');
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
-    await expect(page.getByRole('link', { name: 'George Chernilevsky' })).toBeVisible();
+    // Crédits réunis sous la liste : aucun lien sortant entre deux choix.
+    await page.getByText('Crédits des photos').click();
+    await expect(page.getByRole('link', { name: 'Viktor Strenada' })).toBeVisible();
     await choice.click();
     await expect(page.getByRole('button', { name: 'Suivant' })).toBeEnabled();
     await page.getByRole('button', { name: 'Suivant' }).click();
     await expect(page.getByRole('heading', { name: "Comment s'appelle-t-il ?" })).toBeVisible();
   });
 
-  test('fiche animal : le bouton vert voisin du carnet ouvre la bonne espèce sans débordement', async ({ page, api }) => {
+  test('fiche animal : l’accès à la fiche de l’espèce ouvre la bonne, sans débordement', async ({ page, api }) => {
     api.animals = [fixture<MockAnimal>('animal')];
     await signIn(page);
     if ((page.viewportSize()?.width ?? 1280) < 1024) await page.setViewportSize({ width: 320, height: 740 });
     await page.goto('/mes-animaux/animal-e2e-1');
     await expect(page.getByRole('heading', { level: 1, name: 'Kaa' })).toBeVisible();
-    const guide = page.getByRole('link', { name: 'Fiche de l’espèce', exact: true });
+    // Ordinateur : binôme latin de l'en-tête, lien nommé en entier. Téléphone : menu « Plus » de la barre d'actions.
+    const mobile = (page.viewportSize()?.width ?? 1280) < 1024;
+    if (mobile) await page.getByRole('button', { name: 'Autres actions pour Kaa' }).locator('visible=true').click();
+    const guide = (mobile ? page.getByRole('menuitem', { name: 'Fiche de l’espèce', exact: true }) : page.getByRole('link', { name: 'Fiche de l’espèce : Boa constrictor' })).locator('visible=true');
     await expect(guide).toBeVisible();
     await expect(guide).toHaveAttribute('href', '/species/2435099');
-    await expect(guide).toHaveClass(/bg-accent/);
-    expect(await guide.evaluate((link) => link.previousElementSibling?.textContent)).toMatch(/Carnet/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const rect = await guide.boundingBox();
     expect(rect!.x + rect!.width).toBeLessThanOrEqual(page.viewportSize()!.width);

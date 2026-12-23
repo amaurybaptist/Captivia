@@ -1,24 +1,26 @@
 /**
- * Données d'exemple des aperçus de la landing : trois animaux fictifs (Moka, chat ; Pixel, gecko
- * léopard ; Fleur, lapine) et une journée fixe. Dates fixes et fuseau UTC : le rendu serveur et
- * l'hydratation affichent exactement la même chose, et les captures restent stables.
+ * Données d'exemple des aperçus de l'accueil : Moka le chien, Pixel le gecko léopard et un banc de
+ * néons. Tous les jours sont **relatifs** (« hier », « dans 6 jours ») : la page est produite au build
+ * et l'aperçu reste juste quel que soit le jour où on la lit, sans rien calculer dans le navigateur.
  */
 import type { CareStatus } from '@/components/ui';
 
 export const SAMPLE_TIME_ZONE = 'UTC';
 
-/** « Aujourd'hui » des aperçus (un vendredi). */
-export const SAMPLE_TODAY = '2026-10-02';
+export const SAMPLE_DOG = 'Moka';
+export const SAMPLE_GECKO = 'Pixel';
+/** Au-delà de `WEIGHING_OLD_DAYS` (90 jours), l'app signale la pesée. */
+export const GECKO_LAST_WEIGHING_MONTHS = -4;
 
-export const SAMPLE_ANIMALS = { cat: 'Moka', gecko: 'Pixel', rabbit: 'Fleur' } as const;
-
-type CareKey = 'deworm' | 'feed' | 'terrarium' | 'weigh' | 'hay' | 'vet' | 'molt';
-type KindKey = 'medication' | 'feeding' | 'cleaning' | 'weighing' | 'vet' | 'vaccine';
+type CareKey = 'deworm' | 'feed' | 'terrarium' | 'weigh' | 'water' | 'vet' | 'molt';
+type KindKey = 'medication' | 'feeding' | 'cleaning' | 'weighing' | 'vet';
 
 export interface SampleCare {
   id: string;
-  date: string;
-  allDay?: boolean;
+  /** Écart avec aujourd'hui, en jours. */
+  day: number;
+  /** Heure « HH:mm » ; absente : soin sur la journée. */
+  time?: string;
   care: CareKey;
   kind: KindKey;
   status: CareStatus;
@@ -26,42 +28,29 @@ export interface SampleCare {
   actionable?: boolean;
 }
 
-/** Écran « Aujourd'hui » : un retard d'hier, puis la journée. */
-export const TODAY_CARE: SampleCare[] = [
-  { id: 't1', date: '2026-10-01T00:00:00Z', allDay: true, care: 'terrarium', kind: 'cleaning', status: 'overdue' },
-  { id: 't2', date: '2026-10-02T08:00:00Z', care: 'deworm', kind: 'medication', status: 'done' },
-  { id: 't3', date: '2026-10-02T12:30:00Z', care: 'feed', kind: 'feeding', status: 'due', actionable: true },
-];
-
 /** Agenda : les jours suivants. */
 export const UPCOMING_CARE: SampleCare[] = [
-  { id: 'u1', date: '2026-10-02T18:00:00Z', care: 'weigh', kind: 'weighing', status: 'due' },
-  { id: 'u2', date: '2026-10-03T00:00:00Z', allDay: true, care: 'hay', kind: 'feeding', status: 'planned' },
-  { id: 'u3', date: '2026-10-03T09:00:00Z', care: 'molt', kind: 'cleaning', status: 'planned' },
-  { id: 'u4', date: '2026-10-08T14:30:00Z', care: 'vet', kind: 'vet', status: 'planned' },
+  { id: 'u1', day: 1, care: 'water', kind: 'cleaning', status: 'planned' },
+  { id: 'u2', day: 1, time: '18:00', care: 'weigh', kind: 'weighing', status: 'planned' },
+  { id: 'u3', day: 3, time: '09:00', care: 'molt', kind: 'cleaning', status: 'planned' },
+  { id: 'u4', day: 6, time: '14:30', care: 'vet', kind: 'vet', status: 'planned' },
 ];
 
-/** Pesées de Moka sur un an (kg). */
-export const CAT_WEIGHTS = [
-  { date: '2025-10-04', kg: 4.1 },
-  { date: '2026-01-10', kg: 4.3 },
-  { date: '2026-04-12', kg: 4.2 },
-  { date: '2026-07-05', kg: 4.4 },
-  { date: '2026-09-20', kg: 4.5 },
-];
+/** Pesées de Moka sur un an (kg), de la plus ancienne à la dernière. */
+export const DOG_WEIGHTS = [28.6, 29.1, 28.9, 29.4, 29.8];
+export const LAST_WEIGHING_DAYS = -12;
+export const NEXT_VACCINE_DAYS = 6;
 
-/** Vaccins de Moka : date du dernier acte. */
-export const CAT_VACCINES = [
-  { key: 'vaccineFeline', date: '2025-10-08', status: 'dueSoon' },
-  { key: 'vaccineRabies', date: '2026-03-14', status: 'upToDate' },
+/** Fiche du gecko : sources que cite sa partie santé (`backend/prisma/enrichment/out/C002.json`). */
+export const GECKO_SHEET_SOURCES = ['merckvetmanual.com', 'rspca.org.uk'];
+
+/** Vaccins de Moka : ancienneté du dernier acte, en mois. */
+export const DOG_VACCINES = [
+  { key: 'vaccineCore', month: -12, status: 'dueSoon' },
+  { key: 'vaccineRabies', month: -7, status: 'upToDate' },
 ] as const;
 
-/** Fiche gecko léopard (valeurs usuelles des fiches d'élevage, cf. Wikipédia). */
-export const GECKO = {
-  latin: 'Eublepharis macularius',
-  authority: 'Blyth, 1854',
-  hotSpot: '30-32\u00a0°C',
-} as const;
-
-/** Auteurs fictifs des publications de la communauté. */
-export const SAMPLE_AUTHORS = { cockatiels: 'Lina', question: 'Hugo' } as const;
+/** « hier », « demain », « dans 6 jours » dans la langue de la page. */
+export function relative(locale: string, value: number, unit: 'day' | 'month', style: 'long' | 'short' = 'long'): string {
+  return new Intl.RelativeTimeFormat(locale, { numeric: 'auto', style }).format(value, unit);
+}

@@ -34,52 +34,153 @@ const number = (v: unknown, low: number, high: number): v is number =>
 const tuple = (v: unknown, low: number, high: number) =>
   Array.isArray(v) && v.length === 3 && v.every((n) => number(n, low, high));
 
-/** Bounded data only: no remote asset paths, scripts or URLs are interpreted. */
+/** Rôles visuels de l'atelier (version 3), miroir de `SceneKind` côté frontend. */
+const SCENE_KINDS = new Set([
+  'rock',
+  'live_rock',
+  'driftwood',
+  'branch',
+  'ribbon_plant',
+  'stem_plant',
+  'broad_plant',
+  'fern',
+  'moss',
+  'floating_plant',
+  'cork_hide',
+  'cave',
+  'cork_panel',
+  'dish',
+  'ledge',
+  'platform',
+  'heater',
+  'filter',
+  'pump',
+  'skimmer',
+  'lamp',
+  'uvb',
+  'led',
+  'probe',
+  'mister',
+  'wheel',
+  'nest_box',
+  'leaf_litter',
+]);
+const code = (v: unknown, max: number): v is string =>
+  text(v, max) && /^[a-z0-9_]+$/.test(v);
+
+const fail = (): never => {
+  throw new BadRequestException(
+    'Le projet d’habitat est invalide ou trop volumineux.',
+  );
+};
+
+/** Champs communs aux deux versions : taille, variante, animal, notes. */
+function validateCommon(input: Record<string, unknown>) {
+  const d = input.dimensions;
+  if (
+    !record(d) ||
+    !['width', 'depth', 'height'].every((key) => number(d[key], 10, 300)) ||
+    !Number.isSafeInteger(input.variant) ||
+    !number(input.variant, 0, 99999) ||
+    !text(input.animalId, 100) ||
+    !text(input.notes, 3000) ||
+    !Array.isArray(input.checked) ||
+    input.checked.length > 100
+  )
+    return fail();
+  return {
+    dimensions: {
+      width: d.width as number,
+      depth: d.depth as number,
+      height: d.height as number,
+    },
+    variant: input.variant,
+    animalId: input.animalId,
+    notes: input.notes,
+  };
+}
+
+/**
+ * Version 3 (atelier d'habitat) : aucun texte, seulement des codes traduits à l'affichage. `items`
+ * vaut `null` tant que la personne n'a pas modifié la disposition proposée.
+ */
+function validateStudio(
+  input: Record<string, unknown>,
+): Prisma.InputJsonObject {
+  const common = validateCommon(input);
+  const checked = input.checked as unknown[];
+  if (!code(input.speciesId, 40) || !checked.every((id) => code(id, 60)))
+    return fail();
+  const { items } = input;
+  if (items !== null && (!Array.isArray(items) || items.length > 80))
+    return fail();
+  const ids = new Set<string>();
+  const kept = (items as unknown[] | null)?.map((item) => {
+    if (
+      !record(item) ||
+      !text(item.id, 64) ||
+      !/^[a-zA-Z0-9_-]+$/.test(item.id) ||
+      ids.has(item.id) ||
+      !code(item.code, 40) ||
+      !text(item.kind, 20) ||
+      !SCENE_KINDS.has(item.kind) ||
+      !tuple(item.position, -5, 5) ||
+      !tuple(item.size, 0.003, 5) ||
+      !number(item.rotation, -7, 7) ||
+      typeof item.locked !== 'boolean' ||
+      typeof item.custom !== 'boolean'
+    )
+      return fail();
+    ids.add(item.id);
+    return {
+      id: item.id,
+      code: item.code,
+      kind: item.kind,
+      position: item.position as number[],
+      size: item.size as number[],
+      rotation: item.rotation,
+      locked: item.locked,
+      custom: item.custom,
+    };
+  });
+  return {
+    version: 3,
+    speciesId: input.speciesId,
+    ...common,
+    checked: [...new Set(checked)],
+    items: kept ?? null,
+  };
+}
+
+/**
+ * Bounded data only: no remote asset paths, scripts or URLs are interpreted.
+ * La version 2 (ancien concepteur) reste acceptée : une app mobile pas encore à jour peut en envoyer.
+ */
 export function validateHabitatSnapshot(
   input: unknown,
 ): Prisma.InputJsonObject {
-  const fail = (): never => {
-    throw new BadRequestException(
-      'Le projet d’habitat est invalide ou trop volumineux.',
-    );
-  };
   if (!record(input)) return fail();
   try {
     if (Buffer.byteLength(JSON.stringify(input), 'utf8') > 80000) return fail();
   } catch {
     return fail();
   }
+  if (input.version === 3) return validateStudio(input);
   if (
     input.version !== 2 ||
     !text(input.profileId, 30) ||
     !PROFILES.has(input.profileId)
   )
     return fail();
-  const d = input.dimensions;
-  if (
-    !record(d) ||
-    !['width', 'depth', 'height'].every((key) => number(d[key], 10, 300))
-  )
-    return fail();
-  if (
-    !Number.isSafeInteger(input.variant) ||
-    !number(input.variant, 0, 99999) ||
-    !text(input.animalId, 100) ||
-    !text(input.notes, 3000)
-  )
-    return fail();
+  const common = validateCommon(input);
   if (
     !Array.isArray(input.items) ||
     input.items.length < 1 ||
     input.items.length > 80
   )
     return fail();
-  if (
-    !Array.isArray(input.checked) ||
-    input.checked.length > 100 ||
-    !input.checked.every((id) => text(id, 100))
-  )
-    return fail();
+  const checked = input.checked as unknown[];
+  if (!checked.every((id) => text(id, 100))) return fail();
   const ids = new Set<string>();
   for (const item of input.items) {
     if (
@@ -117,15 +218,8 @@ export function validateHabitatSnapshot(
   return {
     version: 2,
     profileId: input.profileId,
-    dimensions: {
-      width: d.width as number,
-      depth: d.depth as number,
-      height: d.height as number,
-    },
-    variant: input.variant,
-    animalId: input.animalId,
-    notes: input.notes,
-    checked: [...new Set(input.checked)],
+    ...common,
+    checked: [...new Set(checked)],
     items: input.items.map((item: Record<string, unknown>) => ({
       id: item.id as string,
       kind: item.kind as string,

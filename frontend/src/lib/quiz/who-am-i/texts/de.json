@@ -1,0 +1,1955 @@
+{
+  "locale": "de",
+  "sourceSha256": "f7c3458079b2d61530db5a981c3bd022aeb119a0726215605679d57a52c542ef",
+  "riddles": {
+    "dog": {
+      "name": "Hund",
+      "aliases": [
+        "Haushund"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "Man findet mich auf der ganzen Welt, in ganz unterschiedlichen Lebensräumen, überall dort, wo Menschen leben.",
+        "size": "Unsere Größe schwankt enorm: Ausgewachsen wiegt eine unserer kleinsten Rassen 0,5 bis 3 kg, eine der größten 50 bis 79 kg.",
+        "lifespan": "Gut umsorgt, kann ich 12 Jahre und älter werden. Meist leben die Größten von uns kürzer als die Kleinen.",
+        "behaviour": "Gerüche, Körperhaltung, Stimme, Berührung: Ich kann mich auf viele Arten mitteilen. Seit Langem züchtet man mich, um Herden zu hüten, zu jagen oder Lasten zu ziehen.",
+        "feature": "Mein wilder Vorfahre ist der Grauwolf. Heute kann ich blinde Menschen führen oder mit meiner feinen Nase Sprengstoff aufspüren."
+      }
+    },
+    "cat": {
+      "name": "Katze",
+      "aliases": [
+        "Hauskatze",
+        "Stubentiger",
+        "Kater"
+      ],
+      "broad": [
+        "Katzenartige"
+      ],
+      "clues": {
+        "habitat": "Ich lebe auf allen Kontinenten außer der Antarktis, meist in der Nähe menschlicher Siedlungen.",
+        "size": "Ausgewachsen wiege ich meist zwischen 4 und 5,5 kg, so viel wie eine kleine Wassermelone.",
+        "lifespan": "In menschlicher Obhut werde ich im Schnitt etwa 14 Jahre alt.",
+        "behaviour": "Ich markiere mein Revier, indem ich mich an Gegenständen reibe und daran kratze: So hinterlasse ich meinen Duft.",
+        "feature": "Beim Gehen ziehe ich die Krallen ein, ich schlüpfe durch enge Spalten, und wenn ich zufrieden bin, kann ich schnurren."
+      }
+    },
+    "rabbit": {
+      "name": "Kaninchen",
+      "aliases": [
+        "Hauskaninchen",
+        "Wildkaninchen",
+        "Zwergkaninchen",
+        "Karnickel"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "Ich mag trockene, sandige Böden mit viel Gestrüpp, lasse mich aber auch in Stadtparks nieder.",
+        "size": "In der Natur wiege ich 1,5 bis 2,5 kg und bin 38 bis 50 cm lang. Meine Verwandten, die beim Menschen leben, können größer sein.",
+        "lifespan": "Gut untergebracht, gut ernährt und in guter Gesellschaft lebe ich meist 8 bis 12 Jahre.",
+        "behaviour": "Ich bin gern mit meinesgleichen zusammen. In der Natur lebe ich oft in einer Kolonie, in einem weit verzweigten Bau unter der Erde.",
+        "feature": "Bei Gefahr klopfe ich mit den Hinterläufen auf den Boden. Bei meinen Vorfahren in der Natur ist die Unterseite des Schwanzes weiß."
+      }
+    },
+    "guinea-pig": {
+      "name": "Meerschweinchen",
+      "aliases": [
+        "Hausmeerschweinchen",
+        "Meerli",
+        "Meeri"
+      ],
+      "broad": [
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Meine Vorfahren lebten in Graslandschaften. Heute lebe ich beim Menschen.",
+        "size": "Ausgewachsen wiege ich 700 bis 1.100 g und bin 20 bis 25 cm lang: kaum länger als ein Lineal von 20 cm, aber viel rundlicher.",
+        "lifespan": "Ich werde meist 5 bis 6 Jahre alt, manchmal auch älter.",
+        "behaviour": "Ich suche die Nähe meiner Artgenossen. Beunruhigt mich ein fremdes Geräusch, erstarre ich, bis die Gefahr vorüber ist.",
+        "feature": "Ich bin ein stämmiges Nagetier ohne Schwanz, mit kleinen Ohren wie Blütenblätter. Gibt es Futter, pfeife und zwitschere ich."
+      }
+    },
+    "syrian-hamster": {
+      "name": "Goldhamster",
+      "aliases": [
+        "Syrischer Goldhamster",
+        "Syrischer Hamster"
+      ],
+      "broad": [
+        "Hamster",
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Meine wilden Vorfahren leben in trockenen, steinigen Steppen des Nahen Ostens.",
+        "size": "Ausgewachsen bin ich 17 bis 18 cm lang und wiege 110 bis 140 g, ungefähr so viel wie eine kleine Orange.",
+        "lifespan": "Mein Leben ist kurz: 2 bis 3 Jahre.",
+        "behaviour": "Ich lebe allein und verteidige mein Revier gegen Artgenossen. Tagsüber bleibe ich im Bau, nachts ziehe ich los und lege Futtervorräte an.",
+        "feature": "Prall gefüllt machen meine riesigen Backentaschen den Kopf mehr als doppelt so breit. In der Natur ist mein Rücken hell rotbraun, mein Schwanz misst kaum 1 cm."
+      }
+    },
+    "winter-white-hamster": {
+      "name": "Dsungarischer Zwerghamster",
+      "aliases": [
+        "Dsungarischer Hamster",
+        "Dsungare",
+        "Sibirischer Zwerghamster",
+        "Sibirischer Hamster",
+        "Russischer Zwerghamster"
+      ],
+      "broad": [
+        "Hamster",
+        "Zwerghamster",
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "In der Natur lebe ich in trockenen Steppen Asiens, die im Winter verschneit sind, und manchmal in Halbwüsten.",
+        "size": "Ich bin 7 bis 9 cm lang und wiege 19 bis 45 g: Ich würde in eine Kaffeetasse passen.",
+        "lifespan": "In Menschenobhut lebe ich im Schnitt 1 bis 3 Jahre, manchmal länger.",
+        "behaviour": "Ich grabe Gänge, die bis einen Meter unter die Erde reichen. Im Winter verschließe ich alle Eingänge meines Baus bis auf einen.",
+        "feature": "Über meinen Rücken zieht sich ein dunkler Streifen. In der Natur wird mein Fell fast ganz weiß, wenn die Tage kürzer werden."
+      }
+    },
+    "roborovski-hamster": {
+      "name": "Roborowski-Zwerghamster",
+      "aliases": [
+        "Roborowski-Hamster",
+        "Roborovski-Zwerghamster",
+        "Roborovski-Hamster",
+        "Roborowski"
+      ],
+      "broad": [
+        "Hamster",
+        "Zwerghamster",
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus trockenen Gegenden Asiens mit harten Sommern und Wintern, in denen nur wenig wächst.",
+        "size": "Ich bin 7 bis 10,6 cm lang und wiege etwa 17 bis 27 g, weniger als ein kleines Hühnerei.",
+        "lifespan": "Im Labor lebten meine Artgenossen im Schnitt 26 Monate. Der bekannte Rekord in Menschenobhut liegt bei 4,8 Jahren.",
+        "behaviour": "Ich bin scheu und komme nachts heraus. In der Natur grabe ich meinen Bau in den Hang von Sanddünen.",
+        "feature": "Über jedem Auge habe ich einen weißen Fleck, wie eine Augenbraue, aber keinen Streifen auf dem Rücken. In meiner Familie mit den Backentaschen bin ich der Kleinste."
+      }
+    },
+    "mouse": {
+      "name": "Maus",
+      "aliases": [
+        "Hausmaus",
+        "Farbmaus",
+        "Weiße Maus"
+      ],
+      "broad": [
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Meine Vorfahren lebten vermutlich vom Mittelmeer bis nach China. Den Menschen bin ich in die ganze Welt gefolgt.",
+        "size": "Ohne Schwanz bin ich 6,5 bis 9,5 cm lang und wiege 12 bis 30 g: viel weniger als ein Tennisball.",
+        "lifespan": "Beim Menschen lebe ich im Schnitt 2 Jahre.",
+        "behaviour": "Ich bin vor allem nachts aktiv, klettere, springe und schwimme gut. Aus Papier oder Stofffetzen baue ich Nester, und ich entferne mich selten weit davon.",
+        "feature": "Ich bin ein kleines Nagetier mit langem, fast haarlosem Schwanz voller Schuppenringe. Die Männchen singen den Weibchen im Ultraschall vor."
+      }
+    },
+    "rat": {
+      "name": "Ratte",
+      "aliases": [
+        "Farbratte",
+        "Wanderratte",
+        "Laborratte"
+      ],
+      "broad": [
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Meine wilden Vorfahren lebten in Wäldern und Buschland Asiens. Von dort eroberten sie fast die ganze Welt, manchmal als blinde Passagiere auf Schiffen.",
+        "size": "Von der Nase bis zur Schwanzspitze messe ich fast 40 cm. Ich wiege 140 bis 500 g, höchstens so viel wie eine kleine Wasserflasche.",
+        "lifespan": "Beim Menschen lebe ich etwa 2 bis 3 Jahre, manchmal etwas länger.",
+        "behaviour": "Ich lebe in der Gruppe und bin vor allem in der Dämmerung und nachts unterwegs. Meine wilden Vorfahren graben Baue und schwimmen hervorragend.",
+        "feature": "Ich bin ein Nagetier mit nackten Ohren und nacktem Schwanz, der kürzer ist als mein Körper. Wie leicht ich lerne, hat die Psychologie gründlich erforscht."
+      }
+    },
+    "mongolian-gerbil": {
+      "name": "Mongolische Rennmaus",
+      "aliases": [
+        "Rennmaus",
+        "Mongolische Wüstenrennmaus",
+        "Wüstenrennmaus",
+        "Gerbil"
+      ],
+      "broad": [
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Steppen und äußerst trockenen Gegenden Asiens, wo der Winter lang und eisig und der Sommer glühend heiß ist.",
+        "size": "Mein Körper ist etwa 12 cm lang. Mein Schwanz kann genauso lang sein.",
+        "lifespan": "Der bekannte Rekord in Menschenobhut liegt bei 6,3 Jahren, doch meist leben wir deutlich kürzer.",
+        "behaviour": "Ich lebe mit meiner Familie in einem kleinen Bau in lockerer Erde. Damit mein Fell schön bleibt, wälze ich mich im Sand.",
+        "feature": "Ich trommle mit den Hinterfüßen, um meine Familie zu warnen. Mein Fell ist gelb mit schwarzen Haarspitzen, mein Schwanz behaart, zum Ende hin am längsten."
+      }
+    },
+    "chinchilla": {
+      "name": "Chinchilla",
+      "aliases": [
+        "Langschwanz-Chinchilla",
+        "Langschwanzchinchilla"
+      ],
+      "broad": [
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus trockenen, fast kahlen Gebirgen Südamerikas, aus über 3.000 m Höhe.",
+        "size": "Kopf und Rumpf messen zusammen 22,5 bis 38 cm. Weibchen können 800 g wiegen, Männchen dagegen nur etwa 500 g.",
+        "lifespan": "Für ein kleines Nagetier werde ich sehr alt: bis zu 20 Jahre.",
+        "behaviour": "Ich lebe in einer Kolonie und komme vor allem nachts heraus. Unterschlupf finde ich in Felsspalten, wo ich geschickt klettere und springe.",
+        "feature": "Mein Fell ist so dicht, dass aus einer einzigen Wurzel bis zu 60 Haare wachsen können. Ich habe große Ohren und bade im Staub."
+      }
+    },
+    "degu": {
+      "name": "Degu",
+      "aliases": [
+        "Gewöhnlicher Degu",
+        "Strauchratte"
+      ],
+      "broad": [
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika, aus einem recht trockenen Buschland mit mediterranem Klima.",
+        "size": "Ich wiege meist 170 bis 300 g: höchstens so viel wie eine Grapefruit.",
+        "lifespan": "Im Labor lebe ich in der Regel 5 bis 8 Jahre.",
+        "behaviour": "Ich bin vor allem tagsüber aktiv und lebe in einer kleinen Gruppe. Gemeinsam graben wir weitläufige Baue, und die Weibchen helfen einander bei der Aufzucht.",
+        "feature": "Ich bin ein gelbbraunes Nagetier mit hellem Ring um die Augen und einer auffälligen Quaste am Schwanzende. Meine Füße sind cremefarben."
+      }
+    },
+    "ferret": {
+      "name": "Frettchen",
+      "aliases": [
+        "Frett"
+      ],
+      "broad": [
+        "Marder",
+        "Marderartiger",
+        "Iltis"
+      ],
+      "clues": {
+        "habitat": "Ursprünglich ist meine Art in bewaldeten Gegenden nahe am Wasser heimisch. Heute lebe ich beim Menschen.",
+        "size": "Ohne Schwanz bin ich 33 bis 40,6 cm lang. Männchen sind größer und schwerer als Weibchen.",
+        "lifespan": "Beim Menschen lebe ich in der Regel 6 bis 10 Jahre.",
+        "behaviour": "Ich bin eine echte Schlafmütze: oft 18 bis 20 Stunden am Tag. Wach bin ich verspielt und neugierig und schlüpfe in jeden Tunnel.",
+        "feature": "Ich bin ein Fleischfresser mit langem, schlankem Körper und stamme wohl vom Iltis ab. Bin ich aufgeregt, hüpfe ich glucksend umher, als würde ich tanzen."
+      }
+    },
+    "african-pygmy-hedgehog": {
+      "name": "Weißbauchigel",
+      "aliases": [
+        "Afrikanischer Weißbauchigel",
+        "Afrikanischer Zwergigel",
+        "Afrikanischer Igel"
+      ],
+      "broad": [
+        "Igel"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von dem Kontinent, der südlich des Mittelmeers liegt, und lebe dort in warmen, trockenen Gebieten.",
+        "size": "Ausgewachsen bin ich etwa 18 bis 23 cm lang und wiege 300 bis 600 g, weniger als ein Liter Milch.",
+        "lifespan": "Im Schnitt werde ich 4 bis 6 Jahre alt.",
+        "behaviour": "Ich bin ein Einzelgänger und kann in einer Nacht mehrere Kilometer zurücklegen. Ich fresse vor allem Insekten und Spinnen.",
+        "feature": "Ich rolle mich zur Kugel und stelle meine Stacheln auf, braun oder grau mit cremefarbener Spitze. Gesicht und Unterseite tragen weiches, helles Fell."
+      }
+    },
+    "horse": {
+      "name": "Pferd",
+      "aliases": [
+        "Hauspferd",
+        "Ross",
+        "Gaul",
+        "Stute",
+        "Hengst",
+        "Wallach"
+      ],
+      "broad": [
+        "Pony",
+        "Equide"
+      ],
+      "clues": {
+        "habitat": "In der Natur mag ich kühles Grasland, Steppen und Savannen. Die Menschen haben mich fast überallhin mitgenommen.",
+        "size": "Mein Gewicht hängt stark von meiner Rasse ab: 227 bis 900 kg. Die Schwersten von uns wiegen fast so viel wie ein Kleinwagen.",
+        "lifespan": "Beim Menschen lebe ich in der Regel 25 bis 30 Jahre.",
+        "behaviour": "Ich lebe gern in der Herde. Ich schlafe in kurzen Etappen über den Tag verteilt, und das kann ich sogar im Stehen.",
+        "feature": "An jedem Fuß habe ich nur eine einzige Zehe, geschützt von einem ovalen Huf. Meine lange Mähne fällt mir über den Hals."
+      }
+    },
+    "donkey": {
+      "name": "Esel",
+      "aliases": [
+        "Hausesel",
+        "Grautier"
+      ],
+      "broad": [
+        "Equide"
+      ],
+      "clues": {
+        "habitat": "Meine wilden Vorfahren stammen aus Afrika, aus Wüsten und Gebirgen. Die Menschen haben mich später in die ganze Welt mitgenommen.",
+        "size": "Mein Widerrist, also die Stelle über den Schultern, liegt bei 110 bis 140 cm: etwa so hoch, wie ein Grundschulkind groß ist.",
+        "lifespan": "Ich kann sehr alt werden: In Menschenobhut sollen die Ältesten von uns 47 bis 50 Jahre erreicht haben.",
+        "behaviour": "Ich bin vorsichtig und prüfe erst, was mich beunruhigt, bevor ich reagiere. Auf kleinen Hufen gehe ich trittsicher durchs Gebirge, oft mit Lasten beladen.",
+        "feature": "Ich habe sehr große Ohren, und mein Ruf dauert oft rund zwanzig Sekunden. Man kann ihn mehr als 3 km weit hören."
+      }
+    },
+    "sheep": {
+      "name": "Schaf",
+      "aliases": [
+        "Hausschaf",
+        "Mutterschaf",
+        "Widder",
+        "Schafbock"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "Ich lebe fast überall, wo Menschen leben, von Bergwäldern bis in Wüstengebiete.",
+        "size": "Je nach Rasse bin ich an den Schultern 65 bis 127 cm hoch und wiege 20 bis 200 kg.",
+        "lifespan": "Ich lebe meist 10 bis 12 Jahre, und manche von uns werden 20 Jahre alt.",
+        "behaviour": "Ich fresse vor allem Gras und ziehe mit meiner Herde umher. Von den anderen getrennt, leide ich unter großem Stress: Ich rufe und scharre am Boden.",
+        "feature": "Mein krauses Haar ist die meistgenutzte Tierfaser der Welt: Man schert es und macht Kleidung daraus. Mein Junges heißt Lamm."
+      }
+    },
+    "alpaca": {
+      "name": "Alpaka",
+      "aliases": [
+        "Alpaca"
+      ],
+      "broad": [
+        "Kamel",
+        "Neuweltkamel",
+        "Kleinkamel"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von den Hochebenen Südamerikas, wo es nachts frieren kann. Ich halte mich gern in der Nähe von Feuchtgebieten auf.",
+        "size": "Ausgewachsen wiege ich 55 bis 65 kg, etwa so viel wie ein eher leichter erwachsener Mensch.",
+        "lifespan": "In Menschenobhut lebe ich etwa 20 Jahre.",
+        "behaviour": "Ich lebe in der Herde, manchmal mit Ziegen und Schafen. Überrascht mich eine Gefahr, richte ich mich auf und drehe die Ohren in ihre Richtung.",
+        "feature": "Ich bin das kleinste der domestizierten Kamele und habe keinen Höcker. Mein begehrtes Haar ist beim Typ Huacaya gekräuselt, beim Typ Suri seidig."
+      }
+    },
+    "llama": {
+      "name": "Lama",
+      "aliases": [],
+      "broad": [
+        "Kamel",
+        "Neuweltkamel",
+        "Kleinkamel"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus dem Hochgebirge und von den Hochebenen Südamerikas, wo Gras und Büsche wachsen.",
+        "size": "An den Schultern bin ich etwa 1,21 m hoch und wiege 130 bis 155 kg, ungefähr so viel wie zwei erwachsene Menschen.",
+        "lifespan": "Gut umsorgt, kann ich über 20 Jahre alt werden, die meisten von uns leben aber etwa 15 Jahre.",
+        "behaviour": "Ich lebe in der Gruppe, mit bis zu rund zwanzig Tieren. Bedroht mich ein Raubtier, kann ich angreifen, treten, beißen und spucken.",
+        "feature": "Ich bin das größte Kamel Südamerikas. Meine Ohren sind geformt wie Bananen, und lange Zeit habe ich in den Anden Lasten getragen."
+      }
+    },
+    "sugar-glider": {
+      "name": "Kurzkopfgleitbeutler",
+      "aliases": [
+        "Sugar Glider",
+        "Kurzkopf-Gleitbeutler"
+      ],
+      "broad": [
+        "Gleitbeutler",
+        "Beuteltier"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Australien und Neuguinea, wo ich in Wäldern aller Art lebe.",
+        "size": "Mein Körper ist 12 bis 32 cm lang, mein Schwanz 15 bis 48 cm.",
+        "lifespan": "Ich wiege höchstens rund 160 g, kann aber 4 bis 15 Jahre alt werden.",
+        "behaviour": "Ich bin nachts unterwegs und lebe mit meiner Familie in den Bäumen: Bis zu sieben Erwachsene und ihre Jungen teilen sich ein Nest. Ich liebe den Saft der Eukalyptusbäume.",
+        "feature": "Eine dünne Haut spannt sich zwischen meinen Vorder- und Hinterbeinen: Damit segle ich bis zu 45 m weit. Unsere Weibchen haben am Bauch eine Tasche für die Jungen."
+      }
+    },
+    "capybara": {
+      "name": "Capybara",
+      "aliases": [
+        "Wasserschwein"
+      ],
+      "broad": [
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Ich lebe auf überfluteten Wiesen, am Rand von Sümpfen oder in Wäldern nahe an Flüssen und Seen.",
+        "size": "Ich wiege 35 bis 66 kg, bin etwa 1,2 m lang und an den Schultern bis zu 0,6 m hoch, wie ein großer Hund.",
+        "lifespan": "In der Natur lebe ich im Schnitt etwa 6 Jahre. In Menschenobhut kann ich 12 Jahre erreichen.",
+        "behaviour": "Ich lebe in einer Gruppe von etwa zehn Erwachsenen. In den heißen Stunden bleibe ich im kühlen Nass, und bei Gefahr warne ich die anderen mit einem Bellen.",
+        "feature": "Unter allen Nagetieren bin ich das größte. Ich habe einen Körper wie ein Fass, keinen Schwanz und Füße mit Ansätzen von Schwimmhäuten."
+      }
+    },
+    "meerkat": {
+      "name": "Erdmännchen",
+      "aliases": [
+        "Surikate",
+        "Suricate"
+      ],
+      "broad": [
+        "Manguste"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in offenen, trockenen Ebenen mit Gras und Büschen.",
+        "size": "Ohne Schwanz bin ich 24,5 bis 29 cm lang und wiege etwas mehr als 700 g, weniger als eine volle Milchpackung.",
+        "lifespan": "In der Natur lebe ich 5 bis 15 Jahre. In Menschenobhut liegt der Rekord bei 20,6 Jahren.",
+        "behaviour": "Ich lebe in einer Gruppe mit manchmal bis zu 50 Tieren. Meine Beute grabe ich aus dem Boden, sogar Skorpione.",
+        "feature": "Während meine Sippe Futter sucht, hält einer von uns Wache, aufrecht auf einem erhöhten Platz. Um die Augen habe ich schwarze Ringe."
+      }
+    },
+    "red-squirrel": {
+      "name": "Eichhörnchen",
+      "aliases": [
+        "Europäisches Eichhörnchen",
+        "Eurasisches Eichhörnchen",
+        "Rotes Eichhörnchen",
+        "Eichkätzchen",
+        "Eichkater",
+        "Eichkatzerl"
+      ],
+      "broad": [
+        "Hörnchen",
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in den Wäldern nördlich des Mittelmeers und im Norden Asiens, am liebsten dort, wo hohe, alte Bäume stehen.",
+        "size": "Ich wiege 250 bis 340 g, ungefähr so viel wie eine kleine Konservendose. Mein Schwanz ist fast so lang wie mein Körper.",
+        "lifespan": "In Menschenobhut kann ich 10 bis 12 Jahre alt werden. In der Natur leben die meisten von uns viel kürzer.",
+        "behaviour": "Ich verbringe fast mein ganzes Leben auf Bäumen und halte keinen Winterschlaf. Als Vorrat vergrabe ich Nüsse und andere Baumfrüchte.",
+        "feature": "Ich habe einen langen, buschigen Schwanz und Haarpinsel an den Ohren. Mein Rücken ist hell fuchsfarben bis schwarz, die Unterseite weiß oder cremefarben."
+      }
+    },
+    "raccoon": {
+      "name": "Waschbär",
+      "aliases": [
+        "Nordamerikanischer Waschbär"
+      ],
+      "broad": [
+        "Kleinbär"
+      ],
+      "clues": {
+        "habitat": "Ich mag feuchte Wälder, komme aber auch an vielen anderen Orten zurecht, sogar mitten unter Menschen.",
+        "size": "Ich wiege meist 6 bis 7 kg, etwa so viel wie eine große Wassermelone. Männchen sind oft schwerer.",
+        "lifespan": "In der Natur kann ich 16 Jahre alt werden, doch die meisten von uns sterben sehr jung. In Menschenobhut wurde ein Tier 21 Jahre alt.",
+        "behaviour": "Ich lebe meist allein und bin nachts aktiv. Ich klettere geschickt und brauche immer eine Wasserstelle in der Nähe.",
+        "feature": "Ich trage eine schwarze Maske über den Augen und schwarze Ringe am buschigen Schwanz. Meine Vorderpfoten ähneln schmalen Menschenhänden."
+      }
+    },
+    "eurasian-otter": {
+      "name": "Fischotter",
+      "aliases": [
+        "Otter",
+        "Eurasischer Fischotter",
+        "Europäischer Fischotter"
+      ],
+      "broad": [
+        "Marder",
+        "Marderartiger"
+      ],
+      "clues": {
+        "habitat": "Man findet mich in weiten Teilen des Kontinents nördlich des Mittelmeers, in Asien und in Nordafrika, immer nahe am Wasser.",
+        "size": "Mein Körper kann 90 cm messen, dazu kommt ein Schwanz von bis zu 45 cm. Ich wiege im Schnitt 7 bis 12 kg.",
+        "lifespan": "In der Natur lebe ich im Schnitt oft nur 3 bis 4 Jahre. Der Rekord in Menschenobhut liegt bei 18,2 Jahren.",
+        "behaviour": "Ich bin eher ein Einzelgänger, unterwegs vor allem in der Dämmerung und nachts. Meine Beute hat Flossen und Schuppen, und manchmal rutsche ich bäuchlings über Schlamm oder Schnee.",
+        "feature": "Ich habe Schwimmhäute zwischen den Zehen und ein sehr dichtes Fell, das meine Haut trocken hält. Unter Wasser verschließe ich Nase und Ohren."
+      }
+    },
+    "ring-tailed-lemur": {
+      "name": "Katta",
+      "aliases": [],
+      "broad": [
+        "Lemur",
+        "Maki",
+        "Halbaffe",
+        "Primat"
+      ],
+      "clues": {
+        "habitat": "Ich lebe auf einer großen Insel, in Wäldern und Dickichten, oft in der Nähe von Flüssen.",
+        "size": "Mein Körper misst 39 bis 46 cm, mein noch längerer Schwanz 56 bis 63 cm. Ich wiege etwa 2,2 kg.",
+        "lifespan": "Ich werde in der Regel bis zu 16 Jahre alt, und der Älteste von uns erreichte in Menschenobhut 33 Jahre.",
+        "behaviour": "Ich lebe in einem Trupp von 15 bis 20 Tieren. Bei uns haben alle Weibchen das Sagen über die Männchen.",
+        "feature": "Vom Ansatz bis zur Spitze ist mein Schwanz schwarz und weiß geringelt. Will ich mich mit einem Rivalen messen, parfümiere ich den Schwanz und wedle ihm damit entgegen."
+      }
+    },
+    "crested-porcupine": {
+      "name": "Gewöhnliches Stachelschwein",
+      "aliases": [
+        "Stachelschwein",
+        "Nordafrikanisches Stachelschwein"
+      ],
+      "broad": [
+        "Nagetier"
+      ],
+      "clues": {
+        "habitat": "Man findet mich in Wäldern ebenso wie in felsigen Gegenden, auf Feldern oder in Sandwüsten.",
+        "size": "Mein Körper ist 60 bis 93 cm lang, mein Schwanz dagegen nur 8 bis 17 cm.",
+        "lifespan": "In Menschenobhut kann ich bis zu 28 Jahre alt werden: einer der Rekorde unter den Nagetieren.",
+        "behaviour": "Ich komme nur nachts heraus. Meine kleine Familie, ein Paar mit seinen Jungen, teilt sich einen großen Bau. Ich nage an Knochen, um meine Schneidezähne zu schärfen.",
+        "feature": "Meine langen, hell und dunkel geringelten Spieße werden bis etwa 35 cm lang. Bei Gefahr stelle ich sie auf, rassle damit und greife rückwärts an."
+      }
+    },
+    "budgerigar": {
+      "name": "Wellensittich",
+      "aliases": [
+        "Welli"
+      ],
+      "broad": [
+        "Sittich",
+        "Papagei"
+      ],
+      "clues": {
+        "habitat": "In der Natur lebe ich vor allem im trockenen Landesinneren Australiens, zwischen Busch und Grasland.",
+        "size": "Mit Schwanz bin ich 18 bis 20 cm lang, und meine Verwandten in der Natur wiegen nur 30 bis 40 g.",
+        "lifespan": "Der gemeldete Rekord in Menschenobhut liegt bei 21 Jahren, ein Alter, das die meisten von uns nicht erreichen.",
+        "behaviour": "Ich ziehe in großen Schwärmen dem Futter hinterher. Ich knabbere Samen und kann lernen, die menschliche Stimme nachzuahmen.",
+        "feature": "In der Natur bin ich grün und gelb, mit schwarzen Bogenlinien auf Nacken, Rücken und Flügeln. Über dem Schnabel ist die Haut beim Männchen oft blau."
+      }
+    },
+    "cockatiel": {
+      "name": "Nymphensittich",
+      "aliases": [
+        "Nymphe"
+      ],
+      "broad": [
+        "Sittich",
+        "Papagei",
+        "Kakadu"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Australien. Ich mag offene Landschaften mit einer Süßwasserstelle in der Nähe.",
+        "size": "Ich bin 30 bis 33 cm lang, doch die Hälfte davon ist Schwanz. Ich wiege etwa 80 g.",
+        "lifespan": "In der Natur lebe ich 10 bis 14 Jahre. In Menschenobhut kann ich älter werden: Als Rekord werden 36 Jahre genannt.",
+        "behaviour": "Zum Fressen und Umherziehen schließe ich mich einer Gruppe an. Ich bin scheu, ergreife bei Gefahr immer die Flucht und fliege schneller als 64 km/h.",
+        "feature": "Ich habe einen orangefarbenen Fleck auf der Wange, einen spitzen Schwanz und eine Haube, die meine Stimmung verrät: Steht sie steil, bin ich überrascht."
+      }
+    },
+    "canary": {
+      "name": "Kanarienvogel",
+      "aliases": [
+        "Kanari",
+        "Kanarie",
+        "Kanarengirlitz"
+      ],
+      "broad": [
+        "Singvogel",
+        "Girlitz",
+        "Finkenvogel"
+      ],
+      "clues": {
+        "habitat": "Meine wilden Vorfahren leben auf Inseln im Atlantischen Ozean. Ich selbst lebe seit Jahrhunderten beim Menschen.",
+        "size": "Ich bin meist 13 bis 15 cm lang und wiege 15 bis 20 g, so viel wie drei oder vier Blatt Papier.",
+        "lifespan": "Gut untergebracht und gut versorgt, lebe ich in der Regel 7 bis 15 Jahre.",
+        "behaviour": "Ich bin eher ein Einzelgänger und mache mir nicht viel aus Streicheleinheiten. Als Männchen verteidige ich mein Revier schon am frühen Morgen mit Musik.",
+        "feature": "Früher nahm man mich mit in die Kohlegruben, um giftige Gase aufzuspüren. Mein bekanntester Farbton, ein leuchtendes Gelb, ist nach mir benannt."
+      }
+    },
+    "african-grey": {
+      "name": "Graupapagei",
+      "aliases": [
+        "Kongo-Graupapagei",
+        "Afrikanischer Graupapagei",
+        "Jako"
+      ],
+      "broad": [
+        "Papagei"
+      ],
+      "clues": {
+        "habitat": "Mein üblicher Lebensraum ist der feuchte Tieflandwald der Tropen. Man sieht mich auch in Mangroven und Gärten.",
+        "size": "Vom Kopf bis zum Schwanz messe ich etwa 33 cm, etwas mehr als ein langes Schullineal, bei etwa 400 g.",
+        "lifespan": "In Menschenobhut lebe ich im Schnitt 45 Jahre und kann 60 werden: Wer mich aufnimmt, bindet sich für Jahrzehnte.",
+        "behaviour": "Ich schlafe in großen, lauten Schwärmen auf Bäumen. Ich ahme Geräusche nach, und meine Fähigkeiten gehen weit über das bloße Nachsprechen von Wörtern hinaus.",
+        "feature": "Mein Gefieder hat die Farbe von Asche, mein Gesicht ist weiß und nackt, und mein roter Schwanz sticht aus allem heraus."
+      }
+    },
+    "fischer-lovebird": {
+      "name": "Pfirsichköpfchen",
+      "aliases": [
+        "Fischers Unzertrennlicher",
+        "Agapornis fischeri"
+      ],
+      "broad": [
+        "Unzertrennlicher",
+        "Agapornide",
+        "Papagei"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in den Savannen und Trockenwäldern Ostafrikas, in 1.100 bis 2.000 m Höhe.",
+        "size": "Ich bin etwa 13 bis 15 cm lang und wiege 42 bis 58 g, ungefähr so viel wie ein kleines Hühnerei.",
+        "lifespan": "In Menschenobhut kann ich 15 Jahre und älter werden.",
+        "behaviour": "Ich fliege schnell, im dichten Schwarm, und rufe mit schriller Stimme. Meinem Partner bin ich ein Leben lang treu und suche ständig seine Nähe.",
+        "feature": "Um meine Augen liegt ein Ring aus weißer Haut. Mein Schnabel ist rot, mein Gesicht orange, mein Scheitel olivgrün und mein Körper leuchtend grün."
+      }
+    },
+    "rosy-faced-lovebird": {
+      "name": "Rosenköpfchen",
+      "aliases": [
+        "Rosenpapagei",
+        "Agapornis roseicollis"
+      ],
+      "broad": [
+        "Unzertrennlicher",
+        "Agapornide",
+        "Papagei"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus trockenen Gegenden im Südwesten Afrikas, manchmal am Rand der Wüste, aber nie weit vom Wasser.",
+        "size": "Ich bin etwa 15 bis 18 cm lang, viel kürzer als ein langes Schullineal, und wiege ungefähr 55 g.",
+        "lifespan": "Aus Menschenobhut wurden 34 Jahre gemeldet, aber nie bestätigt. So alt werden die meisten von uns bei Weitem nicht.",
+        "behaviour": "Ich bin tagsüber in kleinen Schwärmen von 5 bis 20 Tieren unterwegs und klettere mit Schnabel und Füßen an Mauern hoch. Ist es kalt, rücken wir eng zusammen.",
+        "feature": "Mein Gesicht ist lachsfarben, mein Bürzel leuchtend blau. Das Weibchen steckt sich Rindenstreifen ins Gefieder und trägt sie so zum Nest."
+      }
+    },
+    "ring-necked-parakeet": {
+      "name": "Halsbandsittich",
+      "aliases": [
+        "Kleiner Alexandersittich"
+      ],
+      "broad": [
+        "Sittich",
+        "Papagei",
+        "Edelsittich"
+      ],
+      "clues": {
+        "habitat": "Ich komme ursprünglich aus Afrika und Asien und passe mich fast überall an: in Wäldern, Savannen, Feldern und sogar in Großstädten.",
+        "size": "Ich bin 37 bis 43 cm lang, doch mein spitzer Schwanz macht allein mehr als die Hälfte aus.",
+        "lifespan": "In Menschenobhut kann ich sehr alt werden: bis zu 34 Jahre.",
+        "behaviour": "Ich lebe in der Gruppe und niste in fertigen Höhlen, oft von Spechten gezimmert. Aus Käfigen entflogen, ist meine Art in Frankreich und Belgien heimisch geworden.",
+        "feature": "Mein ganzer Körper ist grün, mein Schnabel rötlich. Das erwachsene Männchen trägt einen dunklen Ring rund um Kehle und Nacken, das Weibchen nicht."
+      }
+    },
+    "blue-yellow-macaw": {
+      "name": "Gelbbrustara",
+      "aliases": [
+        "Blaugelber Ara",
+        "Ararauna",
+        "Gelbbrust-Ara"
+      ],
+      "broad": [
+        "Ara",
+        "Papagei"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Südamerika, vor allem in tropischen Wäldern nahe an Sümpfen und Flüssen.",
+        "size": "Vom Schnabel bis zur Schwanzspitze messe ich 81 bis 91 cm, und ich wiege 0,9 bis 1,8 kg.",
+        "lifespan": "Ich kann bis zu 50 Jahre alt werden, in der Natur wie in Menschenobhut.",
+        "behaviour": "Ich fliege zu zweit, so dicht neben meinem Partner, dass sich unsere Flügel fast berühren. Bei der kleinsten Gefahr fliege ich laut schreiend auf.",
+        "feature": "Mein Rücken ist azurfarben, mein Bauch leuchtet wie eine Sonnenblume. Meine Stirn ist grün, meine Kehle schwarz, und feine Federlinien ziehen über mein weißes Gesicht."
+      }
+    },
+    "scarlet-macaw": {
+      "name": "Scharlachara",
+      "aliases": [
+        "Hellroter Ara",
+        "Arakanga"
+      ],
+      "broad": [
+        "Ara",
+        "Papagei"
+      ],
+      "clues": {
+        "habitat": "Ich wohne ganz oben in den Baumkronen feuchter Tropenwälder, vom Süden Mexikos bis nach Südamerika.",
+        "size": "Ich bin etwa 89 cm lang, davon ist ein Drittel bis die Hälfte Schwanz, und wiege ungefähr 1,2 kg.",
+        "lifespan": "Ich lebe meist 40 bis 50 Jahre. In Menschenobhut können die Größten meiner Familie 75 Jahre erreichen.",
+        "behaviour": "Ich bleibe mein Leben lang beim selben Partner. Um uns Zuneigung zu zeigen, lecken wir uns das Gesicht und putzen einander das Gefieder.",
+        "feature": "Kopf und Schultern leuchten in Zinnober. Quer über meine Flügel zieht sich ein gelbes Band, und ihre Spitzen sind blau."
+      }
+    },
+    "zebra-finch": {
+      "name": "Zebrafink",
+      "aliases": [],
+      "broad": [
+        "Prachtfink",
+        "Singvogel"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Australien, wo ich weite, trockene Flächen mit ein paar Büschen und kleinen Bäumen bewohne.",
+        "size": "Ich bin 10 bis 11 cm lang und wiege etwa 12 g, ungefähr so viel wie zweieinhalb Blatt Papier.",
+        "lifespan": "In der Natur lebe ich 2 bis 3 Jahre. In Menschenobhut sind es eher 5 bis 7 Jahre.",
+        "behaviour": "Ich lebe in Schwärmen von rund hundert Vögeln und picke Samen. Die Mitglieder meiner Gruppe erkenne ich an ihrem Gesang.",
+        "feature": "Das Männchen hat einen roten Schnabel, leuchtend orange Wangen und schwarzweiße Muster. In sein Lied streut es kleine Pieptöne ein."
+      }
+    },
+    "gouldian-finch": {
+      "name": "Gouldamadine",
+      "aliases": [
+        "Gould-Amadine",
+        "Goulds Amadine"
+      ],
+      "broad": [
+        "Amadine",
+        "Prachtfink",
+        "Singvogel"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus den tropischen Savannen Nordaustraliens mit hohem Gras und vereinzelten Bäumen.",
+        "size": "Ich bin 12 bis 15 cm lang und wiege 12 bis 16 g: Eine Handvoll Vögel wie ich bringt keine 100 g auf die Waage.",
+        "lifespan": "In der Natur lebe ich 4 bis 6 Jahre. In Menschenobhut kann ich 8 bis 10 Jahre erreichen.",
+        "behaviour": "Ich fresse Samen und schließe mich großen Schwärmen an, in denen auch andere Arten fliegen. In der Trockenzeit ziehe ich dorthin, wo es Wasser und Futter gibt.",
+        "feature": "Bei meiner Art kann der Kopf rot, schwarz oder gelb sein. Das Männchen hat eine violette Brust, dazu ein Gefieder in Grün, Gelb und Schwarz."
+      }
+    },
+    "hen": {
+      "name": "Huhn",
+      "aliases": [
+        "Haushuhn",
+        "Henne",
+        "Legehenne"
+      ],
+      "broad": [
+        "Geflügel",
+        "Hahn",
+        "Hähnchen"
+      ],
+      "clues": {
+        "habitat": "Mein wilder Vorfahre lebt in den Wäldern Süd- und Südostasiens. Ich selbst lebe fast überall auf der Welt beim Menschen.",
+        "size": "Mein Gewicht hängt stark von meiner Rasse ab. Im Schnitt wiegt meine Art etwa 2,6 kg, etwas weniger als zwei große Wasserflaschen.",
+        "lifespan": "Ich werde je nach Rasse meist 5 bis 10 Jahre alt.",
+        "behaviour": "Ich lebe in einer Gruppe mit fester Rangordnung: Die Ranghöchsten dürfen zuerst ans Futter und bekommen die besten Nestplätze.",
+        "feature": "Ich trage einen fleischigen Kamm auf dem Kopf und zwei Hautlappen unter dem Schnabel. Manche von uns bringen es auf mehr als 300 Eier im Jahr."
+      }
+    },
+    "japanese-quail": {
+      "name": "Japanwachtel",
+      "aliases": [
+        "Japanische Wachtel",
+        "Legewachtel"
+      ],
+      "broad": [
+        "Wachtel"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Ostasien. Ich mag Wiesen, Flussufer und bestellte Felder.",
+        "size": "In der Natur wiege ich 90 bis 100 g, so viel wie eine Tafel Schokolade. Beim Menschen bin ich oft etwas schwerer.",
+        "lifespan": "Mein Leben ist recht kurz: In Menschenobhut werden im Durchschnitt 6 Jahre genannt.",
+        "behaviour": "Ich lebe am Boden, versteckt im dichten Bewuchs. Jeden Tag nehme ich viele Staubbäder und schüttle danach mein Gefieder aus.",
+        "feature": "Ich bin eine kleine, braun gesprenkelte Kugel, gezüchtet wegen meiner marmorierten Eier von etwa 10 g. Anders als bei meiner europäischen Verwandten ist die Kehle des Männchens zur Brutzeit rostrot."
+      }
+    },
+    "mandarin-duck": {
+      "name": "Mandarinente",
+      "aliases": [],
+      "broad": [
+        "Ente"
+      ],
+      "clues": {
+        "habitat": "Ich komme ursprünglich aus Ostasien. Ich halte mich an Waldteichen und felsigen Bächen auf.",
+        "size": "Ich bin 41 bis 49 cm lang, bei 65 bis 75 cm Flügelspannweite, und wiege etwa 430 bis 690 g.",
+        "lifespan": "Ich lebe oft 6 bis 7 Jahre. In der Natur wurden dank Beringung etwas mehr als 10 Jahre nachgewiesen.",
+        "behaviour": "Ich bin scheu, verstecke mich unter Zweigen und sitze tagsüber auf Ästen. Ich niste in einer Baumhöhle, aus der meine Jungen kurz nach dem Schlüpfen springen.",
+        "feature": "Im Prachtkleid stellt das Männchen auf dem Rücken zwei orange Federn auf, geformt wie Segel. Sein Schnabel ist rot, über dem Auge liegt eine breite weiße Sichel."
+      }
+    },
+    "blue-peafowl": {
+      "name": "Blauer Pfau",
+      "aliases": [
+        "Pfau",
+        "Indischer Pfau"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "Ich stamme aus dem Süden Asiens, vor allem aus lichten Wäldern, deren Bäume ihr Laub abwerfen. Gehalten werde ich in vielen Ländern.",
+        "size": "Ich wiege 2,7 bis 6 kg, und meine ausgebreiteten Flügel messen von Spitze zu Spitze 1,4 bis 1,6 m.",
+        "lifespan": "In Menschenobhut lebe ich im Schnitt etwa 16 Jahre und höchstens 23 Jahre.",
+        "behaviour": "Ich bin tagsüber aktiv und flüchte zu Fuß ins Gebüsch. Abends steige ich von Ast zu Ast, um ganz oben in Sicherheit zu schlafen.",
+        "feature": "Als Männchen habe ich einen saphirfarbenen Hals und eine lange Schleppe voller Flecken, die wie Augen aussehen. Ich öffne sie zu einem großen Fächer."
+      }
+    },
+    "golden-pheasant": {
+      "name": "Goldfasan",
+      "aliases": [],
+      "broad": [
+        "Fasan"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus den Bergwäldern im Westen Chinas. Inzwischen hat man mich in vielen anderen Ländern angesiedelt.",
+        "size": "Als Männchen bin ich etwa 100 cm lang, zwei Drittel davon Schwanz, und wiege nur 500 bis 700 g. Das Weibchen ist kleiner.",
+        "lifespan": "In der Natur lebe ich schätzungsweise 5 bis 6 Jahre. In Menschenobhut sind es bei guter Pflege oft 10 bis 15 Jahre.",
+        "behaviour": "Ich fliege unbeholfen und nur kurze Stücke: Lieber laufe ich davon und verstecke mich. Mein Futter suche ich am Boden, nachts aber schlafe ich auf Ästen.",
+        "feature": "Als Männchen bin ich leuchtend rot, mit einer Haube wie reifer Weizen und einem orange-schwarzen Umhang. Fächere ich ihn auf, sieht man nur noch meine Augen."
+      }
+    },
+    "galah": {
+      "name": "Rosakakadu",
+      "aliases": [
+        "Galah"
+      ],
+      "broad": [
+        "Kakadu",
+        "Papagei"
+      ],
+      "clues": {
+        "habitat": "Ich lebe fast überall in Australien, in offenen Landschaften mit einigen Bäumen und bis in die Großstädte hinein.",
+        "size": "Ich bin etwa 35 cm lang und wiege 270 bis 350 g, ungefähr so viel wie eine volle Getränkedose.",
+        "lifespan": "In der Natur werde ich selten 20 Jahre alt. In Menschenobhut lebte einer von uns 40 Jahre, genannt werden sogar 72, allerdings ohne Gewähr.",
+        "behaviour": "Morgens und am späten Nachmittag suche ich am Boden nach Samen, in Schwärmen von 10 bis 1.000 Vögeln. Zum Zeitvertreib rupfe ich Blätter von den Bäumen.",
+        "feature": "Mein Rücken ist silbergrau. Gesicht und Brust haben die Farbe eines Erdbeerbonbons, darüber sitzt eine kurze, hellere Haube, die ich aufstellen kann."
+      }
+    },
+    "green-cheeked-conure": {
+      "name": "Grünwangen-Rotschwanzsittich",
+      "aliases": [
+        "Molinasittich",
+        "Molina-Rotschwanzsittich",
+        "Grünwangensittich"
+      ],
+      "broad": [
+        "Rotschwanzsittich",
+        "Sittich",
+        "Papagei",
+        "Pyrrhura"
+      ],
+      "clues": {
+        "habitat": "Ich lebe das ganze Jahr über in dichten Wäldern Südamerikas, von Bolivien bis Argentinien.",
+        "size": "Ich bin 25 bis 26 cm lang und wiege 62 bis 81 g: weniger als eine Tafel Schokolade.",
+        "lifespan": "Gut versorgt, kann ich in Menschenobhut 25 bis 30 Jahre alt werden. Allzu oft sind es im Schnitt nur etwa 10, weil Pflege und gutes Futter fehlen.",
+        "behaviour": "Ich lebe in Schwärmen von 10 bis 20 Tieren, und man sieht mich selten allein. Tagsüber aktiv, verbringe ich die meiste Zeit hoch oben in großen Bäumen.",
+        "feature": "Braune oder graue Stirn, weißer Ring um die Augen, hinten lange, kirschfarbene Federn: In meiner Familie kleiner Papageien gelte ich als der Leiseste."
+      }
+    },
+    "sulphur-crested-cockatoo": {
+      "name": "Gelbhaubenkakadu",
+      "aliases": [
+        "Großer Gelbhaubenkakadu"
+      ],
+      "broad": [
+        "Kakadu",
+        "Papagei"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in den Wäldern und Savannen im Norden und Osten Australiens und auch in den Parks der Städte.",
+        "size": "Ich bin 44 bis 55 cm lang und wiege im Schnitt 800 g, etwas weniger als eine Literpackung Milch.",
+        "lifespan": "In der Natur lebe ich im Schnitt etwa 40 Jahre. In Menschenobhut wurde einer von uns im Londoner Zoo über 57 Jahre alt.",
+        "behaviour": "Frisst mein Schwarm am Boden, halten Wächter in den Bäumen Ausschau. Mein heiserer Schrei ist sehr weit zu hören.",
+        "feature": "Ich bin ganz weiß, mit langen, schwefelfarbenen Federn auf dem Kopf, die ich nach Belieben aufstelle. In Sydney habe ich gelernt, Mülltonnen zu öffnen."
+      }
+    },
+    "senegal-parrot": {
+      "name": "Senegalpapagei",
+      "aliases": [],
+      "broad": [
+        "Papagei",
+        "Langflügelpapagei"
+      ],
+      "clues": {
+        "habitat": "Ich lebe am Rand der Savannen in West- und Zentralafrika. Ich niste in Bäumen.",
+        "size": "Ich bin 20 bis 25 cm lang und wiege etwa 150 g, ungefähr so viel wie ein Apfel.",
+        "lifespan": "Ich lebe im Schnitt 25 bis 30 Jahre. In Menschenobhut hat einer von uns 40 Jahre erreicht.",
+        "behaviour": "Man sieht mich allein, zu zweit oder im kleinen Schwarm. Beim Menschen kann ich eine quietschende Tür oder ein klingelndes Telefon nachahmen.",
+        "feature": "Mein Kopf ist grau, meine Augen sind gelb. Das Grün meiner Brust bildet ein V, wie eine Weste, auf einem gelben bis orangen Bauch."
+      }
+    },
+    "diamond-dove": {
+      "name": "Diamanttäubchen",
+      "aliases": [
+        "Diamanttaube"
+      ],
+      "broad": [
+        "Taube",
+        "Täubchen"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Australien, in eher trockenen Gegenden, aber immer in der Nähe von Wasser.",
+        "size": "Mit Schwanz bin ich 19 bis 21 cm lang und wiege etwa 35 g: so viel wie ein paar Kekse.",
+        "lifespan": "In der Natur lebe ich etwa 3 bis 5 Jahre. In Menschenobhut kann ich bei guter Pflege bis zu 10 Jahre alt werden.",
+        "behaviour": "Auf der Suche nach Samen trippele ich wiegend über den Boden, zu zweit oder in kleiner Gruppe. Mein langsames Gurren klingt ein wenig wehmütig.",
+        "feature": "Meine grauen Flügel sind mit weißen Punkten übersät, und um meine roten Augen liegt ein oranger bis roter Ring. In Australien gehöre ich zu den Kleinsten meiner Familie."
+      }
+    },
+    "emu": {
+      "name": "Emu",
+      "aliases": [],
+      "broad": [
+        "Laufvogel"
+      ],
+      "clues": {
+        "habitat": "Ich durchstreife Savannen und Grasland auf der Südhalbkugel. Dichte Wälder meide ich, und ich bleibe nahe an Wasserstellen.",
+        "size": "Ich bin im Schnitt 1,75 m groß, so groß wie ein erwachsener Mensch, und wiege 36 bis 40 kg.",
+        "lifespan": "In der Natur lebe ich 5 bis 10 Jahre. In Menschenobhut kann ich bei regelmäßiger Versorgung mit Wasser und Futter 20 Jahre erreichen.",
+        "behaviour": "Neugierig und verspielt, picke ich manchmal ein anderes Tier an und laufe dann davon. Bei uns brütet der Vater, fast ohne zu fressen oder zu trinken.",
+        "feature": "Ich kann nicht fliegen, renne aber mit 48 km/h auf meinen dreizehigen Füßen. Nur der Strauß ist größer als ich."
+      }
+    },
+    "toco-toucan": {
+      "name": "Riesentukan",
+      "aliases": [
+        "Tokotukan",
+        "Toko-Tukan"
+      ],
+      "broad": [
+        "Tukan"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Südamerika, vor allem in recht trockenen, halboffenen Landschaften: Savannen, Gehölzen und Plantagen.",
+        "size": "Ich bin im Schnitt 61 cm lang und wiege 592 bis 760 g, weniger als ein Liter Milch.",
+        "lifespan": "In der Natur lebe ich in der Regel rund zwanzig Jahre; der verzeichnete Rekord liegt bei 26 Jahren.",
+        "behaviour": "Saftige Früchte machen den größten Teil meiner Mahlzeiten aus. Beim Werben um einen Partner werfen wir uns Früchte zu.",
+        "feature": "Mein gewaltiger, orangefarbener Schnabel mit schwarzem Fleck an der Spitze macht ein Drittel meiner Länge aus, aber nur ein Zwanzigstel meines Gewichts."
+      }
+    },
+    "european-eagle-owl": {
+      "name": "Uhu",
+      "aliases": [
+        "Europäischer Uhu"
+      ],
+      "broad": [
+        "Eule"
+      ],
+      "clues": {
+        "habitat": "Man findet mich vom Norden Afrikas bis nach Sibirien, im Wald, im Gebirge oder sogar in der Wüste. Am liebsten mag ich Felsen.",
+        "size": "Ich bin 56 bis 75 cm groß, und meine ausgebreiteten Flügel können 1,88 m erreichen, mehr als viele Erwachsene messen.",
+        "lifespan": "In der Natur lebe ich etwa 20 Jahre. In Menschenobhut kann ich über 60 werden.",
+        "behaviour": "Ich bin ein Einzelgänger und verteidige mein Revier energisch. Den Tag verbringe ich fast reglos auf meinem Sitzplatz, aktiv werde ich erst mit der Dämmerung.",
+        "feature": "Ich habe große orange Augen und auf dem Kopf zwei Federbüschel, die man für Ohren hält. Unter den nächtlichen Jägern der Lüfte bin ich ein Riese."
+      }
+    },
+    "mute-swan": {
+      "name": "Höckerschwan",
+      "aliases": [],
+      "broad": [
+        "Schwan"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Europa und Asien. Ich lebe auf Seen und Teichen, in offenen Sümpfen und geschützten Buchten.",
+        "size": "Ich bin 144 bis 158 cm lang, bei 2 bis 2,5 m Flügelspannweite. Die schwersten Männchen wiegen über 14 kg.",
+        "lifespan": "In der Natur war der Älteste von uns, den man dank eines Rings verfolgen konnte, 19 Jahre alt. In Menschenobhut wurden 30 bis 40 Jahre erreicht.",
+        "behaviour": "Ich verteidige mein Revier, bin aber eher leise. Auf dem Wasser halte ich meinen langen Hals gebogen und den Schnabel nach unten gerichtet.",
+        "feature": "Ausgewachsen bin ich ganz weiß, mit einem orangefarbenen, schwarz gerandeten Schnabel, auf dessen Ansatz ein schwarzer Knubbel sitzt."
+      }
+    },
+    "leopard-gecko": {
+      "name": "Leopardgecko",
+      "aliases": [
+        "Pakistanischer Fettschwanzgecko"
+      ],
+      "broad": [
+        "Gecko",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Asien, aus Wüsten, halbtrockenen Gebieten und dürrem Grasland.",
+        "size": "Ausgewachsen bin ich 17 bis 25 cm lang, Weibchen sind meist kleiner.",
+        "lifespan": "In Menschenobhut werde ich für meine Größe sehr alt: im Schnitt 15 bis 20 Jahre.",
+        "behaviour": "Tagsüber verkrieche ich mich unter einem Stein oder in einer Höhle. Nachts gehe ich auf Erkundung, und wenn ich mich häute, fresse ich meine alte Haut.",
+        "feature": "Anders als viele meiner Verwandten habe ich bewegliche Augenlider und keine Haftpolster an den Zehen. Meine Haut ist meist gelb mit schwarzen Punkten."
+      }
+    },
+    "bearded-dragon": {
+      "name": "Bartagame",
+      "aliases": [
+        "Streifenköpfige Bartagame",
+        "Pogona"
+      ],
+      "broad": [
+        "Agame",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "In meiner Heimat gibt es Wüsten, Trockenwälder und Buschland, und ich fühle mich überall dort wohl.",
+        "size": "Von der Nasenspitze bis zur Schwanzspitze kann ich 45 bis 56 cm erreichen.",
+        "lifespan": "Ich werde gewöhnlich 10 bis 15 Jahre alt, manchmal auch älter.",
+        "behaviour": "Ich sonne mich gern auf einem abgebrochenen Ast, einem Zaunpfahl oder sogar einem Picknicktisch.",
+        "feature": "Ich hebe ein Vorderbein und lasse es langsam kreisen, als würde ich winken. Um Eindruck zu machen, blähe ich meine stachlige Kehle auf, die dann schwarz wird."
+      }
+    },
+    "ball-python": {
+      "name": "Königspython",
+      "aliases": [
+        "Ballpython"
+      ],
+      "broad": [
+        "Python",
+        "Schlange"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Afrika, in grasreichen Savannen und lichten Wäldern, manchmal nahe an Feldern.",
+        "size": "Ich bin meist zwischen 109 und 136 cm lang, Weibchen sind größer als Männchen.",
+        "lifespan": "In Menschenobhut kann ich Ihnen sehr lange Gesellschaft leisten: Ich lebe 15 bis 30 Jahre.",
+        "behaviour": "Ich verbringe fast meine ganze Zeit am Boden oder in einem Erdbau und bin vor allem in der Morgen- und Abenddämmerung aktiv.",
+        "feature": "Ich habe keine Beine. Wenn ich Angst habe, rolle ich mich zu einem festen Knäuel zusammen und verstecke den Kopf in der Mitte."
+      }
+    },
+    "corn-snake": {
+      "name": "Kornnatter",
+      "aliases": [],
+      "broad": [
+        "Natter",
+        "Schlange"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Nordamerika. Ich mag Laubwälder und felsige Ecken, doch man findet mich auch in der Nähe von Häusern.",
+        "size": "Ausgewachsen bin ich etwa 90 cm bis 1,5 m lang.",
+        "lifespan": "In Menschenobhut kann ich bis zu 15 oder 20 Jahre alt werden.",
+        "behaviour": "Zum Jagen klettere ich auf Bäume und Büsche. Ich sehe eher schlecht und verlasse mich deshalb vor allem auf meinen Geruchssinn.",
+        "feature": "Ich habe weder Beine noch Gift. Mein oranger oder brauner Rücken trägt große rote, schwarz umrandete Flecken, mein Bauch ein schwarzweißes Schachbrettmuster."
+      }
+    },
+    "boa-constrictor": {
+      "name": "Boa constrictor",
+      "aliases": [
+        "Abgottschlange",
+        "Königsboa",
+        "Abgottboa"
+      ],
+      "broad": [
+        "Boa",
+        "Schlange",
+        "Riesenschlange"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Amerika, von Mexiko bis Argentinien: am Rand tropischer Wälder, in Gehölzen, im Grasland und sogar in Halbwüsten.",
+        "size": "Der Rekord meiner Art liegt knapp über 4 Metern, doch manche Inselpopulationen bleiben oft unter 2 Metern.",
+        "lifespan": "Ich lebe im Schnitt vielleicht 20 Jahre. Ein Tier wurde in Menschenobhut über 40 Jahre alt.",
+        "behaviour": "Ich lebe allein und bin eher nachts oder in der Dämmerung unterwegs. Ist es kühl, wärme ich mich in der Sonne. Jung klettere ich öfter auf Bäume.",
+        "feature": "Zu Unrecht zählt man mich zu den allergrößten Reptilien ohne Beine. Mein cremefarbener oder brauner Rücken trägt dunkle Sattelflecken, zum Schwanz hin oft rötlich."
+      }
+    },
+    "green-iguana": {
+      "name": "Grüner Leguan",
+      "aliases": [],
+      "broad": [
+        "Leguan",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Mittelamerika, Südamerika und auf Inseln der Karibik, hoch in den Bäumen und am liebsten nahe am Wasser.",
+        "size": "Ausgewachsen bin ich meist 1,2 bis 1,7 m lang, und ein großer Teil davon entfällt auf den Schwanz.",
+        "lifespan": "Von einem meiner Artgenossen weiß man, dass er in Menschenobhut fast 20 Jahre alt wurde.",
+        "behaviour": "Ich fresse Pflanzen und liege lange in der Sonne, das hilft mir beim Verdauen. Naht Gefahr, springe ich ins Wasser und schwimme davon.",
+        "feature": "Über meinen Rücken läuft eine Reihe von Stacheln, unter meinem Kinn hängt eine Hautfalte, und eine große runde Schuppe ziert meinen Kiefer."
+      }
+    },
+    "red-eared-slider": {
+      "name": "Rotwangen-Schmuckschildkröte",
+      "aliases": [
+        "Rotwangenschildkröte",
+        "Rotwangenschmuckschildkröte"
+      ],
+      "broad": [
+        "Schildkröte",
+        "Wasserschildkröte",
+        "Schmuckschildkröte"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Nordamerika: aus Teichen, Seen, Sümpfen und langsamen Flüssen mit vielen Pflanzen.",
+        "size": "Erwachsene Weibchen messen etwa 25 cm und können bis zu 3,2 kg wiegen. Männchen sind kleiner.",
+        "lifespan": "In der Natur kann ich bis zu 30 Jahre alt werden. Der Rekord in Menschenobhut liegt bei etwa 41 Jahren.",
+        "behaviour": "Ich sonne mich lange auf einem Baumstamm oder Stein, oft zusammen mit Artgenossen. Meinen Panzer habe ich immer dabei.",
+        "feature": "Hinter jedem meiner Augen beginnt ein waagerechter, scharlachfarbener Strich. Von Menschen ausgesetzt, haben sich meine Artgenossen in vielen Teilen der Welt breitgemacht."
+      }
+    },
+    "veiled-chameleon": {
+      "name": "Jemenchamäleon",
+      "aliases": [
+        "Jemen-Chamäleon"
+      ],
+      "broad": [
+        "Chamäleon",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von der Arabischen Halbinsel: aus Hochebenen, Tälern und Wäldern, wo ich auf Bäumen und Büschen lebe.",
+        "size": "Männchen sind mit Schwanz 45 bis 60 cm lang. Weibchen werden selten länger als 35 cm.",
+        "behaviour": "Ich lebe lieber allein und vertrage mich sehr schlecht mit Artgenossen. Habe ich Angst, kann ich mich einrollen, dunkel werden und mich tot stellen.",
+        "feature": "Ich wechsle die Farbe, und mein Kopf trägt einen etwa 5 cm hohen Aufsatz. An ihm rinnen Tau und Regen bis zu meinem Maul."
+      }
+    },
+    "panther-chameleon": {
+      "name": "Pantherchamäleon",
+      "aliases": [
+        "Panther-Chamäleon"
+      ],
+      "broad": [
+        "Chamäleon",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von einer großen Tropeninsel. Dort bewohne ich Tieflandwälder an Flüssen und Straßen, wo Licht einfällt.",
+        "size": "Ich kann 40 bis 51 cm lang werden. Weibchen sind meist kleiner als Männchen.",
+        "lifespan": "In Menschenobhut können Männchen bei guter Pflege 5 bis 7 Jahre alt werden, Weibchen bis zu 3 Jahre.",
+        "behaviour": "Ich lebe allein und verteidige meinen Strauch. Ich bewege mich langsam und bleibe oft lange reglos, um nicht aufzufallen.",
+        "feature": "Meine Haut wechselt die Farbe, und meine sehr kräftigen Farbtöne verraten, aus welchem Winkel Madagaskars ich stamme. Verliert ein Männchen einen Kampf, wird es blass."
+      }
+    },
+    "crested-gecko": {
+      "name": "Kronengecko",
+      "aliases": [
+        "Neukaledonischer Kronengecko",
+        "Wimperngecko"
+      ],
+      "broad": [
+        "Gecko",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von einer Inselgruppe im Pazifik, wo ich in einem sehr regenreichen Tropenwald lebe.",
+        "size": "Von der Schnauze bis zur Schwanzspitze messe ich etwa 20 cm, bei 35 bis 45 g.",
+        "lifespan": "Ich bin klein, werde aber 15 bis 20 Jahre alt.",
+        "behaviour": "Tagsüber ruhe ich im dichten Pflanzenwuchs. Danach springe ich von Ast zu Ast, denn meine Zehen und mein Schwanz haften.",
+        "feature": "Bis 1994 hielt man mich für ausgestorben. Kleine Zacken säumen wie Härchen den oberen Rand meiner Augen, und verliere ich den Schwanz, wächst er nie nach."
+      }
+    },
+    "hermanns-tortoise": {
+      "name": "Griechische Landschildkröte",
+      "aliases": [
+        "Griechische Schildkröte"
+      ],
+      "broad": [
+        "Schildkröte",
+        "Landschildkröte"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Europa am Mittelmeer, in Wäldern, aber auch auf trockenen Wiesen und bestellten Feldern.",
+        "size": "Ich bin 12 bis 23 cm lang und wiege 2 bis 2,5 kg. Weibchen sind oft größer als Männchen.",
+        "lifespan": "Mein gesicherter Rekord liegt bei fast 32 Jahren, doch ich lebe wohl viel länger: Sogar von mehr als 90 Jahren ist die Rede.",
+        "behaviour": "Ich bin tagsüber aktiv und verschlafe den ganzen Winter. Bei Gefahr ziehe ich mich in meinen Panzer zurück.",
+        "feature": "Mein Schwanz endet in einem Hornnagel, und die Platte meines Panzers direkt darüber ist in zwei Hälften geteilt."
+      }
+    },
+    "tokay-gecko": {
+      "name": "Tokeh",
+      "aliases": [
+        "Tokee",
+        "Tokay",
+        "Tokay-Gecko",
+        "Tokeh-Gecko"
+      ],
+      "broad": [
+        "Gecko",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Asien, in feuchten Tropenwäldern und manchmal sogar in Häusern.",
+        "size": "Mit Schwanz bin ich im Schnitt 25 bis 30 cm lang, und manche von uns erreichen 40 cm.",
+        "lifespan": "Wenn man gut für mich sorgt, kann ich 10 bis 20 Jahre alt werden.",
+        "behaviour": "Nachts laufe ich auf der Jagd nach Insekten über Wände und Decken. Ich verteidige mein Revier, und mein Biss kann heftig sein.",
+        "feature": "Meine blaugraue Haut ist mit roten oder orangen Punkten übersät. Meinen Namen verdanke ich dem lauten, zweisilbigen Ruf, den das Männchen wiederholt."
+      }
+    },
+    "western-hognose-snake": {
+      "name": "Westliche Hakennasennatter",
+      "aliases": [
+        "Hakennasennatter",
+        "Hakennatter",
+        "Westliche Hakennatter"
+      ],
+      "broad": [
+        "Natter",
+        "Schlange"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Nordamerika, vom Süden Kanadas bis in den Norden Mexikos: aus Kurzgrasprärien und trockenen, sandigen Gebieten.",
+        "size": "Ich bin im Schnitt etwa 50 cm lang und wiege 80 bis 350 g.",
+        "lifespan": "In Menschenobhut lebe ich gewöhnlich 15 bis 20 Jahre.",
+        "behaviour": "Aktiv bin ich vor allem früh am Morgen und spät am Abend. Ich wühle im Sand nach Futter und halte Winterruhe, von September bis März.",
+        "feature": "Meine aufgebogene Schnauze dient mir als Schaufel. Bei Gefahr mache ich den Hals flach und zische laut. Reicht das nicht, drehe ich mich auf den Rücken und stelle mich tot."
+      }
+    },
+    "milk-snake": {
+      "name": "Dreiecksnatter",
+      "aliases": [
+        "Milchschlange"
+      ],
+      "broad": [
+        "Königsnatter",
+        "Natter",
+        "Schlange"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Amerika, von Kanada bis Mittelamerika: an Waldrändern, im Grasland, auf felsigen Hügeln und sogar auf Bauernhöfen.",
+        "size": "Meine Länge hängt stark von meiner Heimat ab: 35 cm bis 1,75 m. Die Größten von uns leben in den Tropen.",
+        "lifespan": "Einer meiner Artgenossen wurde erst ausgewachsen gefangen und lebte danach noch 21 Jahre in Menschenobhut.",
+        "behaviour": "Tagsüber sieht man mich kaum, denn ich bin eher nachts unterwegs. Beunruhigt lasse ich den Schwanz vibrieren, und es klingt wie eine warnende Rassel.",
+        "feature": "Ich bin ungiftig, doch meine Farben ahmen oft die von giftigen Verwandten nach. Eine alte Fabel erzählt, ich würde an den Eutern der Kühe saugen: Das stimmt nicht."
+      }
+    },
+    "green-anole": {
+      "name": "Rotkehlanolis",
+      "aliases": [
+        "Grüner Anolis",
+        "Carolina-Anolis",
+        "Amerikanisches Chamäleon"
+      ],
+      "broad": [
+        "Anolis",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus dem Südosten der USA. Ich bewohne Bäume und Büsche, aber auch Zäune und Hauswände.",
+        "size": "Ein erwachsenes Männchen ist 12,5 bis 20 cm lang, mehr als die Hälfte davon Schwanz, und wiegt nur 3 bis 7 g.",
+        "lifespan": "Ich lebe 2 bis 8 Jahre, je nachdem, wie viel Glück ich mit meinen Fressfeinden habe.",
+        "behaviour": "Ich bin tagsüber aktiv und verbringe die meiste Zeit mit der Futtersuche. Mit den Nachbarn verständigen wir uns durch Kopfnicken.",
+        "feature": "Meine Haut wechselt vom Ton eines frischen Blattes zu Braun. Das Männchen spreizt unter dem Kinn einen Hautfächer, der meist rosa ist."
+      }
+    },
+    "green-basilisk": {
+      "name": "Stirnlappenbasilisk",
+      "aliases": [
+        "Grüner Basilisk",
+        "Jesus-Christus-Echse",
+        "Jesusechse"
+      ],
+      "broad": [
+        "Basilisk",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Mittelamerika, in warmen, feuchten Wäldern, durch die Bäche und Flüsse ziehen.",
+        "size": "Mit Schwanz kann ich 91 cm erreichen. Ohne ihn bin ich nur noch etwa 25 cm lang.",
+        "lifespan": "Das höchste bekannte Alter meiner Art liegt bei 13 Jahren, in Menschenobhut.",
+        "behaviour": "Ich bin tagsüber aktiv und auf Bäumen so zu Hause wie im Wasser. Unter Männchen gibt es schnell Ärger: Wir verteidigen unser Revier erbittert.",
+        "feature": "Auf der Flucht laufe ich über das Wasser, ohne unterzugehen. Ich habe die Farbe eines jungen Blattes, und das Männchen trägt drei Segel: auf Kopf, Rücken und Schwanz."
+      }
+    },
+    "argentine-tegu": {
+      "name": "Schwarzweißer Teju",
+      "aliases": [
+        "Schwarz-Weißer Teju",
+        "Argentinischer Teju",
+        "Argentinischer Schwarz-Weißer Teju"
+      ],
+      "broad": [
+        "Teju",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika, wo ich in tropischen Wäldern ebenso zurechtkomme wie in Savannen und Halbwüsten.",
+        "size": "Männchen können mit Schwanz mehr als 1,2 m lang werden. Die kleineren Weibchen können 1 m erreichen.",
+        "lifespan": "In der Natur kann ich 12 bis 15 Jahre alt werden, in Menschenobhut bei bester Pflege vielleicht über 20.",
+        "behaviour": "Ich fresse alles: Früchte, Insekten, kleine Tiere und auch Eier, die ich aus Nestern stehle. Im Herbst, wenn es kälter wird, begebe ich mich zur Ruhe.",
+        "feature": "Ich bin eine große Echse, und die Männchen haben dicke Backen. Ich ähnele den Waranen, bin aber keiner. In der Paarungszeit erzeugt mein Körper einen Teil seiner Wärme selbst."
+      }
+    },
+    "komodo-dragon": {
+      "name": "Komodowaran",
+      "aliases": [
+        "Komododrache",
+        "Komodo-Waran"
+      ],
+      "broad": [
+        "Waran",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in den Tropen, in baumbestandenen Savannen mit hohem Gras. Man begegnet mir auch an Stränden und in trockenen Flussbetten.",
+        "size": "Ich kann mehr als 3 Meter lang und bis zu 165 kg schwer werden: schwerer als zwei erwachsene Menschen von je 80 kg.",
+        "lifespan": "In Menschenobhut kann ich mindestens 25 Jahre alt werden, wahrscheinlich sogar deutlich älter.",
+        "behaviour": "Den Tag über durchstreife ich mein Gebiet. Ich fresse oft tote Tiere, kann aber auch schnell rennen und jagen. Als Jungtier lebe ich auf Bäumen.",
+        "feature": "Ich bin die größte Echse der Welt und lebe nur auf einigen Inseln Indonesiens. Gerüche nehme ich vor allem mit der Zungenspitze auf."
+      }
+    },
+    "frilled-lizard": {
+      "name": "Kragenechse",
+      "aliases": [],
+      "broad": [
+        "Agame",
+        "Echse"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Ozeanien, in grasreichen Gehölzen und trockenen Wäldern.",
+        "size": "Mit Schwanz bin ich im Schnitt 85 cm lang.",
+        "lifespan": "Der bekannte Rekord meiner Art liegt bei fast 10 Jahren, in Menschenobhut.",
+        "behaviour": "Tagsüber ruhe ich meist an einem Baumstamm oder auf einem niedrigen Ast. Stört man mich, flitze ich oft auf zwei Beinen zum nächsten Baum.",
+        "feature": "Bin ich beunruhigt, klappt rund um meinen Hals schlagartig eine große Hautfalte auf, wie ein Regenschirm von fast 30 cm."
+      }
+    },
+    "axolotl": {
+      "name": "Axolotl",
+      "aliases": [],
+      "broad": [
+        "Salamander",
+        "Querzahnmolch",
+        "Schwanzlurch"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus hoch gelegenen Süßwasserseen auf dem amerikanischen Kontinent.",
+        "size": "Die meisten von uns werden 23 bis 25 cm lang.",
+        "lifespan": "Ich lebe im Schnitt etwa 10 bis 15 Jahre.",
+        "behaviour": "Ich lebe allein und kann zu jeder Tageszeit aktiv sein. Um Beute zu finden, kann ich sogar elektrische Felder wahrnehmen.",
+        "feature": "Auch erwachsen sehe ich noch aus wie ein Jungtier, mit federartigen Kiemen zu beiden Seiten des Kopfes. Verliere ich ein Bein, kann es nachwachsen."
+      }
+    },
+    "american-bullfrog": {
+      "name": "Ochsenfrosch",
+      "aliases": [
+        "Amerikanischer Ochsenfrosch",
+        "Nordamerikanischer Ochsenfrosch"
+      ],
+      "broad": [
+        "Frosch"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von dem Kontinent, auf dem Kanada und die USA liegen, und lebe immer nahe am Wasser: an Seen, Teichen, Flüssen oder Sümpfen.",
+        "size": "Ich bin meist 9 bis 15 cm lang, kann aber 20 cm und 500 g erreichen.",
+        "lifespan": "In der Natur lebe ich im Schnitt 7 bis 9 Jahre. Der Rekord in Menschenobhut liegt bei 16 Jahren.",
+        "behaviour": "Ich bin ein Lauerjäger: Lange warte ich reglos, dann schnellt meine Zunge vor wie ein Blitz. Im Winter kann ich mich im Schlamm vergraben.",
+        "feature": "In meiner Heimat ist keiner meiner Verwandten so massig wie ich. Der tiefe, brummende Ruf des Männchens ist mehr als einen Kilometer weit zu hören."
+      }
+    },
+    "red-eyed-tree-frog": {
+      "name": "Rotaugenlaubfrosch",
+      "aliases": [
+        "Rotaugen-Laubfrosch",
+        "Rotaugenfrosch"
+      ],
+      "broad": [
+        "Laubfrosch",
+        "Frosch"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in den Tropen Amerikas, in sehr feuchten Wäldern, nahe an einem Tümpel.",
+        "size": "Ich bin eher klein: 4 bis 7 cm. Weibchen sind oft größer als Männchen.",
+        "lifespan": "In der Natur lebe ich im Schnitt etwa 5 Jahre. Genannt werden auch mehr als 8 Jahre.",
+        "behaviour": "Ich bin nachts aktiv. Um meinen Nachbarn etwas mitzuteilen, schüttle ich Zweige und lasse sie vibrieren.",
+        "feature": "Schlafend sehe ich aus wie ein Blatt. Gestört zeige ich plötzlich einen scharlachfarbenen Blick, orange Füße und blau-gelb gestreifte Flanken."
+      }
+    },
+    "whites-tree-frog": {
+      "name": "Korallenfinger-Laubfrosch",
+      "aliases": [
+        "Korallenfinger",
+        "Korallenfingerlaubfrosch"
+      ],
+      "broad": [
+        "Laubfrosch",
+        "Frosch"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Australien und dem Süden Neuguineas. Ich mag feuchte Wälder, vertrage aber auch trockenere Orte.",
+        "size": "Ich bin 7 bis 11,5 cm lang. Weibchen sind meist etwas größer als Männchen.",
+        "lifespan": "In Menschenobhut lebe ich im Schnitt 16 Jahre, und manche von uns wurden über 20.",
+        "behaviour": "Ich bin sehr ruhig und fürchte Menschen kaum. Im Sommer komme ich auf der Suche nach Feuchtigkeit in ihre Häuser, und man hat mich sogar schon in der Toilette entdeckt.",
+        "feature": "Über meinen Augen liegt ein dicker Wulst. In der Trockenzeit hülle ich mich in einen Kokon aus abgestorbener Haut und Schleim."
+      }
+    },
+    "dyeing-poison-frog": {
+      "name": "Färberfrosch",
+      "aliases": [
+        "Blauer Baumsteiger"
+      ],
+      "broad": [
+        "Baumsteiger",
+        "Pfeilgiftfrosch",
+        "Frosch"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in Wäldern im Nordosten Südamerikas, meistens am Boden.",
+        "size": "Von der Schnauze bis zum Ende des Rückens messe ich ungefähr 5 cm.",
+        "lifespan": "In Menschenobhut lebe ich im Schnitt etwa 10 Jahre und kann bis zu 12 Jahre alt werden.",
+        "behaviour": "Ich bin am helllichten Tag aktiv und ständig in Bewegung, in kleinen Sprüngen. Mein Revier verteidige ich mit Verfolgungsjagden und Ringkämpfen.",
+        "feature": "Mein leuchtendes Äußeres warnt vor dem Gift in meiner Haut. Unter meinen Verwandten zähle ich zu den größten, und man kennt mich in mehr als 30 verschiedenen Kleidern."
+      }
+    },
+    "ornate-horned-frog": {
+      "name": "Schmuckhornfrosch",
+      "aliases": [
+        "Argentinischer Schmuckhornfrosch",
+        "Argentinischer Hornfrosch",
+        "Pacman-Frosch",
+        "Pacman"
+      ],
+      "broad": [
+        "Hornfrosch",
+        "Frosch"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika, wo ich im Grasland lebe.",
+        "size": "Weibchen können 16,5 cm erreichen, Männchen nur 11,5 cm.",
+        "lifespan": "Ich lebe im Schnitt 6 bis 7 Jahre, kann in Menschenobhut aber 10 Jahre oder älter werden.",
+        "behaviour": "Ich bleibe reglos und warte, bis Beute vorbeikommt. Ich versuche fast alles zu verschlingen, was sich vor mir bewegt: Insekt, Maus, Vogel, Echse oder Schlange.",
+        "feature": "Mein Maul macht ungefähr die Hälfte von mir aus. Ich bin rund und dick, habe kurze Hinterbeine und trage den Spitznamen eines gefräßigen Videospielhelden."
+      }
+    },
+    "fire-salamander": {
+      "name": "Feuersalamander",
+      "aliases": [
+        "Feuermolch",
+        "Erdsalamander",
+        "Erdmolch"
+      ],
+      "broad": [
+        "Salamander",
+        "Schwanzlurch"
+      ],
+      "clues": {
+        "habitat": "Ich lebe vor allem in Europa, in schattigen Wäldern, in denen ein Bach fließt oder ein Tümpel ruht.",
+        "size": "Ich bin 15 bis 25 cm lang, einzelne Tiere sogar über 30 cm.",
+        "lifespan": "Ich kann sehr alt werden: Einer meiner Artgenossen lebte mehr als 50 Jahre in einem deutschen Museum.",
+        "behaviour": "Ich verstecke mich unter Steinen und Holzstücken und komme vor allem in milden Nächten heraus. Mein Winterversteck kann Jahr für Jahr dasselbe sein.",
+        "feature": "Ich habe einen Schwanz und vier stämmige Beine. Meine schwarze Haut mit leuchtend gelben, manchmal orangen Flecken warnt Fressfeinde: Ich bin giftig."
+      }
+    },
+    "tomato-frog": {
+      "name": "Tomatenfrosch",
+      "aliases": [
+        "Roter Tomatenfrosch"
+      ],
+      "broad": [
+        "Frosch",
+        "Engmaulfrosch"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von einer großen Insel im Indischen Ozean. Man findet mich dort im Wald, an der Küste und sogar in der Stadt, solange ich mich eingraben kann.",
+        "size": "Weibchen sind 8,5 bis 10,5 cm lang. Männchen sind kleiner, zwischen 6 und 6,5 cm.",
+        "lifespan": "In der Natur können Weibchen bis zu 11 Jahre alt werden, Männchen 7. In Menschenobhut können wir über 12 Jahre alt werden.",
+        "behaviour": "Ich grabe mich gern in weichen Boden ein. Für die Fortpflanzung brauche ich stilles Wasser, und ein Graben neben einem Haus genügt mir.",
+        "feature": "Meine Haut leuchtet orange bis scharlachfarben, vor allem bei den Weibchen. Greift man mich an, gibt sie einen weißen Stoff ab, der klebt wie Leim."
+      }
+    },
+    "common-toad": {
+      "name": "Erdkröte",
+      "aliases": [],
+      "broad": [
+        "Kröte"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in weiten Teilen Europas: in Wäldern, auf Feldern, in Parks und Gärten.",
+        "size": "Ich kann bis zu etwa 15 cm lang werden. Weibchen sind meist stämmiger als Männchen.",
+        "lifespan": "In der Natur werde ich wohl etwa 10 bis 12 Jahre alt. In Menschenobhut haben manche 50 Jahre erreicht.",
+        "behaviour": "Tagsüber bleibe ich versteckt. In der Dämmerung gehe ich jagen. Im Frühjahr wandern wir in großer Zahl zu denselben Teichen, um uns fortzupflanzen.",
+        "feature": "Ich laufe mehr, als dass ich hüpfe. Meine graubraune Haut ist voller Warzen, meine Augen sind kupferfarben mit waagerechter Pupille, und meine Drüsen enthalten Gift."
+      }
+    },
+    "great-crested-newt": {
+      "name": "Kammmolch",
+      "aliases": [
+        "Nördlicher Kammmolch",
+        "Kamm-Molch"
+      ],
+      "broad": [
+        "Molch",
+        "Schwanzlurch"
+      ],
+      "clues": {
+        "habitat": "Ich lebe von Großbritannien bis Westsibirien. Einen guten Teil des Jahres verbringe ich an Land, vor allem in Wäldern.",
+        "size": "Weibchen können 16 cm erreichen. Männchen sind in der Regel 13,5 cm lang.",
+        "lifespan": "In der Natur kann ich bis zu 16 Jahre alt werden. In Menschenobhut lebten manche 28 Jahre.",
+        "behaviour": "Im Frühjahr suche ich einen Tümpel auf, am liebsten ohne Fische. Das Weibchen legt dort etwa 200 Eier und wickelt sie in die Blätter der Pflanzen.",
+        "feature": "Ich habe einen Schwanz, raue Haut und einen gelborangen Bauch mit schwarzen Flecken. Im Frühjahr wächst dem Männchen ein hoher Zackensaum, wie bei einem kleinen Drachen."
+      }
+    },
+    "japanese-giant-salamander": {
+      "name": "Japanischer Riesensalamander",
+      "aliases": [],
+      "broad": [
+        "Salamander",
+        "Riesensalamander",
+        "Schwanzlurch"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in kalten, schnellen Gebirgsbächen auf Inseln in Asien.",
+        "size": "Ich kann etwa 1,5 Meter lang und bis zu 25 kg schwer werden.",
+        "lifespan": "Ich kann über 50 Jahre alt werden, auch wenn die meisten meiner Artgenossen wohl viel früher sterben.",
+        "behaviour": "Tagsüber schlafe ich unter Felsen im Bach. Nachts laufe ich über den Grund und lasse mich von Geruchs- und Tastsinn leiten, denn ich sehe sehr schlecht.",
+        "feature": "Ich atme durch meine faltige, warzige Haut, und mein Kopf ist breit und flach. Beunruhigt sondere ich eine nach Pfeffer riechende Flüssigkeit ab, die an der Luft schnell hart wird."
+      }
+    },
+    "goldfish": {
+      "name": "Goldfisch",
+      "aliases": [],
+      "broad": [
+        "Karausche",
+        "Karpfenfisch"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Ostasien. Ich lebe im Süßwasser, in Flüssen, Seen, Teichen und Gräben.",
+        "size": "Ausgewachsen bin ich oft 10 bis 20 cm lang. Manche von uns werden deutlich größer.",
+        "lifespan": "Gut gepflegt, kann ich mindestens 15 Jahre alt werden.",
+        "behaviour": "Ich schwimme langsam und mag Gesellschaft und ruhiges Wasser. Mit der Zeit kann ich die Person erkennen, die mich füttert, und ihr aus der Hand fressen.",
+        "feature": "In China züchtet man mich seit mehr als tausend Jahren wegen meiner Farben. Mein Körper ist kurz und rundlich. Mein Vetter aus japanischen Teichen hat Barteln, ich nicht."
+      }
+    },
+    "betta": {
+      "name": "Siamesischer Kampffisch",
+      "aliases": [
+        "Kampffisch",
+        "Betta"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "Ich stamme aus Südostasien. Ich bewohne flache, fast stehende Süßgewässer wie Reisfelder und zugewachsene Tümpel.",
+        "size": "Ausgewachsen misst mein Körper etwa 6 bis 8 cm. Mit meinen Flossen kann ich größer wirken.",
+        "lifespan": "Bei guter Pflege lebe ich 3 bis 5 Jahre.",
+        "behaviour": "Ich komme regelmäßig zum Luftholen an die Oberfläche. Das Männchen baut dort ein Nest aus Blasen und trägt die Eier im Maul hinein.",
+        "feature": "Als gezüchtetes Männchen habe ich lange Flossen und kräftige Farben. Treffe ich auf ein anderes Männchen, wird daraus ein Duell."
+      }
+    },
+    "guppy": {
+      "name": "Guppy",
+      "aliases": [
+        "Millionenfisch"
+      ],
+      "broad": [
+        "Lebendgebärender Zahnkarpfen",
+        "Zahnkarpfen"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus dem Norden Südamerikas. Teiche, Kanäle, Gebirgsbäche: Ich komme in ganz verschiedenen Gewässern zurecht.",
+        "size": "Ich bin winzig: ausgewachsen etwa 3 bis 5 cm.",
+        "lifespan": "Bei guter Pflege lebe ich meist 2 bis 3 Jahre.",
+        "behaviour": "Ich lebe in der Gruppe und lege keine Eier: Meine Jungen kommen lebend zur Welt, 20 bis 40 auf einmal.",
+        "feature": "Das Männchen ist nur halb so groß wie das Weibchen und hat einen sehr bunten Schwanz. Ein Weibchen kann alle vier Wochen Junge bekommen."
+      }
+    },
+    "neon-tetra": {
+      "name": "Neonsalmler",
+      "aliases": [
+        "Neontetra",
+        "Neonfisch",
+        "Neon"
+      ],
+      "broad": [
+        "Salmler",
+        "Tetra"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika, aus kleinen Süßwasserläufen, die in einen großen Strom Amazoniens münden.",
+        "size": "Ausgewachsen bin ich im Schnitt 3,8 cm lang.",
+        "behaviour": "Ich ziehe im Schwarm mit meinen Artgenossen umher und fühle mich nur in ihrer Gesellschaft wohl.",
+        "feature": "An meiner Seite leuchtet eine türkise Linie. Das rote Band darunter beginnt erst in der Körpermitte. Bei meinem nahen Vetter reicht das Rot weiter."
+      }
+    },
+    "cardinal-tetra": {
+      "name": "Roter Neon",
+      "aliases": [
+        "Kardinaltetra",
+        "Kardinalsalmler",
+        "Roter Neonsalmler",
+        "Roter Neontetra"
+      ],
+      "broad": [
+        "Neon",
+        "Salmler",
+        "Tetra"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika, aus Waldbächen mit langsam fließendem, oft saurem Wasser.",
+        "size": "In der Natur wird das Männchen etwa 2,5 cm lang. Im Aquarium kann ich bis zu 5 cm erreichen.",
+        "lifespan": "In der Natur lebe ich etwa ein Jahr. Im Aquarium sind es eher 5 Jahre, und manche von uns werden 10.",
+        "behaviour": "Ich bin tagsüber aktiv und schwimme in der Natur in Schwärmen von mehreren tausend Tieren.",
+        "feature": "An meiner Seite schimmert eine blaugrüne Linie. Mein scharlachfarbenes Band darunter ist länger als das meines nahen Vetters, mit dem man mich verwechselt."
+      }
+    },
+    "angelfish": {
+      "name": "Skalar",
+      "aliases": [
+        "Segelflosser"
+      ],
+      "broad": [
+        "Buntbarsch",
+        "Cichlide"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika. Ich bewohne Sümpfe und überschwemmte Gebiete, wo die Pflanzen dicht stehen.",
+        "size": "Mein Körper kann 15 cm lang werden. Von der obersten bis zur untersten Spitze bin ich höher als lang: 20 cm oder mehr.",
+        "lifespan": "Gut gepflegt, lebe ich etwa 5 bis 10 Jahre, manchmal länger.",
+        "behaviour": "Als Paar kleben wir unsere Eier an Pflanzen und bewachen sie beide. Ich bin eher friedlich, doch ein sehr kleiner Fisch kann als Mahlzeit enden.",
+        "feature": "Ich bin flach wie ein Teller und silbern mit dunklen Querbinden. Oben und unten rage ich so hoch auf, dass ich an ein Boot vor dem Wind erinnere."
+      }
+    },
+    "zebrafish": {
+      "name": "Zebrabärbling",
+      "aliases": [
+        "Zebrafisch",
+        "Zebradanio",
+        "Danio rerio"
+      ],
+      "broad": [
+        "Bärbling",
+        "Danio"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südasien. Bäche, Gräben, Teiche, Reisfelder: Ich lebe in ruhigem oder schwach bewegtem Süßwasser.",
+        "size": "Ich bleibe klein: etwa 5 cm im Aquarium.",
+        "lifespan": "Beim Menschen lebe ich im Schnitt 3½ Jahre. Der bekannte Rekord liegt bei 5½ Jahren.",
+        "behaviour": "Ich bin tagsüber aktiv und lebe im Schwarm, in dem jeder seinen Rang hat. Auch Labore züchten mich, für die Forschung.",
+        "feature": "Fünf ganz regelmäßige Längsstreifen ziehen sich über meine Flanken, bis ans Ende meines Schwanzes."
+      }
+    },
+    "discus": {
+      "name": "Diskus",
+      "aliases": [
+        "Echter Diskus",
+        "Heckel-Diskus",
+        "Diskusfisch",
+        "Diskusbuntbarsch",
+        "Pompadurfisch"
+      ],
+      "broad": [
+        "Buntbarsch",
+        "Cichlide"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus dem Amazonasbecken in Brasilien. Ich lebe in warmem, ruhigem Süßwasser.",
+        "size": "Ohne Schwanz ist mein Körper etwa 12 cm lang. Mit ihm erreichen manche 20 cm.",
+        "lifespan": "Bei guter Pflege kann ich im Aquarium 10 bis 15 Jahre alt werden.",
+        "behaviour": "Ich lege mehrere hundert Eier auf Steine oder Pflanzen. Mein Partner und ich verteidigen gemeinsam erst die Eier, dann die Jungen.",
+        "feature": "Mein Körper ist rund und flach. Anfangs fressen meine Jungen den Schleim auf meiner Haut. Drei meiner neun Querbinden sind viel kräftiger als die anderen."
+      }
+    },
+    "orange-clownfish": {
+      "name": "Clownfisch",
+      "aliases": [
+        "Falscher Clownfisch",
+        "Orangeringelfisch",
+        "Orangeringel-Anemonenfisch",
+        "Ocellaris-Clownfisch",
+        "Falscher Clown-Anemonenfisch"
+      ],
+      "broad": [
+        "Anemonenfisch"
+      ],
+      "clues": {
+        "habitat": "Ich lebe in den warmen Gewässern des Indischen Ozeans und des Pazifiks, an Riffen und in ruhigen Lagunen.",
+        "size": "Ich bin im Schnitt 8 cm lang und kann bis zu 11 cm erreichen.",
+        "lifespan": "Man nimmt an, dass ich 6 bis 10 Jahre alt werden kann.",
+        "behaviour": "Das Weibchen ist größer als das Männchen. Der Vater bewacht die Eier und fächelt ihnen sorgsam frisches Wasser zu.",
+        "feature": "Leuchtend wie eine Mandarine, mit drei weißen Binden, wohne ich zwischen Nesselarmen: Mein Schleim schützt mich. Meine 11 Rückenstacheln helfen, mich vom Doppelgänger zu unterscheiden."
+      }
+    },
+    "koi": {
+      "name": "Koi",
+      "aliases": [
+        "Koikarpfen",
+        "Koi-Karpfen",
+        "Nishikigoi",
+        "Brokatkarpfen"
+      ],
+      "broad": [
+        "Karpfen"
+      ],
+      "clues": {
+        "habitat": "Meine wilden Vorfahren leben in Asien, im Süßwasser. Ich selbst lebe beim Menschen, meist im Freien.",
+        "size": "Ich kann 90 cm lang werden, fast einen Meter.",
+        "lifespan": "Ich werde sehr alt: oft 25 bis 50 Jahre, wenn Wasser und Pflege gut sind.",
+        "behaviour": "Ich fresse alles, in jeder Wassertiefe. Gezüchtet wurde ich in Japan, aus Fischen, die Reisbauern hielten.",
+        "feature": "Mich gibt es in Dutzenden Farbvarianten. Barteln, eine Art Schnurrbart, rahmen mein Maul ein: Mein kleinerer, goldener Vetter hat keine."
+      }
+    },
+    "oscar": {
+      "name": "Pfauenaugenbuntbarsch",
+      "aliases": [
+        "Oscar",
+        "Oskar",
+        "Pfauenaugen-Buntbarsch"
+      ],
+      "broad": [
+        "Buntbarsch",
+        "Cichlide",
+        "Astronotus"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika. Ich lebe im Süßwasser, in flachen, ruhigen und von Bäumen gesäumten Bereichen.",
+        "size": "Für ein Aquarium bin ich groß: meist 24 cm und bis zu 45 cm.",
+        "lifespan": "In Menschenobhut lebe ich schätzungsweise 8 bis 10 Jahre.",
+        "behaviour": "Ich wühle den Boden auf. Ich bin sehr verfressen und lerne schnell zu betteln, sobald die Person, die mich füttert, an die Scheibe tritt.",
+        "feature": "Mein Körper ist massig und dunkel mit orangen Flecken. Am Schwanzansatz sitzt oft ein runder schwarzer Fleck mit orangem Rand, als blicke dort jemand zurück."
+      }
+    },
+    "swordtail": {
+      "name": "Schwertträger",
+      "aliases": [
+        "Grüner Schwertträger"
+      ],
+      "broad": [
+        "Lebendgebärender Zahnkarpfen",
+        "Zahnkarpfen"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Mittelamerika und Mexiko. Ich mag Flüsse und Bäche, in denen viele Pflanzen wachsen.",
+        "size": "Als Männchen kann ich 14 cm erreichen, als Weibchen 16 cm.",
+        "lifespan": "Im Schnitt lebe ich 3 bis 5 Jahre.",
+        "behaviour": "Ich lege keine Eier: Das Weibchen bringt nach 24 bis 30 Tagen 20 bis 200 Junge zur Welt. Unter Männchen können wir aggressiv sein.",
+        "feature": "Beim Männchen läuft der untere Teil des Schwanzes in eine lange, gerade Spitze aus. Dem Weibchen fehlt sie."
+      }
+    },
+    "dwarf-gourami": {
+      "name": "Zwergfadenfisch",
+      "aliases": [
+        "Zwerggurami",
+        "Colisa lalia"
+      ],
+      "broad": [
+        "Fadenfisch",
+        "Gurami"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südasien. Ich lebe in langsamen, stark bewachsenen Süßgewässern: Tümpeln, Gräben, Bächen, Kanälen.",
+        "size": "Als Weibchen werde ich höchstens 6 cm lang. Als Männchen erreiche ich oft 8,8 cm.",
+        "lifespan": "Gut gepflegt, lebe ich in der Regel höchstens zwei bis drei Jahre.",
+        "behaviour": "Ich atme auch Luft. Das Männchen baut ein Nest aus Blasen, verstärkt es mit Pflanzenteilen und bewacht es.",
+        "feature": "Meine Bauchflossen sind zwei haarfeine, empfindsame Fühler, mit denen ich meine Umgebung abtaste. Das Männchen ist blau und orange gestreift."
+      }
+    },
+    "glass-catfish": {
+      "name": "Indischer Glaswels",
+      "aliases": [
+        "Glaswels",
+        "Asiatischer Glaswels"
+      ],
+      "broad": [
+        "Wels",
+        "Kryptopterus"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Thailand. Ich lebe in küstennahen Flüssen mit langsamem oder stehendem, oft braunem Süßwasser.",
+        "size": "Ohne Schwanz bin ich etwa 6,5 cm lang.",
+        "lifespan": "Im Schnitt lebe ich sechs bis acht Jahre.",
+        "behaviour": "Ich schwimme in dichter Gruppe mit meinen Artgenossen. Ich bin scheu und mag gedämpftes Licht und ruhige Fische.",
+        "feature": "Meine Haut hat keine Pigmente: Durch meinen Körper hindurch sehen Sie meine Gräten und meine Organe, die dicht am Kopf sitzen."
+      }
+    },
+    "banded-archerfish": {
+      "name": "Schützenfisch",
+      "aliases": [
+        "Spritzfisch"
+      ],
+      "broad": [],
+      "clues": {
+        "habitat": "Ich lebe von Indien bis Nordaustralien, vor allem in Mangroven und Flussmündungen, wo Süßwasser auf Meer trifft.",
+        "size": "Ich bin oft 20 cm lang und werde bis zu 30 cm groß.",
+        "lifespan": "In der Natur lebe ich etwa zwei Jahre. In Menschenobhut kann ich bei guter Pflege 10 Jahre erreichen.",
+        "behaviour": "Ich lebe in kleinen Gruppen. Tagsüber suche ich mein Futter an der Oberfläche: vor allem Insekten, die nicht immer zufällig ins Wasser fallen.",
+        "feature": "Mein silberner Körper trägt 4 bis 5 schwarze Querbinden. Ich spucke einen Wasserstrahl und hole damit Insekten herunter, die über der Oberfläche sitzen."
+      }
+    },
+    "elephantnose-fish": {
+      "name": "Elefantenrüsselfisch",
+      "aliases": [
+        "Elefantenfisch",
+        "Tapirfisch"
+      ],
+      "broad": [
+        "Nilhecht"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Afrika. Ich lebe am Grund langsamer, dunkler und schlammiger Flüsse zwischen Pflanzen.",
+        "size": "Ohne Schwanz kann ich 35 cm erreichen. Im Aquarium bleibe ich oft kleiner.",
+        "lifespan": "Ich lebe etwa 6 bis 10 Jahre.",
+        "behaviour": "Ich bin vor allem nachts unterwegs. Im Dunkeln orientiere ich mich mit einem schwachen elektrischen Feld, das ich selbst erzeuge.",
+        "feature": "Mein Unterkiefer läuft in einen langen, spitzen Fortsatz aus. Damit durchwühle ich den Sand nach Würmern."
+      }
+    },
+    "ancistrus": {
+      "name": "Antennenwels",
+      "aliases": [
+        "Ancistrus",
+        "Blauer Antennenwels",
+        "Brauner Antennenwels"
+      ],
+      "broad": [
+        "Harnischwels",
+        "Wels"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika. Ich lebe am Grund von Süßgewässern, auf Lehm oder Kies.",
+        "size": "In der Natur werde ich ohne Schwanz höchstens etwa 9 cm lang.",
+        "lifespan": "Bei guter Pflege lebe ich oft 5 bis 10 Jahre.",
+        "behaviour": "Ich bin vor allem nachts aktiv und fresse Algen. Tagsüber verstecke ich mich in einer Höhle oder zwischen Steinen. Das Männchen bewacht die Eier.",
+        "feature": "Mein Körper ist mit Knochenplatten bedeckt, mein Maul ist ein Saugnapf. Das erwachsene Männchen trägt auf dem Kopf ein Büschel fleischiger Tentakel."
+      }
+    },
+    "bronze-corydoras": {
+      "name": "Metallpanzerwels",
+      "aliases": [
+        "Corydoras aeneus"
+      ],
+      "broad": [
+        "Panzerwels",
+        "Corydoras",
+        "Wels"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Südamerika und von der Insel Trinidad. Ich mag ruhiges, flaches Süßwasser mit weichem Grund.",
+        "size": "Ausgewachsen bin ich etwa 6,5 bis 7 cm lang. Das Weibchen ist etwas größer.",
+        "lifespan": "In einem gut gepflegten Aquarium kann ich bis zu 5 Jahre alt werden.",
+        "behaviour": "Ich lebe am Grund, in Gruppen von 20 bis 30 Tieren. Ab und zu sause ich an die Oberfläche und schlucke Luft, die ich über den Darm aufnehme.",
+        "feature": "Ich habe Barteln rund um das Maul und eine Rüstung aus Knochenplatten. Mein Körper glänzt grünlich wie blankes Messing."
+      }
+    },
+    "cherry-shrimp": {
+      "name": "Rückenstrichgarnele",
+      "aliases": [
+        "Red-Fire-Garnele",
+        "Red Fire",
+        "Red-Cherry-Garnele",
+        "Red Cherry",
+        "Kirschgarnele",
+        "Neocaridina"
+      ],
+      "broad": [
+        "Garnele",
+        "Süßwassergarnele",
+        "Zwerggarnele"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Ostasien. Ich lebe im Süßwasser, in Seen, Teichen, Flüssen und Bächen.",
+        "size": "Ich bin winzig: im Schnitt 2 cm als Männchen, 2,5 cm als Weibchen.",
+        "lifespan": "Mein Leben ist kurz: etwa 10 bis 15 Monate.",
+        "behaviour": "Ich suche fast ständig nach Fressbarem: Algen, Pflanzenreste, den feinen lebenden Belag auf Oberflächen. Beim Wachsen wechsle ich meinen Panzer.",
+        "feature": "In der Natur bin ich braun, erst die Zucht gab mir die Farbe reifer Erdbeeren. Das Weibchen trägt seine Eier unter dem Hinterleib und fächelt ihnen mit den Beinchen Wasser zu."
+      }
+    },
+    "indian-stick-insect": {
+      "name": "Indische Stabschrecke",
+      "aliases": [
+        "Stabschrecke",
+        "Stabheuschrecke",
+        "Indische Stabheuschrecke"
+      ],
+      "broad": [
+        "Gespenstschrecke",
+        "Phasmide"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus dem Süden des Landes, dessen Hauptstadt Neu-Delhi ist. Ich lebe auf den Pflanzen, von denen ich mich ernähre.",
+        "size": "Das erwachsene Weibchen kann 10 cm lang werden, ungefähr wie ein Stück Tafelkreide.",
+        "lifespan": "Mein Leben dauert in der Regel rund ein Jahr.",
+        "behaviour": "Tagsüber bleibe ich reglos. Ich fresse vor allem zwischen Abend- und Morgendämmerung. Männchen sind sehr selten: Das Weibchen pflanzt sich allein fort.",
+        "feature": "Schlank und flügellos, sehe ich aus wie ein Zweig und schaukle wie im Wind. Am Ansatz meiner Vorderbeine verstecken sich rote Flecken."
+      }
+    },
+    "leaf-insect": {
+      "name": "Wandelndes Blatt",
+      "aliases": [
+        "Philippinisches Wandelndes Blatt"
+      ],
+      "broad": [
+        "Gespenstschrecke",
+        "Phasmide"
+      ],
+      "clues": {
+        "habitat": "Ich lebe auf Bäumen und Sträuchern in den Tropenwäldern des Inselstaats, dessen Hauptstadt Manila ist.",
+        "size": "Das erwachsene Weibchen ist etwa 8 cm lang. Das Männchen ist kleiner: etwa 5,5 cm.",
+        "lifespan": "Ich lebe ungefähr ein Jahr. Das Männchen lebt kürzer als das Weibchen.",
+        "behaviour": "Tagsüber bin ich ganz ruhig, nachts werde ich aktiv. Ich bewege mich ruckweise, wie vom Wind geschoben, und fresse Brombeere oder Eiche.",
+        "feature": "Mein grüner Körper ist breit und flach, mit Adern und sogar falschen Fraßspuren: Man hält mich für ein Stück Pflanze."
+      }
+    },
+    "hissing-cockroach": {
+      "name": "Madagaskar-Fauchschabe",
+      "aliases": [
+        "Fauchschabe",
+        "Madagassische Fauchschabe"
+      ],
+      "broad": [
+        "Schabe",
+        "Kakerlake"
+      ],
+      "clues": {
+        "habitat": "Ich lebe auf einer großen Insel mit tropischem Klima, am Boden feuchter Wälder, im trockenen Falllaub.",
+        "size": "Ich bin eine der größten Arten meiner Familie: ausgewachsen etwa 5 bis 10 cm.",
+        "lifespan": "Ich lebe in der Regel 2 bis 5 Jahre.",
+        "behaviour": "Ich meide das Licht und komme nachts heraus. Ich fresse vor allem verrottende Pflanzen und herabgefallene Früchte.",
+        "feature": "Ich bin braun bis schwarz und flügellos. Durch Löcher im Hinterleib presse ich Luft: Das klingt wie eine Schlange. Das Männchen hat zwei Höcker hinter dem Kopf."
+      }
+    },
+    "praying-mantis": {
+      "name": "Gottesanbeterin",
+      "aliases": [
+        "Europäische Gottesanbeterin",
+        "Gemeine Gottesanbeterin"
+      ],
+      "broad": [
+        "Fangschrecke",
+        "Mantis",
+        "Mantide"
+      ],
+      "clues": {
+        "habitat": "Man findet mich in Afrika, in Asien und auf dem Kontinent nördlich des Mittelmeers. Ich lebe auch in Nordamerika, wohin mich der Mensch gebracht hat.",
+        "size": "Als Weibchen bin ich 6 bis 8 cm lang. Das Männchen ist etwas kleiner: 5 bis 7 cm.",
+        "lifespan": "Ich lebe etwa ein Jahr. Ich schlüpfe im Frühjahr und sterbe mit dem Frost.",
+        "behaviour": "Gut getarnt warte ich reglos, bis ein Insekt dicht an mir vorbeikommt. Dann packe ich blitzschnell zu.",
+        "feature": "Mein dreieckiger Kopf ist drehbar, und meine Vorderbeine halte ich angewinkelt. An der Innenseite trägt jedes einen schwarzen Fleck, manchmal mit weißer Mitte: mein Kennzeichen."
+      }
+    },
+    "emperor-scorpion": {
+      "name": "Kaiserskorpion",
+      "aliases": [
+        "Pandinus"
+      ],
+      "broad": [
+        "Skorpion"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Westafrika. Ich lebe in warmen, feuchten Wäldern und auch in der Savanne.",
+        "size": "Ich bin etwa 20 cm lang, viel länger, als eine Hand breit ist. Ich gehöre zu den Größten meiner Familie.",
+        "lifespan": "In Menschenobhut lebe ich in der Regel 5 bis 8 Jahre.",
+        "behaviour": "Ich grabe Baue, manchmal in einem Termitenhügel, und komme nachts heraus. Termiten machen einen großen Teil meiner Mahlzeiten aus.",
+        "feature": "Ich bin glänzend schwarz, mit zwei gewaltigen Scheren und einem Giftstachel am Schwanzende. Unter einer UV-Lampe leuchte ich blaugrün."
+      }
+    },
+    "caribbean-hermit-crab": {
+      "name": "Landeinsiedlerkrebs",
+      "aliases": [
+        "Karibischer Landeinsiedlerkrebs",
+        "Karibik-Landeinsiedlerkrebs",
+        "Landeinsiedler",
+        "Karibischer Einsiedlerkrebs"
+      ],
+      "broad": [
+        "Einsiedlerkrebs",
+        "Krebs"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von den warmen Küsten und Inseln des westlichen Atlantiks. Ich brauche Zugang zu trockenem Boden und zu Wasser.",
+        "size": "Ich bin etwa 10 cm lang und wiege 15 bis 30 g.",
+        "lifespan": "Nach Angaben eines Zoos lebe ich 15 bis 20 Jahre.",
+        "behaviour": "Ausgewachsen verstecke ich mich unter Baumwurzeln, manchmal weit weg vom Ufer. Ich fresse Früchte, Pflanzen und tote Tiere.",
+        "feature": "Mein Hinterleib ist weich: Ich schütze ihn mit einem leeren Gehäuse, das ich überallhin mitnehme. Meine große linke Schere ist violett."
+      }
+    },
+    "burgundy-snail": {
+      "name": "Weinbergschnecke",
+      "aliases": [
+        "Burgunderschnecke"
+      ],
+      "broad": [
+        "Schnecke",
+        "Landschnecke"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus Europa. Ich lebe in Wäldern, Gebüschen, Parks und Gärten, dort, wo die Luft feucht ist.",
+        "size": "In Ruhe, gut geschützt, messe ich 3 bis 5 cm in der Breite.",
+        "lifespan": "In der Natur lebe ich oft um die fünf Jahre. In Menschenobhut kann ich über zehn Jahre alt werden.",
+        "behaviour": "Ich fresse vor allem zwischen Sonnenuntergang und Mitternacht. Ich hinterlasse eine Schleimspur, der ich auf dem Heimweg folgen kann.",
+        "feature": "Mein Gehäuse ist cremefarben bis hellbraun. Vor dem Winter grabe ich mich ein und verschließe den Eingang mit einem Pfropfen aus Kalk."
+      }
+    },
+    "goliath-tarantula": {
+      "name": "Goliath-Vogelspinne",
+      "aliases": [
+        "Riesenvogelspinne",
+        "Goliathvogelspinne"
+      ],
+      "broad": [
+        "Vogelspinne",
+        "Spinne"
+      ],
+      "clues": {
+        "habitat": "Ich stamme aus dem Norden Südamerikas. Ich lebe am Boden des tropischen Regenwalds, oft in der Nähe von Sümpfen.",
+        "size": "Mein Körper kann 13 cm lang und bis zu 175 g schwer werden: Ich zähle zu den ganz Großen meiner Familie.",
+        "lifespan": "Als Weibchen lebe ich im Schnitt 15 bis 25 Jahre. Das Männchen dagegen lebt nur drei bis sechs Jahre.",
+        "behaviour": "Nachts verlasse ich meinen tiefen Bau. Ich jage große Insekten, Würmer und Frösche und schleppe meine Beute nach Hause.",
+        "feature": "Ich bin braun, und keine meiner achtbeinigen Verwandten auf der Welt ist schwerer als ich. Bei Gefahr reibe ich meine Haare: Das knarrt, und manche reizen die Haut."
+      }
+    },
+    "mexican-red-knee-tarantula": {
+      "name": "Mexikanische Rotknie-Vogelspinne",
+      "aliases": [
+        "Rotknie-Vogelspinne",
+        "Mexikanische Rotknievogelspinne",
+        "Rotknievogelspinne"
+      ],
+      "broad": [
+        "Vogelspinne",
+        "Spinne"
+      ],
+      "clues": {
+        "habitat": "Ich stamme von der Pazifikküste des Landes, das zwischen den USA und Guatemala liegt. Dort bewohne ich bewaldete Hügel, unter Felsen oder Wurzeln.",
+        "size": "Mein Körper ist etwa 4,5 bis 6 cm lang. Mein längstes Bein ist länger als er: fast 7 cm.",
+        "lifespan": "Als Weibchen lebe ich in der Regel 25 bis 30 Jahre. Das Männchen wird selten älter als 10 Jahre.",
+        "behaviour": "Ich bin eher ruhig und verbringe viel Zeit in meinem Bau, aus dem ich vorbeikommende Beute überrasche: große Insekten, Frösche, Mäuse.",
+        "feature": "Ich habe acht dunkle Beine mit leuchtend orangen Ringen an den Gelenken. Bei Gefahr schleudere ich die Brennhaare meines Hinterleibs von mir."
+      }
+    }
+  }
+}

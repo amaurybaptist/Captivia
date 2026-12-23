@@ -1,298 +1,243 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { Pencil, Trash2 } from 'lucide-react';
 import { api, type Animal, type AnimalMeasurement } from '@/lib/api';
-import { formatWeight } from '@/lib/today';
-import { Button, Card, EmptyState, Field } from '@/components/ui';
-import { ConfirmDelete, DeleteAction, EditAction, FormDialog, LockedNote, Mono, RecordItem, RecordList, SectionError, SectionLoading } from './parts';
-import { isPremiumLocked, sectionErrorKey } from './sectionErrors';
-import { useFormatters } from './useFormatters';
+import { sortByDateDesc } from '@/lib/carnet';
+import { dayKey, localDayKey } from '@/lib/dates';
+import { formatWeight, fromKilograms, toKilograms, type WeightUnit } from '@/lib/weight';
+import { Field, cx } from '@/components/ui';
+import type { AnimalClass } from '@/lib/animal-class';
 import WeightChart from '@/components/WeightChart';
-import { localDayKey } from '@/lib/dates';
-import { isSuspiciousChange, parseDecimal } from './formValues';
+import RecordSection from './RecordSection';
+import { ConfirmDelete, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
+import { DATE_ERROR_KEYS, checkDate, isSuspiciousChange, isUnlikelyFirstWeight, optionalText, parseDecimal } from './formValues';
+import { useFormatters } from './useFormatters';
+import { useCreateRequest, useRecordForm, useRemoval, type Notify } from './useRecordForm';
+import type { Records } from './useRecords';
+
+/** Borne du DTO : 10 000 kg, 10 000 cm. */
+const MAX_VALUE = 10_000;
+
+interface Values {
+  weight: string;
+  height: string;
+  date: string;
+  notes: string;
+}
+
+const blank = (): Values => ({ weight: '', height: '', date: localDayKey(new Date()), notes: '' });
 
 interface Props {
   animal: Animal;
   token: string | null;
-  measurements: AnimalMeasurement[];
-  loading: boolean;
-  error: string;
-  locked: boolean;
-  onLocked: () => void;
-  onRefresh: () => Promise<void>;
-  /** Incrémenté par la barre d'actions de la fiche : ouvre le formulaire « Ajouter une mesure ». */
+  records: Records<AnimalMeasurement>;
+  now: Date;
+  notify: Notify;
+  /** Classe de l'animal : repère une première pesée saisie dans la mauvaise unité. */
+  kind: AnimalClass;
+  unit: WeightUnit;
+  onUnitChange: (unit: WeightUnit) => void;
+  readOnly?: boolean;
+  /** Incrémenté par le menu « Ajouter » de la fiche : ouvre le formulaire. */
   createRequest?: number;
 }
 
-export default function MeasurementsSection({ animal, token, measurements, loading: measurementsLoading, error: measurementsError, locked: measurementsLocked, onLocked, onRefresh, createRequest = 0 }: Props) {
+export default function MeasurementsSection({ animal, token, records, now, notify, kind, unit, onUnitChange, readOnly = false, createRequest = 0 }: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const { formatDate } = useFormatters();
-  const [showMeasurementModal, setShowMeasurementModal] = useState(false);
-  const [editingMeasurementId, setEditingMeasurementId] = useState<string | null>(null);
-  const [measurementDate, setMeasurementDate] = useState(localDayKey(new Date()));
-  const [measurementWeight, setMeasurementWeight] = useState('');
-  const [measurementHeight, setMeasurementHeight] = useState('');
-  const [measurementNotes, setMeasurementNotes] = useState('');
-  const [measurementSubmitting, setMeasurementSubmitting] = useState(false);
-  const [measurementFormError, setMeasurementFormError] = useState('');
-  /** Poids très éloigné de la pesée précédente : valeur à confirmer par un second envoi. */
-  const [weightToConfirm, setWeightToConfirm] = useState<number | null>(null);
-  const [measurementToDelete, setMeasurementToDelete] = useState<string | null>(null);
-  const [showDeleteMeasurementConfirm, setShowDeleteMeasurementConfirm] = useState(false);
-  const [measurementDeletingId, setMeasurementDeletingId] = useState<string | null>(null);
-
-  const openMeasurementModalForCreate = () => {
-    // D-16 : carnet complet sans Premium (seul un refus de l'API verrouille la section).
-    if (measurementsLocked) return;
-    setEditingMeasurementId(null);
-    setMeasurementDate(localDayKey(new Date()));
-    setMeasurementWeight('');
-    setMeasurementHeight('');
-    setMeasurementNotes('');
-    setMeasurementFormError('');
-    setWeightToConfirm(null);
-    setShowMeasurementModal(true);
+  const today = localDayKey(now);
+  const { reload } = records;
+  const weightRef = useRef<HTMLInputElement>(null);
+  const form = useRecordForm<Values>({ blank, reload, notify });
+  const removal = useRemoval({ remove: (id) => api.deleteMeasurement(animal.id, id, token ?? ''), reload, notify });
+  /** Poids inattendu déjà signalé : enregistré au second envoi. */
+  const [confirmedKg, setConfirmedKg] = useState<number | null>(null);
+  /** Unité dans laquelle le nombre a été tapé : la fiche peut en suggérer une autre entre-temps (espèce lue après coup). */
+  const [typedUnit, setTypedUnit] = useState<WeightUnit | null>(null);
+  const formUnit = typedUnit ?? unit;
+  const openCreate = () => {
+    setTypedUnit(null);
+    setConfirmedKg(null);
+    form.create();
   };
+  useCreateRequest(createRequest, openCreate);
+  const { values, set } = form;
 
-  const openMeasurementModalForEdit = (measurement: AnimalMeasurement) => {
-    // D-16 : carnet complet sans Premium (seul un refus de l'API verrouille la section).
-    if (measurementsLocked) return;
-    setEditingMeasurementId(measurement.id);
-    setMeasurementDate(measurement.measuredAt ? measurement.measuredAt.slice(0, 10) : localDayKey(new Date()));
-    setMeasurementWeight(typeof measurement.weightKg === 'number' ? String(measurement.weightKg) : '');
-    setMeasurementHeight(typeof measurement.heightCm === 'number' ? String(measurement.heightCm) : '');
-    setMeasurementNotes(measurement.notes || '');
-    setMeasurementFormError('');
-    setWeightToConfirm(null);
-    setShowMeasurementModal(true);
-  };
+  const sorted = sortByDateDesc(records.items, (m) => m.measuredAt);
+  const weight = (kg: number, shown = unit) => formatWeight(kg, locale, false, shown);
 
-  const handleSaveMeasurement = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!animal || !token) return;
-    if (!measurementDate) return;
-
+  const handleSave = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!token) return;
     // Virgule ou point décimal acceptés (« 4,25 ») ; valeurs strictement positives.
-    const weightNum = parseDecimal(measurementWeight);
-    const heightNum = parseDecimal(measurementHeight);
-    if (weightNum !== null && !(weightNum > 0 && weightNum <= 10000)) {
-      setMeasurementFormError(t('animals.measurements.weightInvalid'));
-      return;
-    }
-    if (heightNum !== null && !(heightNum > 0 && heightNum <= 10000)) {
-      setMeasurementFormError(t('animals.measurements.heightInvalid'));
-      return;
-    }
-    if (weightNum === null && heightNum === null) {
-      setMeasurementFormError(t('animals.measurements.valueRequired'));
-      return;
-    }
-    // Écart d'un facteur 10 avec la pesée précédente (kg saisis en g ?) : confirmation demandée.
-    const previousWeight = sortedByDate(measurements).find((m) => m.id !== editingMeasurementId && m.weightKg != null)?.weightKg;
-    if (weightNum !== null && weightNum !== weightToConfirm && isSuspiciousChange(previousWeight, weightNum)) {
-      setWeightToConfirm(weightNum);
-      setMeasurementFormError(
-        t('animals.measurements.confirmWeight', {
-          previous: formatWeight(previousWeight as number, locale),
-          next: formatWeight(weightNum, locale),
-        }),
-      );
-      return;
-    }
+    const typed = parseDecimal(values.weight);
+    const kg = typed === null ? null : toKilograms(typed, formUnit);
+    const height = parseDecimal(values.height);
+    const date = checkDate(values.date, { required: true, past: true, today });
+    const valid = form.validate({
+      weight:
+        kg !== null && !(kg > 0 && kg <= MAX_VALUE)
+          ? t('animals.measurements.weightInvalid')
+          : kg === null && height === null
+            ? t('animals.measurements.valueRequired')
+            : undefined,
+      height: height !== null && !(height > 0 && height <= MAX_VALUE) ? t('animals.measurements.heightInvalid') : undefined,
+      date: date ? t(DATE_ERROR_KEYS[date]) : undefined,
+    });
+    if (!valid) return;
 
-    setMeasurementSubmitting(true);
-    setMeasurementFormError('');
-    try {
-      // En modification, un champ vidé est effacé (null) ; à la création, il est omis.
-      const editing = editingMeasurementId !== null;
-      const payload = {
-        measuredAt: measurementDate,
-        weightKg: weightNum ?? (editing ? null : undefined),
-        heightCm: heightNum ?? (editing ? null : undefined),
-        notes: measurementNotes.trim() || (editing ? null : undefined),
-      };
-      if (editingMeasurementId) {
-        await api.updateMeasurement(animal.id, editingMeasurementId, payload, token);
-      } else {
-        await api.createMeasurement(animal.id, payload, token);
+    const { editing, id } = form;
+    if (kg !== null && kg !== confirmedKg) {
+      const previous = sorted.find((m) => m.id !== id && m.weightKg != null)?.weightKg;
+      const question = isSuspiciousChange(previous, kg)
+        ? t('animals.measurements.confirmWeight', { previous: weight(previous as number, formUnit), next: weight(kg, formUnit) })
+        : previous == null && isUnlikelyFirstWeight(kg, kind)
+          ? t('animals.measurements.confirmFirstWeight', { next: weight(kg, formUnit), name: animal.name })
+          : null;
+      if (question) {
+        setConfirmedKg(kg);
+        form.setError(question);
+        return;
       }
-      setShowMeasurementModal(false);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error saving measurement:', err);
-      if (isPremiumLocked(err)) {
-        onLocked();
-        setShowMeasurementModal(false);
-      } else {
-        setMeasurementFormError(t(sectionErrorKey(err)));
-      }
-    } finally {
-      setMeasurementSubmitting(false);
     }
+
+    const payload: Partial<AnimalMeasurement> = {
+      measuredAt: values.date,
+      weightKg: kg ?? (editing ? null : undefined),
+      heightCm: height ?? (editing ? null : undefined),
+      notes: optionalText(values.notes, editing),
+    };
+    await form.save(() => (id ? api.updateMeasurement(animal.id, id, payload, token) : api.createMeasurement(animal.id, payload, token)));
   };
 
-  const handleDeleteMeasurement = async () => {
-    if (!animal || !token || !measurementToDelete) return;
-    setMeasurementDeletingId(measurementToDelete);
-    try {
-      await api.deleteMeasurement(animal.id, measurementToDelete, token);
-      setShowDeleteMeasurementConfirm(false);
-      setMeasurementToDelete(null);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error deleting measurement:', err);
-    } finally {
-      setMeasurementDeletingId(null);
-    }
+  const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 4, useGrouping: false });
+  const valuesOf = (m: AnimalMeasurement): Values => ({
+    weight: typeof m.weightKg === 'number' ? decimal.format(fromKilograms(m.weightKg, unit)) : '',
+    height: typeof m.heightCm === 'number' ? decimal.format(m.heightCm) : '',
+    date: dayKey(m.measuredAt) ?? '',
+    notes: m.notes ?? '',
+  });
+  const openEdit = (m: AnimalMeasurement) => {
+    setTypedUnit(unit);
+    // Poids déjà au carnet : corriger une note ne le remet pas en question.
+    setConfirmedKg(m.weightKg ?? null);
+    form.edit(m.id, valuesOf(m));
   };
-
-  // Demande venue de la barre d'actions (mobile) : même ouverture que le bouton de la section.
-  // Départ à 0 : une demande faite avant le chargement du code de la section est honorée au montage.
-  const lastRequest = useRef(0);
-  useEffect(() => {
-    if (createRequest === lastRequest.current) return;
-    lastRequest.current = createRequest;
-    openMeasurementModalForCreate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- ouverture sur demande uniquement
-  }, [createRequest]);
-
-  const closeForm = () => {
-    setShowMeasurementModal(false);
-    setMeasurementFormError('');
-  };
-  const sorted = sortedByDate(measurements);
+  const height = new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 });
 
   return (
     <>
-      <Card
-        as="section"
+      <RecordSection
         id="mesures"
         title={t('animals.measurements.title')}
-        titleId="measurements-title"
-        actions={
-          !measurementsLocked && measurements.length > 0 ? (
-            <Button variant="quiet" size="sm" onClick={openMeasurementModalForCreate}>
-              {t('animals.measurements.add')}
-            </Button>
-          ) : undefined
-        }
-        className="scroll-mt-20"
-      >
-        {measurementsLocked ? (
-          <LockedNote message={t('animals.measurements.premiumRequired')} />
-        ) : measurementsLoading ? (
-          <SectionLoading />
-        ) : measurementsError ? (
-          <SectionError message={measurementsError} />
-        ) : measurements.length === 0 ? (
-          <EmptyState
-            title={t('animals.measurements.noData')}
-            benefit={t('animals.sheet.measurementsBenefit')}
-            action={
-              <Button size="sm" onClick={openMeasurementModalForCreate}>
-                {t('animals.measurements.add')}
-              </Button>
-            }
-          />
-        ) : (
-          <div className="grid gap-5">
-            <WeightChart measurements={measurements} />
-            <RecordList label={t('animals.sheet.measurementsList')}>
-              {sorted.map((m) => (
-                <RecordItem
-                  key={m.id}
-                  title={<Mono>{formatDate(m.measuredAt)}</Mono>}
-                  meta={
-                    <>
-                      {m.weightKg !== null && m.weightKg !== undefined ? <Mono>{formatWeight(m.weightKg, locale)}</Mono> : null}
-                      {m.weightKg != null && m.heightCm != null ? ' · ' : null}
-                      {m.heightCm !== null && m.heightCm !== undefined ? (
-                        <Mono>{new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 }).format(m.heightCm)}</Mono>
-                      ) : null}
-                    </>
-                  }
-                  notes={m.notes}
-                  actions={
-                    <>
-                      <EditAction label={t('animals.measurements.edit')} onClick={() => openMeasurementModalForEdit(m)} />
-                      <DeleteAction
-                        label={t('animals.measurements.delete')}
-                        onClick={() => {
-                          setMeasurementToDelete(m.id);
-                          setShowDeleteMeasurementConfirm(true);
-                        }}
-                        disabled={measurementDeletingId === m.id}
-                      />
-                    </>
-                  }
-                />
-              ))}
-            </RecordList>
-          </div>
-        )}
-      </Card>
+        records={records}
+        sorted={sorted}
+        lead={<WeightChart measurements={records.items} unit={unit} />}
+        renderItem={(m) => {
+          const figures = [
+            m.weightKg != null ? weight(m.weightKg) : null,
+            m.heightCm != null ? height.format(m.heightCm) : null,
+          ].filter(Boolean);
+          return (
+            <RecordItem
+              key={m.id}
+              title={<Mono>{figures.join(' · ')}</Mono>}
+              meta={<Mono>{formatDate(m.measuredAt)}</Mono>}
+              notes={m.notes}
+              actions={
+                readOnly ? null : (
+                  <RecordMenu
+                    subject={`${figures.join(' · ')}, ${formatDate(m.measuredAt)}`}
+                    actions={[
+                      { key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => openEdit(m) },
+                      { key: 'delete', label: t('common.delete'), icon: Trash2, tone: 'danger', onSelect: () => removal.ask(m.id, `${figures.join(' · ')} (${formatDate(m.measuredAt)})`) },
+                    ]}
+                  />
+                )
+              }
+            />
+          );
+        }}
+        addLabel={t('animals.measurements.add')}
+        onAdd={openCreate}
+        emptyText={t('animals.sheet.measurementsBenefit')}
+        lockedText={t('animals.measurements.premiumRequired')}
+        readOnly={readOnly}
+      />
 
       <FormDialog
-        open={showMeasurementModal}
-        title={editingMeasurementId ? t('animals.measurements.edit') : t('animals.measurements.add')}
-        onClose={closeForm}
-        onSubmit={handleSaveMeasurement}
-        submitting={measurementSubmitting}
-        error={measurementFormError}
+        open={form.open}
+        title={form.editing ? t('animals.measurements.edit') : t('animals.measurements.add')}
+        onClose={form.close}
+        onSubmit={handleSave}
+        submitting={form.submitting}
+        error={form.error}
+        initialFocusRef={weightRef}
+        ownErrors
       >
-        <Field label={t('animals.measurements.date')} required id="measurement-date">
-          <input type="date" className="font-mono" value={measurementDate} onChange={(e) => setMeasurementDate(e.target.value)} />
-        </Field>
-        <div className="grid grid-cols-2 gap-4">
-          <Field label={t('animals.measurements.weightKg')} hint={t('animals.sheet.weightHint')} id="measurement-weight">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+          <Field label={t('animals.measurements.weight')} error={form.errors.weight} id="measurement-weight">
             <input
+              ref={weightRef}
               type="text"
               inputMode="decimal"
               className="font-mono"
-              value={measurementWeight}
+              value={values.weight}
               onChange={(e) => {
-                setMeasurementWeight(e.target.value);
-                setWeightToConfirm(null);
+                set({ weight: e.target.value });
+                setTypedUnit(e.target.value.trim() ? formUnit : null);
+                setConfirmedKg(null);
               }}
               autoComplete="off"
               maxLength={12}
             />
           </Field>
-          <Field label={t('animals.measurements.heightCm')} id="measurement-height">
-            <input
-              type="text"
-              inputMode="decimal"
-              className="font-mono"
-              value={measurementHeight}
-              onChange={(e) => setMeasurementHeight(e.target.value)}
-              autoComplete="off"
-              maxLength={12}
-            />
-          </Field>
+          <fieldset className="m-0 grid min-w-0 gap-1.5 border-0 p-0">
+            <legend className="mb-1.5 p-0 text-ui font-medium text-ink">{t('animals.measurements.unit')}</legend>
+            <div className="grid h-11 grid-cols-2 gap-1 rounded-control border border-line-field p-1">
+              {(['g', 'kg'] as const).map((option) => (
+                <label
+                  key={option}
+                  className={cx(
+                    'flex w-12 cursor-pointer items-center justify-center rounded-[4px] font-mono text-ui font-medium transition-colors',
+                    'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-focus',
+                    formUnit === option ? 'bg-accent text-on-accent' : 'text-ink hover:bg-sunken',
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="measurement-unit"
+                    value={option}
+                    checked={formUnit === option}
+                    onChange={() => {
+                      setTypedUnit(option);
+                      onUnitChange(option);
+                      setConfirmedKg(null);
+                      form.setError('');
+                    }}
+                    className="sr-only"
+                  />
+                  {option}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </div>
+        <Field label={t('animals.measurements.date')} required error={form.errors.date} id="measurement-date">
+          <input type="date" className="font-mono" value={values.date} max={today} onChange={(e) => set({ date: e.target.value })} />
+        </Field>
+        <Field label={t('animals.measurements.heightCm')} error={form.errors.height} id="measurement-height">
+          <input type="text" inputMode="decimal" className="font-mono" value={values.height} onChange={(e) => set({ height: e.target.value })} autoComplete="off" maxLength={12} />
+        </Field>
         <Field label={t('animals.measurements.notes')} id="measurement-notes">
-          <textarea value={measurementNotes} onChange={(e) => setMeasurementNotes(e.target.value)} rows={3} maxLength={500} />
+          <textarea value={values.notes} onChange={(e) => set({ notes: e.target.value })} rows={2} maxLength={500} />
         </Field>
       </FormDialog>
 
-      <ConfirmDelete
-        open={showDeleteMeasurementConfirm}
-        title={t('animals.measurements.delete')}
-        message={t('animals.measurements.deleteConfirm')}
-        busy={measurementDeletingId !== null}
-        onConfirm={handleDeleteMeasurement}
-        onCancel={() => {
-          setShowDeleteMeasurementConfirm(false);
-          setMeasurementToDelete(null);
-        }}
-      />
+      <ConfirmDelete {...removal.dialog} />
     </>
   );
-}
-
-/** Mesures de la plus récente à la plus ancienne. */
-function sortedByDate(list: AnimalMeasurement[]): AnimalMeasurement[] {
-  return [...list].sort((a, b) => new Date(b.measuredAt).getTime() - new Date(a.measuredAt).getTime());
 }

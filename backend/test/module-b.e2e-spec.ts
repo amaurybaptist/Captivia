@@ -267,11 +267,16 @@ describe('Module B E2E — suivi reproduction & fiche espèce', () => {
         .expect(400);
     });
 
-    it('POST offspringCount > 100 → 400', () => {
+    // Plafond relevé de 100 à 100 000 : une ponte d'amphibien ou de poisson dépasse vite 100 œufs.
+    it('POST offspringCount > 100 000 → 400', () => {
       return request(httpServer(app))
         .post(`/users/me/animals/${animalId}/breeding`)
         .set('Authorization', `Bearer ${token}`)
-        .send({ eventType: 'birth', date: todayStr(), offspringCount: 101 })
+        .send({
+          eventType: 'birth',
+          date: todayStr(),
+          offspringCount: 100_001,
+        })
         .expect(400);
     });
 
@@ -509,6 +514,10 @@ describe('Module B E2E — suivi reproduction & fiche espèce', () => {
           // 404 = message propre — jamais 500.
           expect([400, 404]).toContain(res.status);
         });
+    });
+
+    it('GET id au-delà d’un entier PostgreSQL → 400, pas une erreur 500', () => {
+      return request(httpServer(app)).get('/species/999999999999').expect(400);
     });
   });
 });

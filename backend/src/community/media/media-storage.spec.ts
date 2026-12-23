@@ -4,6 +4,7 @@ import * as path from 'path';
 import {
   DeleteObjectCommand,
   GetObjectCommand,
+  NoSuchKey,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
@@ -115,6 +116,63 @@ describe('S3MediaStorage (client simulé)', () => {
     expect(await storage.read(KEY)).toEqual(Buffer.from([1, 2]));
     expect(send.mock.calls[0][0]).toBeInstanceOf(GetObjectCommand);
     expect(await storage.read(KEY)).toBeNull();
+  });
+
+  describe('image d’un contenu masqué', () => {
+    /** Stockage objet en mémoire : `bucket/clé` → contenu. */
+    function memoryStorage(opts: { privateBucket?: string }) {
+      const objects = new Map<string, Buffer>();
+      const send = jest.fn((command: unknown): Promise<unknown> => {
+        const at = (i: { Bucket?: string; Key?: string }) =>
+          `${i.Bucket}/${i.Key}`;
+        if (command instanceof PutObjectCommand) {
+          objects.set(at(command.input), command.input.Body as Buffer);
+        } else if (command instanceof DeleteObjectCommand) {
+          objects.delete(at(command.input));
+        } else if (command instanceof GetObjectCommand) {
+          const data = objects.get(at(command.input));
+          if (!data) {
+            return Promise.reject(
+              new NoSuchKey({ message: 'absent', $metadata: {} }),
+            );
+          }
+          return Promise.resolve({
+            Body: { transformToByteArray: () => Promise.resolve(data) },
+          });
+        }
+        return Promise.resolve({});
+      });
+      const storage = new S3MediaStorage({ ...options, ...opts }, {
+        send,
+      } as unknown as S3Client);
+      return { storage, objects, send };
+    }
+
+    it('quitte le bucket public, reste lisible par l’API, revient une fois rétablie', async () => {
+      const { storage, objects } = memoryStorage({
+        privateBucket: 'captivia-hidden',
+      });
+      await storage.put(KEY, Buffer.from('photo'), 'image/webp');
+      await storage.hide(KEY);
+      await storage.hide(KEY); // idempotent
+      expect([...objects.keys()]).toEqual([`captivia-hidden/${KEY}`]);
+      expect((await storage.read(KEY))?.toString()).toBe('photo');
+      await storage.publish(KEY);
+      expect([...objects.keys()]).toEqual([`captivia-media/${KEY}`]);
+      await storage.hide(KEY);
+      await storage.delete(KEY);
+      expect(objects.size).toBe(0);
+    });
+
+    it('sans bucket privé : rien ne bouge', async () => {
+      const { storage, objects, send } = memoryStorage({});
+      await storage.put(KEY, Buffer.from('photo'), 'image/webp');
+      send.mockClear();
+      await storage.hide(KEY);
+      await storage.publish(KEY);
+      expect(send).not.toHaveBeenCalled();
+      expect(objects.size).toBe(1);
+    });
   });
 
   it('lit sa configuration dans l’environnement (R2 : région « auto »)', () => {

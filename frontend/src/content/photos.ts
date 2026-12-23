@@ -8,8 +8,10 @@
  * alternatif traduit ; le crédit (auteur + licence + lien) est affiché avec chaque photo.
  */
 import type { PhotoCredit } from '@/components/ui/Figure';
+import { ANIMAL_PHOTOS } from './animal-photos';
 
 export type PhotoKey =
+  | (typeof ANIMAL_PHOTOS)[number]['slug']
   | 'dogGoldenRetriever'
   | 'dogRiver'
   | 'catStraw'
@@ -32,31 +34,20 @@ export type PhotoKey =
   | 'africanGrey'
   | 'boaConstrictor'
   | 'ballPython'
-  | 'greenIguana'
-  | 'redEaredSlider'
   | 'veiledChameleon'
   | 'axolotl'
   | 'goldfish'
-  | 'betta'
   | 'guppy'
   | 'stickInsect'
   | 'hissingCockroach'
   | 'emperorScorpion'
   | 'bullfrog'
-  | 'russianHamster'
   | 'campbellHamster'
-  | 'roborovskiHamster'
-  | 'crestedGecko'
-  | 'pantherChameleon'
   | 'hermannTortoise'
-  | 'ringNeckedParakeet'
   | 'fischerLovebird'
-  | 'blueYellowMacaw'
   | 'angelfish'
-  | 'zebrafish'
   | 'ramirezi'
   | 'redEyedTreeFrog'
-  | 'dyeingPoisonFrog'
   | 'cherryShrimp'
   | 'amanoShrimp'
   | 'sheep'
@@ -80,26 +71,19 @@ export type PhotoKey =
   | 'greekTortoise'
   | 'marginatedTortoise'
   | 'cornSnake'
-  | 'kingSnake'
   | 'savannahMonitor'
   | 'pandaCorydoras'
   | 'bronzeCorydoras'
-  | 'platy'
-  | 'orientalFireBelliedToad'
-  | 'orchidMantis'
   | 'curlyHairTarantula'
   | 'rosyFacedLovebird'
   | 'zebraFinch'
-  | 'blackMolly'
   | 'greenTreefrog'
   | 'mongolianGerbil'
   | 'chileanDegu'
-  | 'blueFrontedAmazon'
   | 'whiteFrontedAmazon'
   | 'madagascarGiantDayGecko'
   | 'whitesTreeFrog'
   | 'capybara'
-  | 'tokayGecko'
   | 'meerkat'
   | 'eclectus'
   | 'emu'
@@ -114,18 +98,12 @@ export type PhotoKey =
   | 'fireSalamander'
   | 'tomatoFrog'
   | 'bumblebeePoisonFrog'
-  | 'cranwellsHornedFrog'
   | 'phelsumaMadagascar'
   | 'satanicLeafTailedGecko'
-  | 'antillesIguana'
-  | 'greenAnole'
   | 'knightAnole'
   | 'greenBasilisk'
   | 'jacksonsChameleon'
   | 'parsonsChameleon'
-  | 'komodoDragon'
-  | 'argentineTegu'
-  | 'frillNeckedLizard'
   | 'ocellatedLizard'
   | 'emeraldTreeBoa'
   | 'milkSnake'
@@ -147,17 +125,12 @@ export type PhotoKey =
   | 'smallClawedOtter'
   | 'americanMink'
   | 'vizcacha'
-  | 'pygmyOpossum'
   | 'harvestMouse'
   | 'commonMarmoset'
   | 'agouti'
   | 'mara'
-  | 'redShoulderedMacaw'
   | 'greenCheekedConure'
-  | 'sunConure'
   | 'galah'
-  | 'javaSparrow'
-  | 'northernCardinal'
   | 'mandarinDuck'
   | 'redSquirrel'
   | 'raccoon'
@@ -170,7 +143,6 @@ export type PhotoKey =
   | 'chinesePangolin'
   | 'alpaca'
   | 'scarletMacaw'
-  | 'militaryMacaw'
   | 'sulphurCrestedCockatoo'
   | 'senegalParrot'
   | 'europeanEagleOwl'
@@ -179,26 +151,20 @@ export type PhotoKey =
   | 'convictCichlid'
   | 'rosyBarb'
   | 'giantDanio'
-  | 'swordtail'
   | 'sterbaiCorydoras'
   | 'otocinclus'
-  | 'ancistrus'
   | 'butterflyfish'
   | 'archerfish'
-  | 'elephantnoseFish'
   | 'llama'
   | 'ringTailedLemur'
   | 'bennettsWallaby'
   | 'muskOx'
-  | 'sikaDeer'
-  | 'fallowDeer'
   | 'bourkesParakeet'
   | 'lavenderWaxbill'
   | 'japaneseBunting'
   | 'diamondDove'
   | 'mallard'
   | 'woodDuck'
-  | 'japaneseQuail'
   | 'muteSwan'
   | 'tocoToucan'
   | 'mossForest'
@@ -207,45 +173,26 @@ export type PhotoKey =
   | 'aardvark'
   | 'kinkajou'
   | 'greySquirrel'
-  | 'cottontopTamarin'
   | 'caracal'
   | 'ocelot'
-  | 'binturong'
   | 'egyptianMongoose'
   | 'crestedPorcupine'
-  | 'paca'
-  | 'turquoiseParrot'
-  | 'maskedLovebird'
   | 'rainbowLorikeet'
   | 'orangeClownfish'
-  | 'koi'
   | 'dwarfGourami'
   | 'australeKillifish'
-  | 'glassCatfish'
   | 'commonToad'
-  | 'xenopus'
   | 'europeanTreefrog'
-  | 'caneToad'
   | 'strawberryDartFrog'
   | 'prayingMantis'
-  | 'goliathTarantula'
-  | 'grammostolaRosea'
-  | 'caribbeanHermitCrab'
-  | 'giantWoodlouse'
   | 'dendrobatesAuratus'
   | 'dendrobatesAzureus'
   | 'edibleFrog'
   | 'crestedNewt'
   | 'alpineNewt'
-  | 'glassFrog'
   | 'amazonPoisonFrog'
   | 'sailfinMolly'
-  | 'blueGourami'
   | 'cockatooDwarfCichlid'
-  | 'buenosAiresTetra'
-  | 'orangeKneeTarantula'
-  | 'pinktoeTarantula'
-  | 'salmonPinkTarantula'
   | 'burgundySnail';
 
 export interface Photo {
@@ -253,9 +200,11 @@ export interface Photo {
   base: string;
   /** Largeurs exportées (px), croissantes. */
   widths: readonly number[];
+  /** Largeurs du repli WebP, quand il s'arrête avant l'AVIF. */
+  webpWidths?: readonly number[];
   /** Ratio largeur / hauteur des fichiers exportés. */
   ratio: number;
-  /** Titre du fichier sur Wikimedia Commons. */
+  /** Titre du fichier sur Wikimedia Commons, ou espèce et numéro d'observation iNaturalist. */
   commonsTitle: string;
   credit: PhotoCredit;
   /** Modifications apportées (exigées par CC BY / CC BY-SA) : voir `PHOTO_CHANGES`. */
@@ -315,7 +264,25 @@ function photo(p: {
   };
 }
 
+/** Photos de `animal-photos.ts`, au format du registre. */
+const animalPhotos = Object.fromEntries(
+  ANIMAL_PHOTOS.map(({ slug, widths, ratio, title, page, author, license }) => {
+    const licenseUrl = LICENSES[license];
+    const entry: Photo = {
+      base: `/images/animals/${slug}`,
+      widths,
+      webpWidths: widths.filter((width) => width <= 800),
+      ratio,
+      commonsTitle: title,
+      credit: { author, license, sourceUrl: page, ...(licenseUrl ? { licenseUrl } : {}) },
+      changes: 'crop',
+    };
+    return [slug, entry];
+  }),
+) as Record<(typeof ANIMAL_PHOTOS)[number]['slug'], Photo>;
+
 export const PHOTOS: Record<PhotoKey, Photo> = {
+  ...animalPhotos,
   dogGoldenRetriever: photo({
     base: '/images/animals/dog-golden-retriever', widths: [480, 800, 1200], ratio: 4 / 3,
     file: 'Dülmen, Hausdülmen, Golden Retriever -- 2022 -- 5945.jpg', author: 'Dietmar Rabich', license: 'CC BY-SA 4.0',
@@ -415,16 +382,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     file: 'Ball_python_lucy.JPG',
     author: 'Mokele at English Wikipedia', license: 'CC BY-SA 3.0',
   }),
-  greenIguana: photo({
-    base: '/images/animals/green-iguana', widths: [480, 800], ratio: 4 / 3,
-    file: 'Iguanidae_head_from_Venezuela.jpg',
-    author: 'Wilfredor', license: 'CC0',
-  }),
-  redEaredSlider: photo({
-    base: '/images/animals/red-eared-slider', widths: [480, 800], ratio: 4 / 3,
-    file: 'Roodwangsierschildpad.jpg',
-    author: 'Fruggo', license: 'CC BY-SA 3.0',
-  }),
   veiledChameleon: photo({
     base: '/images/animals/veiled-chameleon', widths: [480, 800], ratio: 4 / 3,
     file: '2017-05-13_AT_Wien_22_Donaustadt,_Palmenhaus_Hirschstetten,_Chamaeleo_calyptratus_(51099601593).jpg',
@@ -439,11 +396,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/goldfish', widths: [480, 800], ratio: 4 / 3,
     file: 'Gold fish1.jpg',
     author: 'לינה אבוגוש', license: 'CC BY-SA 3.0',
-  }),
-  betta: photo({
-    base: '/images/animals/betta', widths: [320, 425], ratio: 4 / 3,
-    file: 'Betta splendens - Flickr - Nippyfish.jpg',
-    author: 'Nippyfish', license: 'CC BY 2.0',
   }),
   guppy: photo({
     base: '/images/animals/guppy', widths: [320, 378], ratio: 4 / 3,
@@ -470,60 +422,25 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     file: 'North-American-bullfrog1.jpg',
     author: 'Carl D. Howe', license: 'CC BY-SA 2.5',
   }),
-  russianHamster: photo({
-    base: '/images/animals/russian-hamster', widths: [480, 800], ratio: 4 / 3,
-    file: 'Phodopus_sungorus2.jpg',
-    author: 'Dirk Goldhahn', license: 'CC BY-SA 2.5',
-  }),
   campbellHamster: photo({
     base: '/images/animals/campbell-hamster', widths: [320, 360], ratio: 4 / 3,
     file: 'Campbell_hamster_blue_fawn.jpg',
     author: 'Allen Huang', license: 'Domaine public',
-  }),
-  roborovskiHamster: photo({
-    base: '/images/animals/roborovski-hamster', widths: [320, 559], ratio: 4 / 3,
-    file: 'Photo_of_Roborovski_Hamster.jpg',
-    author: 'Roborovskihamsters at en.wikipedia', license: 'Domaine public',
-  }),
-  crestedGecko: photo({
-    base: '/images/animals/crested-gecko', widths: [480, 800], ratio: 4 / 3,
-    file: 'Eveha\'s_crested_gecko.jpg',
-    author: 'Eveha', license: 'CC BY-SA 3.0',
-  }),
-  pantherChameleon: photo({
-    base: '/images/animals/panther-chameleon', widths: [480, 800], ratio: 4 / 3,
-    file: 'Panther chameleon (Furcifer pardalis) male Montagne d’Ambre 2.jpg',
-    author: 'Charles J. Sharp', license: 'CC BY-SA 4.0',
   }),
   hermannTortoise: photo({
     base: '/images/animals/hermann-tortoise', widths: [480, 800], ratio: 4 / 3,
     file: 'Testudo_hermanni_hermanni_Mallorca_02.jpg',
     author: 'Orchi', license: 'CC BY-SA 3.0',
   }),
-  ringNeckedParakeet: photo({
-    base: '/images/animals/ring-necked-parakeet', widths: [320, 645], ratio: 4 / 3,
-    file: 'Rose-ringed_Parakeets_(Male_&_Female)-_During_Foreplay_at_Hodal_I_Picture_0034.jpg',
-    author: 'J.M.Garg', license: 'CC BY-SA 3.0',
-  }),
   fischerLovebird: photo({
     base: '/images/animals/fischer-lovebird', widths: [480, 800], ratio: 4 / 3,
     file: 'Inséparables.JPG',
     author: 'Ghislain38', license: 'CC BY-SA 3.0',
   }),
-  blueYellowMacaw: photo({
-    base: '/images/animals/blue-yellow-macaw', widths: [480, 800], ratio: 4 / 3,
-    file: 'Ara ararauna qtl3.jpg',
-    author: 'Quartl', license: 'CC BY-SA 3.0',
-  }),
   angelfish: photo({
     base: '/images/animals/angelfish', widths: [480, 800], ratio: 4 / 3,
     file: 'Angelfish 2.jpg',
     author: 'Gannu03', license: 'CC BY-SA 4.0',
-  }),
-  zebrafish: photo({
-    base: '/images/animals/zebrafish', widths: [480, 800], ratio: 4 / 3,
-    file: 'Zebradanio-P1219668.jpg',
-    author: 'Ffish.asia', license: 'CC BY 4.0',
   }),
   ramirezi: photo({
     base: '/images/animals/ramirezi', widths: [320, 444], ratio: 4 / 3,
@@ -534,11 +451,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/red-eyed-tree-frog', widths: [480, 800], ratio: 4 / 3,
     file: 'Agalychnis_callidryas.jpg',
     author: 'Christian R. Linder', license: 'CC BY-SA 3.0',
-  }),
-  dyeingPoisonFrog: photo({
-    base: '/images/animals/dyeing-poison-frog', widths: [480, 800], ratio: 4 / 3,
-    file: 'Dendrobates tinctorius - Wilhelma.jpg',
-    author: 'H. Zell', license: 'CC BY-SA 3.0',
   }),
   cherryShrimp: photo({
     base: '/images/animals/cherry-shrimp', widths: [480, 800], ratio: 4 / 3,
@@ -581,10 +493,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/corn-snake', widths: [480, 800], ratio: 4 / 3,
     file: 'Kornnatter (Pantherophis guttatus), Seitenansicht.jpg', author: 'Peter Paplanus', license: 'CC BY 2.0',
   }),
-  kingSnake: photo({
-    base: '/images/animals/king-snake', widths: [480, 800], ratio: 4 / 3,
-    file: 'Lampropeltis getula Stanton 1.jpg', author: 'Riley Stanton', license: 'CC BY-SA 4.0',
-  }),
   savannahMonitor: photo({
     base: '/images/animals/savannah-monitor', widths: [480, 800], ratio: 4 / 3,
     file: 'Varanus exanthematicus in the wild.jpg', author: 'Daniel Bennett', license: 'CC BY-SA 3.0',
@@ -596,18 +504,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   bronzeCorydoras: photo({
     base: '/images/animals/bronze-corydoras', widths: [480, 800], ratio: 4 / 3,
     file: 'Female Bronze Corydoras (Corydoras aeneus).jpg', author: 'Andrew Keller', license: 'CC0',
-  }),
-  platy: photo({
-    base: '/images/animals/platy', widths: [480, 640], ratio: 4 / 3,
-    file: 'Platy 011.jpg', author: 'Gourami Watcher', license: 'CC BY-SA 3.0',
-  }),
-  orientalFireBelliedToad: photo({
-    base: '/images/animals/oriental-fire-bellied-toad', widths: [480, 800], ratio: 4 / 3,
-    file: 'Bombina orientalis 35461949.jpg', author: 'Kim, Hyun-tae', license: 'CC BY 4.0',
-  }),
-  orchidMantis: photo({
-    base: '/images/animals/orchid-mantis', widths: [480, 800], ratio: 4 / 3,
-    file: 'Mantis Hymenopus coronatus 6 Luc Viatour.jpg', author: 'Luc Viatour', license: 'CC BY-SA 3.0',
   }),
   curlyHairTarantula: photo({
     base: '/images/animals/curly-hair-tarantula', widths: [480, 700], ratio: 4 / 3,
@@ -621,10 +517,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/zebra-finch', widths: [480, 800], ratio: 4 / 3,
     file: '2014-08-19 Zebra Finch, Sumba, Nusa Tenggara Timur, Indonesia 1.jpg', author: 'christoph_moning', license: 'CC BY 4.0',
   }),
-  blackMolly: photo({
-    base: '/images/animals/black-molly', widths: [480, 800], ratio: 4 / 3,
-    file: 'PoeciliaSphenops.jpg', author: 'Dnoerholm', license: 'CC BY-SA 4.0',
-  }),
   greenTreefrog: photo({
     base: '/images/animals/green-treefrog', widths: [480, 800], ratio: 4 / 3,
     file: 'Green treefrog.jpg', author: 'Brian Gratwicke', license: 'CC BY 2.0',
@@ -636,10 +528,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   chileanDegu: photo({
     base: '/images/animals/chilean-degu', widths: [480, 720], ratio: 4 / 3,
     file: 'Octodon Degus fr.jpg', author: 'Jacek555', license: 'CC BY-SA 4.0',
-  }),
-  blueFrontedAmazon: photo({
-    base: '/images/animals/blue-fronted-amazon', widths: [480, 800], ratio: 4 / 3,
-    file: 'Amazona aestiva - Nayara - 416814215.jpeg', author: 'Nayara', license: 'CC BY 4.0',
   }),
   whiteFrontedAmazon: photo({
     base: '/images/animals/white-fronted-amazon', widths: [480, 800], ratio: 4 / 3,
@@ -656,10 +544,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   capybara: photo({
     base: '/images/animals/capybara', widths: [480, 800], ratio: 4 / 3,
     file: 'Capivara (Hydrochoerus hydrochaeris).jpg', author: 'Clodomiro Esteves Junior', license: 'CC BY-SA 4.0',
-  }),
-  tokayGecko: photo({
-    base: '/images/animals/tokay-gecko', widths: [480, 800], ratio: 4 / 3,
-    file: 'Tokay Gecko (Gekko gecko) (7109782823).jpg', author: 'Bernard DUPONT', license: 'CC BY-SA 2.0',
   }),
   meerkat: photo({
     base: '/images/animals/meerkat', widths: [480, 800], ratio: 4 / 3,
@@ -717,10 +601,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/bumblebee-poison-frog', widths: [480, 800], ratio: 4 / 3,
     file: 'Bumblebee Poison Frog Dendrobates leucomelas.jpg', author: 'Holger Krisp', license: 'CC BY 3.0',
   }),
-  cranwellsHornedFrog: photo({
-    base: '/images/animals/cranwells-horned-frog', widths: [480, 800], ratio: 4 / 3,
-    file: 'Ceratophrys cranwell.jpg', author: 'Daiju Azuma', license: 'CC BY-SA 2.5',
-  }),
   phelsumaMadagascar: photo({
     base: '/images/animals/phelsuma-madagascar', widths: [480, 800], ratio: 4 / 3,
     file: 'Phelsuma madagascariensis vivarium Lausanne.jpg', author: 'Gzzz', license: 'CC BY-SA 3.0',
@@ -728,14 +608,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   satanicLeafTailedGecko: photo({
     base: '/images/animals/satanic-leaf-tailed-gecko', widths: [480, 800], ratio: 4 / 3,
     file: 'Satanic leaf-tailed gecko (Uroplatus phantasticus) Ranomafana 2.jpg', author: 'Charles J. Sharp', license: 'CC BY-SA 4.0',
-  }),
-  antillesIguana: photo({
-    base: '/images/animals/antilles-iguana', widths: [480, 800], ratio: 4 / 3,
-    file: 'Iguana delicatissima in Coulibistrie e04.jpg', author: 'Postdlf', license: 'CC BY-SA 3.0',
-  }),
-  greenAnole: photo({
-    base: '/images/animals/green-anole', widths: [480, 800], ratio: 4 / 3,
-    file: 'Anolis carolinensis mating.JPG', author: 'Cowenby', license: 'CC BY-SA 3.0',
   }),
   knightAnole: photo({
     base: '/images/animals/knight-anole', widths: [480, 800], ratio: 4 / 3,
@@ -752,18 +624,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   parsonsChameleon: photo({
     base: '/images/animals/parsons-chameleon', widths: [480, 800], ratio: 4 / 3,
     file: "Parson's chameleon (Calumma parsonii cristifer) female Andasibe 2.jpg", author: 'Charles J. Sharp', license: 'CC BY-SA 4.0',
-  }),
-  komodoDragon: photo({
-    base: '/images/animals/komodo-dragon', widths: [480, 800], ratio: 4 / 3,
-    file: 'Komodo dragon (Varanus komodoensis) 2.jpg', author: 'Charles J. Sharp', license: 'CC BY-SA 4.0',
-  }),
-  argentineTegu: photo({
-    base: '/images/animals/argentine-tegu', widths: [480, 800], ratio: 4 / 3,
-    file: 'Argentine Black and White Tegu (Salvator merianae) male - Flickr - berniedup.jpg', author: 'Bernard DUPONT', license: 'CC BY-SA 2.0',
-  }),
-  frillNeckedLizard: photo({
-    base: '/images/animals/frill-necked-lizard', widths: [480, 800], ratio: 4 / 3,
-    file: 'Frill-necked Lizard (Chlamydosaurus kingii) (8692607976).jpg', author: 'Matt from Melbourne', license: 'CC BY 2.0',
   }),
   ocellatedLizard: photo({
     base: '/images/animals/ocellated-lizard', widths: [480, 800], ratio: 4 / 3,
@@ -849,10 +709,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/vizcacha', widths: [480, 800], ratio: 4 / 3,
     file: 'Bolivian vizcacha.jpg', author: 'Alexandre Buisse ( Nattfodd )', license: 'CC BY-SA 3.0',
   }),
-  pygmyOpossum: photo({
-    base: '/images/animals/pygmy-opossum', widths: [480, 800], ratio: 4 / 3,
-    file: 'Monodelphis domestica 175946692.jpg', author: 'Célio Moura Neto', license: 'CC BY 4.0',
-  }),
   harvestMouse: photo({
     base: '/images/animals/harvest-mouse', widths: [480, 800], ratio: 4 / 3,
     file: 'Harvest mouse and blossom.jpg', author: 'Charlie Marshall', license: 'CC BY 2.0',
@@ -869,29 +725,13 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/mara', widths: [480, 800], ratio: 4 / 3,
     file: 'Dolichotis patagonum 99386074.jpg', author: 'Hugo Hulsberg', license: 'CC0',
   }),
-  redShoulderedMacaw: photo({
-    base: '/images/animals/red-shouldered-macaw', widths: [480, 800], ratio: 4 / 3,
-    file: 'Red-shouldered Macaw (Diopsittaca nobilis) (Record shot) (28696491836).jpg', author: 'Bernard DUPONT  from FRANCE', license: 'CC BY-SA 2.0',
-  }),
   greenCheekedConure: photo({
     base: '/images/animals/green-cheeked-conure', widths: [480, 800], ratio: 4 / 3,
     file: 'Green-cheeked Parakeet (Pyrrhura molinae molinae), Narciso Campero, Bolivia 1.jpg', author: 'sandykeller', license: 'CC BY 4.0',
   }),
-  sunConure: photo({
-    base: '/images/animals/sun-conure', widths: [480, 800], ratio: 4 / 3,
-    file: 'Sun parakeet (Aratinga solstitialis) at Perth Zoo, June 2023 06.jpg', author: 'Calistemon', license: 'CC BY-SA 4.0',
-  }),
   galah: photo({
     base: '/images/animals/galah', widths: [480, 800], ratio: 4 / 3,
     file: 'Galah (Eolophus roseicapilla) female in flight Mount Pleasant.jpg', author: 'Charles J. Sharp', license: 'CC BY-SA 4.0',
-  }),
-  javaSparrow: photo({
-    base: '/images/animals/java-sparrow', widths: [480, 800], ratio: 4 / 3,
-    file: 'Java sparrow condo in kihei 7.10.24 DSC 7783-topaz-denoiseraw.jpg', author: 'lwolfartist', license: 'CC BY 2.0',
-  }),
-  northernCardinal: photo({
-    base: '/images/animals/northern-cardinal', widths: [480, 800], ratio: 4 / 3,
-    file: 'Male northern cardinal in Central Park (52612).jpg', author: 'Rhododendrites', license: 'CC BY-SA 4.0',
   }),
   mandarinDuck: photo({
     base: '/images/animals/mandarin-duck', widths: [480, 800], ratio: 4 / 3,
@@ -941,10 +781,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/scarlet-macaw', widths: [480, 800], ratio: 4 / 3,
     file: 'Scarlet macaw (Ara macao cyanopterus) Copan.jpg', author: 'Charles J. Sharp', license: 'CC BY-SA 4.0',
   }),
-  militaryMacaw: photo({
-    base: '/images/animals/military-macaw', widths: [480, 800], ratio: 4 / 3,
-    file: 'Ara militaris - Maroparque 02.jpg', author: 'H. Zell', license: 'CC BY-SA 3.0',
-  }),
   sulphurCrestedCockatoo: photo({
     base: '/images/animals/sulphur-crested-cockatoo', widths: [480, 800], ratio: 4 / 3,
     file: 'Sulphur-crested Cockatoo - AndrewMercer - DSC20087.jpg', author: 'Andrew Mercer', license: 'CC BY-SA 4.0',
@@ -977,10 +813,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/giant-danio', widths: [480, 800], ratio: 2272 / 1704,
     file: 'Devario aequipinnatus.JPG', author: 'Faucon', license: 'CC BY-SA 2.5',
   }),
-  swordtail: photo({
-    base: '/images/animals/swordtail', widths: [480, 800], ratio: 3060 / 2040,
-    file: 'Xiphophorus hellerii red wagtail female 01.jpg', author: 'Wojciech J. Płuciennik', license: 'CC BY-SA 4.0',
-  }),
   sterbaiCorydoras: photo({
     base: '/images/animals/sterbai-corydoras', widths: [480, 800], ratio: 2640 / 1760,
     file: 'Corydoras Sterbai.jpg', author: 'Matthew Mannell', license: 'Domaine public',
@@ -989,10 +821,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/otocinclus', widths: [480, 800], ratio: 2433 / 1825,
     file: 'Macrotocinclus affinis looking for algae.jpg', author: 'Cisamarc', license: 'CC BY-SA 3.0',
   }),
-  ancistrus: photo({
-    base: '/images/animals/ancistrus', widths: [480, 800], ratio: 1024 / 682,
-    file: 'Ancistrus cirrhosus.jpg', author: 'The Last 99', license: 'CC BY-SA 3.0 DE',
-  }),
   butterflyfish: photo({
     base: '/images/animals/butterflyfish', widths: [480, 800], ratio: 1280 / 960,
     file: 'Pantodon buchholzi 53146715.jpg', author: 'John P Friel', license: 'CC BY 4.0',
@@ -1000,10 +828,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   archerfish: photo({
     base: '/images/animals/archerfish', widths: [480, 800], ratio: 4847 / 3236,
     file: 'Toxotes jaculatrix - 9313.jpg', author: 'Amada44', license: 'CC BY-SA 3.0',
-  }),
-  elephantnoseFish: photo({
-    base: '/images/animals/elephantnose-fish', widths: [480, 800], ratio: 1132 / 849,
-    file: 'Gnathonemus petersii - Zoo Frankfurt.jpg', author: 'Jutta234', license: 'CC BY-SA 3.0',
   }),
   categoryMammals: photo({
     base: '/images/categories/mammals', widths: [640, 1200, 1600], ratio: 16 / 9,
@@ -1087,10 +911,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/grey-squirrel', widths: [480, 800], ratio: 4 / 3,
     file: 'Grey Squirrel Sciurus Carolinensis Autumn Stowe Gardens 2025 01.jpg', author: 'Julian Herzog (Website)', license: 'CC BY 4.0',
   }),
-  cottontopTamarin: photo({
-    base: '/images/animals/cottontop-tamarin', widths: [480, 800], ratio: 4 / 3,
-    file: 'Saguinus oedipus qtl1.jpg', author: 'Quartl', license: 'CC BY-SA 3.0',
-  }),
   caracal: photo({
     base: '/images/animals/caracal', widths: [480, 800], ratio: 4 / 3,
     file: 'Caracal caracal 289309438.jpg', author: 'Dirk Froebel', license: 'CC BY 4.0',
@@ -1098,10 +918,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   ocelot: photo({
     base: '/images/animals/ocelot', widths: [480, 800], ratio: 4 / 3,
     file: '082 Ocelot in Encontro das Águas State Park Photo by Giles Laurent.jpg', author: 'Giles Laurent', license: 'CC BY-SA 4.0',
-  }),
-  binturong: photo({
-    base: '/images/animals/binturong', widths: [480, 800], ratio: 4 / 3,
-    file: 'Arctictis binturong Ménagerie 20250913.jpg', author: 'Marie-Lan Taÿ Pamart', license: 'CC BY 4.0',
   }),
   egyptianMongoose: photo({
     base: '/images/animals/egyptian-mongoose', widths: [480, 800], ratio: 4 / 3,
@@ -1111,18 +927,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/crested-porcupine', widths: [480, 800], ratio: 4 / 3,
     file: '0 Hystrix cristata - Porc-épics à crête (1).JPG', author: 'Jean-Pol GRANDMONT', license: 'CC BY-SA 3.0',
   }),
-  paca: photo({
-    base: '/images/animals/paca', widths: [480, 800], ratio: 4 / 3,
-    file: 'Cuniculus paca 53854000.jpg', author: 'Matt Muir', license: 'CC BY-SA 4.0',
-  }),
-  turquoiseParrot: photo({
-    base: '/images/animals/turquoise-parrot', widths: [480, 800], ratio: 4 / 3,
-    file: 'Neophema pulchella male - Glen Davis.jpg', author: 'JJ Harrison (jjharrison.com.au)', license: 'CC BY-SA 4.0',
-  }),
-  maskedLovebird: photo({
-    base: '/images/animals/masked-lovebird', widths: [480, 800], ratio: 4 / 3,
-    file: 'Agapornis personatus, TZ.jpg', author: 'Raf24~commonswiki', license: 'CC BY-SA 4.0',
-  }),
   rainbowLorikeet: photo({
     base: '/images/animals/rainbow-lorikeet', widths: [480, 800], ratio: 4 / 3,
     file: 'Rainbow lorikeet (Trichoglossus moluccanus) sitting in a hole in a dead tree along the Swan River, October 2023 02.jpg', author: 'Calistemon', license: 'CC BY-SA 4.0',
@@ -1130,10 +934,6 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   orangeClownfish: photo({
     base: '/images/animals/orange-clownfish', widths: [480, 800], ratio: 2200 / 1499,
     file: 'Amphiprion ocellaris (Clown anemonefish) by Nick Hobgood.jpg', author: 'Nick Hobgood', license: 'CC BY-SA 3.0',
-  }),
-  koi: photo({
-    base: '/images/animals/koi', widths: [480, 800], ratio: 3872 / 2592,
-    file: 'Loro Parque Koi3.JPG', author: 'Eistreter', license: 'CC BY-SA 3.0',
   }),
   dwarfGourami: photo({
     base: '/images/animals/dwarf-gourami', widths: [480, 800], ratio: 2016 / 1352,
@@ -1143,25 +943,13 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/australe-killifish', widths: [480, 800], ratio: 1743 / 1307,
     file: 'Aphyosemion australe gold.jpg', author: 'Alexander Prokoshev', license: 'CC BY-SA 3.0',
   }),
-  glassCatfish: photo({
-    base: '/images/animals/glass-catfish', widths: [480, 800], ratio: 5184 / 2912,
-    file: 'Kryptopterus vitreolus.jpg', author: '-serwacy01-', license: 'CC BY-SA 4.0',
-  }),
   commonToad: photo({
     base: '/images/animals/common-toad', widths: [480, 800], ratio: 3232 / 2084,
     file: 'Bufo-bufo-erdkroete-maennlich.jpg', author: 'Holger Krisp', license: 'CC BY 3.0',
   }),
-  xenopus: photo({
-    base: '/images/animals/xenopus', widths: [480, 800], ratio: 4493 / 2889,
-    file: 'XenopusLaevis 6473.jpg', author: 'Davefoc', license: 'CC BY-SA 4.0',
-  }),
   europeanTreefrog: photo({
     base: '/images/animals/european-tree-frog', widths: [480, 800], ratio: 2077 / 1438,
     file: 'Hyla arborea, juv 2.jpg', author: 'Christian Fischer', license: 'CC BY-SA 3.0',
-  }),
-  caneToad: photo({
-    base: '/images/animals/cane-toad', widths: [480, 800], ratio: 1,
-    file: 'Rhinella marina near rainwater pools 7th Brigade Park Chermside P1090820.jpg', author: 'John Robert McPherson', license: 'CC BY-SA 4.0',
   }),
   strawberryDartFrog: photo({
     base: '/images/animals/strawberry-dart-frog', widths: [480, 800], ratio: 2048 / 1356,
@@ -1171,35 +959,16 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
     base: '/images/animals/praying-mantis', widths: [480, 800], ratio: 4606 / 2845,
     file: 'European praying mantis (Mantis religiosa) green female Dobruja.jpg', author: 'Charles J. Sharp', license: 'CC BY-SA 4.0',
   }),
-  goliathTarantula: photo({
-    base: '/images/animals/goliath-tarantula', widths: [480, 800], ratio: 1365 / 2048,
-    file: 'Theraphosa blondi 244519965.jpg', author: 'Guillaume Delaitre', license: 'CC BY 4.0',
-  }),
-  grammostolaRosea: photo({
-    base: '/images/animals/grammostola-rosea', widths: [480, 800], ratio: 2971 / 3961,
-    file: 'Spiders Genova - Grammostola rosea 1.jpg', author: 'Syrio', license: 'CC BY-SA 4.0',
-  }),
-  caribbeanHermitCrab: photo({
-    base: '/images/animals/caribbean-hermit-crab', widths: [480, 800], ratio: 2048 / 1537,
-    file: 'Coenobita clypeatus 177457464.jpg', author: 'Dan Schofield', license: 'CC BY 4.0',
-  }),
-  giantWoodlouse: photo({
-    base: '/images/animals/giant-woodlouse', widths: [480, 800], ratio: 2512 / 3688,
-    file: 'Porcellio laevis Rufino cropped.jpg', author: 'Stephan Kleinfelder', license: 'CC BY-SA 4.0',
-  }),
   llama: photo({ base: '/images/animals/llama', widths: [480, 800], ratio: 4 / 3, file: 'Lama glama Laguna Colorada 2.jpg', author: 'kallerna', license: 'CC BY-SA 4.0' }),
   ringTailedLemur: photo({ base: '/images/animals/ring-tailed-lemur', widths: [480, 800], ratio: 4 / 3, file: 'Lemur catta 001.jpg', author: 'Alex Dunkel ( Maky )', license: 'CC BY 3.0' }),
   bennettsWallaby: photo({ base: '/images/animals/bennetts-wallaby', widths: [480, 800], ratio: 4 / 3, file: 'Macropus rufogriseus rufogriseus Juvenile 2.jpg', author: 'JJ Harrison (https://www.jjharrison.com.au/)', license: 'CC BY-SA 3.0' }),
   muskOx: photo({ base: '/images/animals/musk-ox', widths: [480, 800], ratio: 4 / 3, file: 'Ovibos moschatus qtl3.jpg', author: 'Quartl', license: 'CC BY-SA 3.0' }),
-  sikaDeer: photo({ base: '/images/animals/sika-deer', widths: [480, 800], ratio: 4 / 3, file: 'Sika Deer in Nara Park, Japan.jpg', author: 'Arczi', license: 'CC BY 4.0' }),
-  fallowDeer: photo({ base: '/images/animals/fallow-deer', widths: [480, 800], ratio: 4 / 3, file: 'Persian Fallow Deer 1.jpg', author: 'Eyal Bartov', license: 'CC BY-SA 3.0' }),
   bourkesParakeet: photo({ base: '/images/animals/bourkes-parakeet', widths: [480, 800], ratio: 4 / 3, file: 'Neophema bourkii 121274727.jpg', author: 'Kym Nicolson', license: 'CC BY 4.0' }),
   lavenderWaxbill: photo({ base: '/images/animals/lavender-waxbill', widths: [480, 800], ratio: 4 / 3, file: 'Lavender Waxbill RWD.jpg', author: 'DickDaniels (http://carolinabirds.org/)', license: 'CC BY-SA 3.0' }),
   japaneseBunting: photo({ base: '/images/animals/japanese-bunting', widths: [480, 800], ratio: 4 / 3, file: 'Emberiza cioides male.JPG', author: 'Alpsdake', license: 'CC BY-SA 3.0' }),
   diamondDove: photo({ base: '/images/animals/diamond-dove', widths: [480, 800], ratio: 4 / 3, file: 'Geopelia cuneata -Pilbara, Western Australia, Australia-8 (1).jpg', author: 'Jim Bendon from Karratha, Australia', license: 'CC BY-SA 2.0' }),
   mallard: photo({ base: '/images/animals/mallard', widths: [480, 800], ratio: 4 / 3, file: 'Anas platyrhynchos (Male) on the ground.jpg', author: 'Commonists', license: 'CC BY-SA 4.0' }),
   woodDuck: photo({ base: '/images/animals/wood-duck', widths: [480, 800], ratio: 4 / 3, file: 'Wood duck druid ridge cemetery 10.10.20 DSC 6035.jpg', author: 'lwolfartist', license: 'CC BY 2.0' }),
-  japaneseQuail: photo({ base: '/images/animals/japanese-quail', widths: [480, 800], ratio: 4 / 3, file: 'Japanese Quail.jpg', author: 'Ingrid Taylar', license: 'CC BY 2.0' }),
   muteSwan: photo({ base: '/images/animals/mute-swan', widths: [480, 800], ratio: 4 / 3, file: 'Mute Swan Emsworth2.JPG', author: 'Geni', license: 'CC BY-SA 4.0' }),
   tocoToucan: photo({ base: '/images/animals/toco-toucan', widths: [480, 800], ratio: 4 / 3, file: 'Toco Toucan (Ramphastos toco) - 48153967707.jpg', author: 'Bernard DUPONT', license: 'CC BY-SA 2.0' }),
   dendrobatesAuratus: photo({ base: '/images/animals/dendrobates-auratus', widths: [480, 800], ratio: 1.28128, file: 'Dendrobates auratus - Goldbaumsteiger 203695198.jpg', author: 'snail_hiker', license: 'CC BY 4.0' }),
@@ -1207,21 +976,16 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   edibleFrog: photo({ base: '/images/animals/edible-frog', widths: [480, 800], ratio: 1.67979, file: 'Edible frog (Pelophylax esculentus).jpg', author: 'Petar Milošević', license: 'CC BY-SA 4.0' }),
   crestedNewt: photo({ base: '/images/animals/crested-newt', widths: [480, 800], ratio: 1.56288, file: 'Kammmolchmaennchen.jpg', author: 'Rainer Theuer.', license: 'Domaine public' }),
   alpineNewt: photo({ base: '/images/animals/alpine-newt', widths: [480, 800], ratio: 1.50059, file: 'Bergmolch Ichthyosaura alpestris.jpg', author: 'Holger Krisp', license: 'CC BY 3.0' }),
-  glassFrog: photo({ base: '/images/animals/glass-frog', widths: [480, 800], ratio: 0.74985, file: 'Hyalinobatrachium valerioi 399304213.jpg', author: 'Nick Tobler (Cowturtle)', license: 'CC BY 4.0' }),
   amazonPoisonFrog: photo({ base: '/images/animals/ameerega-trivittata', widths: [480, 800], ratio: 1.49883, file: 'Ameerega trivittata 257603527.jpg', author: 'Kristof Zyskowski', license: 'CC BY 4.0' }),
   sailfinMolly: photo({ base: '/images/animals/sailfin-molly', widths: [480, 800], ratio: 1.80282, file: 'Poecilia latipinna 170400954.jpg', author: 'Tia Offner', license: 'CC BY 4.0' }),
-  blueGourami: photo({ base: '/images/animals/blue-gourami', widths: [480, 800], ratio: 1.33333, file: 'Trichopodus trichopterus (3 spot gourami, Philippines) 01.jpg', author: 'Obsidian Soul', license: 'CC0' }),
   cockatooDwarfCichlid: photo({ base: '/images/animals/cockatoo-cichlid', widths: [480, 800], ratio: 1.33333, file: 'Apistogramma cacatuoides.jpg', author: 'Redspider', license: 'CC BY-SA 3.0' }),
-  buenosAiresTetra: photo({ base: '/images/animals/buenos-aires-tetra', widths: [480, 800], ratio: 1.33333, file: 'Hyphessobrycon anisitsi albus.jpg', author: 'Astellar87', license: 'Domaine public' }),
-  orangeKneeTarantula: photo({ base: '/images/animals/orange-knee-tarantula', widths: [480, 800], ratio: 1.33333, file: 'Spiders Genova - Brachypelma auratum.jpg', author: 'Syrio', license: 'CC BY-SA 4.0' }),
-  pinktoeTarantula: photo({ base: '/images/animals/pinktoe-tarantula', widths: [480, 800], ratio: 0.74985, file: 'Avicularia avicularia.jpg', author: 'BhaalPriestess', license: 'CC BY 4.0' }),
-  salmonPinkTarantula: photo({ base: '/images/animals/salmon-tarantula', widths: [480, 800], ratio: 1.33333, file: 'Spiders Genova - Lasiodora parahybana.jpg', author: 'Syrio', license: 'CC BY-SA 4.0' }),
   burgundySnail: photo({ base: '/images/animals/brown-snail', widths: [480, 800], ratio: 1.50059, file: 'Helix pomatia 2026 G1.jpg', author: 'George Chernilevsky', license: 'CC BY 4.0' }),
 };
 
 export const PHOTO_KEYS = Object.keys(PHOTOS) as PhotoKey[];
 
-const srcSetOf = (p: Photo, format: 'avif' | 'webp') => p.widths.map((w) => `${p.base}-${w}.${format} ${w}w`).join(', ');
+const srcSetOf = (p: Photo, format: 'avif' | 'webp') =>
+  ((format === 'webp' && p.webpWidths) || p.widths).map((w) => `${p.base}-${w}.${format} ${w}w`).join(', ');
 
 /**
  * Propriétés responsives d'une photo pour `<Figure>` : AVIF puis WebP en `srcset`, repli WebP
@@ -1233,7 +997,8 @@ export function photoSources(key: PhotoKey) {
   return {
     src: `${p.base}-${fallback}.webp`,
     srcSet: srcSetOf(p, 'webp'),
-    sources: [{ type: 'image/avif', srcSet: srcSetOf(p, 'avif') }],
+    // App mobile : WebP seul (les AVIF ne sont pas embarqués, scripts/build-mobile.mjs).
+    sources: process.env.NEXT_PUBLIC_MOBILE_BUILD === '1' ? [] : [{ type: 'image/avif', srcSet: srcSetOf(p, 'avif') }],
     credit: p.credit,
   };
 }
