@@ -17,6 +17,8 @@ export const LEARN_SECTIONS: LearnSection[] = [
   { href: '/dangers', labelKey: 'learnNav.dangers', match: ['/dangers'] },
   { href: '/guides', labelKey: 'learnNav.guides', match: ['/guides'] },
   { href: '/jeu', labelKey: 'learnNav.quiz', match: ['/jeu'] },
+  // Un onglet à lui ailleurs (`AppShell`) : le sommaire y mène, sans s'afficher sur sa page.
+  { href: '/magasin', labelKey: 'common.shop', match: [] },
 ];
 
 const within = (path: string, prefixes: string[]) => prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));

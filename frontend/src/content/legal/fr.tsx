@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { HOSTS, LEGAL, LEGAL_ROUTES, isLegalPending } from '@/lib/legal';
+import { affiliatedShopNames } from '@/lib/shop/affiliate';
 import { Field } from './Field';
 import { A, ILink, P, Table, UL, type LegalContent } from './ui';
 import { PhotoCreditsTable } from './photos';
@@ -16,6 +17,7 @@ export function buildFrContent(locale: string): LegalContent {
     </ILink>
   );
   const contact = <Field value={LEGAL.contactEmail} />;
+  const affiliates = affiliatedShopNames();
 
   return {
     legalNotice: {
@@ -103,9 +105,9 @@ export function buildFrContent(locale: string): LegalContent {
           title: 'Affiliation',
           body: (
             <P>
-              {LEGAL.serviceName} n&apos;affiche aujourd&apos;hui aucun lien d&apos;affiliation. Si des liens
-              partenaires vers des sites marchands sont proposés, ils sont signalés comme tels, et le programme
-              d&apos;affiliation concerné est nommé à côté ; voir la page{' '}
+              {affiliates.length > 0
+                ? `${LEGAL.serviceName} affiche des liens d’affiliation vers ${new Intl.ListFormat('fr').format(affiliates)} : ils sont signalés comme tels et peuvent lui rapporter une commission, au même prix pour vous ; voir la page `
+                : `${LEGAL.serviceName} n’affiche aujourd’hui aucun lien d’affiliation. Si des liens partenaires vers des sites marchands sont proposés, ils sont signalés comme tels, et le programme d’affiliation concerné est nommé à côté ; voir la page `}
               {L(LEGAL_ROUTES.transparency, 'Transparence et affiliation')}.
             </P>
           ),

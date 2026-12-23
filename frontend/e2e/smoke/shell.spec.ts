@@ -65,12 +65,11 @@ test.describe('Coquille de l’app', () => {
     }
   });
 
-  test('cinq destinations, sans le magasin vide', async ({ page }) => {
+  test('les destinations de l’app, le magasin compris', async ({ page }) => {
     await page.goto('/mes-animaux');
     const nav = page.getByRole('navigation', { name: /^Navigation (principale|mobile)$/ }).locator('visible=true').first();
     await expect(nav.getByRole('link', { name: 'Aujourd’hui' })).toHaveAttribute('aria-current', 'page');
-    for (const name of ['Agenda', 'Espèces', 'Compte']) await expect(nav.getByRole('link', { name })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Magasin' })).toHaveCount(0);
+    for (const name of ['Agenda', 'Espèces', 'Magasin', 'Compte']) await expect(nav.getByRole('link', { name })).toBeVisible();
     await expect(page).toHaveTitle("Aujourd'hui · Captivia");
   });
 

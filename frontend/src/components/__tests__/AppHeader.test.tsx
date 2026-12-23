@@ -43,7 +43,7 @@ beforeEach(() => {
 });
 
 describe('AppHeader', () => {
-  // Le magasin vide et la transparence (au pied de page) ont quitté le menu.
+  // La transparence est au pied de page.
   it('visiteur : navigation publique, connexion / inscription, un seul sélecteur de langue', () => {
     asGuest();
     render(<AppHeader />);
@@ -55,8 +55,8 @@ describe('AppHeader', () => {
     const labels = within(nav)
       .getAllByRole('link')
       .map((a) => a.textContent);
-    expect(labels).toEqual(['nav.species', 'nav.habitat', 'learnNav.guides', 'learnNav.quiz', 'nav.pricing']);
-    expect(within(nav).queryByRole('link', { name: 'common.shop' })).not.toBeInTheDocument();
+    expect(labels).toEqual(['nav.species', 'nav.habitat', 'learnNav.guides', 'learnNav.quiz', 'common.shop', 'nav.pricing']);
+    expect(within(nav).getByRole('link', { name: 'common.shop' })).toHaveAttribute('href', '/magasin');
 
     expect(screen.getByRole('link', { name: 'common.login' })).toHaveAttribute('href', '/login');
     expect(screen.getByRole('link', { name: 'common.register' })).toHaveAttribute('href', '/register');
@@ -73,7 +73,7 @@ describe('AppHeader', () => {
     const labels = within(nav)
       .getAllByRole('link')
       .map((a) => a.textContent);
-    expect(labels).toEqual(['nav.today', 'nav.agenda', 'nav.species']);
+    expect(labels).toEqual(['nav.today', 'nav.agenda', 'nav.species', 'common.shop']);
 
     const account = screen.getByRole('link', { name: 'nav.account' });
     expect(account).toHaveAttribute('href', '/parametres');

@@ -27,7 +27,10 @@ import { MAX_ITEMS, fromQuery, newSnapshot, toQuery, type HabitatSnapshot } from
 import { HABITAT_RULES, HABITAT_SPECIES, HABITAT_SPECIES_IDS, getHabitatSpecies, habitatSpeciesName } from '@/lib/habitat/studio/species';
 import { CHECKLIST_GROUPS, type Dimensions, type SceneItem, type Vec3 } from '@/lib/habitat/studio/types';
 import { SceneLoading, webglAvailable } from './SceneLoading';
-import { StudioChecklist, useQuantityLabel } from './StudioChecklist';
+import { BuyNote } from '@/components/shop/BuyLinks';
+import { studioAisle } from '@/lib/shop/terms';
+import { StudioChecklist } from './StudioChecklist';
+import { useQuantityLabel } from './quantity-label';
 import { DimensionsPanel, StudioControls } from './StudioControls';
 import { StudioEditor } from './StudioEditor';
 import { StudioPlan } from './StudioPlan';
@@ -581,7 +584,9 @@ export default function HabitatStudio() {
           }
         />
         <div ref={printPlan} className="hidden max-w-xl print:block">{plan}</div>
+        <BuyNote aisle={studioAisle(species)} />
         <StudioChecklist
+          species={species}
           entries={checklist}
           checked={checked}
           numbers={numbers}

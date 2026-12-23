@@ -1,11 +1,15 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Badge, ExternalLink } from '@/components/ui';
-import { CHECKLIST_GROUPS, type ChecklistEntry } from '@/lib/habitat/studio/types';
-import { formatQuantity, sourceHost } from './format';
+import { BuyLink } from '@/components/shop/BuyLinks';
+import { CHECKLIST_GROUPS, type ChecklistEntry, type HabitatSpecies } from '@/lib/habitat/studio/types';
+import { studioAisle, studioTerm } from '@/lib/shop/terms';
+import { sourceHost } from './format';
+import { useQuantityLabel } from './quantity-label';
 
 export interface StudioChecklistProps {
+  species: Pick<HabitatSpecies, 'group' | 'layout'>;
   entries: ChecklistEntry[];
   checked: ReadonlySet<string>;
   numbers: ReadonlyMap<string, number>;
@@ -13,20 +17,8 @@ export interface StudioChecklistProps {
   onShow: (itemId: string) => void;
 }
 
-export function useQuantityLabel() {
-  const t = useTranslations('habitatStudio');
-  const locale = useLocale();
-  return (entry: Pick<ChecklistEntry, 'quantity' | 'count'>): string | null => {
-    if (!entry.quantity) return entry.count && entry.count > 1 ? `${entry.count} ×` : null;
-    const { unit } = entry.quantity;
-    const label = unit === 'weeks' || unit === 'animals' || unit === 'months' ? t(`units.${unit}`) : unit === 'h' ? t('units.hoursPerDay') : unit === 'L/h' ? 'L/h' : unit;
-    const text = formatQuantity(locale, entry.quantity, label);
-    return entry.count && entry.count > 1 ? `${entry.count} × ${text}` : text;
-  };
-}
-
 /** La liste complète, par rayon : à cocher au fil des achats, avec la raison et la source de chaque ligne. */
-export function StudioChecklist({ entries, checked, numbers, onToggle, onShow }: StudioChecklistProps) {
+export function StudioChecklist({ species, entries, checked, numbers, onToggle, onShow }: StudioChecklistProps) {
   const t = useTranslations('habitatStudio');
   const quantityLabel = useQuantityLabel();
   return (
@@ -63,6 +55,7 @@ export function StudioChecklist({ entries, checked, numbers, onToggle, onShow }:
                       </p>
                       <p className="m-0 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-2">
                         {!entry.required ? <Badge>{t('checklist.optional')}</Badge> : null}
+                        <BuyLink term={studioTerm(species, entry.code, entry.details)} item={t(`items.${entry.code}.name`)} aisle={studioAisle(species)} />
                         {number !== undefined && entry.sceneItemId ? (
                           <button type="button" onClick={() => onShow(entry.sceneItemId!)} className="noprint inline-flex min-h-6 items-center text-accent-text underline underline-offset-2 pointer-coarse:min-h-11">
                             {t('checklist.showInScene', { number })}

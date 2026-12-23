@@ -5,13 +5,15 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ExternalLink } from '@/components/ui';
 import { conditionRows, publishedSize } from '@/components/habitat/studio/conditions';
 import { formatDimensions, sourceHost } from '@/components/habitat/studio/format';
-import { useQuantityLabel } from '@/components/habitat/studio/StudioChecklist';
+import { useQuantityLabel } from '@/components/habitat/studio/quantity-label';
+import { BuyLink, BuyNote } from '@/components/shop/BuyLinks';
 import { workshopChecksKey } from '@/lib/guide-checks';
 import type { GuideCategory } from '@/lib/guides';
 import { buildChecklist } from '@/lib/habitat/studio/checklist';
 import { computeSizing, startingDimensions } from '@/lib/habitat/studio/sizing';
 import { HABITAT_RULES } from '@/lib/habitat/studio/species';
 import type { HabitatSpecies } from '@/lib/habitat/studio/types';
+import { studioAisle, studioTerm } from '@/lib/shop/terms';
 import { GuideChecklist } from './GuideChecklist';
 
 /** Milieu de vie connu de l'atelier : il répond à la place de la taxonomie (eau douce ou eau de mer). */
@@ -103,8 +105,10 @@ export function WorkshopGuide({ species }: { species: HabitatSpecies }) {
             code: entry.code,
             label: studio(`items.${entry.code}.name`),
             note: [quantityLabel(entry), entry.required ? null : studio('checklist.optional')].filter(Boolean).join(' · '),
+            buy: <BuyLink term={studioTerm(species, entry.code, entry.details)} item={studio(`items.${entry.code}.name`)} aisle={studioAisle(species)} />,
           }))}
         />
+        <BuyNote aisle={studioAisle(species)} />
       </section>
     </div>
   );

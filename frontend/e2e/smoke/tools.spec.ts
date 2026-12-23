@@ -142,12 +142,17 @@ test.describe('Outils du compte', () => {
     expect(api.callsTo('GET', '/users/me/subscription')).toHaveLength(1);
   });
 
-  test('magasin : sans boutique partenaire, un état vide sans mention d’affiliation', async ({ page }) => {
-    await page.goto('/magasin');
-    await expect(page.getByRole('heading', { level: 1, name: 'Boutiques partenaires' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Aucune boutique partenaire pour le moment' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Parcourir les fiches espèces' })).toBeVisible();
-    await expect(page.getByRole('main')).not.toContainText('Liens d\'affiliation');
-    await expect(page.getByRole('link', { name: 'Voir le site' })).toHaveCount(0);
+  test('magasin : par pays et par rayon, un article ouvre la recherche ; sans programme actif, aucune mention d’affiliation', async ({ page }) => {
+    await page.goto('/magasin?rayon=terrarium');
+    await expect(page.getByRole('heading', { level: 1, name: 'Magasins' })).toBeVisible();
+    await expect(page.getByLabel('Rayon')).toHaveValue('terrarium');
+    await page.getByLabel('Pays').selectOption('BE');
+    await page.getByLabel('Article à chercher').fill('thermostat terrarium');
+    const main = page.getByRole('main');
+    await expect(main.getByRole('link', { name: /Chercher l’article Amazon/ })).toHaveAttribute('href', 'https://www.amazon.com.be/s?k=thermostat%20terrarium');
+    await expect(main).not.toContainText(/affilié|Partenaire Amazon/);
+    // Le pays choisi suit la personne sur les listes de matériel.
+    await page.goto('/habitat?espece=leopard');
+    await expect(page.getByRole('link', { name: 'Amazon : chercher « Thermostat » (nouvel onglet)' })).toHaveAttribute('href', /^https:\/\/www\.amazon\.com\.be\/s\?k=thermostat/);
   });
 });

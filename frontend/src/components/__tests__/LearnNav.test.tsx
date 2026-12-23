@@ -19,11 +19,11 @@ describe('LearnNav', () => {
     at('/habitat');
     render(<LearnNav />);
     const nav = screen.getByRole('navigation', { name: 'learnNav.label' });
-    expect(within(nav).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/especes', '/habitat', '/dangers', '/guides', '/jeu']);
+    expect(within(nav).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/especes', '/habitat', '/dangers', '/guides', '/jeu', '/magasin']);
     expect(within(nav).getByRole('link', { current: 'page' })).toHaveTextContent('learnNav.habitat');
   });
 
-  it.each(['/mes-animaux', '/agenda', '/parametres'])('%s : pas de sommaire', (path) => {
+  it.each(['/mes-animaux', '/agenda', '/parametres', '/magasin'])('%s : pas de sommaire', (path) => {
     at(path);
     render(<LearnNav />);
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();

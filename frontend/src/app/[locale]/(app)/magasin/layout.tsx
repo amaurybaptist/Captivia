@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { SHOP_ENABLED } from '@/lib/config';
 import { seoPageMetadata } from '@/lib/seo';
 import { setRequestLocale } from 'next-intl/server';
 import { RouteMessages } from '@/components/i18n/RouteMessages';
@@ -15,7 +14,6 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
     path: '/magasin',
     titleKey: 'storeTitle',
     descriptionKey: 'storeDescription',
-    noindex: !SHOP_ENABLED,
   });
 }
 

@@ -78,6 +78,8 @@ jobs:
       NEXT_PUBLIC_MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
       # `false` tant que la communauté est fermée (docs/DEPLOY.md).
       NEXT_PUBLIC_COMMUNITY_ENABLED: ${{ vars.COMMUNITY_ENABLED }}
+      # Programmes d'affiliation du magasin (docs/DEPLOY.md, « Affiliation ») ; absent, des liens ordinaires.
+      NEXT_PUBLIC_AFFILIATE_LINKS: ${{ vars.AFFILIATE_LINKS }}
       # Clés publiques RevenueCat (achat intégré, docs/PAYMENTS.md) ; absentes → achat désactivé dans l'app.
       NEXT_PUBLIC_REVENUECAT_IOS_KEY: ${{ vars.REVENUECAT_IOS_KEY }}
       NEXT_PUBLIC_REVENUECAT_ANDROID_KEY: ${{ vars.REVENUECAT_ANDROID_KEY }}

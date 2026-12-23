@@ -66,6 +66,9 @@
   list-style: none;
 }
 .guide-checklist > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   border-top: 1px solid var(--line);
 }
 .guide-checklist > li:last-child {
@@ -73,6 +76,8 @@
 }
 .guide-checklist label {
   display: grid;
+  flex: 1;
+  min-width: 0;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 4px 12px;

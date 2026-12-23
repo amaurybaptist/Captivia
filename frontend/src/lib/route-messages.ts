@@ -43,13 +43,13 @@ export const APP_SECTION_MESSAGES: Record<string, string[]> = {
   communaute: ['community'],
   dangers: ['dangers'],
   especes: ['species'],
-  guides: ['dangers', 'guides', 'habitatStudio', 'species'],
-  habitat: ['habitatStudio'],
+  guides: ['dangers', 'guides', 'habitatStudio', 'species', 'store.buy'],
+  habitat: ['habitatStudio', 'store.buy'],
   jeu: ['dangerGame', 'dangers', 'habitatGame', 'habitatStudio', 'whoAmI'],
   magasin: ['store'],
-  'mes-animaux/[id]': ['dangers.link', 'guides.open', 'species'],
+  'mes-animaux/[id]': ['dangers.link', 'guides.open', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
   parametres: ['auth', 'emailChange', 'grade', 'subscription'],
-  species: ['dangers', 'guides', 'species'],
+  species: ['dangers', 'guides', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
 };
 
 /** Absents du socle de l'app : rendus par le serveur, ou ajoutés par la section qui les lit. */

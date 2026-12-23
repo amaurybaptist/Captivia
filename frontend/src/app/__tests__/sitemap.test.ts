@@ -9,38 +9,36 @@ afterAll(() => {
   delete process.env.NEXT_PHASE;
 });
 
-const load = async (shop: boolean, api: () => Promise<unknown> = () => Promise.reject(new TypeError('Failed to fetch'))) => {
+const load = async (api: () => Promise<unknown> = () => Promise.reject(new TypeError('Failed to fetch'))) => {
   global.fetch = jest.fn(api) as unknown as typeof fetch;
   let build!: typeof import('../sitemap').default;
   jest.isolateModules(() => {
-    jest.doMock('@/lib/config', () => ({ ...jest.requireActual('@/lib/config'), SHOP_ENABLED: shop }));
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- relu avec chaque réglage
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- relu à chaque essai
     build = (require('../sitemap') as typeof import('../sitemap')).default;
   });
   return (await build()).map((entry) => entry.url);
 };
 
 // Le plan du site est devenu asynchrone : il demande la liste des fiches à l'API.
-it('le magasin n’est au plan du site que lorsqu’il est ouvert, dans les six langues', async () => {
-  expect((await load(false)).filter((url) => url.endsWith('/magasin'))).toEqual([]);
-  expect((await load(true)).filter((url) => url.endsWith('/magasin'))).toHaveLength(6);
-  expect((await load(false)).filter((url) => url.endsWith('/especes'))).toHaveLength(6);
+it('le magasin et les fiches sont au plan du site dans les six langues', async () => {
+  expect((await load()).filter((url) => url.endsWith('/magasin'))).toHaveLength(6);
+  expect((await load()).filter((url) => url.endsWith('/especes'))).toHaveLength(6);
 });
 
 it('les fiches de l’API y sont dans les six langues ; API injoignable au build, le reste demeure', async () => {
   // Absent de jsdom.
   AbortSignal.timeout ??= () => new AbortController().signal;
-  const urls = await load(false, async () => ({ ok: true, json: async () => [{ id: 42, updatedAt: '2026-12-01T00:00:00.000Z' }] }));
+  const urls = await load(async () => ({ ok: true, json: async () => [{ id: 42, updatedAt: '2026-12-01T00:00:00.000Z' }] }));
   expect(urls.filter((url) => url.endsWith('/species/42'))).toHaveLength(6);
-  const without = await load(false);
+  const without = await load();
   expect(without.filter((url) => url.includes('/species/'))).toEqual([]);
   for (const page of ['/especes', '/guides', '/jeu', '/habitat', '/dangers']) expect(without).toContain(`https://captivia.net${page}`);
 });
 
 it('site en ligne, API muette ou en erreur : l’échec remonte, Next garde le dernier plan complet', async () => {
   delete process.env.NEXT_PHASE;
-  await expect(load(false)).rejects.toThrow('Failed to fetch');
-  await expect(load(false, async () => ({ ok: false, status: 503 }))).rejects.toThrow('503');
+  await expect(load()).rejects.toThrow('Failed to fetch');
+  await expect(load(async () => ({ ok: false, status: 503 }))).rejects.toThrow('503');
 });
 
 it('les barres du téléphone suivent le thème choisi, même après une navigation', async () => {
