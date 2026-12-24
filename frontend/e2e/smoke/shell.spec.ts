@@ -75,6 +75,8 @@ test.describe('Coquille de l’app', () => {
 
   test('menu et loupe accessibles après connexion, recherche des fonctions et des espèces', async ({ page, isMobile }) => {
     await page.goto('/mes-animaux');
+    // Le compte et son animal doivent être hydratés avant de cliquer les contrôles client.
+    await expect(page.getByRole('link', { name: 'Kaa' }).first()).toBeVisible();
     const controls = page.locator(isMobile ? '.app-shell__topbar' : '.app-shell__rail');
     await expect(controls.getByRole('button', { name: 'Ouvrir le menu' })).toBeVisible();
     await controls.getByRole('button', { name: 'Ouvrir le menu' }).click();
