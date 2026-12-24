@@ -878,7 +878,36 @@
     "soon": "Bald",
     "habitat": "Habitatplaner",
     "today": "Heute",
-    "pricing": "Preise"
+    "pricing": "Preise",
+    "quick": {
+      "search": "Captivia durchsuchen",
+      "hint": "Finden Sie eine Tierart oder eine Funktion.",
+      "placeholder": "Tierart, Kalender, Lebensraum…",
+      "features": "Funktionen",
+      "unavailable": "Die Artensuche ist vorübergehend nicht verfügbar.",
+      "noSpecies": "Keine Arten gefunden.",
+      "allSpecies": "Alle Artenergebnisse anzeigen",
+      "animals": "Meine Tiere",
+      "expenses": "Ausgaben",
+      "notifications": "Benachrichtigungen",
+      "subscription": "Abo",
+      "keywords": {
+        "today": "pflege gesundheit tagebuch erinnerungen futter impfung",
+        "animals": "tiere haustiere tagebuch profil hund katze",
+        "agenda": "kalender termin erinnerung tierarzt",
+        "species": "arten rasse tier wissenschaftlicher name",
+        "habitat": "3D terrarium aquarium gehege einrichtung",
+        "guides": "ratgeber pflege ernährung ausrüstung",
+        "dangers": "risiko gefahren giftig gift",
+        "games": "quiz spiel erkennen fragen",
+        "shop": "kaufen ausrüstung zubehör futter shop",
+        "community": "sozial freunde fotos beiträge",
+        "expenses": "budget gebühren rechnungen kosten",
+        "account": "einstellungen profil sprache sicherheit",
+        "notifications": "erinnerungen warnungen push e-mail",
+        "subscription": "premium tarif preis angebot"
+      }
+    }
   },
   "grade": {
     "bronze": "Bronze",

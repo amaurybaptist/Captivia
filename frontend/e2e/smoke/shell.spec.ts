@@ -73,6 +73,26 @@ test.describe('Coquille de l’app', () => {
     await expect(page).toHaveTitle("Aujourd'hui · Captivia");
   });
 
+  test('menu et loupe accessibles après connexion, recherche des fonctions et des espèces', async ({ page, isMobile }) => {
+    await page.goto('/mes-animaux');
+    const controls = page.locator(isMobile ? '.app-shell__topbar' : '.app-shell__rail');
+    await expect(controls.getByRole('button', { name: 'Ouvrir le menu' })).toBeVisible();
+    await controls.getByRole('button', { name: 'Ouvrir le menu' }).click();
+    const menu = page.getByRole('dialog');
+    await expect(menu.getByRole('link', { name: 'Atelier d’habitat' })).toBeVisible();
+    await menu.getByRole('link', { name: 'Agenda' }).click();
+    await expect(page).toHaveURL(/\/agenda$/);
+    await controls.getByRole('button', { name: 'Rechercher dans Captivia' }).click();
+    const search = page.getByRole('dialog');
+    await search.getByRole('searchbox').fill('habitat');
+    await expect(search.getByRole('link', { name: 'Atelier d’habitat' })).toBeVisible();
+    await search.getByRole('searchbox').fill('boa');
+    await expect(search.getByRole('link', { name: /Boa constrictor/ }).first()).toBeVisible();
+    await expect(search.getByRole('link', { name: 'Voir tous les résultats d’espèces' })).toHaveAttribute('href', '/especes?q=boa');
+    await page.keyboard.press('Escape');
+    await expect(search).not.toBeVisible();
+  });
+
   test('la déconnexion reste dans le rail avec une adresse longue', async ({ page, isMobile }) => {
     test.skip(isMobile, 'le rail n’existe que sur ordinateur');
     await page.setViewportSize({ width: 1280, height: 620 });

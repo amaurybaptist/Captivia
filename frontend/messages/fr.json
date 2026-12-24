@@ -878,7 +878,36 @@
     "soon": "Bientôt",
     "habitat": "Atelier d’habitat",
     "today": "Aujourd’hui",
-    "pricing": "Tarifs"
+    "pricing": "Tarifs",
+    "quick": {
+      "search": "Rechercher dans Captivia",
+      "hint": "Trouvez une espèce ou une fonctionnalité.",
+      "placeholder": "Espèce, agenda, habitat…",
+      "features": "Fonctionnalités",
+      "unavailable": "La recherche d’espèces est indisponible pour le moment.",
+      "noSpecies": "Aucune espèce trouvée.",
+      "allSpecies": "Voir tous les résultats d’espèces",
+      "animals": "Mes animaux",
+      "expenses": "Dépenses",
+      "notifications": "Notifications",
+      "subscription": "Abonnement",
+      "keywords": {
+        "today": "soins santé carnet rappels repas vaccins",
+        "animals": "animal animaux carnet profil chien chat",
+        "agenda": "calendrier rendez-vous rappel vétérinaire",
+        "species": "fiche race animal nom scientifique",
+        "habitat": "3D terrarium aquarium enclos aménagement",
+        "guides": "conseils entretien alimentation matériel",
+        "dangers": "risques dangers toxique poison",
+        "games": "quiz jeu reconnaissance questions",
+        "shop": "achat équipement matériel nourriture lien boutique",
+        "community": "social amis photos publications",
+        "expenses": "budget frais facture coût",
+        "account": "paramètres réglages profil langue sécurité",
+        "notifications": "rappels alertes push e-mail",
+        "subscription": "premium tarif prix offre"
+      }
+    }
   },
   "grade": {
     "bronze": "Bronze",

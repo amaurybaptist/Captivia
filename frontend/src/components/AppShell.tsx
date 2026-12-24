@@ -10,6 +10,7 @@ import { APP_HOME_PATH } from '@/lib/config';
 import { GUEST_UPGRADE_PATH } from '@/lib/guest';
 import { useCommunityAvailability } from '@/components/community/useCommunityAvailability';
 import { ThemeToggle } from '@/components/ThemePreference';
+import { QuickNavigation } from '@/components/QuickNavigation';
 
 export interface AppDestination {
   href: string;
@@ -151,7 +152,10 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
           </ul>
         </nav>
         <div className="app-shell__rail-foot">
-          <ThemeToggle />
+          <div className="app-shell__controls">
+            <ThemeToggle />
+            <QuickNavigation communityOpen={communityOpen} createAccountHref={!isLoading && (!user || guestSession) ? createAccountHref : undefined} onLogout={user && !guestSession ? logout : undefined} />
+          </div>
           {account}
         </div>
       </div>
@@ -167,7 +171,10 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
             {t('nav.createAccount')}
           </Link>
         ) : null}
-        <ThemeToggle />
+        <div className="app-shell__controls">
+          <ThemeToggle />
+          <QuickNavigation communityOpen={communityOpen} createAccountHref={!isLoading && (!user || guestSession) ? createAccountHref : undefined} onLogout={user && !guestSession ? logout : undefined} />
+        </div>
       </header>
 
       <main id="main-content" tabIndex={-1} className="app-shell__content">
