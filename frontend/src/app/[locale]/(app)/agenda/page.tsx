@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Plus } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -102,24 +102,18 @@ function AgendaContent() {
   const { agenda, status, refreshing, reload, patch } = useAgenda(session, query);
   const timeZone = agenda?.timeZone ?? zone;
   const today = agenda?.today ?? dayInZone(now, zone);
-  useEffect(() => {
-    if (agenda) setAccountZone(agenda.timeZone);
-  }, [agenda]);
+  if (agenda && agenda.timeZone !== accountZone) setAccountZone(agenda.timeZone);
 
-  const loadAnimals = useCallback(async () => {
-    if (!session) return;
-    try {
-      const list = await api.getMyAnimals(session);
-      setAnimals(
-        (Array.isArray(list) ? list : []).map(({ id, name }) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name, locale)),
-      );
-    } catch {
-      setAnimals((previous) => previous ?? []);
-    }
-  }, [session, locale]);
   useEffect(() => {
-    void loadAnimals();
-  }, [loadAnimals]);
+    if (!session) return;
+    void api.getMyAnimals(session).then(
+      (list) =>
+        setAnimals(
+          (Array.isArray(list) ? list : []).map(({ id, name }) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name, locale)),
+        ),
+      () => setAnimals((previous) => previous ?? []),
+    );
+  }, [session, locale]);
 
   const actions = useCareActions({ token: session, timeZone, patch, reload });
   const dialogs = useCareDialogs({ token: session, animals: animals ?? [], today, timeZone, actions, reload });

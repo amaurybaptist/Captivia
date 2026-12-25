@@ -283,9 +283,8 @@ export default function CarnetPrintView({ id }: { id: string }) {
     const unit = weightUnitOf(animal.id, lastKg, kind);
     const height = new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 });
     const known = animal.sex === 'male' || animal.sex === 'female';
-    // Numéros de planche continus : les rubriques absentes n'en consomment pas.
-    let plate = 0;
-    const next = () => (plate += 1);
+    // Numéros de planche continus : la reproduction, seule rubrique facultative, n'en prend un que si elle est là.
+    const contactsPlate = view.breeding.length > 0 ? 8 : 7;
 
     body = (
       <>
@@ -338,7 +337,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             </dl>
           ) : null}
 
-          <Section title={t('carnetPrint.identity')} number={next()} keepTogether>
+          <Section title={t('carnetPrint.identity')} number={1} keepTogether>
             <dl className="carnet-identity">
               <div>
                 <dt>{t('animals.species')}</dt>
@@ -402,7 +401,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             </dl>
           </Section>
 
-          <Section title={t('animals.vaccinations.title')} number={next()}>
+          <Section title={t('animals.vaccinations.title')} number={2}>
             {view.vaccinations.length === 0 ? (
               <p className="carnet-empty">{t('animals.vaccinations.noData')}</p>
             ) : (
@@ -421,7 +420,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             )}
           </Section>
 
-          <Section title={t(view.archived ? 'animals.medications.title' : 'carnetPrint.currentTreatments')} number={next()}>
+          <Section title={t(view.archived ? 'animals.medications.title' : 'carnetPrint.currentTreatments')} number={3}>
             {view.treatments.length === 0 ? <p className="carnet-empty">{view.archived ? EMPTY : t('carnetPrint.noTreatments')}</p> : <Table rows={view.treatments} columns={treatmentColumns} />}
             {view.pastTreatments.length > 0 ? (
               <>
@@ -431,7 +430,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             ) : null}
           </Section>
 
-          <Section title={t('carnetPrint.healthHistory')} number={next()}>
+          <Section title={t('carnetPrint.healthHistory')} number={4}>
             {view.healthRecords.length === 0 ? (
               <p className="carnet-empty">{t('animals.healthRecordEmpty')}</p>
             ) : (
@@ -447,7 +446,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             )}
           </Section>
 
-          <Section title={t('animals.measurements.title')} number={next()}>
+          <Section title={t('animals.measurements.title')} number={5}>
             {view.measurements.length === 0 ? (
               <p className="carnet-empty">{t('animals.measurements.noData')}</p>
             ) : (
@@ -470,7 +469,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             )}
           </Section>
 
-          <Section title={t('animals.vetAppointments.title')} number={next()}>
+          <Section title={t('animals.vetAppointments.title')} number={6}>
             {view.appointments.length === 0 ? (
               <p className="carnet-empty">{t('animals.vetAppointments.noData')}</p>
             ) : (
@@ -489,7 +488,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
           </Section>
 
           {view.breeding.length > 0 ? (
-            <Section title={t('animals.breeding.title')} number={next()}>
+            <Section title={t('animals.breeding.title')} number={7}>
               <Table
                 rows={view.breeding}
                 columns={[
@@ -506,7 +505,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             </Section>
           ) : null}
 
-          <Section title={t('carnetPrint.contacts')} number={next()} keepTogether>
+          <Section title={t('carnetPrint.contacts')} number={contactsPlate} keepTogether>
             {view.contacts.length === 0 ? (
               <p className="carnet-empty">{t('carnetPrint.noContacts')}</p>
             ) : (
