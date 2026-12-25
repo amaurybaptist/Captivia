@@ -7,7 +7,9 @@ import {
   COMMUNITY_RULES_VERSION,
   CommunityErrorCode,
 } from './community.constants';
-import { forbidden, tooMany } from './community.errors';
+import { badRequest, forbidden, notFound, tooMany } from './community.errors';
+import { handleKey } from './handle';
+import { containsLink, isNewAccount } from './text-filters';
 
 /** Compte appelant, relu en base (jamais d'e-mail : inutile aux décisions d'accès). */
 export interface CommunityActor {
@@ -28,8 +30,15 @@ export interface CommunityActor {
   } | null;
 }
 
-/** Limites par compte (publications, réponses, images, modifications). */
-export type RateScope = 'posts' | 'comments' | 'uploads' | 'edits';
+/** Limites par compte (`requests` : demandes de message). */
+export type RateScope =
+  | 'posts'
+  | 'comments'
+  | 'uploads'
+  | 'edits'
+  | 'follows'
+  | 'messages'
+  | 'requests';
 
 export type IneligibilityReason =
   | 'GUEST_ACCOUNT'
@@ -159,24 +168,63 @@ export class CommunityAccessService {
   ): Promise<T> {
     return this.prisma.$transaction(
       async (tx) => {
-        await tx.$executeRaw(
-          Prisma.sql`SELECT pg_advisory_xact_lock(hashtextextended(${`community-rate:${scope}:${userId}`}, 0))`,
-        );
-        const used = await tx.communityUploadAttempt.count({
-          where: {
-            userId,
-            createdAt: { gt: new Date(Date.now() - windowMs) },
-            id: { startsWith: `${scope}:` },
-          },
-        });
-        if (used >= limit) throw rateLimited(scope, limit, windowMs);
-        await tx.communityUploadAttempt.create({
-          data: { id: `${scope}:${randomUUID()}`, userId },
-        });
+        await this.consumeRate(tx, userId, scope, limit, windowMs);
         return work(tx);
       },
       { maxWait: 15_000, timeout: 20_000 },
     );
+  }
+
+  /** Vérifie la limite et inscrit l'essai dans la transaction donnée (annulé avec elle). */
+  async consumeRate(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    scope: RateScope,
+    limit: number,
+    windowMs: number,
+  ): Promise<void> {
+    await lock(tx, `community-rate:${scope}:${userId}`);
+    const used = await tx.communityUploadAttempt.count({
+      where: {
+        userId,
+        createdAt: { gt: new Date(Date.now() - windowMs) },
+        id: { startsWith: `${scope}:` },
+      },
+    });
+    if (used >= limit) throw rateLimited(scope, limit, windowMs);
+    await tx.communityUploadAttempt.create({
+      data: { id: `${scope}:${randomUUID()}`, userId },
+    });
+  }
+
+  /**
+   * Suivi, blocage et message entre deux membres passent l'un après l'autre.
+   */
+  async lockPair(
+    tx: Prisma.TransactionClient,
+    a: string,
+    b: string,
+  ): Promise<void> {
+    await lock(tx, `community-pair:${pairKey(a, b)}`);
+  }
+
+  /**
+   * À appeler dans la transaction qui crée un lien entre deux membres (suivi, message) : 404 si l'un
+   * est parti ou si un blocage existe. Un blocage ou un départ lancé au même moment attend la fin de
+   * la transaction, puis efface aussi ce lien.
+   */
+  async lockVisiblePair(
+    tx: Prisma.TransactionClient,
+    a: string,
+    b: string,
+  ): Promise<void> {
+    await this.lockPair(tx, a, b);
+    const present = await tx.$queryRaw<unknown[]>(
+      Prisma.sql`SELECT 1 FROM "CommunityProfile" WHERE "userId" IN (${a}, ${b}) FOR KEY SHARE`,
+    );
+    if (present.length !== 2 || (await this.isBlockedEitherWay(a, b, tx))) {
+      throw notFound();
+    }
   }
 
   /**
@@ -207,10 +255,39 @@ export class CommunityAccessService {
     };
   }
 
+  /** Refuse les liens aux comptes de moins de LINKS_MIN_ACCOUNT_AGE_DAYS jours. */
+  assertLinksAllowed(body: string, accountCreatedAt: Date): void {
+    if (isNewAccount(accountCreatedAt) && containsLink(body)) {
+      throw badRequest(
+        CommunityErrorCode.LINKS_NOT_ALLOWED,
+        'Links are not allowed during the first 7 days of an account.',
+      );
+    }
+  }
+
+  /** Identifiant d'un membre visible par le lecteur (404 si inconnu ou bloqué). */
+  async resolveVisibleHandle(
+    viewerId: string,
+    handle: string,
+  ): Promise<string> {
+    const profile = await this.prisma.communityProfile.findUnique({
+      where: { handleKey: handleKey(handle) },
+      select: { userId: true },
+    });
+    if (!profile || (await this.isBlockedEitherWay(viewerId, profile.userId))) {
+      throw notFound();
+    }
+    return profile.userId;
+  }
+
   /** Vrai si `a` a bloqué `b` ou `b` a bloqué `a`. */
-  async isBlockedEitherWay(a: string, b: string): Promise<boolean> {
+  async isBlockedEitherWay(
+    a: string,
+    b: string,
+    db: Prisma.TransactionClient | PrismaService = this.prisma,
+  ): Promise<boolean> {
     if (a === b) return false;
-    const n = await this.prisma.communityBlock.count({
+    const n = await db.communityBlock.count({
       where: {
         OR: [
           { blockerId: a, blockedId: b },
@@ -220,6 +297,17 @@ export class CommunityAccessService {
     });
     return n > 0;
   }
+}
+
+/** Une paire de membres, dans un ordre fixe. */
+export function pairKey(a: string, b: string): string {
+  return a < b ? `${a}:${b}` : `${b}:${a}`;
+}
+
+async function lock(tx: Prisma.TransactionClient, key: string): Promise<void> {
+  await tx.$executeRaw(
+    Prisma.sql`SELECT pg_advisory_xact_lock(hashtextextended(${key}, 0))`,
+  );
 }
 
 function rateLimited(what: string, limit: number, windowMs: number) {

@@ -15,6 +15,7 @@ import {
   PUSHABLE_KINDS,
   PushableKind,
   renderCommunityPush,
+  renderMessagePush,
 } from './community-push';
 import { AuthorView, authorSelect } from './community.presenter';
 import { afterCursor, decodeCursor, encodeCursor } from './cursor';
@@ -26,7 +27,9 @@ export type ActivityKind =
   | 'reply'
   | 'like'
   | 'helpful'
-  | 'moderation';
+  | 'moderation'
+  | 'follow'
+  | 'mention';
 
 type Db = Prisma.TransactionClient | PrismaService;
 
@@ -34,6 +37,16 @@ type Db = Prisma.TransactionClient | PrismaService;
 const DEFAULT_PUSH_WINDOW = { ...IMPOSED_WINDOW, medicationsAnytime: true };
 
 const MODERATION_PREFIX = 'moderation:';
+
+/** Préférence du profil qui commande chaque sorte d'activité ; une décision arrive toujours. */
+const PREFERENCE = {
+  comment: 'notifyReplies',
+  reply: 'notifyReplies',
+  like: 'notifyReactions',
+  helpful: 'notifyReactions',
+  follow: 'notifyFollows',
+  mention: 'notifyMentions',
+} as const;
 
 export interface ActivityView {
   id: string;
@@ -71,7 +84,8 @@ interface Event {
 }
 
 /**
- * Page « Activité » d'un membre : réponses, « j'aime », réponse utile, décisions de modération.
+ * Page « Activité » d'un membre : réponses, mentions, « j'aime », réponse utile, nouveaux abonnés,
+ * décisions de modération.
  *
  * Une ligne par conversation et par type (`groupKey`) : tant qu'elle n'est pas lue, les actions
  * suivantes s'y ajoutent ; une fois lue, la prochaine la rouvre avec un compteur à 1. Aucune
@@ -194,6 +208,113 @@ export class CommunityActivityService implements OnModuleDestroy {
     });
   }
 
+  /** Nouvel abonné : une seule ligne tant qu'elle n'est pas lue. */
+  async followed(userId: string, actorId: string): Promise<void> {
+    await this.notify({ userId, kind: 'follow', groupKey: 'follow', actorId });
+  }
+
+  /** Abonnement retiré : la ligne ne compte jamais plus d'abonnés qu'il n'en reste. */
+  async unfollowed(userId: string, actorId: string): Promise<void> {
+    await this.quietly('abonnement retiré', async () => {
+      const row = await this.prisma.communityNotification.findFirst({
+        where: { userId, kind: 'follow' },
+        select: { id: true, count: true, actorId: true },
+      });
+      if (!row) return;
+      const [left, last] = await Promise.all([
+        this.prisma.communityFollow.count({ where: { followedId: userId } }),
+        this.prisma.communityFollow.findFirst({
+          where: { followedId: userId },
+          orderBy: { createdAt: 'desc' },
+          select: { followerId: true },
+        }),
+      ]);
+      if (!last) {
+        await this.prisma.communityNotification.deleteMany({
+          where: { id: row.id },
+        });
+        return;
+      }
+      await this.prisma.$executeRaw`
+        UPDATE "CommunityNotification"
+        SET "count" = ${Math.min(row.count, left)},
+            "actorId" = ${row.actorId === actorId ? last.followerId : row.actorId}
+        WHERE "id" = ${row.id}`;
+    });
+  }
+
+  /**
+   * Membres mentionnés dans un texte. Seuls ceux qui peuvent le lire sont prévenus : ni bloqués par
+   * l'auteur du texte ou de la publication, ni l'inverse. `except` : déjà prévenus de cette réponse.
+   */
+  async mentioned(m: {
+    keys: string[];
+    actorId: string;
+    postId: string;
+    commentId?: string;
+    except?: string[];
+  }): Promise<void> {
+    if (m.keys.length === 0) return;
+    await this.quietly('mention', async () => {
+      const [members, post] = await Promise.all([
+        this.prisma.communityProfile.findMany({
+          where: {
+            handleKey: { in: m.keys },
+            userId: { notIn: [m.actorId, ...(m.except ?? [])] },
+            user: this.access.visibleAuthor(m.actorId),
+          },
+          select: { userId: true },
+        }),
+        this.prisma.communityPost.findUnique({
+          where: { id: m.postId },
+          select: { authorId: true },
+        }),
+      ]);
+      for (const { userId } of members) {
+        if (
+          !post ||
+          (await this.access.isBlockedEitherWay(userId, post.authorId))
+        ) {
+          continue;
+        }
+        await this.notify({
+          userId,
+          kind: 'mention',
+          groupKey: `mention:${m.commentId ?? m.postId}`,
+          actorId: m.actorId,
+          postId: m.postId,
+          commentId: m.commentId,
+        });
+      }
+    });
+  }
+
+  /**
+   * Message privé reçu, le premier depuis la dernière lecture : push facultatif, sans le contenu.
+   * La page Messages porte son propre compteur ; rien n'entre dans l'activité.
+   */
+  messaged(userId: string, actorId: string): void {
+    this.background.run('Notification push de message', async () => {
+      const [recipient, actor] = await Promise.all([
+        this.prisma.communityProfile.findUnique({
+          where: { userId },
+          select: { notifyMessages: true, notifyPush: true },
+        }),
+        this.prisma.communityProfile.findUnique({
+          where: { userId: actorId },
+          select: { handle: true },
+        }),
+      ]);
+      if (!actor || !recipient?.notifyMessages || !recipient.notifyPush) return;
+      const locale = await this.reachableLocale(userId);
+      if (locale === undefined) return;
+      await this.push.deliver(
+        userId,
+        renderMessagePush({ handle: actor.handle, locale }),
+      );
+    });
+  }
+
   /** Décision de modération, ou réponse à un recours sur cette décision. */
   async moderated(userId: string, actionId: string): Promise<void> {
     await this.notify({
@@ -282,16 +403,13 @@ export class CommunityActivityService implements OnModuleDestroy {
         select: {
           notifyReplies: true,
           notifyReactions: true,
+          notifyFollows: true,
+          notifyMentions: true,
           notifyPush: true,
         },
       });
       if (e.kind !== 'moderation') {
-        if (!recipient) return;
-        const wanted =
-          e.kind === 'comment' || e.kind === 'reply'
-            ? recipient.notifyReplies
-            : recipient.notifyReactions;
-        if (!wanted) return;
+        if (!recipient?.[PREFERENCE[e.kind]]) return;
         // Publication et réponse parente peuvent avoir des auteurs qui se sont bloqués.
         if (
           e.actorId &&
@@ -313,6 +431,7 @@ export class CommunityActivityService implements OnModuleDestroy {
    * Ajoute l'événement à sa ligne, en une requête (deux réponses simultanées comptent pour deux).
    * Vrai si la ligne vient de s'ouvrir : première activité, ou première depuis la lecture. Aimer,
    * retirer puis aimer de nouveau ne la rouvre pas : même personne, même ligne, rien ne change.
+   * Pareil pour un abonnement, ou une mention remise dans un texte corrigé.
    */
   private async upsert(e: Event): Promise<boolean> {
     const rows = await this.prisma.$queryRaw<{ count: number }[]>`
@@ -328,7 +447,7 @@ export class CommunityActivityService implements OnModuleDestroy {
         "commentId" = EXCLUDED."commentId",
         "readAt" = NULL,
         "updatedAt" = CURRENT_TIMESTAMP
-      WHERE EXCLUDED."kind" NOT IN ('like', 'helpful')
+      WHERE EXCLUDED."kind" NOT IN ('like', 'helpful', 'follow', 'mention')
         OR "CommunityNotification"."actorId" IS DISTINCT FROM EXCLUDED."actorId"
       RETURNING "count"`;
     return rows[0]?.count === 1;
@@ -336,11 +455,8 @@ export class CommunityActivityService implements OnModuleDestroy {
 
   private async sendPush(e: Event): Promise<void> {
     if (!e.actorId || !e.postId) return;
-    const [user, actor, comment, schedule] = await Promise.all([
-      this.prisma.user.findUnique({
-        where: { id: e.userId },
-        select: { locale: true },
-      }),
+    const [locale, actor, comment] = await Promise.all([
+      this.reachableLocale(e.userId),
       this.prisma.communityProfile.findUnique({
         where: { userId: e.actorId },
         select: { handle: true },
@@ -351,17 +467,8 @@ export class CommunityActivityService implements OnModuleDestroy {
             select: { body: true },
           })
         : null,
-      this.prisma.notificationPreference.findUnique({
-        where: { userId: e.userId },
-        select: { schedule: true, timeZone: true },
-      }),
     ]);
-    if (!user || !actor) return;
-    // Pendant les heures calmes choisies pour les rappels : la ligne attend dans l'application, sans bruit.
-    const now = new Date();
-    const window = deliveryWindowOf(schedule?.schedule) ?? DEFAULT_PUSH_WINDOW;
-    const at = deliverableAt(now, window, resolveTimeZone(schedule?.timeZone));
-    if (at.getTime() !== now.getTime()) return;
+    if (locale === undefined || !actor) return;
     await this.push.deliver(
       e.userId,
       renderCommunityPush({
@@ -370,9 +477,30 @@ export class CommunityActivityService implements OnModuleDestroy {
         handle: actor.handle,
         postId: e.postId,
         excerpt: comment ? excerpt(comment.body) : null,
-        locale: user.locale,
+        locale,
       }),
     );
+  }
+
+  /**
+   * Langue de la notification ; `undefined` pendant les heures calmes choisies pour les rappels : la
+   * nouveauté attend dans l'application, sans bruit.
+   */
+  private async reachableLocale(userId: string): Promise<string | undefined> {
+    const [user, schedule] = await Promise.all([
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { locale: true },
+      }),
+      this.prisma.notificationPreference.findUnique({
+        where: { userId },
+        select: { schedule: true, timeZone: true },
+      }),
+    ]);
+    const now = new Date();
+    const window = deliveryWindowOf(schedule?.schedule) ?? DEFAULT_PUSH_WINDOW;
+    const at = deliverableAt(now, window, resolveTimeZone(schedule?.timeZone));
+    return at.getTime() === now.getTime() ? user?.locale : undefined;
   }
 
   // -------------------------------------------------------------------------

@@ -112,6 +112,8 @@ describe('envValidationSchema', () => {
         COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS: 7,
         COMMUNITY_POSTS_PER_HOUR: 5,
         COMMUNITY_COMMENTS_PER_MINUTE: 5,
+        COMMUNITY_MESSAGES_PER_MINUTE: 20,
+        COMMUNITY_MESSAGE_REQUESTS_PER_DAY: 10,
         MEDIA_MAX_BYTES: 8 * 1024 * 1024,
       });
       // Le bucket des images masquées ne peut pas être le bucket public.

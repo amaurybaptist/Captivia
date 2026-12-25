@@ -9,6 +9,7 @@ import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/c
 import { PersonalLinks, RulesDigest } from '@/components/community/CommunityAside';
 import CommunityNav from '@/components/community/CommunityNav';
 import { CommunityAvatar, ConfirmModal, focusFirstInvalid } from '@/components/community/primitives';
+import { BioForm, MessagePolicyForm, ShownAnimalsForm } from '@/components/community/ProfileExtras';
 import {
   communityApi,
   communityErrorKey,
@@ -52,7 +53,7 @@ function ActivationForm() {
   const [busy, setBusy] = useState(false);
   const [avatarWarning, setAvatarWarning] = useState(false);
 
-  const picker = usePhotoPicker({
+  const { inputRef: avatarInput, open: chooseAvatar, onChange: onAvatarChange } = usePhotoPicker({
     target: { kind: 'community-avatar' },
     onFile: async (file) => {
       setAvatarError(null);
@@ -139,7 +140,7 @@ function ActivationForm() {
               ) : (
                 <CommunityAvatar url={null} size={64} />
               )}
-              <Button variant="secondary" size="sm" onClick={() => void picker.open()}>
+              <Button variant="secondary" size="sm" onClick={() => void chooseAvatar()}>
                 {avatar ? t('profile.avatarChange') : t('profile.avatarChoose')}
               </Button>
               {avatar ? (
@@ -148,7 +149,7 @@ function ActivationForm() {
                 </Button>
               ) : null}
             </div>
-            <input ref={picker.inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={picker.onChange} className="hidden" tabIndex={-1} aria-hidden="true" />
+            <input ref={avatarInput} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={onAvatarChange} className="hidden" tabIndex={-1} aria-hidden="true" />
             <p className="m-0 text-meta text-ink-2">{t('profile.avatarHint')}</p>
             {avatarError ? (
               <p role="alert" className="m-0 text-meta font-medium text-danger">
@@ -231,7 +232,7 @@ function ActivationForm() {
   );
 }
 
-const PREFS = ['notifyReplies', 'notifyReactions', 'notifyPush'] as const;
+const PREFS = ['notifyReplies', 'notifyMentions', 'notifyFollows', 'notifyReactions', 'notifyMessages', 'notifyPush'] as const;
 type Pref = (typeof PREFS)[number];
 
 /** Ce qui arrive dans l'activité, et ce qui sonne sur le téléphone. Chaque case s'enregistre seule. */
@@ -241,10 +242,15 @@ function ActivityPrefs({ profile }: { profile: MyProfile }) {
   const id = useId();
   const [values, setValues] = useState<Record<Pref, boolean>>({
     notifyReplies: profile.notifyReplies,
+    notifyMentions: profile.notifyMentions ?? true,
+    notifyFollows: profile.notifyFollows ?? true,
     notifyReactions: profile.notifyReactions,
+    notifyMessages: profile.notifyMessages ?? true,
     notifyPush: profile.notifyPush,
   });
   const [status, setStatus] = useState<{ failed: boolean; message: string } | null>(null);
+
+  const pushable = values.notifyReplies || values.notifyMentions || values.notifyMessages;
 
   const toggle = async (pref: Pref, value: boolean) => {
     setValues((prev) => ({ ...prev, [pref]: value }));
@@ -267,9 +273,9 @@ function ActivityPrefs({ profile }: { profile: MyProfile }) {
               id={`${id}-${pref}`}
               type="checkbox"
               className="mt-1 shrink-0"
-              // Le push ne porte que sur les réponses : sans elles, il n'a rien à annoncer.
-              disabled={pref === 'notifyPush' && !values.notifyReplies}
-              checked={values[pref] && (pref !== 'notifyPush' || values.notifyReplies)}
+              // Le push porte sur les réponses, les mentions et les messages : sans eux, il n'a rien à annoncer.
+              disabled={pref === 'notifyPush' && !pushable}
+              checked={values[pref] && (pref !== 'notifyPush' || pushable)}
               aria-describedby={`${id}-${pref}-hint`}
               onChange={(e) => void toggle(pref, e.target.checked)}
             />
@@ -295,7 +301,7 @@ function ActivityPrefs({ profile }: { profile: MyProfile }) {
   );
 }
 
-/** Profil actif : pseudo, avatar, règles en vigueur, liens personnels, départ de la communauté. */
+/** Profil actif : pseudo, avatar, présentation, animaux montrés, messages, règles en vigueur, liens personnels, départ de la communauté. */
 function ProfileSettings() {
   const t = useTranslations('community');
   const locale = useLocale();
@@ -334,7 +340,7 @@ function ProfileSettings() {
     }
   };
 
-  const picker = usePhotoPicker({
+  const { inputRef: avatarInput, open: chooseAvatar, onChange: onAvatarChange } = usePhotoPicker({
     target: { kind: 'community-avatar' },
     onFile: async (file) => {
       setAvatarError(null);
@@ -386,6 +392,8 @@ function ProfileSettings() {
 
   const links = [
     { href: communityProfilePath(profile.handle), label: t('profile.seePublic') },
+    { href: '/communaute/abonnements', label: t('people.title') },
+    { href: '/communaute/enregistrements', label: t('saved.title') },
     { href: '/communaute/blocages', label: t('aside.blocks') },
     { href: '/communaute/decisions', label: t('aside.decisions') },
     { href: '/communaute/regles', label: t('aside.rulesLink') },
@@ -423,7 +431,7 @@ function ProfileSettings() {
               <div className="flex flex-wrap items-center gap-4">
                 <CommunityAvatar url={profile.avatarUrl} size={72} />
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="secondary" size="sm" onClick={() => void picker.open()} loading={saving === 'avatar'} disabled={Boolean(suspended)} aria-describedby={blockedBy}>
+                  <Button variant="secondary" size="sm" onClick={() => void chooseAvatar()} loading={saving === 'avatar'} disabled={Boolean(suspended)} aria-describedby={blockedBy}>
                     {profile.avatarUrl ? t('profile.avatarChange') : t('profile.avatarChoose')}
                   </Button>
                   {profile.avatarUrl ? (
@@ -438,7 +446,7 @@ function ProfileSettings() {
                     </Button>
                   ) : null}
                 </div>
-                <input ref={picker.inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={picker.onChange} className="hidden" tabIndex={-1} aria-hidden="true" />
+                <input ref={avatarInput} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={onAvatarChange} className="hidden" tabIndex={-1} aria-hidden="true" />
               </div>
               {avatarError ? (
                 <p role="alert" className="m-0 text-meta font-medium text-danger">
@@ -466,6 +474,7 @@ function ProfileSettings() {
                   </Button>
                 </div>
               </form>
+              <BioForm profile={profile} suspended={Boolean(suspended)} describedBy={blockedBy} />
               <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 border-t border-line pt-4 text-ui">
                 <dt className="text-ink-2">{t('profile.memberSince')}</dt>
                 <dd className="m-0 font-mono text-ink">{formatLongDate(profile.createdAt, locale)}</dd>
@@ -478,6 +487,8 @@ function ProfileSettings() {
             </div>
           </Card>
 
+          <ShownAnimalsForm />
+          <MessagePolicyForm profile={profile} />
           <ActivityPrefs profile={profile} />
         </div>
 

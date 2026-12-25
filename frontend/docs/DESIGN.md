@@ -616,7 +616,7 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
   (404 = fermée). Fermée : « Bientôt » dans la coquille et page d'annonce, jamais de lien mort.
   Annonce et invitation à créer un compte partagent `Introduction` : trois raisons de venir, les
   règles, une photo.
-- **Navigation** (`CommunityNav`, sous le `SectionHeader`) : Fil, Activité, Profil et, pour l'équipe,
+- **Navigation** (`CommunityNav`, sous le `SectionHeader`) : Fil, Messages, Activité, Profil et, pour l'équipe,
   Modération ; `aria-current`, pastille chiffrée (`CountPill`) dont le sens est lu par les lecteurs
   d'écran. Un invité ne lit que le fil : pas de navigation. Une page de détail a un lien de retour.
 - **Fil** : `SectionHeader` + un seul bouton plein « Publier » ; filtres type (contrôle segmenté
@@ -628,7 +628,7 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
 - **Carte de publication** : surface + filet + rayon 10 comme `MediaCard` ; avatar rond (photo ou
   patte au trait, jamais d'initiales), pseudo, date relative en chiffres tabulaires ; photos en `Figure userPhoto`
   (sans crédit, `alt` composé à partir de la légende, de l'animal ou de l'auteur) ; texte en
-  `PlainText` (texte brut, aucun lien cliquable) ; question en Fraunces ; animal montré : nom,
+  `PlainText` (texte brut ; seuls `@pseudo` et `#mot` sont des liens, internes) ; question en Fraunces ; animal montré : nom,
   espèce (nom français en français, nom latin dans les autres langues), rien d'autre. Pied :
   « j'aime » (`aria-pressed`, cœur qui se remplit en 180 ms, coupé sous mouvement réduit), réponses,
   signalement ; sur la page de la publication s'y ajoutent partager, modifier, supprimer et bloquer
@@ -691,17 +691,12 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
 
 ## 9. Garde-fous
 
-**Motifs interdits** — doit être vide (exécuté par la CI, job `quality`, étape « Garde — motifs de
-style interdits ») :
+**Motifs interdits** : `npm run style:check` (depuis `frontend/`) ne doit rien trouver. La CI le lance
+(job `quality`). La liste est dans `scripts/check-style.mjs` : variante `dark:`, couleurs Tailwind
+brutes, blanc et noir purs, dégradés, rayons au-delà de `md`, ombres floues, verre dépoli, capitales,
+interlettrage large, `var(--captivia-*)`.
 
-```bash
-cd frontend
-grep -rnE --include='*.ts' --include='*.tsx' --include='*.css' --exclude-dir=__tests__ --exclude='*.test.*' \
-  'dark:|\b(bg|text|border|ring|outline|fill|stroke|from|via|to|divide|decoration|placeholder|shadow)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\b|\b(bg|text|border)-(white|black)\b|bg-gradient-|\brounded-(lg|xl|2xl|3xl)\b|\bshadow-(sm|md|lg|xl|2xl)\b|backdrop-blur|\buppercase\b|tracking-(wider|widest)|var\(--captivia-' \
-  src mobile
-```
-
-Même si un motif échappait au grep, la remise à zéro `--color-*: initial` (§ 4) empêche une
+Même si un motif échappait au contrôle, la remise à zéro `--color-*: initial` (§ 4) empêche une
 couleur brute de produire du CSS.
 
 **Vérifications d'une livraison** (toutes bloquantes en CI) :
@@ -710,6 +705,7 @@ couleur brute de produire du CSS.
 | --- | --- |
 | Types | `npx tsc --noEmit` |
 | Lint (0 erreur, 0 avertissement visé) | `npx eslint "src/**/*.{ts,tsx}" "e2e/**/*.ts" "mobile/**/*.tsx" --no-fix` |
+| Style | `npm run style:check` |
 | Unitaires + parité i18n des six langues | `npx jest` |
 | Builds | `npm run build`, `npm run build:mobile` |
 | Smoke + axe | `NEXT_PUBLIC_API_URL=http://127.0.0.1:4010 npm run build && npx playwright test --project=smoke --project=smoke-mobile` |
@@ -926,6 +922,16 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
 - **Un contenu masqué ne se classe pas sans suite** : il se rétablit ou reste masqué, avec un motif.
 - **Photo en plein écran sur fond papier**, pas sur noir : la visionneuse garde les deux thèmes.
 
+### 10.19 bis — Suivre, chercher, s'écrire (décembre 2026)
+
+- **Aucun chiffre ne pousse** : ni classement, ni « populaire ». Les compteurs du profil sont en petit, sans couleur.
+- **« Suivre » est plein, « Suivi » est encadré** : l'action se voit, l'état se tait. Même largeur de cible, 44 px au doigt.
+- **Accueil** : une carte à fermer, une fois par appareil. Jamais de fenêtre par-dessus le fil.
+- **Conversation** : reçus à gauche (`sunken`), envoyés à droite (`accent-soft`), heure sous le texte ; le drapeau de
+  signalement reste à côté de chaque message reçu. Un envoi en échec laisse le texte dans le champ.
+- **Une demande se lit avant de répondre** : accepter, refuser, bloquer et signaler sont sur le même écran.
+- **Pas de « vu », pas de « en ligne »** : personne ne doit une réponse.
+
 ### 10.20 — L'animal et son milieu (décembre 2026)
 
 - **Un mélange, pas une refonte** : le carnet (papier, Fraunces, vert mousse, listes calmes) garde les
@@ -941,6 +947,6 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
 
 ### 10.21 — Navigation rapide (décembre 2026)
 
-- Le menu est toujours accessible, même après connexion ; ses raccourcis ouvrent les rubriques et leurs principaux écrans.
+- Le menu est toujours accessible, même après connexion ; ses raccourcis ouvrent les rubriques et leurs principaux écrans. La communauté et ses messages privés sont annoncés avec « Bientôt », sans lien actif tant que le volet est fermé. À son ouverture, les membres disposent d’un accès direct aux messages privés ; les invités n’ont accès qu’au fil.
 - La loupe cherche les fonctionnalités par libellés et mots-clés localisés, ainsi que les espèces de la base via la recherche publique existante. Les résultats mènent directement aux fiches ; la recherche complète garde la requête.
 - À petite largeur, les cibles de 44 px restent prioritaires ; le menu garde la création de compte accessible et les onglets restent inchangés.

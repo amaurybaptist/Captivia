@@ -57,13 +57,13 @@ export function DevicesCard({ onLoggedOutEverywhere }: { onLoggedOutEverywhere: 
 
   const load = useCallback(async () => {
     if (!token) return;
-    try {
-      const list = await api.getSessions(token);
-      setSessions([...list].sort((a, b) => Number(b.current) - Number(a.current)));
-      setLoadFailed(false);
-    } catch {
-      setLoadFailed(true);
-    }
+    await api.getSessions(token).then(
+      (list) => {
+        setSessions([...list].sort((a, b) => Number(b.current) - Number(a.current)));
+        setLoadFailed(false);
+      },
+      () => setLoadFailed(true),
+    );
   }, [token]);
 
   useEffect(() => {

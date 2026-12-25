@@ -35,6 +35,10 @@ export interface MaintenanceCounts {
   communityReports: number;
   /** Communauté : signalements de membres traités de plus de 365 jours. */
   communityUserReports: number;
+  /** Communauté : signalements de messages traités de plus de 365 jours (copies comprises). */
+  communityMessageReports: number;
+  /** Communauté : conversations privées sans message depuis 365 jours. */
+  communityConversations: number;
   /** Communauté : activité (réponses, « j'aime ») sans nouveauté depuis 90 jours. */
   communityNotifications: number;
   /** Communauté : images orphelines (fichier + ligne). */
@@ -75,6 +79,8 @@ const EMPTY_COUNTS: MaintenanceCounts = {
   communityModerationActions: 0,
   communityReports: 0,
   communityUserReports: 0,
+  communityMessageReports: 0,
+  communityConversations: 0,
   communityNotifications: 0,
   communityMedia: 0,
   communityHandleHolds: 0,
@@ -100,7 +106,8 @@ const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
  *   de pseudos expirées, tentatives de téléversement de plus de 24 h ;
  * - quiz : parties classées abandonnées depuis 7 jours, parties terminées depuis 30 jours sauf la
  *   meilleure de chaque joueur à chaque niveau, gardée 12 mois (réponses supprimées en cascade).
- * - communauté : activité sans nouveauté depuis 90 jours.
+ * - communauté : activité sans nouveauté depuis 90 jours, conversations privées sans message depuis
+ *   365 jours.
  *
  * Puis, hors transaction, relance les notifications de modération en échec de moins de 7 jours
  * (auteurs des contenus : `notificationPending` ; auteurs des signalements : `notifiedAt` NULL),
@@ -155,7 +162,8 @@ export class MaintenanceService {
           `${d.refreshTokens} refresh token(s), ${d.notificationEvents} événement(s) de rappel, ` +
           `${d.deviceTokens} jeton(s) de push natif inactif(s), ` +
           `${d.communityModerationActions} décision(s) de modération, ${d.communityReports} signalement(s) ` +
-          `traité(s), ${d.communityUserReports} signalement(s) de membre, ${d.communityNotifications} ligne(s) d'activité, ` +
+          `traité(s), ${d.communityUserReports} signalement(s) de membre, ` +
+          `${d.communityMessageReports} signalement(s) de message, ${d.communityConversations} conversation(s), ${d.communityNotifications} ligne(s) d'activité, ` +
           `${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
           `${d.communityUploadAttempts} tentative(s) de téléversement, ` +
           `${d.careShares} lien(s) de garde, ` +
@@ -229,6 +237,16 @@ export class MaintenanceService {
             tx,
             Prisma.sql`"CommunityUserReport"`,
             Prisma.sql`"status" <> 'OPEN' AND "createdAt" < ${cutoffs.moderationBefore}`,
+          ),
+          communityMessageReports: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"CommunityMessageReport"`,
+            Prisma.sql`"status" <> 'OPEN' AND "createdAt" < ${cutoffs.moderationBefore}`,
+          ),
+          communityConversations: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"CommunityConversation"`,
+            Prisma.sql`"lastMessageAt" < ${cutoffs.communityConversationsBefore}`,
           ),
           communityNotifications: await this.deleteInBatches(
             tx,

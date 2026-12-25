@@ -57,7 +57,7 @@ import { formatDay } from '@/lib/dates';
 import { setFlash } from '@/lib/flash';
 import { ANIMAL_LIMIT_CODE, isGuestUser } from '@/lib/guest';
 import { guidePath } from '@/lib/guides';
-import { habitatSpeciesId } from '@/lib/habitat/studio/match';
+import { studioSpeciesId } from '@/lib/habitat/studio/match';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { loginHref } from '@/lib/return-path';
@@ -233,7 +233,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     saveWeightUnit(animal.id, next);
     setChosenUnit({ animalId: animal.id, unit: next });
   };
-  const habitatId = habitatSpeciesId(latin);
+  const habitatId = studioSpeciesId(latin);
   const tip = speciesTip(species, info.health, locale);
   const sex = animal.sex === 'male' || animal.sex === 'female' ? t(`animals.${animal.sex}`) : undefined;
 

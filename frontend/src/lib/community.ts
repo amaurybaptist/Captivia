@@ -55,6 +55,33 @@ export interface CommunityMedia {
   alt?: string | null;
 }
 
+/** Espèce du catalogue à laquelle une publication est rattachée : le thème où elle se range. */
+export interface CommunityTopic {
+  /** Clé GBIF, celle de la fiche espèce. */
+  speciesId: number;
+  species: string;
+  names?: SpeciesNames;
+  scientificName: string;
+}
+
+export interface TopicItem extends CommunityTopic {
+  followedByMe: boolean;
+}
+
+export interface TopicDetail extends TopicItem {
+  category: CommunityCategory;
+  postCount: number;
+  followerCount: number;
+}
+
+/** Membre dans une liste (recherche, suggestions, abonnés, abonnements). */
+export interface MemberItem {
+  handle: string;
+  avatarUrl: string | null;
+  bio: string | null;
+  followedByMe: boolean;
+}
+
 export interface CommunityPost {
   id: string;
   type: CommunityPostType;
@@ -67,6 +94,11 @@ export interface CommunityPost {
   author: CommunityAuthor;
   /** Animal montré par l'auteur : nom et espèce, rien d'autre (jamais le carnet). */
   animal: { name: string; species: string; names?: SpeciesNames; scientificName: string } | null;
+  topic?: CommunityTopic | null;
+  /** Enregistrée par moi (personne d'autre ne le sait). */
+  savedByMe?: boolean;
+  /** Pseudos mentionnés, en minuscules, dont le profil m'est visible. */
+  mentions?: string[];
   media: CommunityMedia[];
   likeCount: number;
   commentCount: number;
@@ -84,6 +116,7 @@ export interface CommunityComment {
   createdAt: string;
   editedAt?: string | null;
   author: CommunityAuthor;
+  mentions?: string[];
   isMine: boolean;
   isHelpful: boolean;
   replies?: CommunityComment[];
@@ -109,9 +142,14 @@ export type IneligibilityReason =
   | 'COMMUNITY_RULES_NOT_ACCEPTED'
   | 'COMMUNITY_SUSPENDED';
 
+/** Qui peut m'écrire : tout le monde (en demande), les membres que je suis, personne. */
+export const MESSAGE_POLICIES = ['EVERYONE', 'FOLLOWING', 'NOBODY'] as const;
+export type MessagePolicy = (typeof MESSAGE_POLICIES)[number];
+
 export interface MyProfile {
   handle: string;
   avatarUrl: string | null;
+  bio?: string | null;
   rulesVersion: string;
   rulesAcceptedAt: string;
   suspendedUntil: string | null;
@@ -120,6 +158,13 @@ export interface MyProfile {
   notifyReplies: boolean;
   /** Activité : « j'aime » et réponses marquées utiles. */
   notifyReactions: boolean;
+  /** Activité : nouveaux abonnés. */
+  notifyFollows?: boolean;
+  /** Activité : mentions de mon pseudo. */
+  notifyMentions?: boolean;
+  /** Messages privés annoncés sur mes appareils, sans leur contenu. */
+  notifyMessages?: boolean;
+  messagePolicy?: MessagePolicy;
   /** Réponses envoyées aussi sur les appareils où les notifications sont activées. */
   notifyPush: boolean;
 }
@@ -127,6 +172,8 @@ export interface MyProfile {
 /** `GET /community/profile` : mon profil (ou null) et ce qui m'empêche de publier. */
 export interface CommunityMe {
   profile: MyProfile | null;
+  /** Animaux que je montre sur mon profil. */
+  shownAnimalIds?: string[];
   /**
    * Fin de la suspension de publication en cours (portée par le compte), même sans profil ;
    * null sans suspension. Absente d'une API antérieure : lue comme null.
@@ -138,12 +185,62 @@ export interface CommunityMe {
   ageConfirmationRequired: boolean;
 }
 
+/** Animal montré sur un profil : nom, espèce et photo déjà publiée, jamais le carnet. */
+export interface ShownAnimal {
+  name: string;
+  speciesId: number | null;
+  species: string;
+  names?: SpeciesNames;
+  scientificName: string;
+  photoUrl: string | null;
+}
+
 export interface PublicProfile {
   handle: string;
   avatarUrl: string | null;
+  bio?: string | null;
   memberSince: string;
   postCount: number;
+  followerCount?: number;
+  followingCount?: number;
+  followedByMe?: boolean;
+  followsMe?: boolean;
+  canMessage?: boolean;
+  animals?: ShownAnimal[];
   isMe: boolean;
+}
+
+// Messages privés : une conversation se désigne par le pseudo de l'autre membre.
+
+export type MessageBox = 'inbox' | 'requests';
+
+export interface PrivateMessage {
+  id: string;
+  body: string;
+  sentByMe: boolean;
+  createdAt: string;
+}
+
+export interface ConversationItem {
+  handle: string;
+  avatarUrl: string | null;
+  lastMessageAt: string;
+  lastMessage: { body: string; sentByMe: boolean } | null;
+  unread: number;
+}
+
+/** `sent` : ma demande attend une réponse ; `received` : la sienne attend la mienne. */
+export type ConversationState = 'none' | 'open' | 'sent' | 'received';
+
+export interface Conversation {
+  member: { handle: string; avatarUrl: string | null };
+  state: ConversationState;
+  canWrite: boolean;
+  /** Mon premier message partira en demande. */
+  asRequest: boolean;
+  /** Du plus récent au plus ancien. */
+  items: PrivateMessage[];
+  nextCursor: string | null;
 }
 
 export interface BlockedMember {
@@ -152,7 +249,7 @@ export interface BlockedMember {
   blockedAt: string;
 }
 
-export const ACTIVITY_KINDS = ['comment', 'reply', 'like', 'helpful', 'moderation'] as const;
+export const ACTIVITY_KINDS = ['comment', 'reply', 'mention', 'like', 'helpful', 'follow', 'moderation'] as const;
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 
 /** Ligne de la page « Activité » (`GET /community/me/notifications`), déjà regroupée par l'API. */
@@ -171,7 +268,7 @@ export interface ActivityItem {
 }
 
 export type ModerationActionType = 'AUTO_HIDE' | 'HIDE' | 'RESTORE' | 'DELETE' | 'DISMISS' | 'SUSPEND' | 'UNSUSPEND';
-export type ModerationTarget = 'POST' | 'COMMENT' | 'USER';
+export type ModerationTarget = 'POST' | 'COMMENT' | 'USER' | 'BIO' | 'MESSAGE';
 export type AppealStatus = 'NONE' | 'PENDING' | 'UPHELD' | 'REVERSED';
 
 /**
@@ -234,6 +331,7 @@ export interface QueueItem extends ModerationContent {
 export interface ReportedMember {
   handle: string;
   avatarUrl: string | null;
+  bio?: string | null;
   memberSince: string;
   suspendedUntil: string | null;
   isMe: boolean;
@@ -245,10 +343,30 @@ export interface ReportedMember {
   decisions: Pick<ModerationDecision, 'id' | 'action' | 'targetType' | 'reason' | 'createdAt'>[];
 }
 
+/** Extrait joint à un signalement : l'opérateur ne voit rien d'autre de la conversation. */
+export interface MessageExcerpt {
+  body: string;
+  sentAt: string;
+  context: { fromReporter: boolean; body: string; at: string }[];
+}
+
+/** Message privé signalé (`GET /community/moderation/messages`) ; `id` est celui du signalement. */
+export interface ReportedMessage extends MessageExcerpt {
+  id: string;
+  reason: CommunityReason;
+  details: string | null;
+  reportedAt: string;
+  senderHandle: string | null;
+  suspendedUntil: string | null;
+  isMe: boolean;
+  decisions: Pick<ModerationDecision, 'id' | 'action' | 'targetType' | 'reason' | 'createdAt'>[];
+}
+
 /** Ce qui attend une décision (`GET /community/moderation/counts`). */
 export interface ModerationCounts {
   reports: number;
   members: number;
+  messages?: number;
   appeals: number;
   hidden: number;
 }
@@ -298,6 +416,8 @@ export interface AppealItem extends ModerationDecision {
   appealText: string | null;
   appealedAt?: string | null;
   content: ModerationContent | null;
+  /** Recours sur un message privé : l'extrait signalé. */
+  message?: MessageExcerpt | null;
   /** Pourquoi je ne peux pas trancher : recours qui me concerne, ou décision que j'ai prise. */
   blockedBy?: 'OWN_CASE' | 'SAME_OPERATOR' | null;
 }
@@ -328,6 +448,10 @@ export const COMMUNITY_LIMITS = {
   feedPageSize: 20,
   searchMin: 2,
   searchMax: 80,
+  bio: 160,
+  shownAnimals: 6,
+  mentions: 5,
+  message: 1000,
 } as const;
 
 /**
@@ -480,6 +604,12 @@ export type CommunityErrorKey =
   | 'ownCase'
   | 'sameOperator'
   | 'statementRequired'
+  | 'cannotFollowSelf'
+  | 'tooManyMentions'
+  | 'tooManyTopics'
+  | 'cannotMessageSelf'
+  | 'messagesClosed'
+  | 'messagePending'
   | 'notFound'
   | 'forbidden'
   | 'generic';
@@ -516,6 +646,12 @@ const CODE_TO_KEY: Record<string, CommunityErrorKey> = {
   COMMUNITY_OWN_CASE: 'ownCase',
   COMMUNITY_APPEAL_SAME_OPERATOR: 'sameOperator',
   COMMUNITY_STATEMENT_REQUIRED: 'statementRequired',
+  COMMUNITY_CANNOT_FOLLOW_SELF: 'cannotFollowSelf',
+  COMMUNITY_TOO_MANY_MENTIONS: 'tooManyMentions',
+  COMMUNITY_TOO_MANY_TOPICS: 'tooManyTopics',
+  COMMUNITY_CANNOT_MESSAGE_SELF: 'cannotMessageSelf',
+  COMMUNITY_MESSAGES_CLOSED: 'messagesClosed',
+  COMMUNITY_MESSAGE_REQUEST_PENDING: 'messagePending',
 };
 
 export function communityErrorKey(err: unknown): CommunityErrorKey {
@@ -590,6 +726,20 @@ export interface FeedFilters {
   type?: CommunityPostType | null;
   /** Mots cherchés dans le texte, le pseudo et l'espèce. */
   q?: string | null;
+  /** `following` : membres et thèmes suivis. */
+  scope?: 'all' | 'following';
+  speciesId?: number | string | null;
+}
+
+/** Jeton d'envoi : un message renvoyé après une coupure n'est enregistré qu'une fois. */
+export function newClientKey(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  // Pas de contexte sécurisé (pilote local en HTTP) : même forme, tirée de getRandomValues.
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 export const communityApi = {
@@ -606,14 +756,55 @@ export const communityApi = {
       notifyReplies?: boolean;
       notifyReactions?: boolean;
       notifyPush?: boolean;
+      notifyFollows?: boolean;
+      notifyMentions?: boolean;
+      notifyMessages?: boolean;
+      messagePolicy?: MessagePolicy;
+      bio?: string | null;
+      shownAnimalIds?: string[];
     },
   ) =>
     call<MyProfile>(token, '/community/profile', { method: 'PATCH', body: jsonBody(body) }),
   leave: (token: string) => call<void>(token, '/community/profile', { method: 'DELETE' }),
 
   publicProfile: (token: string, handle: string) => call<PublicProfile>(token, `/community/users/${enc(handle)}`),
-  userPosts: (token: string, handle: string, cursor?: string | null) =>
-    call<Page<CommunityPost>>(token, `/community/users/${enc(handle)}/posts${query({ cursor, limit: COMMUNITY_LIMITS.feedPageSize })}`),
+  userPosts: (token: string, handle: string, cursor?: string | null, type?: CommunityPostType | null) =>
+    call<Page<CommunityPost>>(token, `/community/users/${enc(handle)}/posts${query({ cursor, limit: COMMUNITY_LIMITS.feedPageSize, type })}`),
+
+  follow: (token: string, handle: string) => call<{ following: boolean }>(token, `/community/users/${enc(handle)}/follow`, { method: 'PUT' }),
+  unfollow: (token: string, handle: string) => call<{ following: boolean }>(token, `/community/users/${enc(handle)}/follow`, { method: 'DELETE' }),
+  followers: (token: string, cursor?: string | null) => call<Page<MemberItem>>(token, `/community/me/followers${query({ cursor })}`),
+  following: (token: string, cursor?: string | null) => call<Page<MemberItem>>(token, `/community/me/following${query({ cursor })}`),
+  removeFollower: (token: string, handle: string) => call<void>(token, `/community/me/followers/${enc(handle)}`, { method: 'DELETE' }),
+  suggestions: (token: string) => call<{ members: MemberItem[]; topics: TopicItem[] }>(token, '/community/suggestions'),
+  searchMembers: (token: string, q: string, cursor?: string | null) =>
+    call<Page<MemberItem>>(token, `/community/search/members${query({ q, cursor })}`),
+
+  topics: (token: string, q: string) => call<{ items: TopicItem[] }>(token, `/community/topics${query({ q })}`),
+  myTopics: (token: string) => call<{ items: TopicItem[] }>(token, '/community/me/topics'),
+  topic: (token: string, speciesId: number | string) => call<TopicDetail>(token, `/community/topics/${enc(String(speciesId))}`),
+  followTopic: (token: string, speciesId: number | string) => call<unknown>(token, `/community/topics/${enc(String(speciesId))}/follow`, { method: 'PUT' }),
+  unfollowTopic: (token: string, speciesId: number | string) => call<unknown>(token, `/community/topics/${enc(String(speciesId))}/follow`, { method: 'DELETE' }),
+
+  save: (token: string, id: string) => call<{ saved: boolean }>(token, `/community/posts/${enc(id)}/save`, { method: 'PUT' }),
+  unsave: (token: string, id: string) => call<{ saved: boolean }>(token, `/community/posts/${enc(id)}/save`, { method: 'DELETE' }),
+  saved: (token: string, cursor?: string | null) =>
+    call<Page<CommunityPost>>(token, `/community/me/saved${query({ cursor, limit: COMMUNITY_LIMITS.feedPageSize })}`),
+
+  conversations: (token: string, box: MessageBox, cursor?: string | null) =>
+    call<Page<ConversationItem>>(token, `/community/messages${query({ box, cursor })}`),
+  unreadMessages: (token: string) => call<{ unread: number; requests: number }>(token, '/community/messages/unread'),
+  conversation: (token: string, handle: string, cursor?: string | null) =>
+    call<Conversation>(token, `/community/messages/with/${enc(handle)}${query({ cursor })}`),
+  sendMessage: (token: string, handle: string, body: { body: string; clientKey: string }) =>
+    call<PrivateMessage>(token, `/community/messages/with/${enc(handle)}`, { method: 'POST', body: jsonBody(body) }),
+  acceptConversation: (token: string, handle: string) =>
+    call<unknown>(token, `/community/messages/with/${enc(handle)}/accept`, { method: 'POST' }),
+  readConversation: (token: string, handle: string, messageId: string) =>
+    call<void>(token, `/community/messages/with/${enc(handle)}/read`, { method: 'POST', body: jsonBody({ messageId }) }),
+  deleteConversation: (token: string, handle: string) => call<void>(token, `/community/messages/with/${enc(handle)}`, { method: 'DELETE' }),
+  reportMessage: (token: string, id: string, body: { reason: CommunityReason; details?: string }) =>
+    call<{ reported: true; alreadyReported: boolean }>(token, `/community/messages/${enc(id)}/report`, { method: 'POST', body: jsonBody(body) }),
 
   reportUser: (token: string, handle: string, body: { reason: CommunityReason; details?: string }) =>
     call<{ reported: true; alreadyReported: boolean }>(token, `/community/users/${enc(handle)}/report`, { method: 'POST', body: jsonBody(body) }),
@@ -632,7 +823,7 @@ export const communityApi = {
   feed: (token: string, filters: FeedFilters, cursor?: string | null) =>
     call<Page<CommunityPost>>(
       token,
-      `/community/posts${query({ cursor, limit: COMMUNITY_LIMITS.feedPageSize, category: filters.category, type: filters.type, q: filters.q })}`,
+      `/community/posts${query({ cursor, limit: COMMUNITY_LIMITS.feedPageSize, category: filters.category, type: filters.type, q: filters.q, scope: filters.scope === 'following' ? 'following' : null, speciesId: filters.speciesId })}`,
     ),
   createPost: (
     token: string,
@@ -643,6 +834,8 @@ export const communityApi = {
       /** Description de chaque image, dans l'ordre de `mediaIds` (chaîne vide : aucune). */
       mediaAlts?: string[];
       animalId?: string;
+      /** Thème choisi ; sans effet si `animalId` est donné (l'espèce de l'animal prime). */
+      speciesId?: number;
       speciesCategory?: CommunityCategory;
     },
   ) => call<CommunityPost>(token, '/community/posts', { method: 'POST', body: jsonBody(body) }),
@@ -718,6 +911,13 @@ export const moderationApi = {
   /** Par la décision, pas par le pseudo : le membre a pu en changer ou partir. */
   liftSuspension: (token: string, decisionId: string, body: Statement) => decide(token, `decisions/${enc(decisionId)}/unsuspend`, body),
   removeAvatar: (token: string, handle: string, body: Decision) => decide(token, `users/${enc(handle)}/avatar/remove`, body),
+  removeBio: (token: string, handle: string, body: Decision) => decide(token, `users/${enc(handle)}/bio/remove`, body),
+  messages: (token: string, offset = 0) => call<ModerationPage<ReportedMessage>>(token, `/community/moderation/messages${query({ offset })}`),
+  /** Par le signalement : l'opérateur n'a aucun accès à la conversation. */
+  removeMessage: (token: string, reportId: string, body: Decision) => decide(token, `messages/${enc(reportId)}/delete`, body),
+  dismissMessage: (token: string, reportId: string, body: Statement) => decide(token, `messages/${enc(reportId)}/dismiss`, body),
+  /** L'auteur a pu quitter la communauté : son pseudo ne mène plus nulle part, son compte reste. */
+  suspendSender: (token: string, reportId: string, body: Decision & { days: number }) => decide(token, `messages/${enc(reportId)}/suspend`, body),
   resetHandle: (token: string, handle: string, body: Decision) => decide(token, `users/${enc(handle)}/handle/reset`, body),
   dismissMember: (token: string, handle: string, body: Statement) => decide(token, `users/${enc(handle)}/dismiss`, body),
   resolveAppeal: (token: string, id: string, body: Statement & { outcome: 'UPHELD' | 'REVERSED' }) => decide(token, `appeals/${enc(id)}/resolve`, body),

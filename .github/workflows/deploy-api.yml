@@ -1,0 +1,41 @@
+name: Déployer l'API
+
+# Remet en ligne la dernière version de l'API, quand un déploiement a échoué ou n'est pas parti :
+# Actions → Déployer l'API → Run workflow. En temps normal, le job `deploy-api` de ci.yml s'en charge
+# après chaque fusion. Ne fait rien si l'API en ligne est déjà à jour. Même script : deploy-api.mjs.
+#
+# N'applique aucune migration : l'API refuse de démarrer sur une base en retard, et Render garde
+# alors la version précédente. Les migrations passent par `migrate-production` (ci.yml).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: production
+    concurrency:
+      group: deploy-api
+      cancel-in-progress: false
+    steps:
+      # Historique complet, sans le contenu des fichiers : sert à comparer la version déployée.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Déployer et attendre la nouvelle version
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          API_URL: ${{ vars.API_URL }}
+          COMMIT: ${{ github.sha }}
+          MANUAL: 'true'
+        run: node scripts/ci/deploy-api.mjs

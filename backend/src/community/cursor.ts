@@ -1,4 +1,5 @@
 import { badRequest } from './community.errors';
+import { HANDLE_PATTERN } from './handle';
 
 /**
  * Curseur opaque des fils (ordre `createdAt DESC, id DESC`, ou ASC pour les commentaires) :
@@ -49,6 +50,20 @@ export function afterCursor(
       { [field]: cursor.createdAt, id: { [op]: cursor.id } },
     ],
   };
+}
+
+/** Curseur d'une liste triée par une clé de texte (pseudo) : base64url de cette clé. */
+export function encodeKeyCursor(key: string): string {
+  return Buffer.from(key, 'utf8').toString('base64url');
+}
+
+export function decodeKeyCursor(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const key = Buffer.from(raw, 'base64url').toString('utf8');
+  if (!HANDLE_PATTERN.test(key)) {
+    throw badRequest('INVALID_CURSOR', 'Invalid cursor');
+  }
+  return key;
 }
 
 /** Découpe une page lue avec `take: limit + 1` et calcule le curseur suivant. */

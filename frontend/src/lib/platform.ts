@@ -240,6 +240,20 @@ export function communityProfilePath(handle: string): string {
   return IS_MOBILE_BUILD ? `/communaute/u?handle=${enc(handle)}` : `/communaute/u/${enc(handle)}`;
 }
 
+/** Thème d'une espèce : `/communaute/theme/<id>` (web) ou `/communaute/theme?id=<id>` (app). */
+export function communityTopicPath(speciesId: string | number): string {
+  const id = enc(String(speciesId));
+  return IS_MOBILE_BUILD ? `/communaute/theme?id=${id}` : `/communaute/theme/${id}`;
+}
+
+/**
+ * Conversation privée avec un membre : `/communaute/messages/<pseudo>` (web) ou
+ * `/communaute/messages?handle=<pseudo>` (app ; la page liste les conversations sans `handle`).
+ */
+export function communityConversationPath(handle: string): string {
+  return IS_MOBILE_BUILD ? `/communaute/messages?handle=${enc(handle)}` : `/communaute/messages/${enc(handle)}`;
+}
+
 /**
  * Décision de modération me concernant (lien envoyé par e-mail) : `/communaute/decisions/<id>` (web)
  * ou `/communaute/decisions?id=<id>` (app ; la page liste aussi les décisions sans `id`).

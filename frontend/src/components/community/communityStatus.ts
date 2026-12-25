@@ -5,15 +5,19 @@ import { api } from '@/lib/api';
 import { communityApi, moderationApi } from '@/lib/community';
 import { useCommunity } from './CommunityGate';
 
-/** Ce que la navigation du volet annonce : activité non lue et, pour l'équipe, décisions en attente. */
+/** Ce que la navigation du volet annonce : activité et messages non lus et, pour l'équipe, décisions en attente. */
 export interface CommunityStatus {
   unread: number;
+  /** Messages non lus et demandes de contact. */
+  messages: number;
+  /** Dont les demandes de contact. */
+  requests: number;
   isOperator: boolean;
-  /** Signalements, membres signalés et recours ouverts. */
+  /** Signalements, membres et messages signalés, recours ouverts. */
   pending: number;
 }
 
-const EMPTY: CommunityStatus = { unread: 0, isOperator: false, pending: 0 };
+const EMPTY: CommunityStatus = { unread: 0, messages: 0, requests: 0, isOperator: false, pending: 0 };
 /** Un retour sur l'onglet relit les compteurs, au plus une fois par demi-minute. */
 const STALE_MS = 30_000;
 
@@ -47,14 +51,18 @@ export async function refreshCommunityStatus(token: string): Promise<void> {
       .unreadActivity(token)
       .then(({ count }) => update(token, { unread: count }))
       .catch(() => undefined),
+    communityApi
+      .unreadMessages(token)
+      .then(({ unread, requests }) => update(token, { messages: unread + requests, requests }))
+      .catch(() => undefined),
     api
       .getProfile(token)
       .then(async (profile: { role?: string } | null) => {
         const isOperator = profile?.role === 'OPERATOR';
         update(token, { isOperator });
         if (!isOperator) return;
-        const { reports, members, appeals } = await moderationApi.counts(token);
-        update(token, { pending: reports + members + appeals });
+        const { reports, members, appeals, messages = 0 } = await moderationApi.counts(token);
+        update(token, { pending: reports + members + appeals + messages });
       })
       .catch(() => undefined),
   ]);
@@ -63,6 +71,14 @@ export async function refreshCommunityStatus(token: string): Promise<void> {
 /** Nombre renvoyé par l'API après une lecture : la pastille change sans autre requête. */
 export function setUnreadActivity(token: string, unread: number): void {
   update(token, { unread });
+}
+
+/** Conversation lue, acceptée ou supprimée : le nombre exact vient de l'API. */
+export function refreshUnreadMessages(token: string): void {
+  communityApi
+    .unreadMessages(token)
+    .then(({ unread, requests }) => update(token, { messages: unread + requests, requests }))
+    .catch(() => undefined);
 }
 
 export function useCommunityStatus(): CommunityStatus {

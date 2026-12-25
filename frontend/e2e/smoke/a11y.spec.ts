@@ -83,6 +83,8 @@ test.describe('Accessibilité (axe-core)', () => {
   test('le contrôle attrape toujours une cible trop petite, où qu’elle soit dans la page', async ({ page }) => {
     await page.goto('/especes');
     await waitForContent(page);
+    // React refuse un contenu ajouté avant sa prise en main de la page : il pose alors sa clé sur <main>.
+    await page.waitForFunction(() => Object.keys(document.querySelector('main') ?? {}).some((key) => key.startsWith('__reactFiber')));
     await page.evaluate(() => {
       const box = document.createElement('div');
       box.id = 'cibles-trop-petites';

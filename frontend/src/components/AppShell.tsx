@@ -154,7 +154,7 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
         <div className="app-shell__rail-foot">
           <div className="app-shell__controls">
             <ThemeToggle />
-            <QuickNavigation communityOpen={communityOpen} createAccountHref={!isLoading && (!user || guestSession) ? createAccountHref : undefined} onLogout={user && !guestSession ? logout : undefined} />
+            <QuickNavigation communityOpen={community === 'available'} communityMember={Boolean(user && !guestSession)} createAccountHref={!isLoading && (!user || guestSession) ? createAccountHref : undefined} onLogout={user && !guestSession ? logout : undefined} />
           </div>
           {account}
         </div>
@@ -173,7 +173,7 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
         ) : null}
         <div className="app-shell__controls">
           <ThemeToggle />
-          <QuickNavigation communityOpen={communityOpen} createAccountHref={!isLoading && (!user || guestSession) ? createAccountHref : undefined} onLogout={user && !guestSession ? logout : undefined} />
+          <QuickNavigation communityOpen={community === 'available'} communityMember={Boolean(user && !guestSession)} createAccountHref={!isLoading && (!user || guestSession) ? createAccountHref : undefined} onLogout={user && !guestSession ? logout : undefined} />
         </div>
       </header>
 

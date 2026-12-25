@@ -81,6 +81,8 @@ export default function CommunityAside({ className }: { className?: string }) {
         <PersonalLinks
           className="hidden lg:block"
           links={[
+            { href: '/communaute/abonnements', label: t('people.title') },
+            { href: '/communaute/enregistrements', label: t('saved.title') },
             { href: '/communaute/blocages', label: t('aside.blocks') },
             { href: '/communaute/decisions', label: t('aside.decisions') },
           ]}

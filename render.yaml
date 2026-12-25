@@ -144,6 +144,10 @@ services:
         sync: false
       - key: COMMUNITY_UPLOADS_PER_HOUR
         sync: false
+      - key: COMMUNITY_MESSAGES_PER_MINUTE
+        sync: false
+      - key: COMMUNITY_MESSAGE_REQUESTS_PER_DAY
+        sync: false
       - key: MEDIA_DRIVER
         sync: false
       - key: MEDIA_MAX_BYTES

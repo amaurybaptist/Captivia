@@ -220,6 +220,7 @@ export function equipmentTerm(category: string, list: readonly { category: strin
 }
 
 interface StudioContext {
+  id?: string;
   group: string;
   layout: string;
 }
@@ -238,7 +239,9 @@ const SUBSTRATE_TERMS: Record<string, Partial<Record<'aquarium' | 'other', ShopT
   bioactive: { other: 'terrarium_substrate' },
 };
 
-const BY_STUDIO: Record<string, ShopTerm | Partial<Record<'aquarium' | 'turtle' | 'rodent' | 'terrarium', ShopTerm>>> = {
+type StudioSetting = 'aquarium' | 'turtle' | 'rodent' | 'terrarium' | 'bird' | 'yard' | 'tortoise';
+
+const BY_STUDIO: Record<string, ShopTerm | Partial<Record<StudioSetting, ShopTerm>>> = {
   tank: 'aquarium',
   terrarium: { terrarium: 'terrarium', turtle: 'aquaterrarium', rodent: 'small_mammal_cage' },
   stand: { aquarium: 'aquarium_stand', turtle: 'aquarium_stand', terrarium: 'terrarium_stand', rodent: 'terrarium_stand' },
@@ -275,9 +278,20 @@ const BY_STUDIO: Record<string, ShopTerm | Partial<Record<'aquarium' | 'turtle' 
   basking_platform: { turtle: 'turtle_platform', terrarium: 'basking_rock' },
   climbing_branches: { terrarium: 'branches', rodent: 'rodent_branches' },
   cork_bark: 'cork_bark',
-  water_dish: { terrarium: 'terrarium_dish', rodent: 'rodent_dish' },
+  water_dish: { terrarium: 'terrarium_dish', rodent: 'rodent_dish', tortoise: 'terrarium_dish' },
+  feeder: { rodent: 'rodent_dish' },
   wheel: 'wheel',
-  nest_box: 'rodent_hide',
+  nest_box: { rodent: 'rodent_hide' },
+  cage: { rodent: 'small_mammal_cage', bird: 'bird_cage' },
+  aviary: { bird: 'aviary' },
+  run: { tortoise: 'tortoise_table' },
+  pond_basin: 'pond',
+  terrarium_heating: 'terrarium_heating',
+  hides: { aquarium: 'aquarium_cave', terrarium: 'terrarium_hide', rodent: 'rodent_hide' },
+  shelter: { tortoise: 'terrarium_hide' },
+  perches: { bird: 'perches', terrarium: 'branches' },
+  toys: { bird: 'bird_toys' },
+  chew_toys: { bird: 'bird_toys', rodent: 'rodent_branches' },
 };
 
 /**
@@ -286,21 +300,43 @@ const BY_STUDIO: Record<string, ShopTerm | Partial<Record<'aquarium' | 'turtle' 
  */
 export const NOT_FOR_SALE = [
   'live_rock', 'room_heat', 'large_water_area', 'land_area', 'vertical_cover', 'ventilation', 'secure_lid',
-  'anchor_points', 'egg_site', 'feeding_ledge', 'cycling', 'dry_run', 'vet_contact',
+  'anchor_points', 'egg_site', 'pool', 'bird_bath', 'sand_bath', 'tunnels', 'hay', 'shelves', 'climbing_structure', 'shade', 'drinker', 'feeding_ledge', 'cycling', 'dry_run', 'vet_contact',
 ] as const;
+
+/** Articles propres à une espèce : un poulailler ne se cherche pas comme une cage de rat. */
+const BY_GENUS: Record<string, Record<string, ShopTerm>> = {
+  oryctolagus: { run: 'run:rabbit', shelter: 'hide:rabbit', chew_toys: 'toy:rabbit', tunnels: 'tunnel:rabbit', drinker: 'bowl:rabbit', feeder: 'bowl:rabbit' },
+  cavia: { cage: 'cage:guineapig', hides: 'hide:guineapig', water_dish: 'bowl:guineapig', feeder: 'bowl:guineapig' },
+  mustela: { cage: 'cage:ferret', water_dish: 'bowl:ferret', feeder: 'bowl:ferret' },
+  rattus: { cage: 'cage:rat', water_dish: 'bowl:rat', feeder: 'bowl:rat' },
+  phodopus: { cage: 'cage:hamster', hides: 'hide:hamster', wheel: 'wheel:hamster', sand_bath: 'dust_bath' },
+  meriones: { cage: 'gerbilarium', chew_toys: 'toy:gerbil' },
+  chinchilla: { cage: 'cage:chinchilla', hides: 'hide:chinchilla' },
+  octodon: { cage: 'cage:degu', sand_bath: 'dust_bath', chew_toys: 'toy:degu' },
+  gallus: { run: 'hen_fence', shelter: 'coop', perches: 'hen_perch', nest_box: 'hen_nest', drinker: 'hen_drinker', feeder: 'hen_feeder' },
+};
 
 /** Article d'une ligne de l'atelier d'habitat, ou `null` si rien ne s'y achète. */
 export function studioTerm(species: StudioContext, code: string, substrates: readonly string[] = []): ShopTerm | null {
-  const aquatic = species.layout === 'freshwater' || species.layout === 'marine';
+  const aquatic = species.layout === 'freshwater' || species.layout === 'marine' || species.layout === 'pond';
   if (code === 'substrate') {
     // Le premier type est celui que la fiche place en tête.
     return SUBSTRATE_TERMS[substrates[0]]?.[aquatic ? 'aquarium' : 'other'] ?? null;
   }
+  const own = BY_GENUS[species.id?.split('_')[0] ?? '']?.[code];
+  if (own) return own;
   const found = BY_STUDIO[code];
   if (!found || typeof found === 'string') return found ?? null;
-  return found[aquatic ? 'aquarium' : species.layout === 'paludarium' ? 'turtle' : species.group === 'mammal' ? 'rodent' : 'terrarium'] ?? null;
+  return found[aquatic ? 'aquarium' : settingOfStudio(species)] ?? null;
+}
+
+function settingOfStudio({ layout, group }: StudioContext): StudioSetting {
+  if (layout === 'paludarium') return 'turtle';
+  if (layout === 'enclosure') return group === 'reptile' ? 'tortoise' : 'yard';
+  if (group === 'bird') return 'bird';
+  return group === 'mammal' ? 'rodent' : 'terrarium';
 }
 
 /** Rayon d'une espèce de l'atelier. */
 export const studioAisle = (species: StudioContext): Aisle =>
-  species.group === 'mammal' ? 'mammals' : species.layout === 'freshwater' || species.layout === 'marine' ? 'aquarium' : 'terrarium';
+  species.group === 'mammal' ? 'mammals' : species.group === 'bird' ? 'birds' : species.layout === 'pond' || species.layout === 'freshwater' || species.layout === 'marine' ? 'aquarium' : 'terrarium';

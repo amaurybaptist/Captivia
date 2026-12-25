@@ -87,6 +87,15 @@ it('jeton renouvelé pendant la visite : la page ouverte garde sa saisie', async
   expect(screen.getByLabelText('Réponse t2')).toHaveValue('Il mue depuis trois jours');
 });
 
+it('visiteur, API muette : rien ne l’invite dans un volet peut-être fermé', async () => {
+  auth = { user: null, token: null, isLoading: false };
+  localStorage.clear();
+  resetCommunityAvailabilityForTests();
+  show();
+  expect(await screen.findByRole('heading', { name: 'La communauté ouvre bientôt' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Des passionnés vous attendent' })).not.toBeInTheDocument();
+});
+
 it('visiteur : un lien reçu dit pourquoi il faut un compte, le volet se présente ailleurs', async () => {
   auth = { user: null, token: null, isLoading: false };
   const { unmount } = show();

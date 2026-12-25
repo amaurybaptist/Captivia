@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -11,7 +11,7 @@ import { setFlash } from '@/lib/flash';
 import { focusField } from '@/lib/focus-error';
 import { GUEST_UPGRADE_PATH, isGuestUser, type AuthPayload } from '@/lib/guest';
 import { handOverGuest, latestGuestToken } from '@/lib/guest-handover';
-import { takeLoginEmail } from '@/lib/login-email';
+import { useLoginEmail } from '@/lib/login-email';
 import { parkGuest } from '@/lib/parked-guests';
 import { useNextPath, withNext } from '@/lib/return-path';
 import { useEarlyText } from '@/lib/use-early-input';
@@ -45,15 +45,8 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const [loading, setLoading] = useState(false);
   const [choice, setChoice] = useState<PendingChoice | null>(null);
-  const emailTaken = useRef(false);
 
-  useEffect(() => {
-    // Adresse reprise de l'inscription (« Se connecter à ce compte ») : une seule lecture.
-    if (emailTaken.current) return;
-    emailTaken.current = true;
-    const known = takeLoginEmail();
-    if (known) setEmail(known);
-  }, []);
+  useLoginEmail(setEmail);
   useEarlyText('email', setEmail);
   useEarlyText('password', setPassword);
 

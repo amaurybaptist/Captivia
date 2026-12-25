@@ -136,6 +136,9 @@ export const AUTO_HIDE_STATEMENT =
 
 type ContentSentence = Record<'POST' | 'COMMENT', string>;
 
+/** Un signalement vise un contenu, un membre ou un message ; une présentation, jamais seule. */
+export type ReportedTarget = Exclude<CommunityModerationTarget, 'BIO'>;
+
 interface DecisionTexts {
   subject: string;
   appealSubject: string;
@@ -145,6 +148,8 @@ interface DecisionTexts {
   restore: ContentSentence;
   handleReset: string;
   avatarRemoved: string;
+  bioRemoved: string;
+  messageRemoved: string;
   handleRestored: string;
   dismiss: string;
   suspend: (until: string | null) => string;
@@ -191,12 +196,16 @@ const DECISION: Record<MailLocale, DecisionTexts> = {
       'Votre pseudo a été remplacé par un pseudo provisoire. Vous pouvez en choisir un autre depuis votre profil.',
     avatarRemoved:
       'Votre avatar a été retiré. Vous pouvez en choisir un autre depuis votre profil.',
+    bioRemoved:
+      'Votre présentation a été retirée. Vous pouvez en écrire une autre depuis votre profil.',
+    messageRemoved:
+      "Un de vos messages privés, signalé par son destinataire, a été supprimé par l'équipe de modération.",
     handleRestored: 'Votre pseudo vous est rendu après examen.',
     dismiss: 'Les signalements reçus ont été classés sans suite.',
     suspend: (until) =>
-      `Vous ne pouvez plus publier ni répondre dans la communauté${until ? ` jusqu'au ${until}` : ''}. La lecture et les « j'aime » restent ouverts.`,
+      `Vous ne pouvez plus publier, répondre ni envoyer de message privé dans la communauté${until ? ` jusqu'au ${until}` : ''}. La lecture et les « j'aime » restent ouverts.`,
     unsuspend:
-      'Votre suspension est levée : vous pouvez de nouveau publier et répondre.',
+      'Votre suspension est levée : vous pouvez de nouveau publier, répondre et écrire des messages.',
     excerpt: 'Contenu concerné',
     reason: 'Motif',
     statement: 'Explication',
@@ -241,11 +250,16 @@ const DECISION: Record<MailLocale, DecisionTexts> = {
       'Your username was replaced with a temporary one. You can choose another from your profile.',
     avatarRemoved:
       'Your avatar was removed. You can choose another from your profile.',
+    bioRemoved:
+      'Your bio was removed. You can write another one from your profile.',
+    messageRemoved:
+      'One of your private messages, reported by its recipient, was deleted by the moderation team.',
     handleRestored: 'Your username has been given back to you after review.',
     dismiss: 'The reports we received were closed without action.',
     suspend: (until) =>
-      `You can no longer post or reply in the community${until ? ` until ${until}` : ''}. Reading and liking remain open.`,
-    unsuspend: 'Your suspension has been lifted: you can post and reply again.',
+      `You can no longer post, reply or send private messages in the community${until ? ` until ${until}` : ''}. Reading and liking remain open.`,
+    unsuspend:
+      'Your suspension has been lifted: you can post, reply and send messages again.',
     excerpt: 'Content concerned',
     reason: 'Reason',
     statement: 'Explanation',
@@ -290,13 +304,17 @@ const DECISION: Record<MailLocale, DecisionTexts> = {
       'Ihr Benutzername wurde durch einen vorläufigen ersetzt. In Ihrem Profil können Sie einen anderen wählen.',
     avatarRemoved:
       'Ihr Avatar wurde entfernt. In Ihrem Profil können Sie einen anderen wählen.',
+    bioRemoved:
+      'Ihre Kurzbeschreibung wurde entfernt. Sie können in Ihrem Profil eine neue schreiben.',
+    messageRemoved:
+      'Eine Ihrer privaten Nachrichten, die von der Empfängerseite gemeldet wurde, hat das Moderationsteam gelöscht.',
     handleRestored:
       'Sie haben Ihren Benutzernamen nach der Prüfung zurückerhalten.',
     dismiss: 'Die eingegangenen Meldungen wurden ohne Maßnahme geschlossen.',
     suspend: (until) =>
-      `Sie können in der Community${until ? ` bis zum ${until}` : ''} weder posten noch antworten. Lesen und „Gefällt mir“ bleiben möglich.`,
+      `Sie können in der Community${until ? ` bis zum ${until}` : ''} weder posten noch antworten noch private Nachrichten senden. Lesen und „Gefällt mir“ bleiben möglich.`,
     unsuspend:
-      'Ihre Aussetzung ist aufgehoben: Sie können wieder posten und antworten.',
+      'Ihre Aussetzung ist aufgehoben: Sie können wieder posten, antworten und Nachrichten senden.',
     excerpt: 'Betroffener Inhalt',
     reason: 'Grund',
     statement: 'Begründung',
@@ -341,12 +359,16 @@ const DECISION: Record<MailLocale, DecisionTexts> = {
       'Tu nombre de usuario se ha sustituido por uno provisional. Puedes elegir otro desde tu perfil.',
     avatarRemoved:
       'Tu avatar se ha retirado. Puedes elegir otro desde tu perfil.',
+    bioRemoved:
+      'Se ha retirado tu presentación. Puedes escribir otra desde tu perfil.',
+    messageRemoved:
+      'El equipo de moderación ha eliminado uno de tus mensajes privados, denunciado por quien lo recibió.',
     handleRestored: 'Tras la revisión, recuperas tu nombre de usuario.',
     dismiss: 'Las denuncias recibidas se han archivado sin medidas.',
     suspend: (until) =>
-      `Ya no puedes publicar ni responder en la comunidad${until ? ` hasta el ${until}` : ''}. Puedes seguir leyendo y dando «me gusta».`,
+      `Ya no puedes publicar, responder ni enviar mensajes privados en la comunidad${until ? ` hasta el ${until}` : ''}. Puedes seguir leyendo y dando «me gusta».`,
     unsuspend:
-      'Tu suspensión se ha levantado: puedes volver a publicar y responder.',
+      'Tu suspensión se ha levantado: puedes volver a publicar, responder y enviar mensajes.',
     excerpt: 'Contenido afectado',
     reason: 'Motivo',
     statement: 'Explicación',
@@ -391,12 +413,16 @@ const DECISION: Record<MailLocale, DecisionTexts> = {
       'Il tuo nome utente è stato sostituito con uno provvisorio. Puoi sceglierne un altro dal tuo profilo.',
     avatarRemoved:
       'Il tuo avatar è stato rimosso. Puoi sceglierne un altro dal tuo profilo.',
+    bioRemoved:
+      "La tua presentazione è stata rimossa. Puoi scriverne un'altra dal tuo profilo.",
+    messageRemoved:
+      'Il team di moderazione ha eliminato uno dei tuoi messaggi privati, segnalato da chi lo ha ricevuto.',
     handleRestored: 'Dopo la verifica, hai di nuovo il tuo nome utente.',
     dismiss: 'Le segnalazioni ricevute sono state chiuse senza seguito.',
     suspend: (until) =>
-      `Non puoi più pubblicare né rispondere nella community${until ? ` fino al ${until}` : ''}. Puoi continuare a leggere e a mettere «mi piace».`,
+      `Non puoi più pubblicare, rispondere né inviare messaggi privati nella community${until ? ` fino al ${until}` : ''}. Puoi continuare a leggere e a mettere «mi piace».`,
     unsuspend:
-      'La tua sospensione è stata revocata: puoi di nuovo pubblicare e rispondere.',
+      'La tua sospensione è stata revocata: puoi di nuovo pubblicare, rispondere e inviare messaggi.',
     excerpt: 'Contenuto interessato',
     reason: 'Motivo',
     statement: 'Spiegazione',
@@ -441,12 +467,16 @@ const DECISION: Record<MailLocale, DecisionTexts> = {
       'O seu nome de utilizador foi substituído por um provisório. Pode escolher outro no seu perfil.',
     avatarRemoved:
       'O seu avatar foi retirado. Pode escolher outro no seu perfil.',
+    bioRemoved:
+      'A sua apresentação foi retirada. Pode escrever outra no seu perfil.',
+    messageRemoved:
+      'A equipa de moderação apagou uma das suas mensagens privadas, denunciada por quem a recebeu.',
     handleRestored: 'Após análise, o seu nome de utilizador foi-lhe devolvido.',
     dismiss: 'As denúncias recebidas foram arquivadas sem seguimento.',
     suspend: (until) =>
-      `Já não pode publicar nem responder na comunidade${until ? ` até ${until}` : ''}. Pode continuar a ler e a gostar.`,
+      `Já não pode publicar, responder nem enviar mensagens privadas na comunidade${until ? ` até ${until}` : ''}. Pode continuar a ler e a gostar.`,
     unsuspend:
-      'A sua suspensão foi levantada: pode voltar a publicar e a responder.',
+      'A sua suspensão foi levantada: pode voltar a publicar, a responder e a enviar mensagens.',
     excerpt: 'Conteúdo em causa',
     reason: 'Motivo',
     statement: 'Explicação',
@@ -526,6 +556,8 @@ function decisionSentence(
   if (d.action === 'SUSPEND') return t.suspend(day(d.suspendedUntil, lang));
   if (d.action === 'UNSUSPEND') return t.unsuspend;
   if (d.action === 'DISMISS') return t.dismiss;
+  if (d.targetType === 'BIO') return t.bioRemoved;
+  if (d.targetType === 'MESSAGE') return t.messageRemoved;
   if (d.targetType === 'USER') {
     if (d.action === 'DELETE') return t.avatarRemoved;
     return d.action === 'RESTORE' ? t.handleRestored : t.handleReset;
@@ -554,7 +586,13 @@ export function renderModerationDecision(
   if (outcome === 'UPHELD') lines.push(t.upheld);
   if (outcome === 'REVERSED') {
     lines.push(t.reversed);
-    if (deletedContent) lines.push(`${t.irreversible} ${t.republish}`);
+    if (deletedContent) {
+      lines.push(
+        d.targetType === 'MESSAGE'
+          ? t.irreversible
+          : `${t.irreversible} ${t.republish}`,
+      );
+    }
   } else {
     lines.push(decisionSentence(t, d, lang));
   }
@@ -591,7 +629,7 @@ export function renderModerationDecision(
  * recours et point de contact.
  */
 export interface ReportDecisionMailData {
-  targetType: CommunityModerationTarget;
+  targetType: ReportedTarget;
   reportReason: CommunityReason;
   reportedAt: Date;
   /** HIDE / DELETE : contenu retiré ; RESTORE / DISMISS : aucun manquement retenu. */
@@ -601,10 +639,7 @@ export interface ReportDecisionMailData {
 
 interface ReportTexts {
   subject: string;
-  reported: Record<
-    CommunityModerationTarget,
-    (date: string, reason: string) => string
-  >;
+  reported: Record<ReportedTarget, (date: string, reason: string) => string>;
   hidden: string;
   removed: string;
   kept: string;
@@ -623,6 +658,8 @@ const REPORT: Record<MailLocale, ReportTexts> = {
       COMMENT: (d, r) =>
         `Vous avez signalé une réponse le ${d} (motif : ${r}).`,
       USER: (d, r) => `Vous avez signalé un membre le ${d} (motif : ${r}).`,
+      MESSAGE: (d, r) =>
+        `Vous avez signalé un message privé le ${d} (motif : ${r}).`,
     },
     hidden: "Après examen, l'équipe de modération a masqué ce contenu.",
     removed: "Après examen, l'équipe de modération a supprimé ce contenu.",
@@ -642,6 +679,8 @@ const REPORT: Record<MailLocale, ReportTexts> = {
       POST: (d, r) => `You reported a post on ${d} (reason: ${r}).`,
       COMMENT: (d, r) => `You reported a reply on ${d} (reason: ${r}).`,
       USER: (d, r) => `You reported a member on ${d} (reason: ${r}).`,
+      MESSAGE: (d, r) =>
+        `You reported a private message on ${d} (reason: ${r}).`,
     },
     hidden: 'After review, the moderation team hid this content.',
     removed: 'After review, the moderation team deleted this content.',
@@ -661,6 +700,8 @@ const REPORT: Record<MailLocale, ReportTexts> = {
       COMMENT: (d, r) =>
         `Sie haben am ${d} eine Antwort gemeldet (Grund: ${r}).`,
       USER: (d, r) => `Sie haben am ${d} ein Mitglied gemeldet (Grund: ${r}).`,
+      MESSAGE: (d, r) =>
+        `Sie haben am ${d} eine private Nachricht gemeldet (Grund: ${r}).`,
     },
     hidden: 'Nach Prüfung hat das Moderationsteam diesen Inhalt ausgeblendet.',
     removed: 'Nach Prüfung hat das Moderationsteam diesen Inhalt gelöscht.',
@@ -680,6 +721,8 @@ const REPORT: Record<MailLocale, ReportTexts> = {
       POST: (d, r) => `Denunciaste una publicación el ${d} (motivo: ${r}).`,
       COMMENT: (d, r) => `Denunciaste una respuesta el ${d} (motivo: ${r}).`,
       USER: (d, r) => `Denunciaste a un miembro el ${d} (motivo: ${r}).`,
+      MESSAGE: (d, r) =>
+        `Denunciaste un mensaje privado el ${d} (motivo: ${r}).`,
     },
     hidden:
       'Tras la revisión, el equipo de moderación ha ocultado este contenido.',
@@ -701,6 +744,8 @@ const REPORT: Record<MailLocale, ReportTexts> = {
       POST: (d, r) => `Hai segnalato un post il ${d} (motivo: ${r}).`,
       COMMENT: (d, r) => `Hai segnalato una risposta il ${d} (motivo: ${r}).`,
       USER: (d, r) => `Hai segnalato un membro il ${d} (motivo: ${r}).`,
+      MESSAGE: (d, r) =>
+        `Hai segnalato un messaggio privato il ${d} (motivo: ${r}).`,
     },
     hidden:
       'Dopo la verifica, il team di moderazione ha nascosto questo contenuto.',
@@ -722,6 +767,8 @@ const REPORT: Record<MailLocale, ReportTexts> = {
       POST: (d, r) => `Denunciou uma publicação em ${d} (motivo: ${r}).`,
       COMMENT: (d, r) => `Denunciou uma resposta em ${d} (motivo: ${r}).`,
       USER: (d, r) => `Denunciou um membro em ${d} (motivo: ${r}).`,
+      MESSAGE: (d, r) =>
+        `Denunciou uma mensagem privada em ${d} (motivo: ${r}).`,
     },
     hidden: 'Após análise, a equipa de moderação ocultou este conteúdo.',
     removed: 'Após análise, a equipa de moderação apagou este conteúdo.',
@@ -758,7 +805,9 @@ export function renderReportDecision(
         ? t.memberKept
         : t.memberActioned
       : kept
-        ? t.kept
+        ? d.targetType === 'MESSAGE'
+          ? t.memberKept
+          : t.kept
         : d.action === 'DELETE'
           ? t.removed
           : t.hidden;
@@ -788,7 +837,12 @@ export type OperatorAlertKind = 'report' | 'autoHide' | 'appeal' | 'reminder';
 
 export interface OperatorAlertData {
   kind: OperatorAlertKind;
-  counts: { reports: number; members: number; appeals: number };
+  counts: {
+    reports: number;
+    members: number;
+    messages: number;
+    appeals: number;
+  };
   url: string;
 }
 
@@ -797,6 +851,7 @@ interface AlertTexts {
   lead: Record<OperatorAlertKind, string>;
   reports: string;
   members: string;
+  messages: string;
   appeals: string;
   open: string;
 }
@@ -813,6 +868,7 @@ const ALERT: Record<MailLocale, AlertTexts> = {
     },
     reports: 'Contenus signalés',
     members: 'Membres signalés',
+    messages: 'Messages signalés',
     appeals: 'Recours',
     open: 'Ouvrir la file de modération',
   },
@@ -827,6 +883,7 @@ const ALERT: Record<MailLocale, AlertTexts> = {
     },
     reports: 'Reported content',
     members: 'Reported members',
+    messages: 'Reported messages',
     appeals: 'Appeals',
     open: 'Open the moderation queue',
   },
@@ -841,6 +898,7 @@ const ALERT: Record<MailLocale, AlertTexts> = {
     },
     reports: 'Gemeldete Inhalte',
     members: 'Gemeldete Mitglieder',
+    messages: 'Gemeldete Nachrichten',
     appeals: 'Widersprüche',
     open: 'Moderationsliste öffnen',
   },
@@ -855,6 +913,7 @@ const ALERT: Record<MailLocale, AlertTexts> = {
     },
     reports: 'Contenidos denunciados',
     members: 'Miembros denunciados',
+    messages: 'Mensajes denunciados',
     appeals: 'Recursos',
     open: 'Abrir la cola de moderación',
   },
@@ -869,6 +928,7 @@ const ALERT: Record<MailLocale, AlertTexts> = {
     },
     reports: 'Contenuti segnalati',
     members: 'Membri segnalati',
+    messages: 'Messaggi segnalati',
     appeals: 'Ricorsi',
     open: 'Apri la coda di moderazione',
   },
@@ -883,6 +943,7 @@ const ALERT: Record<MailLocale, AlertTexts> = {
     },
     reports: 'Conteúdos denunciados',
     members: 'Membros denunciados',
+    messages: 'Mensagens denunciadas',
     appeals: 'Recursos',
     open: 'Abrir a fila de moderação',
   },
@@ -898,6 +959,7 @@ export function renderOperatorAlert(
   const rows: [string, number][] = [
     [t.reports, d.counts.reports],
     [t.members, d.counts.members],
+    [t.messages, d.counts.messages],
     [t.appeals, d.counts.appeals],
   ];
   return render(lang, {

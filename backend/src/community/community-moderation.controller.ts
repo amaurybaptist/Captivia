@@ -61,6 +61,15 @@ export class CommunityModerationController {
     return this.moderation.members(req.user.id, q.limit, q.offset);
   }
 
+  @Get('messages')
+  @ApiOperation({
+    summary:
+      'Reported private messages: the copy filed with the report, never the conversation',
+  })
+  messages(@Request() req: AuthedRequest, @Query() q: ModerationQueueQueryDto) {
+    return this.moderation.messages(req.user.id, q.limit, q.offset);
+  }
+
   @Get('hidden')
   @ApiOperation({ summary: 'Hidden contents (automatic or by an operator)' })
   hidden(@Request() req: AuthedRequest, @Query() q: ModerationQueueQueryDto) {
@@ -105,7 +114,8 @@ export class CommunityModerationController {
     return this.moderation.unsuspendByDecision(req.user.id, id, dto);
   }
 
-  // Membres. Déclarées avant `:kind/:id/…` : « users » n'est pas un type de contenu.
+  // Membres. Déclarées avant `:kind/:id/…` : « users » et « messages » ne
+  // sont pas des types de contenu.
 
   @Post('users/:handle/avatar/remove')
   @HttpCode(HttpStatus.OK)
@@ -116,6 +126,54 @@ export class CommunityModerationController {
     @Body() dto: ModerationDecisionDto,
   ) {
     return this.moderation.removeAvatar(req.user.id, handle, dto);
+  }
+
+  @Post('users/:handle/bio/remove')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: "Remove a member's bio (notified, appealable)" })
+  removeBio(
+    @Request() req: AuthedRequest,
+    @Param('handle') handle: string,
+    @Body() dto: ModerationDecisionDto,
+  ) {
+    return this.moderation.removeBio(req.user.id, handle, dto);
+  }
+
+  // Messages privés signalés : `:id` est celui du signalement.
+
+  @Post('messages/:id/delete')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Delete a reported private message (notified)' })
+  removeMessage(
+    @Request() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ModerationDecisionDto,
+  ) {
+    return this.moderation.removeMessage(req.user.id, id, dto);
+  }
+
+  @Post('messages/:id/dismiss')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Dismiss the report about a private message' })
+  dismissMessage(
+    @Request() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ModerationNoteDto,
+  ) {
+    return this.moderation.dismissMessage(req.user.id, id, dto);
+  }
+
+  @Post('messages/:id/suspend')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Suspend the author of a reported message (even after they left)',
+  })
+  suspendMessageSender(
+    @Request() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: SuspendDto,
+  ) {
+    return this.moderation.suspendMessageSender(req.user.id, id, dto);
   }
 
   @Post('users/:handle/handle/reset')

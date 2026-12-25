@@ -905,8 +905,10 @@
         "expenses": "orçamento custos faturas",
         "account": "definições perfil idioma segurança",
         "notifications": "lembretes alertas push correio",
-        "subscription": "premium tarifa preço plano"
-      }
+        "subscription": "premium tarifa preço plano",
+        "messages": "chat conversas caixa de entrada mensagem privada"
+      },
+      "communityMessages": "Mensagens privadas"
     }
   },
   "grade": {
@@ -1123,7 +1125,7 @@
       },
       "habitat": {
         "label": "Oficina de habitats",
-        "title": "Veja o terrário ou o aquário antes de o comprar.",
+        "title": "Veja o habitat antes de o comprar.",
         "body": "Escolha uma das {count} espécies e o tamanho: a oficina desenha o habitat em 3D, à escala, com as temperaturas a manter e a lista do que é preciso. Os valores vêm de fontes citadas.",
         "cta": "Abrir a oficina, sem conta"
       },
@@ -1855,7 +1857,8 @@
         "formality": "{country}: segundo os textos oficiais que lemos, a detenção deste animal exige uma declaração ou uma autorização."
       },
       "conditionsWild": "Para um animal que não é da forma doméstica, estes textos acrescentam"
-    }
+    },
+    "communityTopic": "Ver o que dizem os membros"
   },
   "store": {
     "pageTitle": "Lojas",
@@ -1992,8 +1995,8 @@
     "speciesSearchTitle": "Fichas de espécies",
     "speciesSearchDescription": "Pesquise uma espécie e abra a sua ficha: alimentação, habitat, comportamento, saúde e legislação, com fontes.",
     "communityTitle": "Comunidade",
-    "habitatTitle": "Oficina de habitats: aquário e terrário em 3D",
-    "habitatDescription": "Aquário ou terrário em 3D, à escala, com valores a manter consoante o tamanho e lista do equipamento, tudo com fontes. Acesso livre, sem conta.",
+    "habitatTitle": "Oficina de habitats: aquário, terrário, gaiola e aviário em 3D",
+    "habitatDescription": "Aquário, terrário, gaiola, aviário, recinto ou lago em 3D, à escala, com tamanhos publicados e lista do equipamento com fontes. Sem conta.",
     "readingsTitle": "Parâmetros do habitat",
     "expensesTitle": "Despesas",
     "offlineTitle": "Sem ligação",
@@ -2034,7 +2037,11 @@
     "whoAmIDescription": "Adivinhe o animal com sete pistas no máximo. Uma adivinha por dia, igual para todos, e partidas livres.",
     "gardeTitle": "Animais ao cuidado",
     "gardeDescription": "Os cuidados de hoje e as instruções para quem cuida dos animais.",
-    "careShareTitle": "Deixar os meus animais ao cuidado de alguém"
+    "careShareTitle": "Deixar os meus animais ao cuidado de alguém",
+    "communityTopicTitle": "Tema da comunidade",
+    "communitySavedTitle": "Publicações guardadas",
+    "communityFollowingTitle": "A seguir",
+    "communityMessagesTitle": "Mensagens privadas"
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -2580,7 +2587,9 @@
       "profile": "Perfil",
       "moderation": "Moderação",
       "unread": "{count, plural, one {# novidade por ler} other {# novidades por ler}}",
-      "pending": "{count, plural, one {# caso por analisar} other {# casos por analisar}}"
+      "pending": "{count, plural, one {# caso por analisar} other {# casos por analisar}}",
+      "messages": "Mensagens",
+      "unreadMessages": "{count, plural, one {# mensagem ou pedido por ler} other {# mensagens ou pedidos por ler}}"
     },
     "time": {
       "justNow": "agora mesmo"
@@ -2762,6 +2771,30 @@
       "statementRequired": {
         "title": "Falta a explicação",
         "body": "São precisas algumas palavras para fundamentar a decisão."
+      },
+      "cannotFollowSelf": {
+        "title": "É o seu perfil",
+        "body": "Não pode seguir-se a si próprio."
+      },
+      "tooManyMentions": {
+        "title": "Demasiadas menções",
+        "body": "Pode mencionar até 5 membros no mesmo texto. Retire algumas e tente de novo."
+      },
+      "tooManyTopics": {
+        "title": "Já segue 100 temas",
+        "body": "Deixe de seguir um para adicionar este."
+      },
+      "cannotMessageSelf": {
+        "title": "É o seu perfil",
+        "body": "Não pode escrever a si próprio."
+      },
+      "messagesClosed": {
+        "title": "Este membro não recebe novas mensagens",
+        "body": "Escolheu quem lhe pode escrever. Pode continuar a responder às publicações dele."
+      },
+      "messagePending": {
+        "title": "O seu pedido já foi enviado",
+        "body": "Pode continuar assim que este membro o aceitar."
       }
     },
     "type": {
@@ -2850,14 +2883,16 @@
       "open": "abrir a publicação",
       "formerMember": "Antigo membro",
       "hidden": "Ocultada",
-      "likeLabel": "Gosto ({count})",
+      "likeLabel": "Gosto, {count}",
       "repliesLabel": "{count, plural, one {# resposta} other {# respostas}}",
       "answered": "Resposta útil encontrada",
       "report": "Denunciar esta publicação",
       "reportShort": "Denunciar",
       "edited": "editado",
       "share": "Partilhar esta publicação",
-      "shareShort": "Partilhar"
+      "shareShort": "Partilhar",
+      "save": "Guardar esta publicação",
+      "topic": "Ver o tema:"
     },
     "feed": {
       "title": "Comunidade",
@@ -2884,7 +2919,21 @@
       "searchResults": "Resultados para «{q}»",
       "clearSearch": "Limpar a pesquisa",
       "emptySearchTitle": "Nada para «{q}»",
-      "emptySearchBody": "Experimente uma palavra mais curta ou pergunte aos membros."
+      "emptySearchBody": "Experimente uma palavra mais curta ou pergunte aos membros.",
+      "scopeLabel": "Escolher o feed",
+      "scope": {
+        "all": "Para todos",
+        "following": "A seguir"
+      },
+      "withinLabel": "Procurar em",
+      "within": {
+        "posts": "Publicações",
+        "members": "Membros",
+        "topics": "Espécies"
+      },
+      "emptyFollowingTitle": "O seu feed começa aqui",
+      "emptyFollowingBody": "Siga espécies e membros: as novas publicações deles chegam a este separador, as mais recentes primeiro.",
+      "refreshFollowing": "Ver o meu feed"
     },
     "activity": {
       "title": "Atividade",
@@ -2911,7 +2960,9 @@
       "appeal": {
         "UPHELD": "O seu recurso foi analisado: decisão mantida",
         "REVERSED": "O seu recurso foi aceite: decisão anulada"
-      }
+      },
+      "mention": "{count, plural, one {{name} mencionou-o} other {# novas menções do seu nome (a última: {name})}}",
+      "follow": "{others, plural, =0 {{name} segue-o} one {{name} e mais uma pessoa seguem-no} other {{name} e mais # pessoas seguem-no}}"
     },
     "aside": {
       "label": "O meu espaço na comunidade",
@@ -2989,7 +3040,10 @@
       "titleUser": "Denunciar @{handle}",
       "introUser": "Um nome, uma foto de perfil ou um comportamento que não está bem? Uma pessoa da equipa analisa a sua denúncia. Este membro não sabe quem o denunciou.",
       "alreadyUser": "Já denunciou este membro: a equipa está a analisar o perfil.",
-      "nextUser": "Se o problema for uma só publicação, denuncie-a diretamente: a resposta será mais rápida. Também pode bloquear este membro."
+      "nextUser": "Se o problema for uma só publicação, denuncie-a diretamente: a resposta será mais rápida. Também pode bloquear este membro.",
+      "titleMessage": "Denunciar esta mensagem",
+      "introMessage": "A equipa recebe esta mensagem e, no máximo, as três anteriores, nada mais da conversa. O autor não sabe quem a denunciou.",
+      "nextMessage": "Uma pessoa da equipa analisa-a. Entretanto, pode bloquear este membro: deixa de lhe poder escrever."
     },
     "compose": {
       "title": "Nova publicação",
@@ -3045,7 +3099,12 @@
       "submit": "Publicar",
       "uploading": "A enviar a foto {n} de {total}…",
       "publishing": "A publicar…",
-      "privacy": "As suas publicações são visíveis para os membros com sessão iniciada. Pode apagá-las a qualquer momento, fotos incluídas."
+      "privacy": "As suas publicações são visíveis para os membros com sessão iniciada. Pode apagá-las a qualquer momento, fotos incluídas.",
+      "topicLabel": "De que espécie está a falar?",
+      "topicHint": "Opcional: a sua publicação junta-se ao tema dessa espécie.",
+      "topicPlaceholder": "Gecko-leopardo, coelho…",
+      "topicResults": "Espécies propostas",
+      "topicRemove": "Retirar a espécie: {name}"
     },
     "profile": {
       "title": "O meu perfil na comunidade",
@@ -3087,7 +3146,7 @@
       "rulesAccepted": "Regras aceites",
       "seePublic": "Ver o meu perfil público",
       "leaveTitle": "Sair da comunidade",
-      "leaveBody": "O seu perfil, publicações, respostas, gostos e fotos são apagados. A sua conta e os boletins dos seus animais ficam intactos.",
+      "leaveBody": "O seu perfil, publicações, respostas, gostos e fotos são apagados. As suas conversas privadas também, para si e para o outro membro. A sua conta e os boletins dos seus animais ficam intactos.",
       "leave": "Sair da comunidade",
       "leaveConfirmTitle": "Sair da comunidade?",
       "leaveConfirmBody": "Tudo o que publicou desaparece, fotos incluídas. Não é possível desfazer.",
@@ -3105,11 +3164,43 @@
         },
         "notifyPush": {
           "label": "Avisar-me também nos meus dispositivos",
-          "hint": "Para as respostas, nas horas que escolheu para os seus lembretes."
+          "hint": "Para as respostas, as menções e as mensagens privadas, nas horas que escolheu para os seus lembretes."
         },
         "saved": "Guardado",
         "decisionsNote": "As decisões da equipa chegam-lhe sempre, aqui e por e-mail.",
-        "devicesLink": "Definir os meus dispositivos e horários"
+        "devicesLink": "Definir os meus dispositivos e horários",
+        "notifyMentions": {
+          "label": "As menções",
+          "hint": "Quando um membro escreve o seu nome de utilizador com um @."
+        },
+        "notifyFollows": {
+          "label": "Os novos seguidores",
+          "hint": "Agrupados na página Atividade: nunca no seu telemóvel."
+        },
+        "notifyMessages": {
+          "label": "As mensagens privadas",
+          "hint": "Uma só notificação por conversa, sem o texto da mensagem. Um pedido nunca toca."
+        }
+      },
+      "bioLabel": "Apresentação",
+      "bioHint": "Opcional e pública: os seus animais, o que gosta de fazer.",
+      "saveBio": "Guardar a apresentação",
+      "animalsTitle": "Animais mostrados no meu perfil",
+      "animalsHint": "Até {max}. Os membros veem o nome, a espécie e a foto da última publicação. Mais nada.",
+      "policyTitle": "Quem me pode escrever",
+      "policy": {
+        "EVERYONE": {
+          "label": "Todos os membros",
+          "hint": "Um membro que não segue envia primeiro um pedido: é você que decide se o aceita."
+        },
+        "FOLLOWING": {
+          "label": "Os membros que sigo",
+          "hint": "Os outros não lhe podem escrever."
+        },
+        "NOBODY": {
+          "label": "Ninguém",
+          "hint": "Nenhuma nova conversa. As que já tem continuam."
+        }
       }
     },
     "member": {
@@ -3124,7 +3215,18 @@
       "emptyBody": "Este membro ainda não publicou nada.",
       "emptyMineTitle": "A sua primeira publicação está à espera",
       "emptyMineBody": "Uma foto, uma pergunta: os membros vão conhecer os seus animais aqui.",
-      "report": "Denunciar"
+      "report": "Denunciar",
+      "followsMe": "Segue-o",
+      "write": "Escrever",
+      "shareTitle": "@{handle} na comunidade Captivia",
+      "animals": "Os seus animais",
+      "view": {
+        "posts": "Publicações",
+        "photos": "Fotos"
+      },
+      "noPhotos": "Ainda não há fotos aqui.",
+      "photosLabel": "Fotos de @{handle}",
+      "morePhotos": "{count, plural, one {# foto} other {# fotos}}"
     },
     "blocks": {
       "title": "Pessoas bloqueadas",
@@ -3166,7 +3268,9 @@
         "POST": "Publicação",
         "COMMENT": "Resposta",
         "USER": "O seu perfil",
-        "gone": "Conteúdo apagado. Já não é apresentado."
+        "gone": "Conteúdo apagado. Já não é apresentado.",
+        "BIO": "A sua apresentação",
+        "MESSAGE": "Mensagem privada"
       },
       "automatedYes": "Sim: ocultado após várias denúncias, até ser analisado por uma pessoa",
       "automatedNo": "Não: decisão tomada por uma pessoa da equipa",
@@ -3197,7 +3301,9 @@
         "OTHER": "Decisão de moderação",
         "HIDE_USER": "Nome de utilizador substituído",
         "DELETE_USER": "Foto de perfil retirada",
-        "RESTORE_USER": "Nome de utilizador restabelecido"
+        "RESTORE_USER": "Nome de utilizador restabelecido",
+        "DELETE_BIO": "Apresentação retirada",
+        "DELETE_MESSAGE": "Mensagem privada apagada"
       },
       "appealStatus": {
         "PENDING": "Recurso em análise",
@@ -3208,7 +3314,10 @@
       "appealDeleted": "Um conteúdo apagado não pode voltar. Se o recurso lhe der razão, poderá publicá-lo de novo.",
       "reversedDeleted": "A decisão foi anulada. Não foi possível recuperar o conteúdo: pode publicá-lo de novo.",
       "chooseHandle": "Escolher outro nome de utilizador",
-      "chooseAvatar": "Escolher outra foto de perfil"
+      "chooseAvatar": "Escolher outra foto de perfil",
+      "writeBio": "Escrever outra apresentação",
+      "appealDeletedMessage": "Uma mensagem apagada não volta à conversa, mesmo que o recurso lhe dê razão.",
+      "reversedMessage": "A decisão foi anulada. Não foi possível recuperar a mensagem apagada."
     },
     "reports": {
       "title": "As minhas denúncias",
@@ -3228,7 +3337,8 @@
       "goneByAuthor": "Apagado pelo autor antes da nossa decisão.",
       "goneMember": "Este membro saiu da comunidade antes da nossa decisão.",
       "reasonKept": "Motivo: {reason}.",
-      "sentOn": "Denunciado a {date}"
+      "sentOn": "Denunciado a {date}",
+      "messageFrom": "Mensagem de @{handle}"
     },
     "rules": {
       "title": "Regras da comunidade",
@@ -3268,9 +3378,13 @@
       "process": {
         "report": "Qualquer membro pode denunciar uma publicação, uma resposta ou um perfil. Após várias denúncias, o conteúdo é ocultado até ser analisado por uma pessoa da equipa.",
         "decision": "Cada decisão (ocultar, apagar, suspender) é-lhe explicada por e-mail e na aplicação, com o motivo.",
-        "appeal": "Pode contestá-la gratuitamente durante 6 meses: uma pessoa reanalisa o seu caso e responde-lhe."
+        "appeal": "Pode contestá-la gratuitamente durante 6 meses: uma pessoa reanalisa o seu caso e responde-lhe.",
+        "messages": "As mensagens privadas não são vigiadas. Se um membro denunciar uma, a equipa lê essa mensagem e, no máximo, as três anteriores."
       },
-      "backToCommunity": "A comunidade"
+      "backToCommunity": "A comunidade",
+      "orderTitle": "A ordem das publicações",
+      "orderBody": "O feed, os temas, os perfis e a pesquisa mostram as publicações por data, da mais recente à mais antiga. Nem os gostos, nem a sua atividade, nem a publicidade mudam nada. O separador «A seguir» só mostra os membros e as espécies que segue.",
+      "orderSuggestions": "As espécies propostas são as dos seus animais e depois aquelas de que se falou ultimamente. Os membros propostos são os que publicaram mais recentemente."
     },
     "moderation": {
       "title": "Moderação",
@@ -3284,12 +3398,15 @@
         "hidden": "Ocultados",
         "appeals": "Recursos",
         "log": "Registo",
-        "members": "Membros"
+        "members": "Membros",
+        "messages": "Mensagens"
       },
       "target": {
         "POST": "Publicação",
         "COMMENT": "Resposta",
-        "USER": "Membro"
+        "USER": "Membro",
+        "BIO": "Apresentação",
+        "MESSAGE": "Mensagem privada"
       },
       "status": {
         "VISIBLE": "Visível",
@@ -3365,9 +3482,11 @@
         "suspend": {
           "short": "Suspender o autor",
           "title": "Suspender @{handle}",
-          "body": "O membro continua a poder ler e gostar, mas deixa de poder publicar, responder ou mudar de nome ou de avatar.",
+          "body": "O membro continua a poder ler e gostar, mas deixa de poder publicar, responder, enviar mensagens ou mudar de nome ou de avatar.",
           "confirm": "Suspender",
-          "shortMember": "Suspender o membro"
+          "shortMember": "Suspender o membro",
+          "titleFormer": "Suspender este antigo membro",
+          "bodyFormer": "Esta pessoa saiu da comunidade. Não poderá voltar antes do fim da suspensão."
         },
         "unsuspend": {
           "short": "Levantar a suspensão",
@@ -3386,7 +3505,8 @@
           "title": "Anular a decisão",
           "body": "O conteúdo ocultado é reposto, o nome devolvido ou a suspensão levantada. O membro recebe a sua resposta.",
           "confirm": "Anular a decisão",
-          "bodyDeleted": "O conteúdo apagado não volta: diga ao membro que pode publicá-lo de novo. Ele recebe a sua resposta."
+          "bodyDeleted": "O conteúdo apagado não volta: diga ao membro que pode publicá-lo de novo. Ele recebe a sua resposta.",
+          "bodyMessage": "A mensagem apagada não volta à conversa. O membro recebe a sua resposta."
         },
         "removeAvatar": {
           "short": "Retirar a foto de perfil",
@@ -3405,6 +3525,24 @@
           "title": "Arquivar as denúncias sobre @{handle}",
           "body": "O perfil não muda. Este membro não é avisado; quem denunciou vê que a denúncia foi analisada.",
           "confirm": "Arquivar sem medidas"
+        },
+        "removeBio": {
+          "short": "Retirar a apresentação",
+          "title": "Retirar a apresentação de @{handle}",
+          "body": "O texto é apagado. O membro recebe a sua explicação e pode escrever outro.",
+          "confirm": "Retirar a apresentação"
+        },
+        "deleteMessage": {
+          "short": "Apagar a mensagem",
+          "title": "Apagar esta mensagem",
+          "body": "A mensagem desaparece para os dois membros, definitivamente. O autor recebe a sua explicação.",
+          "confirm": "Apagar a mensagem"
+        },
+        "dismissMessage": {
+          "short": "Arquivar sem seguimento",
+          "title": "Arquivar esta denúncia sem seguimento",
+          "body": "A mensagem continua na conversa. O autor não é avisado; quem denunciou vê que a denúncia foi analisada.",
+          "confirm": "Arquivar sem seguimento"
         }
       },
       "done": {
@@ -3419,7 +3557,10 @@
         "reverse": "Decisão anulada, membro avisado",
         "removeAvatar": "Foto retirada, membro avisado",
         "resetHandle": "Nome substituído, membro avisado",
-        "dismissMember": "Denúncias arquivadas"
+        "dismissMember": "Denúncias arquivadas",
+        "removeBio": "Apresentação retirada, membro avisado",
+        "deleteMessage": "Mensagem apagada, autor avisado",
+        "dismissMessage": "Denúncia arquivada"
       },
       "editedOn": "editado a {date}",
       "ownContent": "Este conteúdo é seu: outra pessoa da equipa decidirá.",
@@ -3432,7 +3573,122 @@
       "blockedBy": {
         "OWN_CASE": "Este recurso é seu: outra pessoa da equipa vai analisá-lo.",
         "SAME_OPERATOR": "A decisão contestada é sua: outra pessoa da equipa vai analisar este recurso."
-      }
+      },
+      "messagesNote": "Vê a mensagem denunciada e, no máximo, as três anteriores, copiadas no momento da denúncia. O resto da conversa não está acessível aqui.",
+      "messagesEmptyTitle": "Nenhuma mensagem denunciada",
+      "messagesEmptyBody": "As mensagens privadas denunciadas aparecem aqui, da denúncia mais antiga à mais recente.",
+      "messageContext": "Imediatamente antes",
+      "reportedMessage": "Mensagem denunciada",
+      "fromReporter": "Quem denuncia",
+      "fromSender": "Autor da mensagem",
+      "reportedOn": "denunciada em {date}",
+      "reporterDetails": "Detalhes de quem denuncia",
+      "ownMessage": "É a sua própria mensagem: outra pessoa da equipa vai decidir.",
+      "appealDeletedMessage": "A mensagem foi apagada: anular a decisão não a traz de volta à conversa."
+    },
+    "welcome": {
+      "title": "Boas-vindas à comunidade",
+      "read": "Leia ao seu ritmo: as publicações vão da mais recente à mais antiga, e é só isso.",
+      "follow": "Siga uma espécie ou um membro de que goste: tudo o que publicarem aparece em «A seguir».",
+      "private": "É você que escolhe o que mostra. O caderno de saúde dos seus animais continua privado.",
+      "dismiss": "Percebi"
+    },
+    "follow": {
+      "off": "Seguir",
+      "on": "A seguir",
+      "offLabel": "Seguir {name}",
+      "onLabel": "A seguir: deixar de seguir {name}"
+    },
+    "discover": {
+      "topics": "Espécies para seguir",
+      "members": "Membros para conhecer",
+      "membersHint": "Publicaram há pouco tempo."
+    },
+    "people": {
+      "title": "A seguir",
+      "lead": "Os membros e as espécies que segue, e os seus seguidores. Só você vê estas listas.",
+      "loading": "A carregar a lista…",
+      "viewLabel": "Mostrar",
+      "view": {
+        "following": "Membros",
+        "topics": "Espécies",
+        "followers": "Seguidores"
+      },
+      "followers": "{count, plural, one {# seguidor} other {# seguidores}}",
+      "following": "{count, plural, one {segue #} other {segue #}}",
+      "removeFollower": "Retirar @{handle} dos meus seguidores",
+      "noMember": "Nenhum nome de utilizador contém estas letras. Verifique a ortografia ou tente algo mais curto.",
+      "noTopic": "Nenhuma espécie tem este nome. Tente o nome comum ou o nome em latim.",
+      "noFollowingTitle": "Ainda não segue ninguém",
+      "noFollowingBody": "Abra um perfil e toque em «Seguir»: as publicações dele chegam ao seu feed.",
+      "noTopicsTitle": "Nenhuma espécie seguida",
+      "noTopicsBody": "Siga a do seu animal para não perder o que se conta sobre ela.",
+      "noFollowersTitle": "Ainda não tem seguidores",
+      "noFollowersBody": "Uma foto, uma resposta útil: é assim que o vão conhecendo.",
+      "followersNote": "Um seguidor retirado não é avisado. Pode voltar a segui-lo; para o impedir, bloqueie-o a partir do perfil dele."
+    },
+    "saved": {
+      "title": "Guardados",
+      "lead": "As publicações que quer ter à mão. Mais ninguém vê esta lista.",
+      "loading": "A carregar as suas publicações guardadas…",
+      "emptyTitle": "Nada guardado por agora",
+      "emptyBody": "Um conselho ou uma foto para reencontrar? Toque no marcador por baixo da publicação."
+    },
+    "topic": {
+      "loading": "A carregar o tema…",
+      "notFoundTitle": "Tema não encontrado",
+      "notFoundBody": "Esta espécie não está no nosso catálogo. Procure-a pelo nome a partir do feed.",
+      "share": "Partilhar este tema",
+      "shareTitle": "{name} na comunidade Captivia",
+      "speciesSheet": "Ver a ficha da espécie",
+      "emptyTitle": "Está tudo por contar",
+      "emptyBody": "Ainda ninguém publicou sobre esta espécie. A sua foto ou a sua pergunta abre o tema.",
+      "emptyTypeBody": "Nenhuma publicação deste tipo sobre esta espécie.",
+      "emptyAction": "Publicar neste tema",
+      "showAll": "Ver todo o tema",
+      "listLabel": "Publicações sobre {name}"
+    },
+    "messages": {
+      "title": "Mensagens",
+      "lead": "Conversas a dois, só em texto.",
+      "boxLabel": "Mostrar",
+      "box": {
+        "inbox": "Conversas",
+        "requests": "Pedidos"
+      },
+      "loading": "A carregar as suas mensagens…",
+      "loadingOne": "A carregar a conversa…",
+      "emptyTitle": "Nenhuma conversa",
+      "emptyBody": "Para escrever a um membro, abra o perfil dele e toque em «Escrever».",
+      "noRequestsTitle": "Nenhum pedido",
+      "noRequestsBody": "Quando um membro que não segue lhe escreve, a mensagem espera por si aqui. Em silêncio.",
+      "mine": "Você: {text}",
+      "you": "Você",
+      "unread": "{count, plural, one {# mensagem por ler} other {# mensagens por ler}}",
+      "back": "Todas as mensagens",
+      "goneTitle": "Conversa indisponível",
+      "goneBody": "Este nome de utilizador não existe, mudou, ou já não pode ver este membro.",
+      "thread": "Conversa com @{handle}",
+      "older": "Ver as mensagens anteriores",
+      "label": "A sua mensagem para @{handle}",
+      "send": "Enviar",
+      "requestNote": "@{handle} não o segue: a sua primeira mensagem parte como pedido. Pode continuar quando for aceite.",
+      "receivedTitle": "@{handle} gostaria de conversar consigo",
+      "receivedBody": "Aceite para responder. Enquanto não decidir, não lhe pode chegar mais nenhuma mensagem dele.",
+      "accept": "Aceitar",
+      "decline": "Recusar",
+      "declineTitle": "Recusar este pedido?",
+      "declineBody": "A mensagem desaparece do seu lado. @{handle} não é avisado e não pode enviar outra.",
+      "sentTitle": "Pedido enviado",
+      "sentBody": "A conversa abre-se se @{handle} o aceitar.",
+      "delete": "Apagar a conversa",
+      "deleteTitle": "Apagar esta conversa?",
+      "deleteBody": "Desaparece do seu lado. @{handle} fica com a cópia dele.",
+      "report": "Denunciar esta mensagem",
+      "privacy": "Esta conversa fica entre os dois. A equipa só vê uma mensagem se um de vós a denunciar.",
+      "settings": "Escolher quem me pode escrever",
+      "privacyAll": "As suas conversas só são vistas por si e pela pessoa a quem escreve. A equipa só vê uma mensagem se for denunciada.",
+      "requestsWaiting": "{count, plural, one {# pedido por ver} other {# pedidos por ver}}"
     }
   },
   "apiErrors": {
@@ -3715,7 +3971,7 @@
   },
   "habitatStudio": {
     "title": "Oficina de habitats",
-    "lead": "Escolha uma espécie e o tamanho do habitat: a cena é desenhada à escala, com os valores a manter e a lista do que é preciso.",
+    "lead": "Escolha uma espécie e o tamanho do seu habitat, do aquário ao aviário: a cena é desenhada à escala, com os valores a atingir e a lista do que é preciso.",
     "settings": "Definições do habitat",
     "source": "Fonte: {host}",
     "animal": {
@@ -3724,7 +3980,11 @@
       "unknownSpecies": "A espécie deste animal ainda não está na oficina. Escolha uma espécie próxima na lista ou consulte a ficha da espécie."
     },
     "species": {
-      "label": "Espécie"
+      "label": "Espécie",
+      "search": "Procurar uma espécie",
+      "suggestions": "Espécies sugeridas",
+      "count": "{count, plural, =0 {Nenhuma espécie corresponde.} one {1 espécie sugerida} other {# espécies sugeridas}}",
+      "sheet": "Ler a sua ficha"
     },
     "layouts": {
       "freshwater": "Aquário de água doce",
@@ -3732,7 +3992,11 @@
       "terrestrial": "Terrário terrestre",
       "arboreal": "Terrário arborícola",
       "paludarium": "Água e terra firme",
-      "burrowing": "Solo para escavar"
+      "burrowing": "Solo para escavar",
+      "pond": "Lago de jardim",
+      "cage": "Gaiola",
+      "aviary": "Aviário",
+      "enclosure": "Recinto"
     },
     "dimensions": {
       "adjust": "Dimensões",
@@ -3749,11 +4013,13 @@
       "met": "Mínimo publicado atingido",
       "comfortable": "Tamanho recomendado atingido",
       "unknown": "Sem referência",
-      "tooSmallDetail": "São precisos pelo menos {size} {count, plural, one {para um adulto} other {para um grupo de #}}.",
+      "tooSmallDetail": "São precisos pelo menos {size}{count, plural, =0 {} one { para um adulto} other { para um grupo de #}}.",
       "minimumDetail": "O tamanho recomendado é de {size}.",
       "comfortableDetail": "Este habitat atinge o tamanho recomendado pelas fontes.",
       "metDetail": "As fontes publicam um tamanho mínimo, mas não um tamanho recomendado. Dar mais espaço continua a ser uma boa opção.",
-      "unknownDetail": "Não foi possível confirmar nenhum tamanho publicado para esta espécie."
+      "unknownDetail": "Não foi possível verificar nenhum tamanho publicado para esta espécie. As dimensões apresentadas são um exemplo.",
+      "perAnimal": "A fonte conta {area} por animal.",
+      "housing": "Esta área abrange o abrigo e o seu parque exterior. A pastagem acresce."
     },
     "scene": {
       "loading": "A carregar a cena",
@@ -3770,7 +4036,7 @@
       "pause": "Parar a água",
       "play": "Animar a água",
       "shuffle": "Outra disposição",
-      "hint": "Arraste para rodar à volta do habitat; aproxime com a roda do rato ou com dois dedos. Toque num número para saber para que serve o elemento.",
+      "hint": "Arraste para rodar à volta do habitat; a roda do rato ou dois dedos aproximam. Toque num número para saber para que serve o elemento.",
       "unavailable": "A vista 3D não funciona neste dispositivo. O esquema com medidas mostra a mesma disposição.",
       "closeDetail": "Fechar os detalhes"
     },
@@ -3779,8 +4045,8 @@
     },
     "figures": {
       "title": "{species}, {size}",
-      "population": "{min, plural, one {Um só animal neste habitat.} other {{species}: {range} animais neste habitat.}}",
-      "gross": "Volume do habitat",
+      "population": "{min, plural, one {Um só animal neste habitat.} other {{species}: {range} indivíduos neste habitat.}}",
+      "gross": "Volume interior",
       "net": "Volume real de água",
       "weight": "Peso com tudo montado",
       "floor": "Área da base",
@@ -3790,7 +4056,9 @@
       "circulation": "Circulação da água",
       "waterChange": "Mudança de água",
       "uvb": "Comprimento do tubo UVB",
-      "note": "Estas quantidades resultam do tamanho indicado e de regras publicadas. Confirme sempre as instruções do equipamento escolhido e a carga que o seu móvel suporta."
+      "note": "Estas quantidades resultam do tamanho indicado e de regras publicadas. Confirme sempre as instruções do equipamento escolhido e a carga que o seu móvel suporta.",
+      "drawn": "Os animais desenhados dão a escala. A fonte não indica quantos podem viver aqui.",
+      "noteOpen": "Esta área resulta das dimensões introduzidas. A sua câmara municipal pode ter regras próprias para um abrigo, uma vedação ou um lago."
     },
     "units": {
       "weeks": "semanas",
@@ -3807,7 +4075,7 @@
       "showInScene": "Ver o marcador {number}"
     },
     "groups": {
-      "enclosure": "Habitat",
+      "enclosure": "O habitat",
       "heat": "Calor",
       "light": "Luz",
       "water": "Água",
@@ -3842,7 +4110,8 @@
       "night": "Noite",
       "humidity": "Humidade do ar",
       "light": "Iluminação",
-      "sources": "Fontes:"
+      "sources": "Fontes:",
+      "ambient": "Temperatura"
     },
     "warnings": {
       "title": "O que saber antes de começar",
@@ -4010,7 +4279,7 @@
       }
     },
     "suited": {
-      "title": "Que outra espécie pode viver neste habitat?",
+      "title": "Quem mais pode viver neste habitat?",
       "lead": "Uma espécie de cada vez: estes animais precisam de um habitat deste tamanho ou mais pequeno.",
       "none": "Nenhuma outra espécie da oficina cabe nestas dimensões.",
       "minimum": "tamanho mínimo",
@@ -4021,7 +4290,7 @@
       "copy": "Copiar a lista",
       "image": "Guardar a imagem",
       "heading": "{species}, habitat de {size}",
-      "copied": "A lista e o link para este habitat foram copiados.",
+      "copied": "A lista e a ligação para este habitat foram copiadas.",
       "copyFailed": "Não foi possível copiar. Imprima a lista ou copie o endereço da página.",
       "imageFailed": "Não foi possível guardar a imagem. Tente novamente quando a cena estiver visível.",
       "sheet": "Partilhar a planta e a lista",
@@ -4030,7 +4299,7 @@
     "editor": {
       "start": "Editar a decoração",
       "stop": "Concluir",
-      "lead": "Mova, adicione ou retire elementos; o equipamento técnico adapta-se ao tamanho do habitat.",
+      "lead": "Mova, acrescente ou retire elementos; o equipamento técnico acompanha o tamanho do habitat.",
       "hint": "Toque num elemento da cena e depois arraste-o ou use os botões.",
       "undo": "Anular",
       "redo": "Refazer",
@@ -4045,9 +4314,9 @@
       "smaller": "Reduzir",
       "remove": "Retirar",
       "add": "Adicionar",
-      "locked": "Este equipamento não muda de sítio: a posição depende do tamanho do habitat.",
+      "locked": "Este equipamento mantém o seu lugar: depende do tamanho do habitat.",
       "overlap": "{first} e {second} sobrepõem-se. Afaste os dois elementos para deixar passagem.",
-      "full": "O habitat já tem o número máximo de elementos."
+      "full": "O habitat já contém o número máximo de elementos."
     },
     "projects": {
       "title": "Os meus projetos",
@@ -4282,8 +4551,89 @@
       "feeding_ledge": {
         "name": "Comedouro elevado",
         "why": "O animal come onde vive, longe do chão."
+      },
+      "cage": {
+        "name": "Gaiola",
+        "why": "Barras próximas o suficiente para o animal, um fundo fácil de lavar e uma porta grande."
+      },
+      "aviary": {
+        "name": "Aviário",
+        "why": "Espaço para voar ou trepar, uma rede sem pontas e um duplo acesso contra as fugas."
+      },
+      "run": {
+        "name": "Vedação do recinto",
+        "why": "À altura do animal, sem aberturas por onde passar nem partes cortantes."
+      },
+      "pond_basin": {
+        "name": "Lago",
+        "why": "Estanque, com uma zona suficientemente funda e margens por onde um animal que caia possa sair."
+      },
+      "terrarium_heating": {
+        "name": "Aquecimento do terrário",
+        "why": "Colocado só de um lado, deixa o animal escolher a temperatura dentro deste intervalo."
+      },
+      "hides": {
+        "name": "Esconderijos",
+        "why": "Pelo menos um por animal, com largura para se virar."
+      },
+      "perches": {
+        "name": "Poleiros",
+        "why": "De diâmetros diferentes, nas duas pontas, para deixar o meio livre."
+      },
+      "bird_bath": {
+        "name": "Banheira",
+        "why": "Água morna e pouco funda, retirada quando o banho acaba."
+      },
+      "sand_bath": {
+        "name": "Banho de areia",
+        "why": "Areia vendida para este fim, peneirada com frequência, para cuidar do pelo ou da plumagem."
+      },
+      "chew_toys": {
+        "name": "Para roer",
+        "why": "Madeira não tratada, de uma árvore sem perigo para a espécie."
+      },
+      "toys": {
+        "name": "Brinquedos",
+        "why": "Para alternar ao longo da semana, sem peças pequenas que se engulam."
+      },
+      "tunnels": {
+        "name": "Túneis",
+        "why": "Com largura para passar sem ficar preso, abertos nas duas pontas."
+      },
+      "hay": {
+        "name": "Feno",
+        "why": "Sempre disponível, seco, numa manjedoura onde o animal não fique preso."
+      },
+      "shelves": {
+        "name": "Prateleiras",
+        "why": "Inteiras e estáveis, próximas o suficiente para que uma queda não tenha gravidade."
+      },
+      "shelter": {
+        "name": "Abrigo",
+        "why": "Seco e protegido do vento, com espaço para todos os animais ao mesmo tempo."
+      },
+      "climbing_structure": {
+        "name": "Para trepar",
+        "why": "Blocos ou plataformas estáveis, longe da vedação para evitar fugas."
+      },
+      "feeder": {
+        "name": "Comedouro",
+        "why": "Limpo, longe dos dejetos, com um lugar para cada um."
+      },
+      "pool": {
+        "name": "Água para se banhar",
+        "why": "Uma entrada em declive suave e água renovada com frequência."
+      },
+      "shade": {
+        "name": "Sombra",
+        "why": "Uma árvore, uma sebe ou um toldo, para as horas quentes."
+      },
+      "drinker": {
+        "name": "Bebedouro",
+        "why": "Água limpa em permanência, verificada também nos dias de geada."
       }
-    }
+    },
+    "invasive": "Esta espécie consta da lista de espécies exóticas invasoras da União Europeia: a sua detenção está regulamentada."
   },
   "learnNav": {
     "label": "Secção Espécies",

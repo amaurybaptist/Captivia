@@ -4,8 +4,10 @@ import { PrismaService } from '../prisma/prisma.service';
 import {
   CommunityAccessService,
   isSuspended,
+  pairKey,
 } from './community-access.service';
 import {
+  BIO_MAX_LENGTH,
   COMMUNITY_RULES_VERSION,
   CommunityErrorCode,
 } from './community.constants';
@@ -13,6 +15,9 @@ import { badRequest, conflict, forbidden, notFound } from './community.errors';
 import { CommunityActivityService } from './community-activity.service';
 import { CommunityDataService } from './community-data.service';
 import { checkHandle, handleKey } from './handle';
+import { animalSelect } from './community.presenter';
+import { messageAccess } from './message-access';
+import { cleanLine } from './text-filters';
 import { claimHandle, holdHandle } from './handle-hold';
 import { CommunityMediaService } from './media/community-media.service';
 import { ActivateProfileDto, UpdateProfileDto } from './dto/community.dto';
@@ -25,6 +30,11 @@ const profileSelect = {
   notifyReplies: true,
   notifyReactions: true,
   notifyPush: true,
+  notifyFollows: true,
+  notifyMentions: true,
+  notifyMessages: true,
+  messagePolicy: true,
+  bio: true,
   createdAt: true,
   avatar: { select: { key: true } },
 } satisfies Prisma.CommunityProfileSelect;
@@ -65,6 +75,11 @@ export class CommunityProfileService {
       notifyReplies: p.notifyReplies,
       notifyReactions: p.notifyReactions,
       notifyPush: p.notifyPush,
+      notifyFollows: p.notifyFollows,
+      notifyMentions: p.notifyMentions,
+      notifyMessages: p.notifyMessages,
+      messagePolicy: p.messagePolicy,
+      bio: p.bio,
       createdAt: p.createdAt,
     };
   }
@@ -76,6 +91,11 @@ export class CommunityProfileService {
       where: { userId },
       select: profileSelect,
     });
+    const shown = await this.prisma.communityShownAnimal.findMany({
+      where: { userId },
+      orderBy: { position: 'asc' },
+      select: { animalId: true },
+    });
     const reasons = this.access.ineligibility(actor);
     return {
       profile: profile ? this.view(profile, actor.suspendedUntil) : null,
@@ -86,6 +106,8 @@ export class CommunityProfileService {
       suspendedUntil: isSuspended(actor.suspendedUntil)
         ? actor.suspendedUntil
         : null,
+      /** Animaux montrés sur mon profil, dans l'ordre. */
+      shownAnimalIds: shown.map((s) => s.animalId),
       currentRulesVersion: COMMUNITY_RULES_VERSION,
       canPublish: reasons.length === 0,
       reasons,
@@ -166,7 +188,13 @@ export class CommunityProfileService {
       notifyReplies: dto.notifyReplies ?? undefined,
       notifyReactions: dto.notifyReactions ?? undefined,
       notifyPush: dto.notifyPush ?? undefined,
+      notifyFollows: dto.notifyFollows ?? undefined,
+      notifyMentions: dto.notifyMentions ?? undefined,
+      notifyMessages: dto.notifyMessages ?? undefined,
+      messagePolicy: dto.messagePolicy ?? undefined,
     };
+    if (dto.bio !== undefined) data.bio = cleanLine(dto.bio, BIO_MAX_LENGTH);
+    const shown = dto.shownAnimalIds ?? undefined;
     let rulesVersion = actor.profile.rulesVersion;
     if (dto.acceptRulesVersion !== undefined) {
       if (dto.acceptRulesVersion !== COMMUNITY_RULES_VERSION) {
@@ -179,10 +207,14 @@ export class CommunityProfileService {
       data.rulesAcceptedAt = new Date();
       rulesVersion = COMMUNITY_RULES_VERSION;
     }
-    // `null` ne retire que l'avatar ; ailleurs, il vaut « absent ».
+    // `null` retire l'avatar ou la présentation ; ailleurs, il vaut « absent ». Retirer sa
+    // présentation ou ses animaux reste toujours possible : c'est en montrer moins.
     const newHandle = dto.handle ?? undefined;
     const changesIdentity =
-      newHandle !== undefined || dto.avatarMediaId !== undefined;
+      newHandle !== undefined ||
+      dto.avatarMediaId !== undefined ||
+      Boolean(data.bio) ||
+      Boolean(shown?.length);
     if (changesIdentity && rulesVersion !== COMMUNITY_RULES_VERSION) {
       throw forbidden(
         CommunityErrorCode.RULES_NOT_ACCEPTED,
@@ -194,6 +226,15 @@ export class CommunityProfileService {
         CommunityErrorCode.SUSPENDED,
         'Your profile cannot be changed while publishing is suspended.',
       );
+    }
+    if (typeof data.bio === 'string') {
+      this.access.assertLinksAllowed(data.bio, actor.createdAt);
+    }
+    if (shown?.length) {
+      const owned = await this.prisma.animal.count({
+        where: { id: { in: shown }, userId },
+      });
+      if (owned !== shown.length) throw notFound('Animal not found');
     }
     if (newHandle !== undefined) {
       const handle = this.checkedHandle(newHandle);
@@ -243,6 +284,16 @@ export class CommunityProfileService {
           data,
           select: profileSelect,
         });
+        if (shown) {
+          await tx.communityShownAnimal.deleteMany({ where: { userId } });
+          await tx.communityShownAnimal.createMany({
+            data: shown.map((animalId, position) => ({
+              animalId,
+              userId,
+              position,
+            })),
+          });
+        }
         // L'ancien pseudo reste réservé 60 jours à son titulaire (anti-usurpation).
         if (newKey && oldKey && newKey !== oldKey) {
           await holdHandle(tx, oldKey, userId, now);
@@ -268,7 +319,10 @@ export class CommunityProfileService {
     await this.data.leaveCommunity(userId);
   }
 
-  /** Profil public d'un membre (pseudo, avatar, ancienneté, nombre de publications visibles). */
+  /**
+   * Profil public d'un membre : pseudo, avatar, présentation, ancienneté, compteurs, animaux qu'il a
+   * choisi de montrer. Les listes d'abonnés et d'abonnements ne sont lues que par lui.
+   */
   async getPublic(viewerId: string, handle: string) {
     await this.access.loadActor(viewerId);
     const profile = await this.prisma.communityProfile.findUnique({
@@ -282,19 +336,102 @@ export class CommunityProfileService {
       throw notFound();
     }
     const isMe = profile.userId === viewerId;
-    const postCount = await this.prisma.communityPost.count({
-      where: {
-        authorId: profile.userId,
-        ...(isMe ? {} : { status: 'VISIBLE' }),
-      },
-    });
+    const memberId = profile.userId;
+    const [postCount, followerCount, followingCount, links, animals, talk] =
+      await Promise.all([
+        this.prisma.communityPost.count({
+          where: {
+            authorId: memberId,
+            ...(isMe ? {} : { status: 'VISIBLE' }),
+          },
+        }),
+        this.prisma.communityFollow.count({ where: { followedId: memberId } }),
+        this.prisma.communityFollow.count({ where: { followerId: memberId } }),
+        this.prisma.communityFollow.findMany({
+          where: {
+            OR: [
+              { followerId: viewerId, followedId: memberId },
+              { followerId: memberId, followedId: viewerId },
+            ],
+          },
+          select: { followerId: true },
+        }),
+        this.shownAnimals(memberId),
+        this.prisma.communityConversation.count({
+          where: {
+            pairKey: pairKey(viewerId, memberId),
+            acceptedAt: { not: null },
+          },
+        }),
+      ]);
+    const followsMe = links.some((l) => l.followerId === memberId);
     return {
       handle: profile.handle,
       avatarUrl: profile.avatar ? this.media.url(profile.avatar.key) : null,
+      bio: profile.bio,
       memberSince: profile.createdAt,
       postCount,
+      followerCount,
+      followingCount,
+      followedByMe: links.some((l) => l.followerId === viewerId),
+      followsMe,
+      /** Une conversation en cours continue, quel que soit le réglage. */
+      canMessage:
+        !isMe &&
+        (talk > 0 ||
+          messageAccess(profile.messagePolicy, followsMe) !== 'closed'),
+      animals,
       isMe,
     };
+  }
+
+  /**
+   * Animaux montrés : nom et espèce, et la photo de la dernière publication visible où leur
+   * propriétaire les a montrés. Les photos du carnet restent privées.
+   */
+  private async shownAnimals(ownerId: string) {
+    const rows = await this.prisma.communityShownAnimal.findMany({
+      where: { userId: ownerId, animal: { userId: ownerId } },
+      orderBy: { position: 'asc' },
+      select: {
+        animal: {
+          select: {
+            ...animalSelect,
+            id: true,
+            speciesId: true,
+            communityPosts: {
+              where: {
+                authorId: ownerId,
+                status: 'VISIBLE',
+                media: { some: {} },
+              },
+              orderBy: { createdAt: 'desc' },
+              take: 1,
+              select: {
+                media: {
+                  orderBy: { position: 'asc' },
+                  take: 1,
+                  select: { key: true },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+    return rows.map(({ animal }) => {
+      const photo = animal.communityPosts[0]?.media[0];
+      return {
+        name: animal.name,
+        speciesId: animal.speciesId,
+        species: animal.speciesProfile.commonNameFr,
+        names: Object.fromEntries(
+          animal.speciesProfile.names.map((n) => [n.locale, n.name]),
+        ),
+        scientificName: animal.speciesProfile.scientificName,
+        photoUrl: photo ? this.media.url(photo.key) : null,
+      };
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -344,9 +481,21 @@ export class CommunityProfileService {
         'You cannot block yourself.',
       );
     }
-    await this.prisma.communityBlock.createMany({
-      data: [{ blockerId: userId, blockedId: target.userId }],
-      skipDuplicates: true,
+    await this.prisma.$transaction(async (tx) => {
+      await this.access.lockPair(tx, userId, target.userId);
+      await tx.communityBlock.createMany({
+        data: [{ blockerId: userId, blockedId: target.userId }],
+        skipDuplicates: true,
+      });
+      // Un blocage rompt le suivi dans les deux sens ; le lever ne le rétablit pas.
+      await tx.communityFollow.deleteMany({
+        where: {
+          OR: [
+            { followerId: userId, followedId: target.userId },
+            { followerId: target.userId, followedId: userId },
+          ],
+        },
+      });
     });
     await this.activity.forgetBetween(userId, target.userId);
     return { handle: target.handle, blocked: true };

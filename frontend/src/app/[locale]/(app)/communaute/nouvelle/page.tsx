@@ -15,6 +15,7 @@ import {
   type CommunityCategory,
   type CommunityErrorKey,
   type CommunityPostType,
+  type CommunityTopic,
 } from '@/lib/community';
 import { isImageTooLargeError, isUnsupportedImageError, prepareCommunityImage } from '@/lib/image';
 import { communityPostPath } from '@/lib/platform';
@@ -25,6 +26,7 @@ import { FeedBackLink } from '@/components/community/CommunityNav';
 import { forgetFeed } from '@/components/community/communityMemory';
 import { parseFeedFilters } from '@/components/community/filters';
 import { CharCount, focusFirstInvalid } from '@/components/community/primitives';
+import TopicField from '@/components/community/TopicField';
 import { RulesDigest } from '@/components/community/CommunityAside';
 
 interface Photo {
@@ -56,6 +58,7 @@ interface Draft {
   type: CommunityPostType;
   body: string;
   category: CommunityCategory | '';
+  topic: CommunityTopic | null;
 }
 
 /** Texte en cours, gardé le temps de la session de navigation (l'appareil photo peut recharger la page). */
@@ -68,6 +71,7 @@ function readDraft(owner: string): Draft | null {
       type: draft.type === 'QUESTION' ? 'QUESTION' : 'PHOTO',
       body: draft.body,
       category: COMMUNITY_CATEGORIES.find((value) => value === draft.category) ?? '',
+      topic: typeof draft.topic?.speciesId === 'number' && typeof draft.topic.scientificName === 'string' ? draft.topic : null,
     };
   } catch {
     return null;
@@ -90,7 +94,10 @@ function Composer() {
   const { token, isGuest, me } = useCommunity();
   const formId = useId();
   const owner = me.profile?.handle ?? '';
-  const wanted = parseFeedFilters(new URLSearchParams(useSearchParams().toString())).type;
+  const address = useSearchParams();
+  const wanted = parseFeedFilters(new URLSearchParams(address.toString())).type;
+  // « Publier dans ce thème » : l'espèce est déjà choisie.
+  const wantedTopic = address.get('theme');
   const [draft] = useState(() => readDraft(owner));
   const [type, setType] = useState<CommunityPostType>(wanted ?? draft?.type ?? 'PHOTO');
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -100,6 +107,7 @@ function Composer() {
   const [animals, setAnimals] = useState<Animal[]>([]);
   const [animalId, setAnimalId] = useState('');
   const [category, setCategory] = useState<CommunityCategory | ''>(draft?.category ?? '');
+  const [topic, setTopic] = useState<CommunityTopic | null>(draft?.topic ?? null);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [submitError, setSubmitError] = useState<CommunityErrorKey | null>(null);
   const [suspendedUntil, setSuspendedUntil] = useState<string | null>(null);
@@ -114,8 +122,20 @@ function Composer() {
   useEffect(() => () => photosRef.current.forEach((p) => revoke(p.preview)), []);
 
   useEffect(() => {
-    if (owner) writeDraft({ owner, type, body, category });
-  }, [owner, type, body, category]);
+    if (owner) writeDraft({ owner, type, body, category, topic });
+  }, [owner, type, body, category, topic]);
+
+  useEffect(() => {
+    if (isGuest || !wantedTopic) return;
+    let cancelled = false;
+    communityApi
+      .topic(token, wantedTopic)
+      .then((found) => !cancelled && setTopic(found))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [token, isGuest, wantedTopic]);
 
   useEffect(() => {
     if (isGuest) return;
@@ -167,7 +187,7 @@ function Composer() {
     if (errors.length === 0) setFieldError((e) => (e === 'photos' ? null : e));
   };
 
-  const picker = usePhotoPicker({
+  const { inputRef: photoInput, open: openPhotos } = usePhotoPicker({
     target: { kind: 'post' },
     onFile: (file) => addFiles([file]),
     onError: (message) => setPhotoErrors([message]),
@@ -227,8 +247,8 @@ function Composer() {
         ...(body.trim() ? { body: body.trim() } : {}),
         ...(mediaIds.length ? { mediaIds } : {}),
         ...(photos.some((p) => p.alt.trim()) ? { mediaAlts: photos.map((p) => p.alt.trim()) } : {}),
-        ...(animalId ? { animalId } : {}),
-        ...(category ? { speciesCategory: category } : {}),
+        ...(animalId ? { animalId } : topic ? { speciesId: topic.speciesId } : {}),
+        ...(category && (animalId || !topic) ? { speciesCategory: category } : {}),
       });
       writeDraft(null);
       forgetFeed();
@@ -316,7 +336,7 @@ function Composer() {
                 <li>
                   <button
                     type="button"
-                    onClick={() => void picker.open()}
+                    onClick={() => void openPhotos()}
                     disabled={busy}
                     aria-describedby={`${formId}-photo-hint${fieldError === 'photos' ? ` ${formId}-photo-error` : ''}`}
                     data-invalid={fieldError === 'photos' ? '' : undefined}
@@ -334,7 +354,7 @@ function Composer() {
                 <li key={`preparing-${i}`} className="cv-photo aspect-square motion-safe:animate-pulse" aria-hidden="true" />
               ))}
             </ul>
-            <input ref={picker.inputRef} type="file" accept={ACCEPT} multiple={type === 'PHOTO'} onChange={onInputChange} className="hidden" tabIndex={-1} aria-hidden="true" />
+            <input ref={photoInput} type="file" accept={ACCEPT} multiple={type === 'PHOTO'} onChange={onInputChange} className="hidden" tabIndex={-1} aria-hidden="true" />
             <p id={`${formId}-photo-hint`} className="m-0 text-meta text-ink-2">
               {t('compose.photoHint')}
             </p>
@@ -415,16 +435,20 @@ function Composer() {
                 ))}
               </select>
             </Field>
-            <Field label={t('compose.categoryLabel')} hint={animalId ? t('compose.categoryFromAnimal') : t('compose.categoryHint')}>
-              <select value={category} onChange={(e) => setCategory(e.target.value as CommunityCategory | '')}>
-                <option value="">{t('compose.noCategory')}</option>
-                {COMMUNITY_CATEGORIES.map((value) => (
-                  <option key={value} value={value}>
-                    {t(`categories.${value}`)}
-                  </option>
-                ))}
-              </select>
-            </Field>
+            {/* L'espèce de l'animal montré donne déjà le thème. */}
+            {animalId ? null : <TopicField value={topic} onChange={setTopic} disabled={busy} />}
+            {topic && !animalId ? null : (
+              <Field label={t('compose.categoryLabel')} hint={animalId ? t('compose.categoryFromAnimal') : t('compose.categoryHint')}>
+                <select value={category} onChange={(e) => setCategory(e.target.value as CommunityCategory | '')}>
+                  <option value="">{t('compose.noCategory')}</option>
+                  {COMMUNITY_CATEGORIES.map((value) => (
+                    <option key={value} value={value}>
+                      {t(`categories.${value}`)}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            )}
           </div>
 
           {selectedAnimal ? (

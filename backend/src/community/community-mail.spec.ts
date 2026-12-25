@@ -82,7 +82,7 @@ describe('renderModerationDecision (DSA art. 17)', () => {
       suspendedUntil: new Date('2026-10-10T00:00:00Z'),
     });
     expect(mail.text).toContain(
-      "Vous ne pouvez plus publier ni répondre dans la communauté jusqu'au 10 octobre 2026",
+      "Vous ne pouvez plus publier, répondre ni envoyer de message privé dans la communauté jusqu'au 10 octobre 2026",
     );
   });
 });
@@ -232,11 +232,43 @@ describe('six langues', () => {
   });
 });
 
+describe('présentation et message privé', () => {
+  it.each(LOCALES)('décision et signalement écrits en entier (%s)', (l) => {
+    const texts = (['BIO', 'MESSAGE', 'USER'] as const).map(
+      (targetType) =>
+        renderModerationDecision(l, { ...base, action: 'DELETE', targetType })
+          .text,
+    );
+    expect(new Set(texts).size).toBe(3);
+    for (const t of texts) expect(t).not.toMatch(/undefined|null/);
+    for (const action of ['DELETE', 'DISMISS'] as const) {
+      const { text } = renderReportDecision(l, {
+        targetType: 'MESSAGE',
+        reportReason: 'HARASSMENT',
+        reportedAt: new Date('2026-12-20T10:00:00Z'),
+        action,
+        contactEmail: null,
+      });
+      expect(text).not.toMatch(/undefined|null/);
+    }
+  });
+
+  it('un message n’a rien à « publier de nouveau »', () => {
+    const { text } = renderModerationDecision('fr', {
+      ...base,
+      action: 'DELETE',
+      targetType: 'MESSAGE',
+      appealOutcome: 'REVERSED',
+    });
+    expect(text).not.toContain('publier de nouveau');
+  });
+});
+
 describe('renderOperatorAlert', () => {
   it.each(LOCALES)('annonce ce qui attend et mène à la file (%s)', (locale) => {
     const mail = renderOperatorAlert(locale, {
       kind: 'reminder',
-      counts: { reports: 4, members: 0, appeals: 2 },
+      counts: { reports: 4, members: 0, messages: 0, appeals: 2 },
       url: 'https://captivia.example/communaute/moderation',
     });
     expect(mail.text).toContain(

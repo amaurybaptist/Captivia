@@ -16,11 +16,13 @@ import {
   type CommunityMedia,
   type CommunityReason,
   type LogItem,
+  type MessageExcerpt,
   type ModerationContent,
   type ModerationCounts,
   type ModerationPage,
   type QueueItem,
   type ReportedMember,
+  type ReportedMessage,
 } from '@/lib/community';
 import { communityPostPath, communityProfilePath } from '@/lib/platform';
 import { Badge, Button, Card, EmptyState, Field, Figure, Modal, SectionHeader, Skeleton, SkeletonGroup, Toast, cx } from '@/components/ui';
@@ -41,6 +43,9 @@ type ActionKind =
   | 'suspend'
   | 'unsuspend'
   | 'removeAvatar'
+  | 'removeBio'
+  | 'deleteMessage'
+  | 'dismissMessage'
   | 'resetHandle'
   | 'dismissMember'
   | 'uphold'
@@ -51,16 +56,20 @@ interface PendingAction {
   /** Contenu visé (publication ou réponse), membre, suspension à lever ou recours. */
   content?: ModerationContent;
   handle?: string;
+  /** Signalement d'un message privé : l'équipe ne connaît que lui, jamais la conversation. */
+  reportId?: string;
   decisionId?: string;
   appealId?: string;
   /** Recours contre une suppression : rien ne sera rétabli. */
   irreversible?: boolean;
+  /** Ce recours porte sur un message privé. */
+  reportedMessage?: boolean;
 }
 
-const NEEDS_REASON: ActionKind[] = ['hide', 'keepHidden', 'delete', 'suspend', 'removeAvatar', 'resetHandle'];
-const DESTRUCTIVE: ActionKind[] = ['hide', 'keepHidden', 'delete', 'suspend', 'removeAvatar', 'resetHandle'];
+const NEEDS_REASON: ActionKind[] = ['hide', 'keepHidden', 'delete', 'deleteMessage', 'suspend', 'removeAvatar', 'removeBio', 'resetHandle'];
+const DESTRUCTIVE = NEEDS_REASON;
 /** Ces décisions ne préviennent personne : la note reste au journal. */
-const INTERNAL: ActionKind[] = ['dismiss', 'dismissMember'];
+const INTERNAL: ActionKind[] = ['dismiss', 'dismissMember', 'dismissMessage'];
 /** Rien n'est reproché : le membre reçoit une réponse, pas un exposé des motifs. */
 const ANSWER: ActionKind[] = ['restore', 'unsuspend', 'uphold', 'reverse'];
 
@@ -122,14 +131,25 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
         case 'dismiss':
           await moderationApi.dismiss(token, kind, c!.targetId, { statement: text });
           break;
-        case 'suspend':
-          await moderationApi.suspend(token, action.handle!, { reason: reason as CommunityReason, statement: text, days: dayCount });
+        case 'suspend': {
+          const body = { reason: reason as CommunityReason, statement: text, days: dayCount };
+          await (action.reportId ? moderationApi.suspendSender(token, action.reportId, body) : moderationApi.suspend(token, action.handle!, body));
           break;
+        }
         case 'unsuspend':
           await moderationApi.liftSuspension(token, action.decisionId!, { statement: text });
           break;
         case 'removeAvatar':
           await moderationApi.removeAvatar(token, action.handle!, { reason: reason as CommunityReason, statement: text });
+          break;
+        case 'removeBio':
+          await moderationApi.removeBio(token, action.handle!, { reason: reason as CommunityReason, statement: text });
+          break;
+        case 'deleteMessage':
+          await moderationApi.removeMessage(token, action.reportId!, { reason: reason as CommunityReason, statement: text });
+          break;
+        case 'dismissMessage':
+          await moderationApi.dismissMessage(token, action.reportId!, { statement: text });
           break;
         case 'resetHandle':
           await moderationApi.resetHandle(token, action.handle!, { reason: reason as CommunityReason, statement: text });
@@ -154,12 +174,14 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
 
   const destructive = action !== null && DESTRUCTIVE.includes(action.kind);
   const text = action === null ? 'statement' : INTERNAL.includes(action.kind) ? 'note' : ANSWER.includes(action.kind) ? 'answer' : 'statement';
-  const description = !action ? undefined : t(action.kind === 'reverse' && action.irreversible ? 'moderation.actions.reverse.bodyDeleted' : `moderation.actions.${action.kind}.body`);
+  /** Auteur d'un message signalé, parti depuis : plus de pseudo à nommer. */
+  const former = action?.kind === 'suspend' && action.reportId !== undefined && !action.handle;
+  const description = !action ? undefined : former ? t('moderation.actions.suspend.bodyFormer') : t(action.kind === 'reverse' && action.irreversible ? (action.reportedMessage ? 'moderation.actions.reverse.bodyMessage' : 'moderation.actions.reverse.bodyDeleted') : `moderation.actions.${action.kind}.body`);
   return (
     <Modal
       open={action !== null}
       onClose={close}
-      title={action ? t(`moderation.actions.${action.kind}.title`, { handle: action.handle ?? action.content?.authorHandle ?? '' }) : ''}
+      title={former ? t('moderation.actions.suspend.titleFormer') : action ? t(`moderation.actions.${action.kind}.title`, { handle: action.handle ?? action.content?.authorHandle ?? '' }) : ''}
       description={description}
       dismissible={!busy}
       size="lg"
@@ -422,10 +444,109 @@ function QueuePanel({ version, onAction }: { version: number; onAction: (a: Pend
   );
 }
 
-function MembersPanel({ version, onAction }: { version: number; onAction: (a: PendingAction) => void }) {
+/** Dernières décisions prises sur un membre. */
+function PastDecisions({ decisions }: { decisions: ReportedMember['decisions'] }) {
   const t = useTranslations('community');
   const locale = useLocale();
   const titleOf = useDecisionTitle();
+  if (decisions.length === 0) return null;
+  return (
+    <div className="grid gap-1">
+      <p className="m-0 text-meta text-ink-2">{t('moderation.pastDecisions')}</p>
+      <ul className="m-0 grid list-none gap-1 p-0 text-ui text-ink">
+        {decisions.map((d) => (
+          <li key={d.id}>
+            {titleOf(d)} · <span className="font-mono text-meta text-ink-2">{formatLongDate(d.createdAt, locale)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Message signalé et les quelques messages qui le précèdent : tout ce que l'équipe en voit. */
+function MessageBlock({ message }: { message: MessageExcerpt }) {
+  const t = useTranslations('community');
+  const locale = useLocale();
+  return (
+    <div className="grid gap-3">
+      {message.context.length > 0 ? (
+        <div className="grid gap-1">
+          <p className="m-0 text-meta text-ink-2">{t('moderation.messageContext')}</p>
+          <ul className="m-0 grid list-none gap-2 border-l border-line p-0 pl-3">
+            {message.context.map((line, index) => (
+              <li key={index} className="grid gap-0.5">
+                <span className="text-meta text-ink-2">
+                  {t(line.fromReporter ? 'moderation.fromReporter' : 'moderation.fromSender')} · <span className="font-mono">{formatLongDate(line.at, locale)}</span>
+                </span>
+                <PlainText text={line.body} className="text-ui text-ink" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <div className="grid gap-1">
+        <p className="m-0 text-meta text-ink-2">
+          {t('moderation.reportedMessage')} · <span className="font-mono">{formatLongDate(message.sentAt, locale)}</span>
+        </p>
+        <PlainText text={message.body} className="rounded-control bg-sunken px-3 py-2 text-body text-ink" as="blockquote" />
+      </div>
+    </div>
+  );
+}
+
+function MessagesPanel({ version, onAction }: { version: number; onAction: (a: PendingAction) => void }) {
+  const t = useTranslations('community');
+  const locale = useLocale();
+  const reasonOf = useReasonLabel();
+  const list = useQueue('messages', version, moderationApi.messages, (item: ReportedMessage) => item.id);
+  return (
+    <>
+      <p className="m-0 mb-4 max-w-prose text-ui text-ink-2">{t('moderation.messagesNote')}</p>
+      <QueueList list={list} emptyTitle={t('moderation.messagesEmptyTitle')} emptyBody={t('moderation.messagesEmptyBody')}>
+        {(item) => (
+          <>
+            <div className="flex flex-wrap items-center gap-2 text-meta text-ink-2">
+              <Badge tone="danger" dot>
+                {reasonOf(item.reason)}
+              </Badge>
+              <span className="font-medium text-ink">{item.senderHandle ? `@${item.senderHandle}` : t('card.formerMember')}</span>
+              <span className="font-mono">{t('moderation.reportedOn', { date: formatLongDate(item.reportedAt, locale) })}</span>
+              {item.suspendedUntil ? <span className="text-warn">{t('moderation.suspendedUntil', { date: formatLongDate(item.suspendedUntil, locale) })}</span> : null}
+            </div>
+            <MessageBlock message={item} />
+            {item.details ? (
+              <div className="grid gap-0.5">
+                <p className="m-0 text-meta text-ink-2">{t('moderation.reporterDetails')}</p>
+                <PlainText text={item.details} className="text-ui text-ink" />
+              </div>
+            ) : null}
+            <PastDecisions decisions={item.decisions} />
+            {item.isMe ? (
+              <BlockedNote>{t('moderation.ownMessage')}</BlockedNote>
+            ) : (
+              <div className="flex flex-wrap gap-2 border-t border-line pt-3">
+                <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'deleteMessage', reportId: item.id, handle: item.senderHandle ?? '' })}>
+                  {t('moderation.actions.deleteMessage.short')}
+                </Button>
+                <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'dismissMessage', reportId: item.id })}>
+                  {t('moderation.actions.dismissMessage.short')}
+                </Button>
+                <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'suspend', reportId: item.id, handle: item.senderHandle ?? undefined })}>
+                  {t('moderation.actions.suspend.shortMember')}
+                </Button>
+              </div>
+            )}
+          </>
+        )}
+      </QueueList>
+    </>
+  );
+}
+
+function MembersPanel({ version, onAction }: { version: number; onAction: (a: PendingAction) => void }) {
+  const t = useTranslations('community');
+  const locale = useLocale();
   const list = useQueue('members', version, moderationApi.members, (member: ReportedMember) => member.handle);
   return (
     <QueueList list={list} emptyTitle={t('moderation.membersEmptyTitle')} emptyBody={t('moderation.membersEmptyBody')}>
@@ -444,19 +565,9 @@ function MembersPanel({ version, onAction }: { version: number; onAction: (a: Pe
               ) : null}
             </div>
           </div>
+          {member.bio ? <PlainText text={member.bio} className="rounded-control bg-sunken px-3 py-2 text-body text-ink" as="blockquote" /> : null}
           <ReportDetails details={member.details} />
-          {member.decisions.length > 0 ? (
-            <div className="grid gap-1">
-              <p className="m-0 text-meta text-ink-2">{t('moderation.pastDecisions')}</p>
-              <ul className="m-0 grid list-none gap-1 p-0 text-ui text-ink">
-                {member.decisions.map((d) => (
-                  <li key={d.id}>
-                    {titleOf(d)} · <span className="font-mono text-meta text-ink-2">{formatLongDate(d.createdAt, locale)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          <PastDecisions decisions={member.decisions} />
           {member.isMe ? (
             <BlockedNote>{t('moderation.ownProfile')}</BlockedNote>
           ) : (
@@ -464,6 +575,11 @@ function MembersPanel({ version, onAction }: { version: number; onAction: (a: Pe
               {member.avatarUrl ? (
                 <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'removeAvatar', handle: member.handle })}>
                   {t('moderation.actions.removeAvatar.short')}
+                </Button>
+              ) : null}
+              {member.bio ? (
+                <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'removeBio', handle: member.handle })}>
+                  {t('moderation.actions.removeBio.short')}
                 </Button>
               ) : null}
               <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'resetHandle', handle: member.handle })}>
@@ -508,7 +624,7 @@ function AppealsPanel({ version, onAction }: { version: number; onAction: (a: Pe
   return (
     <QueueList list={list} emptyTitle={t('moderation.appealsEmptyTitle')} emptyBody={t('moderation.appealsEmptyBody')}>
       {(item) => {
-        const irreversible = item.action === 'DELETE' && item.targetType !== 'USER';
+        const irreversible = item.action === 'DELETE' && !['USER', 'BIO'].includes(item.targetType);
         return (
           <>
             <div className="flex flex-wrap items-center gap-2">
@@ -539,12 +655,13 @@ function AppealsPanel({ version, onAction }: { version: number; onAction: (a: Pe
               </div>
             </dl>
             {item.content ? <ContentBlock content={item.content} /> : null}
-            {irreversible ? <p className="m-0 text-ui text-ink-2">{t('moderation.appealDeleted')}</p> : null}
+            {item.message ? <MessageBlock message={item.message} /> : null}
+            {irreversible ? <p className="m-0 text-ui text-ink-2">{t(item.targetType === 'MESSAGE' ? 'moderation.appealDeletedMessage' : 'moderation.appealDeleted')}</p> : null}
             {item.blockedBy ? (
               <BlockedNote>{t(`moderation.blockedBy.${item.blockedBy}`)}</BlockedNote>
             ) : (
               <div className="flex flex-wrap gap-2 border-t border-line pt-3">
-                <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'reverse', appealId: item.id, handle: item.subjectHandle ?? '', irreversible })}>
+                <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'reverse', appealId: item.id, handle: item.subjectHandle ?? '', irreversible, reportedMessage: item.targetType === 'MESSAGE' })}>
                   {t('moderation.actions.reverse.short')}
                 </Button>
                 <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'uphold', appealId: item.id, handle: item.subjectHandle ?? '' })}>
@@ -604,18 +721,18 @@ function LogPanel({ version, onAction }: { version: number; onAction: (a: Pendin
   );
 }
 
-const TABS = ['queue', 'members', 'appeals', 'hidden', 'log'] as const;
+const TABS = ['queue', 'members', 'messages', 'appeals', 'hidden', 'log'] as const;
 type ModerationTab = (typeof TABS)[number];
 /** Onglet dans l'adresse (`?onglet=recours`) : l'e-mail d'alerte et le retour du navigateur ouvrent le bon. */
-const TAB_SLUGS: Record<ModerationTab, string> = { queue: 'contenus', members: 'membres', appeals: 'recours', hidden: 'masques', log: 'journal' };
+const TAB_SLUGS: Record<ModerationTab, string> = { queue: 'contenus', members: 'membres', messages: 'messages', appeals: 'recours', hidden: 'masques', log: 'journal' };
 const tabFromSlug = (slug: string | null): ModerationTab => TABS.find((tab) => TAB_SLUGS[tab] === slug) ?? 'queue';
 /** Files dont le nombre attend une décision ; les contenus masqués et le journal n'attendent rien. */
-const TAB_COUNTS: Partial<Record<ModerationTab, keyof ModerationCounts>> = { queue: 'reports', members: 'members', appeals: 'appeals' };
+const TAB_COUNTS: Partial<Record<ModerationTab, keyof ModerationCounts>> = { queue: 'reports', members: 'members', messages: 'messages', appeals: 'appeals' };
 
 function TabCount({ counts, tab }: { counts: ModerationCounts | null; tab: ModerationTab }) {
   const t = useTranslations('community');
   const field = TAB_COUNTS[tab];
-  const count = counts && field ? counts[field] : 0;
+  const count = (counts && field ? counts[field] : 0) ?? 0;
   return <CountPill count={count} active={false} label={t('nav.pending', { count })} />;
 }
 
@@ -677,6 +794,7 @@ function ModerationView() {
         </Tabs.List>
         <Tabs.Content value="queue">{tab === 'queue' ? <QueuePanel version={version} onAction={setAction} /> : null}</Tabs.Content>
         <Tabs.Content value="members">{tab === 'members' ? <MembersPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
+        <Tabs.Content value="messages">{tab === 'messages' ? <MessagesPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
         <Tabs.Content value="hidden">{tab === 'hidden' ? <HiddenPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
         <Tabs.Content value="appeals">{tab === 'appeals' ? <AppealsPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
         <Tabs.Content value="log">{tab === 'log' ? <LogPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
@@ -697,7 +815,7 @@ function ModerationView() {
   );
 }
 
-/** File de modération (opérateurs) : contenus et membres signalés, recours, contenus masqués, journal. */
+/** File de modération (opérateurs) : contenus, membres et messages signalés, recours, contenus masqués, journal. */
 export default function CommunityModerationPage() {
   const t = useTranslations('community');
   return (

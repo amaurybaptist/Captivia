@@ -52,6 +52,7 @@ Adresse publique du site : **`https://captivia.net`**. `https://www.captivia.net
 | Secret | Valeur | Sans lui |
 |---|---|---|
 | `NEON_DATABASE_URL_DIRECT` | URL Neon **directe**. Collée par erreur avec `-pooler`, elle est convertie, et le journal le dit | `migrate-production` et « Seed production » échouent ; Render ne déploie plus ; aucune sauvegarde |
+| `RENDER_DEPLOY_HOOK_URL` | adresse du *Deploy Hook* du service Render (§ 3.3) | L'API n'est pas mise en ligne par la CI : elle dépend du déclencheur de Render |
 | `BACKUP_AGE_RECIPIENT` | clé **publique** age (`age1…`), voir `docs/RUNBOOK.md` §3 | Aucune sauvegarde : ticket « Sauvegarde de la base absente » |
 | `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | bucket Cloudflare R2 **privé**, réservé aux sauvegardes, avec suppression après 30 jours (*Object lifecycle rules*) et un jeton limité à ce bucket | Facultatifs, tous les quatre ou aucun : à défaut, la sauvegarde chiffrée devient un artefact GitHub gardé 30 jours. Le dépôt étant public, tout compte GitHub peut télécharger cet artefact ; seule la clé privée age permet de le lire |
 
@@ -63,11 +64,12 @@ Workflows qui touchent la production, tous limités à `main` :
 | Workflow | Quand | Ce qu'il fait |
 |---|---|---|
 | `ci.yml`, job `migrate-production` | push sur `main` | applique les migrations |
+| `ci.yml`, job `deploy-api` ; `deploy-api.yml` | après les migrations ; à la main | mettent l'API en ligne sur Render, si elle est en retard |
 | `seed-production.yml` | à la main | migrations puis catalogue |
 | `backup.yml` | chaque jour, 03:17 UTC | sauvegarde, restauration de contrôle dans une base jetable, chiffrement, envoi |
 | `uptime.yml` | chaque heure | contrôle le site et l'API en lecture anonyme |
 
-Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au premier constat et fermé quand tout est rentré dans l'ordre, et non par un job rouge : un passage planifié se rattache au dernier commit de `main`, et un échec y bloquerait les déploiements Render. GitHub suspend les workflows planifiés d'un dépôt public après 60 jours sans activité : les réactiver dans *Actions*.
+`backup.yml` et `uptime.yml` préviennent par un **ticket GitHub** (*Issues*), ouvert au premier constat et fermé quand tout est rentré dans l'ordre, et non par un job rouge : un passage planifié se rattache au dernier commit de `main`, et un échec y bloquerait les déploiements Render. GitHub suspend les workflows planifiés d'un dépôt public après 60 jours sans activité : les réactiver dans *Actions*.
 
 ### 3.3 Render (API)
 1. Dashboard → *New → Blueprint* → choisir le dépôt. Render lit `render.yaml` et décrit le service `Captiviacaptivia-api` (Docker, plan Free, Francfort, `/health`). Render reconnaît un service à son nom : changer `name` dans le fichier en créerait un second. `render.yaml` est le seul Blueprint du dépôt ; une valeur qui y est écrite remplace celle du Dashboard à la synchronisation.
@@ -82,6 +84,15 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 3. Vérifier `CORS_ORIGIN`, `FRONTEND_URL` et `PUBLIC_WEB_URL` : ils valent `https://captivia.net` dans `render.yaml` (`CORS_ORIGIN` garde aussi l'ancienne adresse et les origines de l'app mobile).
 4. Le déploiement est piloté par `autoDeployTrigger: checksPass` : aucun Deploy Hook n'est nécessaire. Dans *Settings* du service, vérifier que le déclencheur est bien « After CI checks pass ».
 5. Noter l'URL du service (`https://captiviacaptivia-api.onrender.com`). Si elle change, la reporter dans la variable GitHub `API_URL` (§3.2) et dans `NEXT_PUBLIC_API_URL` (§3.4).
+
+**Mise en ligne automatique de l'API.** Le déclencheur de Render (« After CI Checks Pass ») attend toutes les vérifications posées sur le commit, y compris celles d'autres applications GitHub ; le 25 décembre 2026, il n'avait toujours pas déployé un commit dont toute la CI était verte. La CI peut lancer elle-même le déploiement, au bon moment (après les migrations), et contrôler qu'il aboutit :
+
+1. Render → `Captiviacaptivia-api` → *Settings → Deploy Hook* : copier l'adresse. Elle suffit à déployer : c'est un secret, à ne coller nulle part ailleurs.
+2. GitHub → *Settings → Environments → `production` → Add environment secret* : `RENDER_DEPLOY_HOOK_URL`, avec cette adresse.
+3. Render → *Settings → Auto-Deploy* : **Off**, pour ne pas construire deux fois la même version. (Un appel du hook avec un commit précis le coupe de toute façon.)
+4. *Actions → « Déployer l'API » → Run workflow* : le job devient vert quand `/health` renvoie la bonne version.
+
+Ensuite, chaque fusion qui touche l'API la met en ligne. Une adresse perdue ou divulguée se remplace par *Regenerate hook*, puis à l'étape 2.
 
 ### 3.4 Netlify (frontend)
 1. *Add new project → Import an existing project → GitHub* → choisir le dépôt. Le `netlify.toml` est détecté (base `frontend`, commande `npm run build`, Node 22). Nom du site : `captivia-app`. *Domain management* : `captivia.net` en domaine principal.
@@ -98,7 +109,7 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
    Le domaine des liens est celui de `NEXT_PUBLIC_SITE_URL` (`captivia.net`, fixé dans `netlify.toml`) ; le même figure dans *Associated Domains* (iOS) et l'`intent-filter` (Android), voir `docs/MOBILE.md` § 8.
 
 ### 3.5 Protection de `main`
-*Settings → Branches → Add rule* sur `main` : PR obligatoire, checks requis (`test-backend`, `lint-backend`, `build-frontend`, `quality`, `e2e`, `scripts`, `audit (.)`, `audit (backend)`, `audit (frontend)`), branche à jour. Ne pas exiger `migrate-production` ni `docker-build` (ils ne tournent pas sur une PR). Un job ignoré (PR en brouillon, ou partie non modifiée : job `changes` de `ci.yml`) compte comme réussi pour GitHub ; la CI tourne au passage de la PR à « prête ».
+*Settings → Branches → Add rule* sur `main` : PR obligatoire, checks requis (`test-backend`, `lint-backend`, `build-frontend`, `quality`, `e2e`, `scripts`, `audit (.)`, `audit (backend)`, `audit (frontend)`), branche à jour. Ne pas exiger `migrate-production`, `deploy-api` ni `docker-build` (ils ne tournent pas sur une PR). Un job ignoré (PR en brouillon, ou partie non modifiée : job `changes` de `ci.yml`) compte comme réussi pour GitHub ; la CI tourne au passage de la PR à « prête ».
 
 ## 4. Migrations : URL pooled ou directe ?
 
@@ -135,6 +146,7 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `COMMUNITY_ENABLED` | Render (`sync: false`) | `false` tant que la communauté n'est pas ouverte | Non (défaut `false` : routes `/community/*` en 404) |
 | `COMMUNITY_CONTACT_EMAIL` | Render (`sync: false`) | adresse du point de contact DSA (modération) | Obligatoire dès `COMMUNITY_ENABLED=true` |
 | `COMMUNITY_HIDE_THRESHOLD`, `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS`, `COMMUNITY_POSTS_PER_HOUR`, `COMMUNITY_COMMENTS_PER_MINUTE`, `COMMUNITY_UPLOADS_PER_HOUR` | Render (`sync: false`) | défauts 3, 7, 5, 5, 30 | Non |
+| `COMMUNITY_MESSAGES_PER_MINUTE`, `COMMUNITY_MESSAGE_REQUESTS_PER_DAY` | Render (`sync: false`) | messages privés par compte et par minute (défaut 20), demandes à de nouvelles personnes par jour (défaut 10) | Non |
 | `MEDIA_DRIVER` | Render (`sync: false`) | `s3` | Oui si `COMMUNITY_ENABLED=true` (refusé au démarrage sinon : disque éphémère) |
 | `MEDIA_BUCKET`, `MEDIA_PUBLIC_BASE_URL` | Render (`sync: false`) | bucket R2 et son domaine public (`https://media.<domaine>` ou `https://pub-….r2.dev`) | Oui si `MEDIA_DRIVER=s3` |
 | `MEDIA_PRIVATE_BUCKET` | Render (`sync: false`) | second bucket R2, sans accès public (différent de `MEDIA_BUCKET`) | Recommandé avec `MEDIA_DRIVER=s3` : images des contenus masqués |
@@ -159,6 +171,7 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `ANDROID_PACKAGE_NAME` | Netlify | `app.captivia` (défaut) | Non |
 | `ANDROID_SHA256_CERT_FINGERPRINTS` | Netlify | empreintes SHA-256 de la clé **Play App Signing** et de la clé d'**upload**, séparées par des virgules (`AA:BB:…`, voir `docs/MOBILE.md` § 8.4) | Pour les App Links Android (W6-09) : sans elle, `/.well-known/assetlinks.json` → 404 |
 | `NEON_DATABASE_URL_DIRECT` | GitHub, environnement `production` | Neon **directe** | Oui (sinon aucun déploiement de l'API) |
+| `RENDER_DEPLOY_HOOK_URL` | GitHub, environnement `production` | adresse du *Deploy Hook* Render (§ 3.3) | Recommandé : sans elle, la mise en ligne de l'API dépend du déclencheur de Render |
 | `BACKUP_AGE_RECIPIENT` | GitHub, environnement `production` | clé publique age (`age1…`) | Oui (sinon aucune sauvegarde) |
 | `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | GitHub, environnement `production` | bucket R2 privé des sauvegardes (§ 3.2) | Recommandé |
 | `API_URL`, `SITE_URL` | GitHub Variables | URL de l'API et du site | Non (défauts dans `scripts/ci/check-production.mjs`) |
@@ -220,7 +233,7 @@ Tout stockage compatible S3 convient (AWS S3 : `S3_ENDPOINT` vide et région ré
 ## 6. Premier déploiement et seed
 
 1. Créer d'abord les secrets du § 3.2, puis fusionner la PR sur `main`. Observer *Actions → CI* : les jobs de test et de build, puis `migrate-production`.
-2. Une fois `migrate-production` vert, Render lance le build Docker (3 à 6 min) puis démarre l'API. Vérifier `https://<api>/health` (réponse 200). Le premier démarrage après une veille prend 30 à 60 s.
+2. Une fois `migrate-production` vert, le job `deploy-api` lance le build Docker de Render (3 à 6 min) et attend la nouvelle version ; sans son secret, Render démarre de lui-même (§ 3.3). Vérifier `https://<api>/health` (réponse 200). Le premier démarrage après une veille prend 30 à 60 s.
 3. Netlify construit le site en parallèle, sans attendre l'API (§ 6.1). Ouvrir `https://captivia.net`, puis `https://captivia-app.netlify.app/agenda` : la page s'affiche à la nouvelle adresse.
 4. **Seed du catalogue** (idempotent ; à relancer après une livraison qui change les fiches, juste après la migration) : *Actions → « Seed production » → Run workflow*. Il applique `prisma migrate deploy` puis `prisma db seed` (espèces, races, magasins affiliés).
 5. Contrôles : recherche d'espèce, inscription d'un compte de test, ajout d'un animal. Vérifier dans les logs Render l'absence d'erreur CORS ou de connexion à la base.
@@ -241,7 +254,7 @@ Les migrations restent compatibles avec la version précédente de l'API (§ 7) 
 
 Toujours commencer par **identifier si la base a changé** : un rollback de code ne défait pas les migrations.
 
-**API (Render)** : service `Captiviacaptivia-api` → *Events / Deploys* → choisir le dernier déploiement sain → **Rollback**. Cela redémarre l'ancienne image sans rebuild et **désactive l'auto-déploiement** du service (comportement actuel de Render, à vérifier dans l'interface) : après correction sur `main`, réactiver l'auto-déploiement (*Settings → Auto-Deploy*) ou utiliser *Manual Deploy → Deploy latest commit*.
+**API (Render)** : service `Captiviacaptivia-api` → *Events / Deploys* → choisir le dernier déploiement sain → **Rollback**. Cela redémarre l'ancienne image sans rebuild et **désactive l'auto-déploiement** du service (comportement actuel de Render, à vérifier dans l'interface) : après correction sur `main`, réactiver l'auto-déploiement (*Settings → Auto-Deploy*) ou utiliser *Manual Deploy → Deploy latest commit*. Si le secret `RENDER_DEPLOY_HOOK_URL` est en place, la prochaine fusion, même d'un changement du site, remettrait en ligne la version fautive : ne rien fusionner d'autre que le correctif.
 
 **Site (Netlify)** : *Deploys* → choisir le déploiement précédent → **Publish deploy**. Cela verrouille la production sur ce déploiement (les nouveaux pushs ne sont plus publiés) ; cliquer sur **Unlock to start auto publishing** une fois le correctif prêt.
 

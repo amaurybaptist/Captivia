@@ -73,16 +73,19 @@ export default function AnimalsListPage() {
   // Un échec de lecture n'est pas « aucun animal » : la liste déjà affichée reste en place.
   const fetchAnimals = useCallback(async () => {
     if (!token) return;
-    try {
-      const data = await api.getAllAnimals(token);
-      setEveryAnimal(Array.isArray(data) ? data : []);
-      setFailed(false);
-    } catch (error) {
-      console.error('Error fetching animals:', error);
-      setFailed(true);
-    } finally {
-      setLoading(false);
-    }
+    await api
+      .getAllAnimals(token)
+      .then(
+        (data) => {
+          setEveryAnimal(Array.isArray(data) ? data : []);
+          setFailed(false);
+        },
+        (error) => {
+          console.error('Error fetching animals:', error);
+          setFailed(true);
+        },
+      )
+      .finally(() => setLoading(false));
   }, [token]);
 
   useEffect(() => {

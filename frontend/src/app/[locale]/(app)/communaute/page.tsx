@@ -5,24 +5,25 @@ import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { PenLine, Search, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { Button, EmptyState, Field, SectionHeader, SkeletonGroup, Toast, buttonClasses, cx } from '@/components/ui';
+import { Button, EmptyState, Field, SectionHeader, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
 import CommunityAside from '@/components/community/CommunityAside';
 import CommunityNav from '@/components/community/CommunityNav';
-import { patchFeedPost, recallFeed, rememberFeed } from '@/components/community/communityMemory';
-import PostCard, { PostCardSkeleton } from '@/components/community/PostCard';
-import ReportModal, { type ReportTarget } from '@/components/community/ReportModal';
-import { LoadMore, useCursorList } from '@/components/community/useCursorList';
-import { TYPE_SLUGS, feedQuery, normalizeSearch, parseFeedFilters } from '@/components/community/filters';
+import { recallFeed, rememberFeed } from '@/components/community/communityMemory';
+import { Discover, MemberList, NothingYet, TopicList } from '@/components/community/People';
+import { PostCardSkeleton } from '@/components/community/PostCard';
+import PostList from '@/components/community/PostList';
+import Segments from '@/components/community/Segments';
+import Welcome, { useWelcome } from '@/components/community/Welcome';
+import { useCursorList } from '@/components/community/useCursorList';
+import { SEARCH_KINDS, TYPE_SLUGS, feedQuery, normalizeSearch, parseFeedFilters, type FeedAddress } from '@/components/community/filters';
 import {
   COMMUNITY_CATEGORIES,
   COMMUNITY_LIMITS,
   POST_TYPES,
   communityApi,
   type CommunityCategory,
-  type CommunityErrorKey,
   type CommunityPost,
-  type FeedFilters,
 } from '@/lib/community';
 
 function FeedSkeleton() {
@@ -45,7 +46,10 @@ function Feed() {
   const currentAddress = searchParams.toString();
   const [address, setAddress] = useState(currentAddress);
   const [filters, setFilters] = useState(() => parseFeedFilters(searchParams));
-  const { type, category, q } = filters;
+  const { type, category, q, scope, within } = filters;
+  // Un invité n'a rien à suivre ; une recherche porte sur toute la communauté.
+  const following = scope === 'following' && !q && !isGuest;
+  const searchingPosts = !q || within === 'posts';
   const [draft, setDraft] = useState(q ?? '');
   // L'adresse change sans quitter la page (onglet « Fil », bouton du navigateur) : les filtres la suivent.
   if (address !== currentAddress) {
@@ -57,14 +61,18 @@ function Feed() {
   const [searchError, setSearchError] = useState(false);
   // Téléphone : recherche et espèces repliées, pour que la première publication reste à l'écran.
   const [panelOpen, setPanelOpen] = useState(category !== null || q !== null);
-  const [report, setReport] = useState<ReportTarget | null>(null);
-  const [toast, setToast] = useState<CommunityErrorKey | null>(null);
+  /** Quelqu'un ou un thème vient d'être suivi depuis le fil vide : il a peut-être de quoi se remplir. */
+  const [followed, setFollowed] = useState(false);
+  const welcome = useWelcome();
 
   const query = feedQuery(filters);
   // Retour d'une publication : même liste, même endroit, sans tout relire.
   const [left] = useState(() => recallFeed(userId, query));
-  const fetchPage = useCallback((cursor: string | null) => communityApi.feed(token, { type, category, q }, cursor), [token, type, category, q]);
-  const list = useCursorList<CommunityPost>(query, fetchPage, left);
+  const fetchPage = useCallback(
+    (cursor: string | null) => communityApi.feed(token, { type, category, q, ...(following ? { scope: 'following' as const } : {}) }, cursor),
+    [token, type, category, q, following],
+  );
+  const list = useCursorList<CommunityPost>(searchingPosts ? query : null, fetchPage, left);
 
   // Retenu à chaque changement, et pas seulement en partant : la page suivante se dessine avant que
   // celle-ci ne s'efface, et son « Retour au fil » doit déjà connaître les filtres.
@@ -93,8 +101,8 @@ function Feed() {
     };
   }, [remember]);
 
-  const applyFilters = (next: Partial<FeedFilters>) => {
-    const merged = { ...filters, ...next };
+  const applyFilters = (next: Partial<FeedAddress>) => {
+    const merged = { ...filters, ...next, ...(next.q === null ? { within: 'posts' as const } : {}) };
     setFilters(merged);
     if (next.q === null) setDraft('');
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${feedQuery(merged)}`);
@@ -142,29 +150,35 @@ function Feed() {
 
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="grid min-w-0 content-start gap-5 lg:col-span-8">
-          <EligibilityNotice id={noticeId} />
+          {welcome.open && !suspended ? <Welcome onDismiss={welcome.dismiss} /> : null}
+          {/* L'accueil porte déjà l'invitation à créer un profil. */}
+          {welcome.open && me.reasons[0] === 'COMMUNITY_PROFILE_REQUIRED' ? null : <EligibilityNotice id={noticeId} />}
 
-          <div role="group" aria-label={t('feed.filtersLabel')} className="grid gap-4">
+          <div role="group" aria-label={t('feed.filtersLabel')} className="grid gap-3">
+            {q ? (
+              <Segments
+                label={t('feed.withinLabel')}
+                options={SEARCH_KINDS.map((value) => ({ value, label: t(`feed.within.${value}`) }))}
+                value={within}
+                onChange={(value) => applyFilters({ within: value })}
+              />
+            ) : isGuest ? null : (
+              <Segments
+                label={t('feed.scopeLabel')}
+                options={(['all', 'following'] as const).map((value) => ({ value, label: t(`feed.scope.${value}`) }))}
+                value={scope}
+                onChange={(value) => applyFilters({ scope: value })}
+              />
+            )}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div role="group" aria-label={t('feed.typeLabel')} className="inline-flex w-fit rounded-control border border-line-field bg-surface p-0.5">
-                {[null, ...POST_TYPES].map((value) => {
-                  const active = type === value;
-                  return (
-                    <button
-                      key={value ?? 'all'}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => applyFilters({ type: value })}
-                      className={cx(
-                        'min-h-10 rounded-[4px] px-3 text-ui font-medium transition-colors pointer-coarse:min-h-11',
-                        active ? 'bg-accent text-on-accent' : 'text-ink-2 hover:bg-sunken hover:text-ink',
-                      )}
-                    >
-                      {value ? t(`type.plural.${value}`) : t('feed.allTypes')}
-                    </button>
-                  );
-                })}
-              </div>
+              {searchingPosts ? (
+                <Segments
+                  label={t('feed.typeLabel')}
+                  options={(['all', ...POST_TYPES] as const).map((value) => ({ value, label: value === 'all' ? t('feed.allTypes') : t(`type.plural.${value}`) }))}
+                  value={type ?? 'all'}
+                  onChange={(value) => applyFilters({ type: value === 'all' ? null : value })}
+                />
+              ) : null}
               <Button
                 variant="quiet"
                 size="sm"
@@ -174,7 +188,8 @@ function Feed() {
                 iconStart={<Search size={18} aria-hidden="true" />}
                 onClick={() => setPanelOpen((open) => !open)}
               >
-                {t('feed.more')}
+                {/* Très petit écran : la loupe seule, pour garder les filtres sur une ligne. */}
+                <span className="max-[359px]:sr-only">{t('feed.more')}</span>
               </Button>
             </div>
             <div id={panelId} className={cx('gap-4 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)] sm:items-start', panelOpen ? 'grid' : 'hidden')}>
@@ -206,16 +221,18 @@ function Feed() {
                   )}
                 </Field>
               </form>
-              <Field label={t('feed.categoryLabel')} id="feed-category">
-                <select value={category ?? ''} onChange={(e) => applyFilters({ category: (e.target.value || null) as CommunityCategory | null })}>
-                  <option value="">{t('feed.allCategories')}</option>
-                  {COMMUNITY_CATEGORIES.map((value) => (
-                    <option key={value} value={value}>
-                      {t(`categories.${value}`)}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+              {searchingPosts ? (
+                <Field label={t('feed.categoryLabel')} id="feed-category">
+                  <select value={category ?? ''} onChange={(e) => applyFilters({ category: (e.target.value || null) as CommunityCategory | null })}>
+                    <option value="">{t('feed.allCategories')}</option>
+                    {COMMUNITY_CATEGORIES.map((value) => (
+                      <option key={value} value={value}>
+                        {t(`categories.${value}`)}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              ) : null}
             </div>
             {category && !panelOpen ? (
               <p className="m-0 flex flex-wrap items-center gap-x-3 text-ui text-ink-2 sm:hidden">
@@ -235,23 +252,61 @@ function Feed() {
             ) : null}
           </div>
 
-          {list.loading ? (
+          {q && within === 'members' ? (
+            <MemberList
+              listKey={`members-${q}`}
+              fetchPage={(cursor) => communityApi.searchMembers(token, q, cursor)}
+              label={t('feed.searchResults', { q })}
+              empty={<NothingYet title={t('feed.emptySearchTitle', { q })} body={t('people.noMember')} />}
+            />
+          ) : q && within === 'topics' ? (
+            <TopicList
+              listKey={`topics-${q}`}
+              load={() => communityApi.topics(token, q)}
+              label={t('feed.searchResults', { q })}
+              empty={<NothingYet title={t('feed.emptySearchTitle', { q })} body={t('people.noTopic')} />}
+            />
+          ) : list.loading ? (
             <FeedSkeleton />
           ) : list.error ? (
             <CommunityNotice errorKey={list.error} severity="urgent" onRetry={list.retry} token={token} />
-          ) : list.items.length === 0 ? (
-            filtered ? (
+          ) : list.items.length > 0 ? (
+            <PostList list={list} label={t('feed.listLabel')} endMark />
+          ) : filtered ? (
+            <EmptyState
+              headingLevel={2}
+              title={q ? t('feed.emptySearchTitle', { q }) : t('feed.emptyFilteredTitle')}
+              benefit={q ? t('feed.emptySearchBody') : t('feed.emptyFilteredBody')}
+              action={
+                <Button variant="secondary" size="sm" onClick={reset}>
+                  {t('feed.resetFilters')}
+                </Button>
+              }
+            />
+          ) : following ? (
+            <>
               <EmptyState
                 headingLevel={2}
-                title={q ? t('feed.emptySearchTitle', { q }) : t('feed.emptyFilteredTitle')}
-                benefit={q ? t('feed.emptySearchBody') : t('feed.emptyFilteredBody')}
+                title={t('feed.emptyFollowingTitle')}
+                benefit={t('feed.emptyFollowingBody')}
                 action={
-                  <Button variant="secondary" size="sm" onClick={reset}>
-                    {t('feed.resetFilters')}
-                  </Button>
+                  followed ? (
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        setFollowed(false);
+                        list.retry();
+                      }}
+                    >
+                      {t('feed.refreshFollowing')}
+                    </Button>
+                  ) : undefined
                 }
               />
-            ) : (
+              <Discover onFollowed={() => setFollowed(true)} />
+            </>
+          ) : (
+            <>
               <EmptyState
                 size="page"
                 headingLevel={2}
@@ -265,27 +320,7 @@ function Feed() {
                   ) : undefined
                 }
               />
-            )
-          ) : (
-            <>
-              <ul className="m-0 grid list-none gap-4 p-0" aria-label={t('feed.listLabel')}>
-                {list.items.map((post) => (
-                  <li key={post.id}>
-                    <PostCard
-                      post={post}
-                      token={token}
-                      readOnly={isGuest}
-                      onReport={(p) => setReport({ kind: 'post', id: p.id })}
-                      onLike={(state) => {
-                        list.update((items) => items.map((p) => (p.id === post.id ? { ...p, ...state } : p)));
-                        patchFeedPost(post.id, state);
-                      }}
-                      onError={setToast}
-                    />
-                  </li>
-                ))}
-              </ul>
-              <LoadMore count={list.items.length} hasMore={list.hasMore} loading={list.loadingMore} error={list.moreError} onLoadMore={list.loadMore} endMark />
+              {me.profile ? <Discover /> : null}
             </>
           )}
         </div>
@@ -293,13 +328,11 @@ function Feed() {
         <CommunityAside className="lg:col-span-4" />
       </div>
 
-      <ReportModal target={report} token={token} onClose={() => setReport(null)} />
-      {toast ? <Toast type="error" message={t(`errors.${toast}.title`)} duration={4000} onClose={() => setToast(null)} /> : null}
     </CommunityPage>
   );
 }
 
-/** Fil de la communauté : publications récentes, recherche, filtres par type et par espèce, pagination. */
+/** Fil de la communauté : publications récentes, « Abonnements » (membres et thèmes suivis), recherche, filtres, pagination. */
 export default function CommunityFeedPage() {
   return (
     <CommunityGate>

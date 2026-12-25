@@ -13,7 +13,8 @@ import {
   type CommunityErrorKey,
 } from '@/lib/community';
 import { communityProfilePath } from '@/lib/platform';
-import { CharCount, CommunityAvatar, EditedMark, PlainText, PostTime } from './primitives';
+import { CharCount, CommunityAvatar, EditedMark, PostTime } from './primitives';
+import { RichText } from './RichText';
 
 /** Formulaire de réponse : commentaire racine, réponse à un commentaire, ou correction (`editing`). */
 export function CommentForm({
@@ -218,7 +219,7 @@ export function CommentItem({
         />
       ) : (
         <>
-          <PlainText text={comment.body} className="text-body text-ink" />
+          <RichText text={comment.body} mentions={comment.mentions} className="text-body text-ink" />
           <div className="-ml-3 flex items-center gap-x-1">
             {actions.canReply && !isReply ? (
               <Button variant="quiet" size="sm" onClick={() => setReplying((v) => !v)} aria-expanded={replying}>

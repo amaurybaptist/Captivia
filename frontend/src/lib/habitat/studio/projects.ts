@@ -3,7 +3,7 @@
  * l'appareil, sans compte : voir `readDraft` / `writeDraft`.
  */
 import { getApiBase, request } from '@/lib/api';
-import { HABITAT_SPECIES_IDS } from './species';
+import { STUDIO_SPECIES_IDS } from './catalog';
 import { parseSnapshot, type HabitatSnapshot } from './snapshot';
 
 export interface HabitatProject {
@@ -17,7 +17,7 @@ export interface HabitatProject {
 export function parseProject(input: unknown): HabitatProject | null {
   if (typeof input !== 'object' || input === null) return null;
   const { id, name, revision, updatedAt, snapshot } = input as Record<string, unknown>;
-  const parsed = parseSnapshot(snapshot, HABITAT_SPECIES_IDS);
+  const parsed = parseSnapshot(snapshot, STUDIO_SPECIES_IDS);
   if (!parsed || typeof id !== 'string' || typeof name !== 'string' || typeof updatedAt !== 'string' || typeof revision !== 'number') return null;
   return { id, name, revision, updatedAt, snapshot: parsed };
 }
@@ -52,7 +52,7 @@ const DRAFT_KEY = 'captivia:habitat:draft:v3';
 export function readDraft(): HabitatSnapshot | null {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
-    return raw ? parseSnapshot(JSON.parse(raw), HABITAT_SPECIES_IDS) : null;
+    return raw ? parseSnapshot(JSON.parse(raw), STUDIO_SPECIES_IDS) : null;
   } catch {
     return null;
   }

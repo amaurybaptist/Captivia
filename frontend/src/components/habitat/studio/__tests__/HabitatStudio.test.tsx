@@ -85,6 +85,21 @@ describe('HabitatStudio', () => {
     expect(field('Hauteur')).toHaveValue(300);
   });
 
+  it('la recherche trouve une espèce sans accent ni majuscule et ouvre sa cage', async () => {
+    await open();
+    const search = screen.getByRole('combobox', { name: 'Chercher une espèce' });
+    fireEvent.change(search, { target: { value: 'cavia' } });
+    expect(screen.getByRole('option', { name: /Cavia porcellus/ })).toBeInTheDocument();
+    fireEvent.keyDown(search, { key: 'Enter' });
+    expect(species()).toHaveDisplayValue("Cochon d'Inde");
+    expect(search).toHaveValue('');
+    expect(screen.getByRole('checkbox', { name: 'Cage' })).toBeInTheDocument();
+    expect(screen.getByText(/La source ne précise pas combien/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Lire sa fiche' })).toHaveAttribute('href', expect.stringMatching(/\/species\/\d+$/));
+    fireEvent.change(search, { target: { value: 'licorne' } });
+    expect(screen.getByText('Aucune espèce ne correspond.')).toBeInTheDocument();
+  });
+
   it('cocher la liste survit à un rechargement', async () => {
     jest.useFakeTimers();
     try {

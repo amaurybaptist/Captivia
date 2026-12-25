@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckCircle2, Heart, MessageCircle, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { AtSign, CheckCircle2, Heart, MessageCircle, ShieldCheck, UserPlus, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/components/community/CommunityGate';
@@ -12,17 +12,20 @@ import { useDecisionTitle } from '@/components/community/Decisions';
 import { CommunityAvatar, PlainText, PostTime } from '@/components/community/primitives';
 import { LoadMore, useCursorList } from '@/components/community/useCursorList';
 import { communityApi, isAllowedMediaUrl, type ActivityItem, type ActivityKind } from '@/lib/community';
-import { communityDecisionPath, communityPostPath } from '@/lib/platform';
+import { communityDecisionPath, communityPostPath, communityProfilePath } from '@/lib/platform';
 
 const ICONS: Record<ActivityKind, LucideIcon> = {
   comment: MessageCircle,
   reply: MessageCircle,
+  mention: AtSign,
   like: Heart,
   helpful: CheckCircle2,
+  follow: UserPlus,
   moderation: ShieldCheck,
 };
 
 function hrefOf(item: ActivityItem): string {
+  if (item.kind === 'follow') return item.count === 1 && item.actor?.handle ? communityProfilePath(item.actor.handle) : '/communaute/abonnements?vue=abonnes';
   if (item.decision) return communityDecisionPath(item.decision.id);
   if (item.post) return communityPostPath(item.post.id, item.commentId ?? undefined);
   return '/communaute/decisions';
@@ -200,7 +203,7 @@ function ActivityView() {
   );
 }
 
-/** Activité : réponses, « j'aime » et décisions qui me concernent, regroupés, sur 90 jours. */
+/** Activité : réponses, mentions, « j'aime », nouveaux abonnés et décisions qui me concernent, regroupés, sur 90 jours. */
 export default function CommunityActivityPage() {
   const t = useTranslations('community');
   return (

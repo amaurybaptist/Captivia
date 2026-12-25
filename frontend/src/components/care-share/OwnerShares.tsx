@@ -47,18 +47,18 @@ export function OwnerShares() {
 
   const load = useCallback(async () => {
     if (!token || guest) return;
-    try {
-      const [shares, animals, overview] = await Promise.all([
-        listCareShares(token),
-        api.getAllAnimals(token) as Promise<Animal[]>,
-        // Repères facultatifs : fuseau du compte et vétérinaire du prochain rendez-vous.
-        fetchAgendaOverview(token).catch(() => null),
-      ]);
-      setData({ shares, animals: (Array.isArray(animals) ? animals : []).filter((animal) => !animal.archivedAt), overview });
-      setFailed(null);
-    } catch (err) {
-      setFailed(errorKey(err, { fallback: 'careShare.errors.load' }));
-    }
+    await Promise.all([
+      listCareShares(token),
+      api.getAllAnimals(token) as Promise<Animal[]>,
+      // Repères facultatifs : fuseau du compte et vétérinaire du prochain rendez-vous.
+      fetchAgendaOverview(token).catch(() => null),
+    ]).then(
+      ([shares, animals, overview]) => {
+        setData({ shares, animals: (Array.isArray(animals) ? animals : []).filter((animal) => !animal.archivedAt), overview });
+        setFailed(null);
+      },
+      (err: unknown) => setFailed(errorKey(err, { fallback: 'careShare.errors.load' })),
+    );
   }, [token, guest]);
 
   useEffect(() => {

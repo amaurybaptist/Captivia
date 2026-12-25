@@ -26,49 +26,67 @@ export interface AgendaState {
 export function useAgenda(token: string | null, query: AgendaQuery | null): AgendaState {
   const locale = useLocale();
   const [agenda, setAgenda] = useState<AgendaResponse | null>(null);
-  const [status, setStatus] = useState<AgendaState['status']>('loading');
-  const [refreshing, setRefreshing] = useState(false);
+  const [result, setResult] = useState<AgendaState['status']>('loading');
+  /** Relecture demandée pour la période déjà lue (bouton, retour sur l'onglet). */
+  const [rereading, setRereading] = useState(false);
+  /** Dernière lecture terminée, réussie ou non : une autre période demandée est donc en cours de lecture. */
+  const [settled, setSettled] = useState<string | null>(null);
   const request = useRef(0);
   const version = useRef(0);
   const loadedAt = useRef(0);
   /** Période de l'agenda affiché. */
   const shownKey = useRef<string | null>(null);
   const key = query ? JSON.stringify({ ...query, locale }) : null;
+  const wanted = token && key ? `${token} ${key}` : null;
+  const reading = wanted !== null && (rereading || settled !== wanted);
 
-  const load = useCallback(async (): Promise<AgendaResponse | null> => {
-    if (!token || !key) return null;
+  /** Lit la période, sans toucher l'écran avant la réponse. */
+  const read = useCallback((): Promise<AgendaResponse | null> => {
+    if (!token || !key) return Promise.resolve(null);
     const current = ++request.current;
-    setRefreshing(true);
-    setStatus((previous) => (previous === 'error' ? 'loading' : previous));
-    try {
+    const attempt = async (): Promise<AgendaResponse | null> => {
       for (;;) {
         const startedAt = version.current;
         const next = await fetchAgenda(token, JSON.parse(key) as AgendaQuery);
         if (current !== request.current) return null;
-        if (startedAt !== version.current) continue;
+        if (startedAt === version.current) return next;
+      }
+    };
+    const settle = (next: AgendaState['status']) => {
+      setResult(next);
+      setSettled(`${token} ${key}`);
+      setRereading(false);
+    };
+    return attempt().then(
+      (next) => {
+        if (!next || current !== request.current) return null;
         loadedAt.current = Date.now();
         shownKey.current = key;
         setAgenda(next);
-        setStatus('ready');
+        settle('ready');
         return next;
-      }
-    } catch {
-      // L'échec d'une relecture n'efface rien. Une autre période, elle, n'a pas été lue : la montrer
-      // vide ferait croire qu'aucun soin n'y est prévu.
-      if (current === request.current) setStatus(shownKey.current === key ? 'ready' : 'error');
-      return null;
-    } finally {
-      if (current === request.current) setRefreshing(false);
-    }
+      },
+      () => {
+        // L'échec d'une relecture n'efface rien. Une autre période, elle, n'a pas été lue : la montrer
+        // vide ferait croire qu'aucun soin n'y est prévu.
+        if (current === request.current) settle(shownKey.current === key ? 'ready' : 'error');
+        return null;
+      },
+    );
   }, [token, key]);
+
+  const load = useCallback(() => {
+    setRereading(true);
+    return read();
+  }, [read]);
 
   useEffect(() => {
     const requests = request;
-    void load();
+    void read();
     return () => {
       requests.current++;
     };
-  }, [load]);
+  }, [read]);
 
   useEffect(() => {
     const onVisible = () => {
@@ -88,5 +106,5 @@ export function useAgenda(token: string | null, query: AgendaQuery | null): Agen
     setAgenda((previous) => (previous ? patchAgenda(previous, patches) : previous));
   }, []);
 
-  return { agenda, status, refreshing, reload: load, patch };
+  return { agenda, status: reading && result === 'error' ? 'loading' : result, refreshing: reading, reload: load, patch };
 }

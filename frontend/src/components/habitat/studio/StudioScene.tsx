@@ -19,17 +19,15 @@ import {
   MeshStandardMaterial,
   PerspectiveCamera,
   Plane,
-  RepeatWrapping,
-  SRGBColorSpace,
-  TextureLoader,
   Vector3,
   type Group,
-  type Texture,
 } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { groundHeight, isAquatic, restingSpot } from '@/lib/habitat/studio/layout';
+import { isOpenAir } from '@/lib/habitat/studio/sizing';
 import type { Sizing } from '@/lib/habitat/studio/sizing';
 import type { Dimensions, HabitatSpecies, SceneItem, Vec3 } from '@/lib/habitat/studio/types';
+import { OpenDevice, OpenEnclosure } from './StudioStructures';
 import { creatureGeometry, swims } from './creatures';
 import {
   broadPlant,
@@ -49,6 +47,7 @@ import {
   stemPlant,
   stone,
 } from './geometry';
+import { useDisposable, useGroundTexture } from './scene-hooks';
 
 export interface SceneMarker {
   /** Identifiant de l'élément de la scène. */
@@ -130,14 +129,6 @@ function useSwayMaterial(amount: number, options: { roughness?: number; flat?: b
   }, [amount, roughness, flat, wiggle]);
   useEffect(() => () => material.dispose(), [material]);
   return material;
-}
-
-function useDisposable(build: () => BufferGeometry | null, key: string) {
-  // La clé résume toutes les entrées de `build` : la géométrie ne se recalcule que si elle change.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const geometry = useMemo(build, [key]);
-  useEffect(() => () => geometry?.dispose(), [geometry]);
-  return geometry;
 }
 
 const round = (n: number) => Math.round(n * 200) / 200;
@@ -411,7 +402,7 @@ function Device({ item, reach }: { item: SceneItem; reach: number }) {
         </group>
       );
     default:
-      return null;
+      return <OpenDevice item={item} seed={hashOf(item.id) % 9973} />;
   }
 }
 
@@ -449,33 +440,11 @@ const SUBSTRATE: Record<string, { texture: 'sand' | 'gravel' | 'forest'; tint: s
   excavator_clay: { texture: 'sand', tint: '#c08a5f' },
 };
 
-function useGroundTexture(name: 'sand' | 'gravel' | 'forest') {
-  const [loaded, setLoaded] = useState<{ name: string; texture: Texture } | null>(null);
-  const invalidate = useThree((state) => state.invalidate);
-  useEffect(() => {
-    let active = true;
-    const texture = new TextureLoader().load(`/textures/habitat/${name}.webp`, (image) => {
-      image.wrapS = image.wrapT = RepeatWrapping;
-      image.colorSpace = SRGBColorSpace;
-      image.anisotropy = 4;
-      image.needsUpdate = true;
-      if (active) {
-        setLoaded({ name, texture: image });
-        invalidate();
-      }
-    });
-    return () => {
-      active = false;
-      texture.dispose();
-    };
-  }, [name, invalidate]);
-  return loaded?.name === name ? loaded.texture : null;
-}
-
 /** Sol : dessus bosselé et tranche visible derrière la vitre, avec la vraie épaisseur. */
 function groundGeometry(w: number, z: number, height: (pz: number) => number, bump: number) {
-  const nx = Math.max(24, Math.round(w / 0.02));
-  const nz = Math.max(12, Math.round(z / 0.02));
+  // Deux centimètres par maille, plafonnés sur les grands terrariums.
+  const nx = Math.min(180, Math.max(24, Math.round(w / 0.02)));
+  const nz = Math.min(120, Math.max(12, Math.round(z / 0.02)));
   const positions: number[] = [];
   const uvs: number[] = [];
   const index: number[] = [];
@@ -763,7 +732,7 @@ function Creatures({ species, dimensions: d, sizing, items, count, animate }: { 
     return (
       <group>
         {Array.from({ length: Math.min(count, 14) }, (_, i) => (
-          <Fish key={i} index={i} geometry={geometry} length={length} dimensions={d} floor={floor} level={level} animate={animate} shy={species.id === 'corydoras'} />
+          <Fish key={i} index={i} geometry={geometry} length={length} dimensions={d} floor={floor} level={level} animate={animate} shy={/^(corydoras|ancistrus|hypostomus|panaque|otocinclus)/.test(species.id)} />
         ))}
       </group>
     );
@@ -771,14 +740,14 @@ function Creatures({ species, dimensions: d, sizing, items, count, animate }: { 
   // Animal posé : près de son point chaud, sur sa plateforme, sa branche ou au centre dégagé.
   const w = d.width / 100;
   const z = d.depth / 100;
-  const spots: { position: Vec3; rotation: Vec3 }[] = Array.from({ length: Math.min(count, 6) }, (_, i) => {
+  const spots = Array.from({ length: Math.min(count, isOpenAir(species) ? 12 : 6) }, (_, i): { position: Vec3; rotation: Vec3 } | null => {
     const spot = restingSpot(species, d, sizing, items, i);
-    if (spot) return spot;
+    if (spot || isOpenAir(species)) return spot;
     const r = randomFrom(i * 53 + 5);
     const pz = (r() - 0.3) * z * 0.6;
     const px = (r() - 0.5) * w * 0.7;
     return { position: [px, groundHeight(sizing, species, d, pz) + 0.002, pz], rotation: [0, r() * 6, 0] };
-  });
+  }).filter((spot) => spot !== null);
   return (
     <group>
       {spots.map((spot, i) => (
@@ -815,19 +784,23 @@ const EDGE = 6;
 const CONTROLS = { width: 108, height: 60 };
 const PHONE = 600;
 
+const show = (node: HTMLElement, visible: boolean) => {
+  node.style.visibility = visible ? 'visible' : 'hidden';
+};
+
 /**
  * Place les repères HTML sur la scène, à chaque image dessinée. Ils restent de vrais boutons dans la
  * page (clavier, lecteurs d'écran, thème) et s'écartent les uns des autres quand ils se recouvrent.
  */
 function Projector({ points, layer }: { points: Point[]; layer: RefObject<HTMLDivElement | null> }) {
   const invalidate = useThree((state) => state.invalidate);
-  const boxes = useRef<{ node: HTMLElement; point: Vector3; w: number; h: number; x: number; y: number }[]>([]);
+  const boxes = useRef<{ node: HTMLElement; point: Vector3; w: number; h: number }[]>([]);
   const signature = points.map((point) => `${point.key}${point.text ?? ''}@${point.position.map((n) => n.toFixed(3)).join()}`).join('|');
   useEffect(() => {
     const nodes = new Map([...(layer.current?.querySelectorAll<HTMLElement>('[data-point]') ?? [])].map((node) => [node.dataset.point, node]));
     boxes.current = points.flatMap(({ key, position }) => {
       const node = nodes.get(key);
-      return node ? [{ node, point: new Vector3(...position), w: node.offsetWidth, h: node.offsetHeight, x: 0, y: 0 }] : [];
+      return node ? [{ node, point: new Vector3(...position), w: node.offsetWidth, h: node.offsetHeight }] : [];
     });
     invalidate();
     // `signature` résume `points`, reconstruit à chaque rendu.
@@ -835,15 +808,15 @@ function Projector({ points, layer }: { points: Point[]; layer: RefObject<HTMLDi
   }, [signature, layer, invalidate]);
   const projected = useMemo(() => new Vector3(), []);
   useFrame(({ camera, size }) => {
-    const list: typeof boxes.current = [];
+    const list: ((typeof boxes.current)[number] & { x: number; y: number })[] = [];
     for (const box of boxes.current) {
       projected.copy(box.point).project(camera);
-      box.x = ((projected.x + 1) / 2) * size.width;
-      box.y = ((1 - projected.y) / 2) * size.height;
-      const away = projected.z > 1 || box.x < -24 || box.y < -24 || box.x > size.width + 24 || box.y > size.height + 24;
-      box.node.style.visibility = away ? 'hidden' : 'visible';
+      const x = ((projected.x + 1) / 2) * size.width;
+      const y = ((1 - projected.y) / 2) * size.height;
+      const away = projected.z > 1 || x < -24 || y < -24 || x > size.width + 24 || y > size.height + 24;
+      show(box.node, !away);
       // Un repère sorti de l'image ne pousse pas ceux qu'on voit.
-      if (!away) list.push(box);
+      if (!away) list.push({ ...box, x, y });
     }
     const phone = size.width < PHONE;
     // Une colonne serrée contre un bord met plusieurs tours à se détendre ; sinon un ou deux suffisent.
@@ -897,29 +870,36 @@ const CLOSEST = 0.3;
 type Zoomer = (factor: number, at?: { x: number; y: number }) => boolean;
 
 /** Recadre la cuve entière quand sa taille ou la fenêtre change, en gardant l'angle choisi. */
-function Framing({ dimensions: d, view, controls, zoomerRef }: Pick<StudioSceneProps, 'dimensions' | 'view'> & { controls: RefObject<OrbitControlsImpl | null>; zoomerRef: RefObject<Zoomer | null> }) {
+function Framing({ species, dimensions: d, sizing, items, view, controls, zoomerRef }: Pick<StudioSceneProps, 'species' | 'dimensions' | 'sizing' | 'items' | 'view'> & { controls: RefObject<OrbitControlsImpl | null>; zoomerRef: RefObject<Zoomer | null> }) {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
   const { width, height } = useThree((state) => state.size);
   const invalidate = useThree((state) => state.invalidate);
   const w = d.width / 100;
   const h = d.height / 100;
   const z = d.depth / 100;
+  const get = useThree((state) => state.get);
+  const yard = species.layout === 'enclosure';
+  const body = (species.adultLengthCm?.max ?? 20) / 100;
   const corners = useMemo(() => {
-    const m = 0.03 + Math.max(w, z) * 0.03;
+    // Les bords de terre d'un bassin, et un cheval plus haut que sa clôture, font aussi partie de l'image.
+    const m = 0.03 + Math.max(w, z) * (species.layout === 'pond' ? 0.1 : 0.03);
+    const top = Math.max(h + Math.min(0.15, h * 0.32), yard && species.group !== 'reptile' ? body * 1.25 : 0);
     // Le matériel posé au-dessus (lampe, rampe) fait partie de l'image.
-    return [-1, 1].flatMap((sx) => [-1, 1].flatMap((sz) => [-0.03, h + Math.min(0.15, h * 0.32)].map((y) => new Vector3(sx * (w / 2 + m), y, sz * (z / 2 + m)))));
-  }, [w, h, z]);
+    return [-1, 1].flatMap((sx) => [-1, 1].flatMap((sz) => [-0.03, top].map((y) => new Vector3(sx * (w / 2 + m), y, sz * (z / 2 + m)))));
+  }, [w, h, z, body, yard, species.layout, species.group]);
+  /** Le premier animal d'un pré où il ne serait qu'un point, vu d'ensemble. */
+  const herd = useMemo(() => (yard && Math.max(w, z) > body * 14 ? (restingSpot(species, d, sizing, items)?.position ?? null) : null), [yard, w, z, body, species, d, sizing, items]);
   /** Distance et centre qui font tenir la cuve dans l'image, vue depuis `direction`. */
   const fitFrom = useCallback(
     (direction: Vector3) => {
-      const probe = new PerspectiveCamera(camera.fov, width / Math.max(1, height), 0.01, 100);
+      const probe = new PerspectiveCamera(camera.fov, width / Math.max(1, height), 0.01, 2000);
       const target = new Vector3(0, h * 0.5, 0);
       let distance = Math.hypot(w, h, z) * 2.4;
       // Sur un téléphone, les commandes du haut prennent une ligne : la cuve se cadre dessous.
       const ceiling = width < PHONE ? 1 - (2 * CONTROLS.height) / Math.max(200, height) : 0.93;
       const middle = (ceiling - 0.93) / 2;
       const point = new Vector3();
-      for (let pass = 0; pass < 14; pass += 1) {
+      for (let pass = 0; pass < 30; pass += 1) {
         probe.position.copy(target).addScaledVector(direction, distance);
         probe.lookAt(target);
         probe.updateMatrixWorld();
@@ -934,7 +914,8 @@ function Framing({ dimensions: d, view, controls, zoomerRef }: Pick<StudioSceneP
         const half = Math.tan((camera.fov * Math.PI) / 360) * distance;
         target.addScaledVector(new Vector3().setFromMatrixColumn(probe.matrixWorld, 0), ((left + right) / 2) * half * probe.aspect);
         target.addScaledVector(new Vector3().setFromMatrixColumn(probe.matrixWorld, 1), ((bottom + top) / 2 - middle) * half);
-        distance *= Math.max((right - left) / 2 / 0.92, (top - bottom) / (ceiling + 0.93));
+        // À moitié seulement : sur un enclos large et plat, corriger d'un coup fait osciller sans jamais se poser.
+        distance *= Math.max((right - left) / 2 / 0.92, (top - bottom) / (ceiling + 0.93)) ** 0.5;
       }
       return { target, distance };
     },
@@ -945,12 +926,21 @@ function Framing({ dimensions: d, view, controls, zoomerRef }: Pick<StudioSceneP
     const reset = last.current !== view.key;
     last.current = view.key;
     const direction = reset ? DIRECTIONS[view.name].clone().normalize() : camera.position.clone().sub(controls.current?.target ?? new Vector3(0, h / 2, 0)).normalize();
-    const { target, distance } = fitFrom(direction);
+    const whole = fitFrom(direction);
+    // Un pré où l'animal ne serait qu'un point s'ouvre sur lui ; éloigner montre tout l'enclos.
+    const near = reset && view.name === 'three-quarter' ? herd : null;
+    const target = near ? new Vector3(near[0], body * 0.4, near[2]) : whole.target;
+    const distance = near ? Math.min(whole.distance, body * 12) : whole.distance;
+    // Le plan proche et le plan lointain suivent la taille : d'une boîte de mante à un pré d'un hectare.
+    const lens = get().camera as PerspectiveCamera;
+    lens.near = Math.max(0.01, distance * 0.02);
+    lens.far = Math.max(40, whole.distance * 4);
+    lens.updateProjectionMatrix();
     camera.position.copy(target).addScaledVector(direction, distance);
     controls.current?.target.copy(target);
     controls.current?.update();
     invalidate();
-  }, [camera, controls, fitFrom, h, invalidate, view]);
+  }, [body, camera, controls, fitFrom, get, h, herd, invalidate, view]);
 
   // Rapprocher garde sous le doigt ou le curseur ce qu'on y regardait ; éloigner ramène à la cuve entière, jamais plus loin.
   useEffect(() => {
@@ -961,8 +951,10 @@ function Framing({ dimensions: d, view, controls, zoomerRef }: Pick<StudioSceneP
       const distance = offset.length();
       const direction = offset.normalize();
       const whole = fitFrom(direction);
+      // Un grand enclos se parcourt de plus près : on s'arrête à portée de l'animal, pas au tiers du pré.
+      const closest = Math.min(CLOSEST, 1.6 / Math.max(w, z));
       if (factor > 1 && distance > whole.distance * 0.998) return false;
-      const next = Math.min(whole.distance, Math.max(whole.distance * CLOSEST, distance * factor));
+      const next = Math.min(whole.distance, Math.max(whole.distance * closest, distance * factor));
       if (Math.abs(next - distance) < distance * 0.002) return false;
       if (next > distance) target.lerp(whole.target, Math.min(1, (next - distance) / Math.max(1e-6, whole.distance - distance)));
       else if (at) {
@@ -1078,6 +1070,9 @@ export default function StudioScene(props: StudioSceneProps) {
   const w = d.width / 100;
   const h = d.height / 100;
   const z = d.depth / 100;
+  // Au-delà de deux mètres, la lumière et son ombre s'éloignent pour couvrir tout l'enclos.
+  const large = Math.max(w, z) > 2 ? Math.max(w, z) : 0;
+  const reach = Math.hypot(w, z) * 0.62;
   const aquatic = isAquatic(species);
   const water = sizing.waterLevelCm === null ? null : sizing.waterLevelCm / 100;
   const moving = animate && visible;
@@ -1134,23 +1129,24 @@ export default function StudioScene(props: StudioSceneProps) {
         }}
       >
         <Time animate={moving} />
-        <Framing dimensions={d} view={view} controls={controls} zoomerRef={zoomerRef} />
+        <Framing species={species} dimensions={d} sizing={sizing} items={items} view={view} controls={controls} zoomerRef={zoomerRef} />
         <ambientLight intensity={0.55} />
         <hemisphereLight args={['#fdf8ea', '#5d6b60', 0.75]} />
         <directionalLight
+          key={`${w}x${z}x${h}`}
           castShadow
-          position={[-w * 0.6 - 0.4, h + 1.6, z + 1.1]}
+          position={[-w * 0.6 - 0.4, h + Math.max(1.6, large * 0.7), z + 1.1]}
           intensity={aquatic ? 2.1 : 1.9}
           color={aquatic ? '#f3fbf4' : '#fff4df'}
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
-          shadow-camera-left={-w}
-          shadow-camera-right={w}
-          shadow-camera-top={h * 1.4}
-          shadow-camera-bottom={-h}
-          shadow-camera-far={8}
+          shadow-camera-left={large ? -reach : -w}
+          shadow-camera-right={large ? reach : w}
+          shadow-camera-top={large ? reach : h * 1.4}
+          shadow-camera-bottom={large ? -reach : -h}
+          shadow-camera-far={Math.max(8, large * 4)}
           shadow-bias={-0.0006}
-          shadow-normalBias={0.01}
+          shadow-normalBias={0.01 * Math.max(1, large / 3)}
         />
         <directionalLight position={[w + 1, h, z * 0.4]} intensity={0.45} color="#cfe3df" />
         {/* Reflets des vitres : quelques panneaux lumineux calculés sur place, aucune image chargée. */}
@@ -1163,7 +1159,7 @@ export default function StudioScene(props: StudioSceneProps) {
             <meshBasicMaterial color="#8a9790" side={BackSide} />
           </mesh>
         </Environment>
-        <Enclosure species={species} dimensions={d} lid={lid} />
+        {isOpenAir(species) || species.layout === 'pond' ? <OpenEnclosure species={species} dimensions={d} /> : <Enclosure species={species} dimensions={d} lid={lid} />}
         <Ground species={species} dimensions={d} sizing={sizing} />
         {water !== null ? <Water dimensions={d} level={water} marine={species.layout === 'marine'} /> : null}
         {strongFlow && water !== null ? <StrongFlow items={items} dimensions={d} level={water} /> : null}
@@ -1175,7 +1171,7 @@ export default function StudioScene(props: StudioSceneProps) {
         <Creatures species={species} dimensions={d} sizing={sizing} items={items} count={animals} animate={moving} />
         {measures ? Object.values(lines).map(({ from, to }, i) => <Line key={i} points={[from, to]} color="#80877f" lineWidth={1} />) : null}
         <Projector points={points} layer={layer} />
-        <ContactShadows key={`${w}x${z}`} position={[0, -0.029, 0]} opacity={0.42} scale={Math.max(w, z) * 2.4} blur={2.4} far={0.5} resolution={256} frames={1} color="#1d2b24" />
+        <ContactShadows key={`${w}x${z}`} position={[0, -0.029, 0]} opacity={0.42} scale={Math.max(w, z) * 2.4} blur={2.4} far={Math.max(0.5, large * 0.2)} resolution={256} frames={1} color="#1d2b24" />
         <OrbitControls
           ref={controls}
           makeDefault

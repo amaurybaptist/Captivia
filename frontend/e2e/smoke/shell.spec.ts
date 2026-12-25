@@ -82,6 +82,10 @@ test.describe('Coquille de l’app', () => {
     await controls.getByRole('button', { name: 'Ouvrir le menu' }).click();
     const menu = page.getByRole('dialog');
     await expect(menu.getByRole('link', { name: 'Atelier d’habitat' })).toBeVisible();
+    await expect(menu.getByText('Communauté', { exact: true })).toBeVisible();
+    await expect(menu.getByText('Messages privés', { exact: true })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Communauté' })).toHaveCount(0);
+    await expect(menu.getByRole('link', { name: 'Messages privés' })).toHaveCount(0);
     await menu.getByRole('link', { name: 'Agenda' }).click();
     await expect(page).toHaveURL(/\/agenda$/);
     await controls.getByRole('button', { name: 'Rechercher dans Captivia' }).click();
@@ -93,6 +97,18 @@ test.describe('Coquille de l’app', () => {
     await expect(search.getByRole('link', { name: 'Voir tous les résultats d’espèces' })).toHaveAttribute('href', '/especes?q=boa');
     await page.keyboard.press('Escape');
     await expect(search).not.toBeVisible();
+  });
+
+  test('communauté ouverte : accès direct aux messages depuis le hamburger', async ({ page, api, isMobile }) => {
+    api.community.enabled = true;
+    await page.goto('/mes-animaux');
+    await expect(page.getByRole('link', { name: 'Kaa' }).first()).toBeVisible();
+    const controls = page.locator(isMobile ? '.app-shell__topbar' : '.app-shell__rail');
+    await controls.getByRole('button', { name: 'Ouvrir le menu' }).click();
+    const menu = page.getByRole('dialog');
+    await expect(menu.getByRole('link', { name: 'Communauté' })).toBeVisible();
+    await menu.getByRole('link', { name: 'Messages privés' }).click();
+    await expect(page).toHaveURL(/\/communaute\/messages$/);
   });
 
   test('la déconnexion reste dans le rail avec une adresse longue', async ({ page, isMobile }) => {

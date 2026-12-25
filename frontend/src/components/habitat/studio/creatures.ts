@@ -3,6 +3,7 @@
  * Ce sont des repères de taille, pas des planches d'identification. L'animal regarde vers +x, au sol en y = 0.
  */
 import { Vector3 } from 'three';
+import { BUILDERS, coat, lookOf, type Look } from './creatures-catalog';
 import { Mesher, mix, noise, rgb, type Rgb } from './geometry';
 
 type Paint = (t: number, up: number) => Rgb;
@@ -212,21 +213,22 @@ function axolotl(length: number) {
   return m.build();
 }
 
-function turtle(length: number) {
+function turtle(length: number, colors = { shell: '#4a3d2a', rim: '#7b6742', skin: '#4d4a35', line: '#d9c766' }, neck = 0.28) {
   const m = new Mesher();
-  const shell = rgb('#4a3d2a');
-  m.ellipsoid(new Vector3(0, length * 0.2, 0), [length * 0.5, length * 0.27, length * 0.35], (up, f) => mix(shell, rgb('#7b6742'), noise(f * 7, up * 7, 1) * 0.8), { rings: 12, sides: 20 });
+  const shell = rgb(colors.shell);
+  m.ellipsoid(new Vector3(0, length * 0.2, 0), [length * 0.5, length * 0.27, length * 0.35], (up, f) => mix(shell, rgb(colors.rim), noise(f * 7, up * 7, 1) * 0.8), { rings: 12, sides: 20 });
   m.ellipsoid(new Vector3(0, length * 0.13, 0), [length * 0.46, length * 0.1, length * 0.31], () => rgb('#a58d5d'));
-  m.tube([new Vector3(length * 0.42, length * 0.17, 0), new Vector3(length * 0.56, length * 0.2, 0), new Vector3(length * 0.7, length * 0.22, 0)], (t) => [length * (0.06 + t * 0.012), length * (0.06 + t * 0.02)], (_t, a) => (Math.abs(Math.sin(a) - 0.35) < 0.14 ? rgb('#d9c766') : rgb('#4d4a35')), { sides: 12 });
+  m.tube([new Vector3(length * 0.42, length * 0.17, 0), new Vector3(length * (0.42 + neck / 2), length * 0.2, 0), new Vector3(length * (0.42 + neck), length * 0.22, 0)], (t) => [length * (0.06 + t * 0.012), length * (0.06 + t * 0.02)], (_t, a) => (Math.abs(Math.sin(a) - 0.35) < 0.14 ? rgb(colors.line) : rgb(colors.skin)), { sides: 12 });
   for (const x of [0.3, -0.3]) for (const side of [-1, 1]) m.tube([new Vector3(length * x, length * 0.12, side * length * 0.25), new Vector3(length * (x + 0.06 * Math.sign(x)), length * 0.06, side * length * 0.4), new Vector3(length * (x + 0.14 * Math.sign(x)), length * 0.01, side * length * 0.44)], (t) => [length * 0.05 * (1.1 - t * 0.35), length * 0.05 * (1.1 - t * 0.35)], () => rgb('#5a553c'), { sides: 8 });
   return m.build();
 }
 
-function frog(length: number, colors: { base: Rgb; belly: Rgb; mark: Rgb | null }) {
+/** `stout` : crapauds et grenouilles cornues, plus larges que longs. */
+function frog(length: number, colors: { base: Rgb; belly: Rgb; mark: Rgb | null }, stout = 1) {
   const m = new Mesher();
   const skin = (up: number, f: number): Rgb => (colors.mark && noise(f * 3.4, up * 3.4, 4) > 0.52 ? colors.mark : mix(colors.belly, colors.base, Math.min(1, Math.max(0, up * 1.6 + 0.6))));
-  m.ellipsoid(new Vector3(0, length * 0.3, 0), [length * 0.46, length * 0.26, length * 0.3], skin, { rings: 12, sides: 18 });
-  m.ellipsoid(new Vector3(length * 0.34, length * 0.38, 0), [length * 0.24, length * 0.17, length * 0.25], skin, { rings: 10, sides: 16 });
+  m.ellipsoid(new Vector3(0, length * 0.3, 0), [length * 0.46, length * 0.26 * Math.sqrt(stout), length * 0.3 * stout], skin, { rings: 12, sides: 18 });
+  m.ellipsoid(new Vector3(length * 0.34, length * 0.38, 0), [length * 0.24, length * 0.17, length * 0.25 * stout], skin, { rings: 10, sides: 16 });
   for (const side of [-1, 1]) {
     m.ellipsoid(new Vector3(length * 0.42, length * 0.5, side * length * 0.17), [length * 0.06, length * 0.06, length * 0.05], () => [0.03, 0.03, 0.03], { rings: 6, sides: 8 });
     const hind = [new Vector3(-length * 0.3, length * 0.24, side * length * 0.22), new Vector3(length * 0.02, length * 0.2, side * length * 0.46), new Vector3(-length * 0.32, length * 0.06, side * length * 0.5), new Vector3(length * 0.02, length * 0.02, side * length * 0.56)];
@@ -237,11 +239,11 @@ function frog(length: number, colors: { base: Rgb; belly: Rgb; mark: Rgb | null 
   return m.build();
 }
 
-function tarantula(span: number) {
+function tarantula(span: number, colors = { body: '#2d2420', knee: '#c98a3f', fur: '#55443a' }) {
   const m = new Mesher();
-  const dark = rgb('#2d2420');
-  const knee = rgb('#c98a3f');
-  m.ellipsoid(new Vector3(-span * 0.17, span * 0.14, 0), [span * 0.15, span * 0.11, span * 0.12], (up) => mix(dark, rgb('#55443a'), Math.max(0, up)), { rough: 0.2, rings: 10, sides: 14 });
+  const dark = rgb(colors.body);
+  const knee = rgb(colors.knee);
+  m.ellipsoid(new Vector3(-span * 0.17, span * 0.14, 0), [span * 0.15, span * 0.11, span * 0.12], (up) => mix(dark, rgb(colors.fur), Math.max(0, up)), { rough: 0.2, rings: 10, sides: 14 });
   m.ellipsoid(new Vector3(span * 0.04, span * 0.12, 0), [span * 0.11, span * 0.06, span * 0.1], () => rgb('#5a4637'), { rings: 8, sides: 12 });
   for (const side of [-1, 1])
     for (let k = 0; k < 4; k += 1) {
@@ -266,10 +268,10 @@ function stickInsect(length: number, spiny: boolean) {
   return m.build();
 }
 
-function mantis(length: number) {
+function mantis(length: number, colors = { body: '#6f9a45', light: '#a6c56f' }) {
   const m = new Mesher();
-  const green = rgb('#6f9a45');
-  const light = rgb('#a6c56f');
+  const green = rgb(colors.body);
+  const light = rgb(colors.light);
   m.tube([new Vector3(-length * 0.5, length * 0.2, 0), new Vector3(-length * 0.2, length * 0.22, 0), new Vector3(length * 0.05, length * 0.26, 0)], (t) => [length * 0.05 * Math.sin(Math.PI * (0.15 + t * 0.7)), length * 0.06 * Math.sin(Math.PI * (0.15 + t * 0.7))], (_t, a) => mix(green, light, Math.max(0, Math.sin(a))), { sides: 10 });
   m.tube([new Vector3(length * 0.03, length * 0.25, 0), new Vector3(length * 0.2, length * 0.38, 0), new Vector3(length * 0.32, length * 0.5, 0)], (t) => [length * 0.022 * (1 + t * 0.3), length * 0.022 * (1 + t * 0.3)], () => green, { sides: 8 });
   m.ellipsoid(new Vector3(length * 0.36, length * 0.53, 0), [length * 0.03, length * 0.035, length * 0.06], () => light, { rings: 7, sides: 9 });
@@ -295,10 +297,10 @@ function hamster(length: number) {
   return m.build();
 }
 
-function shrimp(length: number) {
+function shrimp(length: number, colors = { body: '#c8402f', light: '#ec8a73' }) {
   const m = new Mesher();
-  const red = rgb('#c8402f');
-  const light = rgb('#ec8a73');
+  const red = rgb(colors.body);
+  const light = rgb(colors.light);
   const path = Array.from({ length: 16 }, (_, i) => {
     const t = i / 15;
     return new Vector3(length * (0.46 - t), length * (0.2 + 0.12 * Math.sin(Math.PI * t) - (t > 0.75 ? (t - 0.75) * 0.5 : 0)), 0);
@@ -312,7 +314,39 @@ function shrimp(length: number) {
   return m.build();
 }
 
-export type CreatureMotion = 'swim' | 'still';
+/** Espèce du catalogue : ses teintes sur le corps de sa famille. */
+function catalogCreature(length: number, look: Look) {
+  const [family, base, second, belly = base, o = {}] = look;
+  const paint = coat(look);
+  switch (family) {
+    case 'fish': {
+      const body = o.body ?? 0.3;
+      const deep = body > 0.6;
+      return fish(length, { height: body, thickness: Math.min(0.2, body * 0.5), paint, fin: mix(rgb(second), rgb(belly), 0.4), tail: body > 0.36 ? 'round' : 'fork', dorsal: deep ? 0.12 : 0.13, anal: deep ? 0.12 : 0.09 });
+    }
+    case 'lizard':
+      return lizard(length, { tail: o.tail ?? 0.5, girth: o.body ?? 0.055, flat: o.crest === 'casque' ? 1.6 : 0.8, head: (o.body ?? 0.055) * 0.92, leg: o.leg ?? 0.12, paint, curl: o.crest === 'casque', casque: o.crest === 'casque' });
+    case 'newt':
+      return lizard(length, { tail: 0.48, girth: 0.055, flat: 0.8, head: 0.056, leg: 0.1, paint });
+    case 'snake': {
+      const [a, b, c] = [rgb(base), rgb(second), rgb(belly)];
+      // Taches irrégulières : à intervalles réguliers, elles feraient des anneaux.
+      return snake(length, { girth: o.body ?? 0.015, paint: (t, up) => flank(c, noise(t * 46, 1, 4) + Math.max(0, up) * 0.12 > 0.6 ? b : a, up, 0.55) });
+    }
+    case 'frog':
+      return frog(length, { base: rgb(base), belly: rgb(belly), mark: rgb(second) }, o.body ?? 1);
+    case 'turtle':
+      return turtle(length, { shell: base, rim: belly, skin: '#4d4a35', line: second }, o.neck);
+    case 'spider':
+      return tarantula(length, { body: base, knee: second, fur: belly });
+    case 'mantis':
+      return mantis(length, { body: base, light: second });
+    case 'shrimp':
+      return shrimp(length, { body: second, light: base });
+    default:
+      return BUILDERS[family]?.(length, look) ?? null;
+  }
+}
 
 /** Géométrie de l'animal, ou `null` si l'espèce n'a pas de silhouette dessinée. */
 export function creatureGeometry(speciesId: string, lengthM: number) {
@@ -338,9 +372,11 @@ export function creatureGeometry(speciesId: string, lengthM: number) {
       return hamster(lengthM);
     case 'shrimp':
       return shrimp(lengthM);
-    default:
-      return null;
+    default: {
+      const look = lookOf(speciesId);
+      return look ? catalogCreature(lengthM, look) : null;
+    }
   }
 }
 
-export const swims = (speciesId: string) => speciesId in FISH;
+export const swims = (speciesId: string) => speciesId in FISH || lookOf(speciesId)?.[0] === 'fish';

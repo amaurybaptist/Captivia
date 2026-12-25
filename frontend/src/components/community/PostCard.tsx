@@ -3,7 +3,7 @@
 import { SpeciesName } from '@/components/species/SpeciesName';
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Flag, Heart, MessageCircle, PawPrint, Pencil, Share2, Trash2, UserX, type LucideIcon } from 'lucide-react';
+import { Bookmark, Flag, Heart, MessageCircle, PawPrint, Pencil, Share2, Trash2, UserX, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Badge, cx } from '@/components/ui';
 import {
@@ -13,9 +13,10 @@ import {
   type CommunityErrorKey,
   type CommunityPost,
 } from '@/lib/community';
-import { communityPostPath, communityProfilePath } from '@/lib/platform';
+import { communityPostPath, communityProfilePath, communityTopicPath } from '@/lib/platform';
 import { PhotoGrid } from './Photos';
-import { CommunityAvatar, EditedMark, PlainText, PostTime } from './primitives';
+import { CommunityAvatar, EditedMark, PostTime } from './primitives';
+import { RichText } from './RichText';
 
 type LikeState = Pick<CommunityPost, 'likedByMe' | 'likeCount'>;
 
@@ -85,6 +86,79 @@ export function LikeButton({
   );
 }
 
+/** Enregistrer pour plus tard : bascule immédiate, privée (ni compteur, ni annonce à l'auteur). */
+function SaveButton({ post, token, onError, onChange }: { post: CommunityPost; token: string; onError?: (key: CommunityErrorKey) => void; onChange: (saved: boolean) => void }) {
+  const t = useTranslations('community');
+  const [pending, setPending] = useState<boolean | null>(null);
+  const saved = pending ?? post.savedByMe === true;
+  const toggle = async () => {
+    if (pending !== null) return;
+    const next = !saved;
+    setPending(next);
+    try {
+      await (next ? communityApi.save(token, post.id) : communityApi.unsave(token, post.id));
+      onChange(next);
+    } catch (err) {
+      onError?.(communityErrorKey(err));
+    } finally {
+      setPending(null);
+    }
+  };
+  return (
+    <button
+      type="button"
+      onClick={() => void toggle()}
+      aria-pressed={saved}
+      aria-label={t('card.save')}
+      title={t('card.save')}
+      className={cx(
+        'relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-control px-2 transition-colors hover:bg-sunken',
+        saved ? 'text-accent-text' : 'text-ink-2 hover:text-ink',
+      )}
+    >
+      <Bookmark size={16} strokeWidth={1.75} aria-hidden="true" fill={saved ? 'currentColor' : 'none'} />
+    </button>
+  );
+}
+
+/** Espèce de la publication, qui mène au thème : tout ce qui se dit sur elle. */
+function SpeciesLine({ post }: { post: CommunityPost }) {
+  const t = useTranslations('community');
+  const locale = useLocale();
+  const shown = post.animal ?? post.topic;
+  if (!shown) return null;
+  const species = animalSpeciesName(shown, locale);
+  const name = (
+    <>
+      {species.isLatin ? null : <><SpeciesName display={species} />{' '}</>}
+      <i lang="la" className="latin">
+        {shown.scientificName}
+      </i>
+    </>
+  );
+  return (
+    <p className="m-0 flex items-center gap-2 text-ui text-ink-2">
+      <PawPrint size={16} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-ink-3" />
+      <span>
+        {post.animal ? (
+          <>
+            <span className="font-medium text-ink">{post.animal.name}</span>
+            {' · '}
+          </>
+        ) : null}
+        {post.topic ? (
+          <Link href={communityTopicPath(post.topic.speciesId)} className="cv-hit relative z-10 text-ink-2 underline decoration-line-strong underline-offset-2 hover:text-accent-text">
+            <span className="sr-only">{t('card.topic')} </span>
+            {name}
+          </Link>
+        ) : (
+          name
+        )}
+      </span>
+    </p>
+  );
+}
+
 /** Action de pied de carte : icône au téléphone, icône et mot dès qu'il y a la place. */
 function FooterAction({ icon: Icon, label, short, onClick }: { icon: LucideIcon; label: string; short: string; onClick: () => void }) {
   return (
@@ -112,8 +186,10 @@ export interface PostCardProps {
   /** 1 sur la page de détail (la publication est le sujet de la page). */
   headingLevel?: 1 | 2 | 3;
   onReport?: (post: CommunityPost) => void;
-  /** Détail : partage de l'adresse de la publication. */
+  /** Partage de l'adresse de la publication. */
   onShare?: () => void;
+  /** Enregistrement confirmé par l'API ; absent : pas de bouton. */
+  onSave?: (saved: boolean) => void;
   /** Détail : ce que l'auteur, ou un autre membre, peut faire de la publication. */
   onEdit?: () => void;
   onDelete?: () => void;
@@ -126,7 +202,7 @@ export interface PostCardProps {
 
 /**
  * Publication : auteur (avatar, pseudo, date), photos, texte brut, animal montré (nom et espèce,
- * rien d'autre), « j'aime », réponses, signalement. Surface + filet + rayon 10, comme `MediaCard` ;
+ * rien d'autre), « j'aime », réponses, enregistrement, partage, signalement. Surface + filet + rayon 10, comme `MediaCard` ;
  * en fil, toute la carte ouvre le détail (lien étendu), les actions restent cliquables au-dessus.
  */
 export default function PostCard({
@@ -136,6 +212,7 @@ export default function PostCard({
   headingLevel = 2,
   onReport,
   onShare,
+  onSave,
   onEdit,
   onDelete,
   onBlock,
@@ -144,7 +221,6 @@ export default function PostCard({
   readOnly = false,
 }: PostCardProps) {
   const t = useTranslations('community');
-  const locale = useLocale();
   const feed = variant === 'feed';
   const Heading = `h${headingLevel}` as const;
   const handle = post.author.handle;
@@ -153,7 +229,6 @@ export default function PostCard({
   // Sur la page de la question, la réponse utile est déjà marquée plus bas.
   const answered = feed && isQuestion && post.helpfulCommentId !== null;
   const asTitle = isQuestion && (post.body?.length ?? 0) <= DISPLAY_QUESTION_MAX;
-  const species = post.animal ? animalSpeciesName(post.animal, locale) : null;
 
   return (
     <article
@@ -208,25 +283,14 @@ export default function PostCard({
 
       <div className="grid gap-3 px-4 pt-3 pb-4">
         {post.body ? (
-          <PlainText
+          <RichText
             text={post.body}
+            mentions={post.mentions}
             clamp={feed}
             className={cx(asTitle ? 'font-display text-h4 leading-snug text-ink' : 'text-body text-ink')}
           />
         ) : null}
-        {post.animal && species ? (
-          <p className="m-0 flex items-center gap-2 text-ui text-ink-2">
-            <PawPrint size={16} strokeWidth={1.5} aria-hidden="true" className="text-ink-3" />
-            <span>
-              <span className="font-medium text-ink">{post.animal.name}</span>
-              {' · '}
-              {species.isLatin ? null : <><SpeciesName display={species} />{' '}</>}
-              <i lang="la" className="latin">
-                {post.animal.scientificName}
-              </i>
-            </span>
-          </p>
-        ) : null}
+        <SpeciesLine post={post} />
       </div>
 
       <footer className="relative mt-auto flex flex-wrap items-center gap-1 border-t border-line px-2 py-1">
@@ -265,7 +329,8 @@ export default function PostCard({
           </Badge>
         ) : null}
         <span className="flex-1" />
-        {onShare ? <FooterAction icon={Share2} label={t('card.share')} short={t('card.shareShort')} onClick={onShare} /> : null}
+        {onSave && !readOnly && !hidden ? <SaveButton post={post} token={token} onError={onError} onChange={onSave} /> : null}
+        {onShare && !hidden ? <FooterAction icon={Share2} label={t('card.share')} short={t('card.shareShort')} onClick={onShare} /> : null}
         {onEdit ? <FooterAction icon={Pencil} label={t(isQuestion ? 'post.editQuestionTitle' : 'post.editTitle')} short={t('post.edit')} onClick={onEdit} /> : null}
         {onDelete ? <FooterAction icon={Trash2} label={t('post.delete')} short={t('comments.delete')} onClick={onDelete} /> : null}
         {onBlock && handle ? <FooterAction icon={UserX} label={t('blocks.blockHandle', { handle })} short={t('blocks.block')} onClick={onBlock} /> : null}

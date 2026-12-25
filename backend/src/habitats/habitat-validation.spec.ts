@@ -44,12 +44,29 @@ describe('validateHabitatSnapshot — version 3 (atelier)', () => {
     ).not.toHaveProperty('script');
   });
 
+  it('accepte un pré, son abri et son point d’eau', () => {
+    const saved = validateHabitatSnapshot(
+      studio({
+        speciesId: 'dama_dama',
+        dimensions: { width: 10000, depth: 10000, height: 200 },
+        items: [
+          item({ id: 'shelter-1', kind: 'shelter', position: [-46, 0, -45] }),
+        ],
+      }),
+    );
+    expect(saved).toMatchObject({
+      speciesId: 'dama_dama',
+      dimensions: { width: 10000 },
+      items: [{ kind: 'shelter' }],
+    });
+  });
+
   it.each([
     ['une version inconnue', studio({ version: 4 })],
     ['un code d’espèce libre', studio({ speciesId: 'Betta <b>' })],
     [
       'une taille hors bornes',
-      studio({ dimensions: { width: 900, depth: 30, height: 36 } }),
+      studio({ dimensions: { width: 10001, depth: 30, height: 36 } }),
     ],
     ['une taille manquante', studio({ dimensions: { width: 60, depth: 30 } })],
     ['une variante négative', studio({ variant: -1 })],

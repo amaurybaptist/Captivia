@@ -17,7 +17,7 @@ async function withoutWebgl(page: import('@playwright/test').Page) {
   });
 }
 
-const settings = (page: import('@playwright/test').Page) => page.getByRole('complementary', { name: 'Réglages de la cuve' });
+const settings = (page: import('@playwright/test').Page) => page.getByRole('complementary', { name: 'Réglages de l’habitat' });
 
 /** Les trois dimensions : à côté de la scène au bureau, sous le bouton « Dimensions » sur téléphone. */
 async function sizes(page: import('@playwright/test').Page, isMobile: boolean) {
@@ -69,6 +69,20 @@ test.describe('Atelier d’habitat', () => {
     await toolbar.getByRole('button', { name: 'Plan coté' }).click();
     await expect(page.locator('figure canvas')).toHaveCount(0);
     await expect(page.getByRole('img', { name: /^Plan vu de dessus/ }).first()).toBeVisible();
+  });
+
+  test('cage et enclos : une espèce trouvée par la recherche, sa scène et sa liste', async ({ page }) => {
+    test.slow();
+    await openScene(page, 'cavia_porcellus');
+    await expect(page.getByRole('checkbox', { name: 'Cage', exact: true })).toBeVisible();
+    await noSeriousViolations(page);
+    const search = settings(page).getByRole('combobox', { name: 'Chercher une espèce' });
+    await search.fill('caballus');
+    await settings(page).getByRole('option', { name: /Equus caballus/ }).click();
+    await expect(settings(page).getByLabel('Espèce', { exact: true })).toHaveValue('equus_caballus');
+    await expect(page.getByRole('checkbox', { name: 'Clôture de l’enclos', exact: true })).toBeVisible();
+    await expect(page.getByText('La pâture s’y ajoute.')).toBeVisible();
+    await expect(page.locator('figure canvas')).toBeVisible();
   });
 
   test('à la souris : la molette rapproche puis éloigne, et rend la page une fois la cuve entière', async ({ page, isMobile }) => {
@@ -170,15 +184,17 @@ test.describe('Atelier d’habitat', () => {
     await expect(page.getByRole('img', { name: /^Plan vu de dessus/ }).first()).toBeVisible();
 
     const panel = settings(page);
-    await panel.getByLabel('Espèce').selectOption({ label: 'Poisson rouge' });
+    await panel.getByLabel('Espèce', { exact: true }).selectOption({ label: 'Poisson rouge' });
     await expect(page.getByRole('heading', { level: 2, name: /^Poisson rouge, / })).toBeVisible();
 
     // Trop petit : l'avis le dit, puis la taille conseillée le corrige.
     const size = await sizes(page, isMobile);
     await size.getByRole('spinbutton', { name: 'Longueur' }).fill('30');
-    await expect(panel.getByRole('status')).toContainText('Trop petit');
+    // Le premier message annoncé du panneau est celui de la recherche d'espèce, vide ici.
+    const verdict = panel.getByRole('status').last();
+    await expect(verdict).toContainText('Trop petit');
     await panel.getByRole('button', { name: 'Taille minimale' }).click();
-    await expect(panel.getByRole('status')).not.toContainText('Trop petit');
+    await expect(verdict).toContainText('Minimum publié atteint');
     const width = await size.getByRole('spinbutton', { name: 'Longueur' }).inputValue();
 
     const list = page.getByRole('region', { name: 'Tout ce qu’il faut' });
@@ -206,14 +222,14 @@ test.describe('Atelier d’habitat', () => {
 
     const projects = page.getByRole('region', { name: 'Mes projets' });
     await expect(projects.getByText('Aucun projet enregistré pour le moment.')).toBeVisible();
-    await settings(page).getByLabel('Espèce').selectOption({ label: 'Poisson rouge' });
+    await settings(page).getByLabel('Espèce', { exact: true }).selectOption({ label: 'Poisson rouge' });
     await projects.getByLabel('Nom du projet').fill('Bac du salon');
     await projects.getByRole('button', { name: 'Enregistrer ce projet' }).click();
     await expect(projects.getByRole('status')).toContainText('« Bac du salon » est enregistré');
     expect(api.habitats).toHaveLength(1);
     expect(api.habitats[0].snapshot).toMatchObject({ version: 3, speciesId: 'goldfish' });
 
-    await settings(page).getByLabel('Espèce').selectOption({ label: 'Combattant' });
+    await settings(page).getByLabel('Espèce', { exact: true }).selectOption({ label: 'Combattant' });
     await expect(page.getByRole('heading', { level: 2, name: /^Combattant, / })).toBeVisible();
     await projects.getByRole('button', { name: /^Ouvrir/ }).click();
     await expect(page.getByRole('heading', { level: 2, name: /^Poisson rouge, / })).toBeVisible();

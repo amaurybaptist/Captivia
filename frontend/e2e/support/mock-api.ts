@@ -124,6 +124,9 @@ export interface MockCommunityPost {
   editedAt?: string | null;
   author: { handle: string | null; avatarUrl: string | null };
   animal: { name: string; species: string; scientificName: string } | null;
+  topic?: { speciesId: number; species: string; scientificName: string } | null;
+  savedByMe?: boolean;
+  mentions?: string[];
   media: { id: string; url: string; width: number; height: number; alt?: string | null }[];
   likeCount: number;
   commentCount: number;
@@ -144,6 +147,21 @@ export interface MockCommunityComment {
   isMine: boolean;
   isHelpful: boolean;
   replies?: MockCommunityComment[];
+}
+
+export interface MockTopic {
+  speciesId: number;
+  species: string;
+  scientificName: string;
+  category: string;
+}
+
+/** Conversation privée simulée ; messages du plus récent au plus ancien, comme l'API. */
+export interface MockConversation {
+  handle: string;
+  state: 'open' | 'sent' | 'received';
+  unread: number;
+  items: { id: string; body: string; sentByMe: boolean; createdAt: string }[];
 }
 
 /**
@@ -172,6 +190,14 @@ export interface MockCommunity {
     /** Fin de la suspension portée par le compte, même sans profil. */
     suspendedUntil?: string | null;
   };
+  /** Autres membres : ceux que je suis, ceux qui me suivent. */
+  members: { handle: string; bio: string | null }[];
+  following: string[];
+  followers: string[];
+  /** Espèces connues du catalogue simulé, et celles que je suis. */
+  topics: MockTopic[];
+  topicsFollowed: number[];
+  conversations: MockConversation[];
   /** `GET /community/me/decisions` et `/community/me/decisions/:id`. */
   decisions: Record<string, unknown>[];
   posts: MockCommunityPost[];
@@ -366,6 +392,12 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         ageConfirmationRequired: false,
         suspendedUntil: null,
       },
+      members: [],
+      following: [],
+      followers: [],
+      topics: [],
+      topicsFollowed: [],
+      conversations: [],
       decisions: [],
       posts: [],
       comments: {},
@@ -508,6 +540,10 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       if (pathname === '/community/profile') {
         if (method === 'GET') return json(route, 200, me);
         if (isGuest) return forbiddenGuest();
+        if (method === 'PATCH' && c.me.profile) {
+          Object.assign(c.me.profile, body);
+          return json(route, 200, c.me.profile);
+        }
         if (method === 'POST') {
           const { handle } = (body ?? {}) as { handle?: string };
           if (handle === 'pris') return json(route, 409, { statusCode: 409, code: 'HANDLE_TAKEN', message: 'taken' });
@@ -562,8 +598,12 @@ export async function installMockApi(page: Page): Promise<MockApi> {
           const type = url.searchParams.get('type');
           const category = url.searchParams.get('category');
           const q = url.searchParams.get('q')?.toLowerCase();
+          const speciesId = Number(url.searchParams.get('speciesId')) || null;
+          const mine = url.searchParams.get('scope') === 'following';
+          const followed = (p: MockCommunityPost) =>
+            p.isMine || c.following.includes(p.author.handle ?? '') || c.topicsFollowed.includes(p.topic?.speciesId ?? -1);
           const items = c.posts.filter(
-            (p) => p.status === 'VISIBLE' && (!type || p.type === type) && (!category || p.speciesCategory === category) && (!q || p.body.toLowerCase().includes(q)),
+            (p) => p.status === 'VISIBLE' && (!type || p.type === type) && (!category || p.speciesCategory === category) && (!q || p.body.toLowerCase().includes(q)) && (!speciesId || p.topic?.speciesId === speciesId) && (!mine || followed(p)),
           );
           const start = Number(url.searchParams.get('cursor') ?? 0) || 0;
           const limit = Number(url.searchParams.get('limit') ?? 20) || 20;
@@ -572,12 +612,13 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         }
         if (method === 'POST') {
           if (isGuest) return forbiddenGuest();
-          const data = (body ?? {}) as { type: 'PHOTO' | 'QUESTION'; body?: string; mediaIds?: string[]; mediaAlts?: string[]; speciesCategory?: string };
+          const data = (body ?? {}) as { type: 'PHOTO' | 'QUESTION'; body?: string; mediaIds?: string[]; mediaAlts?: string[]; speciesCategory?: string; speciesId?: number };
           const created = communityPost({
             id: `10000000-0000-4000-8000-${String(c.posts.length + 1).padStart(12, '0')}`,
             type: data.type,
             body: data.body ?? '',
             speciesCategory: data.speciesCategory ?? null,
+            topic: c.topics.find((topic) => topic.speciesId === data.speciesId) ?? null,
             createdAt: now(),
             author: { handle: c.me.profile?.handle ?? null, avatarUrl: null },
             media: (data.mediaIds ?? []).map((id, i) => ({ id, url: `${COMMUNITY_MEDIA_PREFIX}${id}.webp`, width: 480, height: 320, alt: data.mediaAlts?.[i]?.trim() || null })),
@@ -587,7 +628,7 @@ export async function installMockApi(page: Page): Promise<MockApi> {
           return json(route, 201, created);
         }
       }
-      const postMatch = /^\/community\/posts\/([^/]+)(\/(comments|like|report))?$/.exec(pathname);
+      const postMatch = /^\/community\/posts\/([^/]+)(\/(comments|like|save|report))?$/.exec(pathname);
       if (postMatch) {
         const target = c.posts.find((p) => p.id === postMatch[1]);
         if (!target) return notFound();
@@ -626,6 +667,10 @@ export async function installMockApi(page: Page): Promise<MockApi> {
           target.likeCount = Math.max(0, target.likeCount + (method === 'PUT' ? 1 : -1));
           return json(route, 200, { liked: target.likedByMe, likeCount: target.likeCount });
         }
+        if (sub === 'save') {
+          target.savedByMe = method === 'PUT';
+          return json(route, 200, { saved: target.savedByMe });
+        }
         if (sub === 'report' && method === 'POST') {
           if (target.isMine) return json(route, 400, { statusCode: 400, code: 'COMMUNITY_CANNOT_REPORT_OWN', message: 'own' });
           return json(route, 200, { reported: true, alreadyReported: false });
@@ -637,17 +682,115 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       if (method === 'POST' && /^\/community\/users\/[^/]+\/report$/.test(pathname)) {
         return json(route, 200, { reported: true, alreadyReported: false });
       }
+      // --- Suivi, thèmes, enregistrements, recherche ---
+      const memberView = (handle: string) => ({
+        handle,
+        avatarUrl: null,
+        bio: c.members.find((m) => m.handle === handle)?.bio ?? null,
+        followedByMe: c.following.includes(handle),
+      });
+      const topicView = (topic: MockTopic) => ({ ...topic, followedByMe: c.topicsFollowed.includes(topic.speciesId) });
+      const toggled = <T,>(list: T[], value: T, on: boolean) => (on ? [...new Set([...list, value])] : list.filter((other) => other !== value));
+      const search = url.searchParams.get('q')?.toLowerCase() ?? '';
+      if (method === 'GET' && pathname === '/community/suggestions') {
+        return json(route, 200, {
+          members: c.members.filter((m) => !c.following.includes(m.handle)).map((m) => memberView(m.handle)),
+          topics: c.topics.filter((topic) => !c.topicsFollowed.includes(topic.speciesId)).map(topicView),
+        });
+      }
+      if (method === 'GET' && pathname === '/community/search/members') {
+        return json(route, 200, { items: c.members.filter((m) => m.handle.toLowerCase().includes(search)).map((m) => memberView(m.handle)), nextCursor: null });
+      }
+      if (method === 'GET' && pathname === '/community/topics') {
+        return json(route, 200, { items: c.topics.filter((topic) => `${topic.species} ${topic.scientificName}`.toLowerCase().includes(search)).map(topicView) });
+      }
+      if (method === 'GET' && pathname === '/community/me/topics') return json(route, 200, { items: c.topics.filter((topic) => c.topicsFollowed.includes(topic.speciesId)).map(topicView) });
+      if (method === 'GET' && pathname === '/community/me/following') return json(route, 200, { items: c.following.map(memberView), nextCursor: null });
+      if (method === 'GET' && pathname === '/community/me/followers') return json(route, 200, { items: c.followers.map(memberView), nextCursor: null });
+      if (method === 'GET' && pathname === '/community/me/saved') return json(route, 200, { items: c.posts.filter((p) => p.savedByMe), nextCursor: null });
+      const topicMatch = /^\/community\/topics\/(\d+)(\/follow)?$/.exec(pathname);
+      if (topicMatch) {
+        const topic = c.topics.find((other) => other.speciesId === Number(topicMatch[1]));
+        if (!topic) return notFound();
+        if (topicMatch[2]) {
+          c.topicsFollowed = toggled(c.topicsFollowed, topic.speciesId, method === 'PUT');
+          return json(route, 200, { following: method === 'PUT' });
+        }
+        return json(route, 200, {
+          ...topicView(topic),
+          postCount: c.posts.filter((p) => p.topic?.speciesId === topic.speciesId).length,
+          followerCount: c.topicsFollowed.includes(topic.speciesId) ? 1 : 0,
+        });
+      }
+      const followMatch = /^\/community\/users\/([^/]+)\/follow$/.exec(pathname);
+      if (followMatch) {
+        c.following = toggled(c.following, decodeURIComponent(followMatch[1]), method === 'PUT');
+        return json(route, 200, { following: method === 'PUT' });
+      }
+
+      // --- Messages privés ---
+      const unreadTalks = (state: 'inbox' | 'requests') => c.conversations.filter((talk) => (state === 'requests') === (talk.state === 'received') && talk.unread > 0).length;
+      if (method === 'GET' && pathname === '/community/messages/unread') return json(route, 200, { unread: unreadTalks('inbox'), requests: unreadTalks('requests') });
+      if (method === 'GET' && pathname === '/community/messages') {
+        const requests = url.searchParams.get('box') === 'requests';
+        const items = c.conversations
+          .filter((talk) => talk.items.length > 0 && (talk.state === 'received') === requests)
+          .map((talk) => ({ handle: talk.handle, avatarUrl: null, lastMessageAt: talk.items[0].createdAt, lastMessage: { body: talk.items[0].body, sentByMe: talk.items[0].sentByMe }, unread: talk.unread }));
+        return json(route, 200, { items, nextCursor: null });
+      }
+      const talkMatch = /^\/community\/messages\/with\/([^/]+)(\/(accept|read))?$/.exec(pathname);
+      if (talkMatch) {
+        const handle = decodeURIComponent(talkMatch[1]);
+        if (!c.members.some((m) => m.handle === handle)) return notFound();
+        let talk = c.conversations.find((other) => other.handle === handle);
+        const direct = c.followers.includes(handle);
+        if (method === 'GET') {
+          return json(route, 200, {
+            member: { handle, avatarUrl: null },
+            state: talk?.state ?? 'none',
+            canWrite: talk?.state !== 'sent',
+            asRequest: !talk && !direct,
+            items: talk?.items ?? [],
+            nextCursor: null,
+          });
+        }
+        if (method === 'DELETE') {
+          c.conversations = c.conversations.filter((other) => other !== talk);
+          return json(route, 200, {});
+        }
+        if (talkMatch[3] === 'read' && talk) talk.unread = 0;
+        if (talkMatch[3] === 'accept' && talk) talk.state = 'open';
+        if (talkMatch[3]) return json(route, 200, { state: talk?.state ?? 'none' });
+        const { body: text } = (body ?? {}) as { body?: string };
+        if (!talk) {
+          talk = { handle, state: direct ? 'open' : 'sent', unread: 0, items: [] };
+          c.conversations.unshift(talk);
+        }
+        const sent = { id: `40000000-0000-4000-8000-${String(talk.items.length + 1).padStart(12, '0')}`, body: text ?? '', sentByMe: true, createdAt: now() };
+        talk.items.unshift(sent);
+        return json(route, 201, sent);
+      }
+      if (method === 'POST' && /^\/community\/messages\/[^/]+\/report$/.test(pathname)) return json(route, 200, { reported: true, alreadyReported: false });
+
       const userMatch = /^\/community\/users\/([^/]+)(\/posts)?$/.exec(pathname);
       if (userMatch && method === 'GET') {
         const handle = decodeURIComponent(userMatch[1]);
         const posts = c.posts.filter((p) => p.author.handle === handle);
-        if (!posts.length && handle !== c.me.profile?.handle) return notFound();
+        const known = c.members.some((m) => m.handle === handle);
+        if (!posts.length && !known && handle !== c.me.profile?.handle) return notFound();
         if (userMatch[2]) return json(route, 200, { items: posts, nextCursor: null });
         return json(route, 200, {
           handle,
           avatarUrl: null,
           memberSince: '2026-09-01T10:00:00.000Z',
           postCount: posts.length,
+          bio: c.members.find((m) => m.handle === handle)?.bio ?? null,
+          followerCount: c.following.includes(handle) ? 1 : 0,
+          followingCount: c.followers.includes(handle) ? 1 : 0,
+          followedByMe: c.following.includes(handle),
+          followsMe: c.followers.includes(handle),
+          canMessage: known,
+          animals: [],
           isMe: handle === c.me.profile?.handle,
         });
       }

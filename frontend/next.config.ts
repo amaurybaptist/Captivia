@@ -59,7 +59,12 @@ const webConfig: NextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   // 404 des adresses inconnues : document complet rendu par le serveur (src/app/global-not-found.tsx).
-  experimental: { globalNotFound: true },
+  experimental: {
+    globalNotFound: true,
+    // Sous 20 Ko (seuil par défaut), les morceaux communs sont recopiés dans plusieurs fichiers d'une
+    // même page. À 10 Ko : 15 à 25 Ko de scripts en moins par page, pour une dizaine de fichiers de plus.
+    turbopackChunking: { minChunkSize: 10_000 },
+  },
   /**
    * Notifications de modération (backend, `decisionUrl`) : liens `/community/decisions/<id>`, sans
    * locale. La page vit sous `/communaute/decisions/<id>` : redirection permanente, locale gardée.

@@ -19,6 +19,7 @@ import {
   ValidateIf,
 } from 'class-validator';
 import {
+  CommunityMessagePolicy,
   CommunityPostType,
   CommunityReason,
   CommunitySpeciesCategory,
@@ -26,11 +27,14 @@ import {
 import {
   APPEAL_TEXT_MAX_LENGTH,
   APPEAL_TEXT_MIN_LENGTH,
+  BIO_MAX_LENGTH,
   COMMENT_BODY_MAX_LENGTH,
   FEED_DEFAULT_LIMIT,
   FEED_MAX_LIMIT,
   HANDLE_MAX_LENGTH,
   MEDIA_ALT_MAX_LENGTH,
+  MESSAGES_PAGE_SIZE,
+  MESSAGE_BODY_MAX_LENGTH,
   MODERATION_STATEMENT_MAX_LENGTH,
   MODERATION_STATEMENT_MIN_LENGTH,
   PHOTO_POST_MAX_MEDIA,
@@ -38,8 +42,12 @@ import {
   REPORT_DETAILS_MAX_LENGTH,
   SEARCH_MAX_LENGTH,
   SEARCH_MIN_LENGTH,
+  SHOWN_ANIMALS_MAX,
   SUSPENSION_MAX_DAYS,
 } from '../community.constants';
+
+/** Identifiant d'espèce : INTEGER en base. */
+const INT4_MAX = 2_147_483_647;
 
 // ---------------------------------------------------------------------------
 // Profil
@@ -116,11 +124,60 @@ export class UpdateProfileDto {
 
   @ApiPropertyOptional({
     description:
-      'Notification push pour une nouvelle réponse (désactivée par défaut)',
+      'Notification push pour une réponse, une mention ou un message (désactivée par défaut)',
   })
   @IsOptional()
   @IsBoolean()
   notifyPush?: boolean;
+
+  @ApiPropertyOptional({ description: 'Activité : nouveaux abonnés' })
+  @IsOptional()
+  @IsBoolean()
+  notifyFollows?: boolean;
+
+  @ApiPropertyOptional({ description: 'Activité : mentions' })
+  @IsOptional()
+  @IsBoolean()
+  notifyMentions?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Messages privés annoncés en push (jamais leur contenu)',
+  })
+  @IsOptional()
+  @IsBoolean()
+  notifyMessages?: boolean;
+
+  @ApiPropertyOptional({
+    enum: CommunityMessagePolicy,
+    description: 'Qui peut ouvrir une conversation avec moi',
+  })
+  @IsOptional()
+  @IsEnum(CommunityMessagePolicy)
+  messagePolicy?: CommunityMessagePolicy;
+
+  @ApiPropertyOptional({
+    nullable: true,
+    maxLength: BIO_MAX_LENGTH,
+    description: 'Présentation (une ligne) ; vide ou null pour la retirer',
+  })
+  @IsOptional()
+  @ValidateIf((_o, v) => v !== null)
+  @IsString()
+  @MaxLength(BIO_MAX_LENGTH)
+  bio?: string | null;
+
+  @ApiPropertyOptional({
+    type: [String],
+    maxItems: SHOWN_ANIMALS_MAX,
+    description:
+      'Animaux montrés sur mon profil, dans l’ordre (nom et espèce seulement) ; tableau vide : aucun',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(SHOWN_ANIMALS_MAX)
+  @ArrayUnique()
+  @IsUUID('all', { each: true })
+  shownAnimalIds?: string[];
 }
 
 // ---------------------------------------------------------------------------
@@ -165,6 +222,22 @@ export class FeedQueryDto {
   @MinLength(SEARCH_MIN_LENGTH)
   @MaxLength(SEARCH_MAX_LENGTH)
   q?: string;
+
+  @ApiPropertyOptional({
+    enum: ['all', 'following'],
+    description: '`following` : membres et thèmes suivis',
+  })
+  @IsOptional()
+  @IsIn(['all', 'following'])
+  scope?: 'all' | 'following';
+
+  @ApiPropertyOptional({ description: 'Thème : espèce du catalogue' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(INT4_MAX)
+  speciesId?: number;
 }
 
 export class CursorQueryDto {
@@ -181,6 +254,21 @@ export class CursorQueryDto {
   @Min(1)
   @Max(FEED_MAX_LIMIT)
   limit: number = FEED_DEFAULT_LIMIT;
+}
+
+export class UserPostsQueryDto extends CursorQueryDto {
+  @ApiPropertyOptional({ enum: CommunityPostType })
+  @IsOptional()
+  @IsEnum(CommunityPostType)
+  type?: CommunityPostType;
+}
+
+export class SearchQueryDto extends CursorQueryDto {
+  @ApiProperty({ minLength: SEARCH_MIN_LENGTH, maxLength: SEARCH_MAX_LENGTH })
+  @IsString()
+  @MinLength(SEARCH_MIN_LENGTH)
+  @MaxLength(SEARCH_MAX_LENGTH)
+  q: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -239,6 +327,16 @@ export class CreatePostDto {
   @IsOptional()
   @IsEnum(CommunitySpeciesCategory)
   speciesCategory?: CommunitySpeciesCategory;
+
+  @ApiPropertyOptional({
+    description:
+      "Thème : espèce du catalogue ; ignorée si un animal est montré (c'est la sienne)",
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(INT4_MAX)
+  speciesId?: number;
 }
 
 /** Texte et descriptions d'images ; les images, le type et l'animal ne changent pas. */
@@ -304,6 +402,57 @@ export class ReportDto {
   @IsString()
   @MaxLength(REPORT_DETAILS_MAX_LENGTH)
   details?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Messages privés
+// ---------------------------------------------------------------------------
+
+export class SendMessageDto {
+  @ApiProperty({ maxLength: MESSAGE_BODY_MAX_LENGTH })
+  @IsString()
+  @MinLength(1)
+  @MaxLength(MESSAGE_BODY_MAX_LENGTH)
+  body: string;
+
+  @ApiProperty({
+    description:
+      'Clé tirée par l’appareil : renvoyer le même message ne le crée pas deux fois',
+  })
+  @IsUUID()
+  clientKey: string;
+}
+
+export class ConversationsQueryDto extends CursorQueryDto {
+  @ApiPropertyOptional({
+    enum: ['inbox', 'requests'],
+    description: '`requests` : demandes reçues, à accepter',
+  })
+  @IsOptional()
+  @IsIn(['inbox', 'requests'])
+  box?: 'inbox' | 'requests';
+}
+
+export class ConversationReadDto {
+  @ApiProperty({ description: 'Dernier message affiché' })
+  @IsUUID()
+  messageId: string;
+}
+
+export class MessagesQueryDto {
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  cursor?: string;
+
+  @ApiPropertyOptional({ default: MESSAGES_PAGE_SIZE, maximum: FEED_MAX_LIMIT })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(FEED_MAX_LIMIT)
+  limit: number = MESSAGES_PAGE_SIZE;
 }
 
 /** Décision opérateur : motif (liste fermée) + exposé des motifs notifié à l'auteur. */

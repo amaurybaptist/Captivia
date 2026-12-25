@@ -161,12 +161,12 @@ describe('retour au fil', () => {
     jest.spyOn(communityApi, 'like').mockResolvedValue({ likeCount: 5 } as never);
     await openPost('a');
     expect(screen.getByRole('link', { name: 'Retour au fil' })).toHaveAttribute('href', '/communaute?type=questions');
-    const like = await screen.findByRole('button', { name: "J'aime (0)" });
+    const like = await screen.findByRole('button', { name: "J'aime, 0" });
     like.focus();
     fireEvent.click(like);
     await waitFor(() => expect(recallFeed('u1', '?type=questions')?.items[0]).toMatchObject({ likedByMe: true, likeCount: 5 }));
     // Le bouton n'est pas remplacé : le clavier reste dessus.
-    expect(screen.getByRole('button', { name: "J'aime (5)" })).toHaveFocus();
+    expect(screen.getByRole('button', { name: "J'aime, 5" })).toHaveFocus();
   });
 
   it('publication supprimée : elle quitte le fil retrouvé, filtres compris', async () => {

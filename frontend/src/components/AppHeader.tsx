@@ -157,7 +157,7 @@ export function AppHeader() {
             >
               {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
-            <QuickNavigation communityOpen={communityOpen} showMenu={false} onOpen={closeMenu} />
+            <QuickNavigation communityOpen={communityOpen} communityMember={Boolean(user && !guestSession)} showMenu={false} onOpen={closeMenu} />
             {!authLoading &&
               (user ? (
                 <>
@@ -221,6 +221,20 @@ export function AppHeader() {
                     </li>
                   );
                 })}
+                {!communityOpen && (
+                  <li>
+                    <span className="site-menu__link text-ink-2" aria-disabled="true">
+                      {t('nav.community')} <span className="text-meta">{t('nav.soon')}</span>
+                    </span>
+                  </li>
+                )}
+                {user && !guestSession && communityOpen && (
+                  <li>
+                    <Link href="/communaute/messages" className="site-menu__link" onClick={closeMenu}>
+                      {t('nav.quick.communityMessages')}
+                    </Link>
+                  </li>
+                )}
                 {user && (
                   <li>
                     <Link

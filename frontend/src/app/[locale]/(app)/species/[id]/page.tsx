@@ -8,7 +8,7 @@ import { Plus } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ApiError, api } from '@/lib/api';
 import { guidePath } from '@/lib/guides';
-import { habitatSpeciesId } from '@/lib/habitat/studio/match';
+import { studioSpeciesId } from '@/lib/habitat/studio/match';
 import { isWildSpecies } from '@/content/wild-species';
 import { hasEquipment } from '@/lib/equipment';
 import { foodOf } from '@/lib/shop/food';
@@ -26,6 +26,7 @@ import {
   silhouetteKindOf,
   type IucnCategory,
 } from '@/components/ui';
+import SpeciesTopicLink from '@/components/community/SpeciesTopicLink';
 import { DangersLink } from '@/components/dangers/DangersLink';
 import { SpeciesName } from '@/components/species/SpeciesName';
 import { SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
@@ -156,7 +157,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
   const { species, health, legislation, equipment } = state.sheet;
   const speciesId = Number(species.profile?.speciesId ?? species.key ?? id);
   const latin = species.profile?.scientificName || species.canonicalName || species.scientificName;
-  const studioId = habitatSpeciesId(latin);
+  const studioId = studioSpeciesId(latin);
   const wild = isWildSpecies(latin);
   const reproduction = wild ? wildReproduction(state.sheet.reproduction) : state.sheet.reproduction;
   const authority = authorityOf(species.scientificName, latin);
@@ -268,6 +269,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
                 </Link>
               )}
               <DangersLink group={dangerGroupOf(species)} variant="quiet" />
+              {species.profile ? <SpeciesTopicLink speciesId={species.profile.speciesId ?? speciesId} /> : null}
             </div>
           )}
 
