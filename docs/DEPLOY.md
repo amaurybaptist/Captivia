@@ -135,6 +135,7 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `COMMUNITY_ENABLED` | Render (`sync: false`) | `false` tant que la communauté n'est pas ouverte | Non (défaut `false` : routes `/community/*` en 404) |
 | `COMMUNITY_CONTACT_EMAIL` | Render (`sync: false`) | adresse du point de contact DSA (modération) | Obligatoire dès `COMMUNITY_ENABLED=true` |
 | `COMMUNITY_HIDE_THRESHOLD`, `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS`, `COMMUNITY_POSTS_PER_HOUR`, `COMMUNITY_COMMENTS_PER_MINUTE`, `COMMUNITY_UPLOADS_PER_HOUR` | Render (`sync: false`) | défauts 3, 7, 5, 5, 30 | Non |
+| `COMMUNITY_MESSAGES_PER_MINUTE`, `COMMUNITY_MESSAGE_REQUESTS_PER_DAY` | Render (`sync: false`) | messages privés par compte et par minute (défaut 20), demandes à de nouvelles personnes par jour (défaut 10) | Non |
 | `MEDIA_DRIVER` | Render (`sync: false`) | `s3` | Oui si `COMMUNITY_ENABLED=true` (refusé au démarrage sinon : disque éphémère) |
 | `MEDIA_BUCKET`, `MEDIA_PUBLIC_BASE_URL` | Render (`sync: false`) | bucket R2 et son domaine public (`https://media.<domaine>` ou `https://pub-….r2.dev`) | Oui si `MEDIA_DRIVER=s3` |
 | `MEDIA_PRIVATE_BUCKET` | Render (`sync: false`) | second bucket R2, sans accès public (différent de `MEDIA_BUCKET`) | Recommandé avec `MEDIA_DRIVER=s3` : images des contenus masqués |

@@ -292,6 +292,9 @@ function careUrl(data, action) {
   if (typeof data.communityPostId === 'string' && data.communityPostId) {
     return prefix + '/communaute/publication/' + encodeURIComponent(data.communityPostId);
   }
+  if (typeof data.communityMessageFrom === 'string' && data.communityMessageFrom) {
+    return prefix + '/communaute/messages/' + encodeURIComponent(data.communityMessageFrom);
+  }
   if (typeof data.careShareId === 'string' && data.careShareId) return prefix + '/mes-animaux/garde';
   const params = new URLSearchParams();
   if (data.eventId) params.set('soin', data.eventId);

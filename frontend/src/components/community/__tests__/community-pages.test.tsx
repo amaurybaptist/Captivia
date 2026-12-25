@@ -43,6 +43,9 @@ beforeEach(() => {
   resetCommunityMemoryForTests();
   jest.spyOn(api, 'getProfile').mockResolvedValue({ role: 'USER' } as never);
   jest.spyOn(communityApi, 'unreadActivity').mockResolvedValue({ count: 0 });
+  jest.spyOn(communityApi, 'unreadMessages').mockResolvedValue({ unread: 0, requests: 0 });
+  jest.spyOn(communityApi, 'suggestions').mockResolvedValue({ members: [], topics: [] });
+  jest.spyOn(api, 'getMyAnimals').mockResolvedValue([]);
 });
 afterEach(() => {
   jest.restoreAllMocks();
@@ -93,7 +96,7 @@ describe('fil : recherche', () => {
 describe('profil : ce qui me parvient', () => {
   const box = (name: RegExp) => screen.getByRole('checkbox', { name });
 
-  it('chaque case s’enregistre seule ; sans les réponses, rien à annoncer sur les appareils', async () => {
+  it('chaque case s’enregistre seule ; sans réponses, mentions ni messages, rien à annoncer sur les appareils', async () => {
     const save = jest.spyOn(communityApi, 'updateProfile').mockResolvedValue(profile);
     show(<CommunityProfilePage />);
     fireEvent.click(box(/Me prévenir aussi/));
@@ -101,6 +104,11 @@ describe('profil : ce qui me parvient', () => {
     expect(await screen.findByText('Enregistré')).toBeInTheDocument();
     fireEvent.click(box(/^Les réponses/));
     await waitFor(() => expect(save).toHaveBeenLastCalledWith('t', { notifyReplies: false }));
+    expect(box(/Me prévenir aussi/)).toBeEnabled();
+    fireEvent.click(box(/^Les mentions/));
+    await waitFor(() => expect(save).toHaveBeenLastCalledWith('t', { notifyMentions: false }));
+    fireEvent.click(box(/^Les messages privés/));
+    await waitFor(() => expect(save).toHaveBeenLastCalledWith('t', { notifyMessages: false }));
     expect(box(/Me prévenir aussi/)).toBeDisabled();
     expect(box(/Me prévenir aussi/)).not.toBeChecked();
   });

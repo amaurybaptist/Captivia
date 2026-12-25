@@ -22,6 +22,8 @@ export const DYNAMIC_ROUTES = [
   ['animal-public/*', '/animal-public/', 'slug'],
   ['communaute/publication/*', '/communaute/publication/', 'id'],
   ['communaute/u/*', '/communaute/u/', 'handle'],
+  ['communaute/theme/*', '/communaute/theme/', 'id'],
+  ['communaute/messages/*', '/communaute/messages/', 'handle'],
   ['communaute/decisions/*', '/communaute/decisions/', 'id'],
 ];
 

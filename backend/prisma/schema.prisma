@@ -88,6 +88,16 @@ model User {
   communityNotificationsCaused CommunityNotification[] @relation("CommunityNotificationActor")
   communityUserReportsMade     CommunityUserReport[]   @relation("CommunityUserReporter")
   communityUserReportsReceived CommunityUserReport[]   @relation("CommunityUserReported")
+  communityFollowing             CommunityFollow[]             @relation("CommunityFollower")
+  communityFollowers             CommunityFollow[]             @relation("CommunityFollowed")
+  communityTopicFollows          CommunityTopicFollow[]
+  communitySavedPosts            CommunitySavedPost[]
+  communityShownAnimals          CommunityShownAnimal[]
+  communityConversations         CommunityConversationMember[]
+  communityConversationsAsked    CommunityConversation[]
+  communityMessagesSent          CommunityMessage[]
+  communityMessageReportsMade    CommunityMessageReport[]      @relation("CommunityMessageReporter")
+  communityMessageReportsReceived CommunityMessageReport[]     @relation("CommunityMessageReported")
 
   /// Purge des invités inactifs (GuestPurgeService).
   @@index([isGuest, lastActiveAt])
@@ -274,6 +284,7 @@ model Animal {
   /// Publications communautaires qui montrent cet animal (choix explicite de l'auteur ; seuls le
   /// nom et l'espèce sont exposés, jamais le carnet de santé).
   communityPosts     CommunityPost[]
+  communityShown          CommunityShownAnimal?
   // Module F — auto-relations parenté
   father         Animal?  @relation("Father", fields: [fatherId], references: [id], onDelete: SetNull)
   mother         Animal?  @relation("Mother", fields: [motherId], references: [id], onDelete: SetNull)
@@ -618,6 +629,8 @@ model SpeciesProfile {
   reproductions    SpeciesReproduction[]
   routineTemplates SpeciesRoutineTemplate[]
   names            SpeciesName[]
+  communityPosts        CommunityPost[]
+  communityTopicFollows CommunityTopicFollow[]
 
   @@index([category])
   @@index([domesticationType])
@@ -839,6 +852,19 @@ enum CommunityModerationTarget {
   POST
   COMMENT
   USER
+  /// Présentation du profil (CommunityProfile.bio).
+  BIO
+  /// Message privé signalé : l'opérateur n'en lit que la copie jointe au signalement.
+  MESSAGE
+}
+
+/// Qui peut ouvrir une conversation avec un membre (les conversations en cours ne changent pas).
+enum CommunityMessagePolicy {
+  /// Tout membre ; en « demande » s'il n'est pas suivi.
+  EVERYONE
+  /// Les membres que je suis.
+  FOLLOWING
+  NOBODY
 }
 
 enum CommunityModerationActionType {
@@ -879,11 +905,21 @@ model CommunityProfile {
   notifyReplies   Boolean   @default(true)
   notifyReactions Boolean   @default(true)
   notifyPush      Boolean   @default(false)
+  notifyFollows   Boolean   @default(true)
+  notifyMentions  Boolean   @default(true)
+  /// Nouveaux messages privés : envoi en push seulement (jamais le contenu du message).
+  notifyMessages  Boolean   @default(true)
+  messagePolicy   CommunityMessagePolicy @default(EVERYONE)
+  /// Présentation publique (≤ 160 caractères, une ligne), soumise aux mêmes filtres que les textes.
+  bio             String?
   createdAt       DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
 
   user   User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   avatar CommunityMedia? @relation("CommunityAvatar", fields: [avatarMediaId], references: [id], onDelete: SetNull)
+
+  /// Recherche d'un membre par un morceau de son pseudo (extension pg_trgm).
+  @@index([handleKey(ops: raw("gin_trgm_ops"))], type: Gin, map: "CommunityProfile_handleKey_trgm_idx")
 }
 
 /// Image traitée (WebP, ≤ 1 600 px, sans métadonnées) stockée par MediaStorage sous `key`.
@@ -922,6 +958,8 @@ model CommunityPost {
   /// Texte (≤ 2 000 caractères ; non vide pour une question).
   body             String                    @default("")
   speciesCategory  CommunitySpeciesCategory?
+  /// Thème : espèce du catalogue, déduite de l'animal montré ou choisie par l'auteur.
+  speciesId        Int?
   /// Animal montré volontairement (nom + espèce uniquement) ; SetNull si l'animal est supprimé.
   animalId         String?
   status           CommunityContentStatus    @default(VISIBLE)
@@ -937,17 +975,21 @@ model CommunityPost {
 
   author         User                @relation(fields: [authorId], references: [id], onDelete: Cascade)
   animal         Animal?             @relation(fields: [animalId], references: [id], onDelete: SetNull)
+  species        SpeciesProfile?     @relation(fields: [speciesId], references: [speciesId], onDelete: SetNull)
   helpfulComment CommunityComment?   @relation("CommunityHelpful", fields: [helpfulCommentId], references: [id], onDelete: SetNull)
   media          CommunityMedia[]
   comments       CommunityComment[]
   reactions      CommunityReaction[]
   reports        CommunityReport[]
   notifications  CommunityNotification[]
+  savedBy        CommunitySavedPost[]
 
   @@index([status, createdAt, id])
   @@index([speciesCategory, status, createdAt])
+  @@index([speciesId, status, createdAt])
   @@index([authorId, createdAt])
   @@index([animalId])
+  @@index([body(ops: raw("gin_trgm_ops"))], type: Gin, map: "CommunityPost_body_trgm_idx")
 }
 
 /// Commentaire ; un seul niveau de réponse (parentId pointe toujours vers un commentaire racine).
@@ -1074,6 +1116,7 @@ model CommunityModerationAction {
   operator User? @relation("CommunityModerationOperator", fields: [operatorId], references: [id], onDelete: SetNull)
   reports  CommunityReport[]
   userReports CommunityUserReport[]
+  messageReports CommunityMessageReport[]
 
   @@index([subjectId, createdAt])
   @@index([operatorId])
@@ -1320,7 +1363,7 @@ model SpeciesName {
 model CommunityNotification {
   id        String    @id @default(uuid())
   userId    String
-  kind      String // comment | reply | like | helpful | moderation — CHECK SQL
+  kind      String // comment | reply | like | helpful | moderation | follow | mention — CHECK SQL
   /// Dernière personne à l'origine de l'activité ; NULL si son compte est supprimé.
   actorId   String?
   postId    String?
@@ -1366,5 +1409,148 @@ model CommunityUserReport {
   @@unique([reporterId, profileUserId])
   @@index([status, createdAt])
   @@index([profileUserId, status])
+  @@index([decisionId])
+}
+
+/// Membre suivi : ses publications composent le fil « Abonnements » (ordre chronologique).
+model CommunityFollow {
+  /// Identifiant propre : le curseur des listes ne contient jamais l'identifiant d'un compte.
+  id         String   @id @default(uuid())
+  followerId String
+  followedId String
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  follower User @relation("CommunityFollower", fields: [followerId], references: [id], onDelete: Cascade)
+  followed User @relation("CommunityFollowed", fields: [followedId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followedId])
+  @@index([followerId, createdAt])
+  @@index([followedId, createdAt])
+}
+
+/// Thème suivi : une espèce du catalogue.
+model CommunityTopicFollow {
+  userId    String
+  speciesId Int
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  species SpeciesProfile @relation(fields: [speciesId], references: [speciesId], onDelete: Cascade)
+
+  @@id([userId, speciesId])
+  @@index([speciesId])
+}
+
+/// Publication enregistrée : liste privée, son auteur n'en sait rien.
+model CommunitySavedPost {
+  id        String   @id @default(uuid())
+  userId    String
+  postId    String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@index([userId, createdAt])
+  @@index([postId])
+}
+
+/// Animal montré sur le profil public, au choix du membre : nom et espèce, et la photo d'une de ses
+/// publications qui le montre. Jamais le carnet ni ses photos privées.
+model CommunityShownAnimal {
+  animalId String @id
+  userId   String
+  position Int    @default(0)
+
+  animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, position])
+}
+
+/// Conversation privée entre deux membres. Elle appartient aux deux : le départ de l'un (communauté
+/// ou compte) l'efface en entier ; chacun peut la supprimer de son côté.
+model CommunityConversation {
+  id            String    @id @default(uuid())
+  /// « <id>:<id> », triés : une seule conversation par paire, même créée deux fois en même temps.
+  pairKey       String    @unique
+  /// Membre qui a écrit le premier ; NULL si son compte est supprimé.
+  requesterId   String?
+  /// NULL : demande en attente, son auteur n'a droit qu'à un message.
+  acceptedAt    DateTime? @db.Timestamptz(3)
+  lastMessageAt DateTime  @default(now()) @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+
+  requester User?                         @relation(fields: [requesterId], references: [id], onDelete: SetNull)
+  members   CommunityConversationMember[]
+  messages  CommunityMessage[]
+
+  @@index([lastMessageAt])
+  @@index([requesterId])
+}
+
+model CommunityConversationMember {
+  conversationId String
+  userId         String
+  lastReadAt     DateTime? @db.Timestamptz(3)
+  /// Conversation supprimée de son côté : les messages antérieurs ne lui sont plus montrés.
+  clearedAt      DateTime? @db.Timestamptz(3)
+
+  conversation CommunityConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+}
+
+/// Message privé, texte seul (1 à 1 000 caractères).
+model CommunityMessage {
+  id             String   @id @default(uuid())
+  conversationId String
+  senderId       String
+  body           String
+  /// Clé tirée par l'appareil : renvoyer le même message ne le crée pas deux fois.
+  clientKey      String
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+
+  conversation CommunityConversation    @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User                     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  reports      CommunityMessageReport[]
+
+  @@unique([senderId, clientKey])
+  @@index([conversationId, createdAt, id])
+}
+
+/// Signalement d'un message privé. L'opérateur ne lit que ce qui est copié ici, jamais la conversation.
+model CommunityMessageReport {
+  id         String                @id @default(uuid())
+  reporterId String
+  /// Auteur du message ; NULL si son compte est supprimé.
+  senderId   String?
+  /// NULL : message supprimé depuis.
+  messageId  String?
+  /// Copie du message signalé, et des messages qui le précèdent (`[{ fromReporter, body, at }]`).
+  body       String
+  sentAt     DateTime              @db.Timestamptz(3)
+  context    Json                  @default("[]")
+  reason     CommunityReason
+  details    String? // max 500
+  status     CommunityReportStatus @default(OPEN)
+  resolvedAt DateTime?             @db.Timestamptz(3)
+  decisionId String?
+  notifiedAt DateTime?             @db.Timestamptz(3)
+  createdAt  DateTime              @default(now()) @db.Timestamptz(3)
+
+  reporter User                       @relation("CommunityMessageReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  sender   User?                      @relation("CommunityMessageReported", fields: [senderId], references: [id], onDelete: SetNull)
+  message  CommunityMessage?          @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  decision CommunityModerationAction? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
+
+  @@unique([reporterId, messageId])
+  @@index([status, createdAt])
+  @@index([reporterId, createdAt])
+  @@index([senderId])
+  @@index([messageId])
   @@index([decisionId])
 }

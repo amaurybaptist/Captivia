@@ -142,6 +142,8 @@ La navigation côté client (RSC `*.txt` exportés, qui ont une extension) n'est
 | `/communaute/publication/<id>` | `/communaute/publication?id=<id>` |
 | `/communaute/u/<pseudo>` | `/communaute/u?handle=<pseudo>` |
 | `/communaute/decisions/<id>` | `/communaute/decisions?id=<id>` (la page liste lit le paramètre) |
+| `/communaute/theme/<id>` | `/communaute/theme?id=<id>` |
+| `/communaute/messages/<pseudo>` | `/communaute/messages?handle=<pseudo>` (la page liste lit le paramètre) |
 
 Pourquoi : les identifiants (animaux privés, 1 500+ espèces) ne sont pas connus au build ; le pré-rendu
 exhaustif est impossible (animaux) ou coûteux et fragile (espèces × 6 locales, API requise au build).
@@ -416,7 +418,8 @@ réglages.
   le compte qui le reprend reste plafonné à 10 installations (les moins récemment vues partent).
 
 **Notification touchée** : `pushNotificationActionPerformed` → `data.communityPostId` → publication
-de la communauté (`communityPostPath`), `data.careShareId` → `/mes-animaux/garde`, sinon le soin dans l'agenda (`pushNotificationRoute`). Au premier
+de la communauté (`communityPostPath`), `data.communityMessageFrom` (pseudo) → la conversation
+(`communityConversationPath`), `data.careShareId` → `/mes-animaux/garde`, sinon le soin dans l'agenda (`pushNotificationRoute`). Au premier
 plan, la notification est affichée aussi
 (`presentationOptions` de `capacitor.config.ts`).
 

@@ -78,7 +78,8 @@ const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
     'Reptile', 'Bivalve', 'Animal', 'Biome', 'Sources', 'Tropical / Subtropical',
     'Urgent',
     // Communauté : statut d'un contenu en modération, type de publication
-    'Visible', 'Question', 'Questions',
+    'Visible', 'Question', 'Questions', 'Messages', 'Conversations',
+    '{count, plural, one {# photo} other {# photos}}',
     // « point(s) » s'écrit de même en anglais (grade).
     '{count, plural, one {# point} other {# points}}',
     '{count, plural, one {+# point} other {+# points}}',
@@ -90,7 +91,7 @@ const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
     'Tunnels',
   ]),
   es: new Set(['Email', 'Reptiles', 'Animal', 'Tropical / Subtropical', 'Visible', 'Castor']),
-  de: new Set(['Bronze', 'Leptospirose', 'Diamant', 'Profil', 'Rang', 'Liste']),
+  de: new Set(['Bronze', 'Leptospirose', 'Diamant', 'Profil', 'Rang', 'Liste', 'Abonnements']),
   it: new Set(['Dose', 'Email', 'E-mail', 'Facile', 'Difficile', 'Habitat', 'Bivalve', 'Budget', 'Classe', 'L’habitat']),
   pt: new Set([
     // Nom d'une maladie, identique dans cette langue

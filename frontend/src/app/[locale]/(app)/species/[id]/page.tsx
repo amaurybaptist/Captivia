@@ -26,6 +26,7 @@ import {
   silhouetteKindOf,
   type IucnCategory,
 } from '@/components/ui';
+import SpeciesTopicLink from '@/components/community/SpeciesTopicLink';
 import { DangersLink } from '@/components/dangers/DangersLink';
 import { SpeciesName } from '@/components/species/SpeciesName';
 import { SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
@@ -268,6 +269,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
                 </Link>
               )}
               <DangersLink group={dangerGroupOf(species)} variant="quiet" />
+              {species.profile ? <SpeciesTopicLink speciesId={species.profile.speciesId ?? speciesId} /> : null}
             </div>
           )}
 

@@ -23,7 +23,7 @@ import { authFetch } from './api';
 import { careLink } from './care-link';
 import { API_URL } from './config';
 import type { SyncResult } from './local-reminders';
-import { communityPostPath, getPlatform, isNative, tokenStorage } from './platform';
+import { communityConversationPath, communityPostPath, getPlatform, isNative, tokenStorage } from './platform';
 
 /** Marque des notifications distantes Captivia (`data.kind`, posée par l'API). */
 export const NATIVE_PUSH_KIND = 'captivia-push';
@@ -275,9 +275,10 @@ export async function syncNativePush(result: SyncResult, current: Omit<PushSessi
  */
 export function pushNotificationRoute(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
-  const { kind, communityPostId, careShareId } = data as { kind?: unknown; communityPostId?: unknown; careShareId?: unknown };
+  const { kind, communityPostId, communityMessageFrom, careShareId } = data as Partial<Record<'kind' | 'communityPostId' | 'communityMessageFrom' | 'careShareId', unknown>>;
   if (kind !== NATIVE_PUSH_KIND) return null;
   if (typeof communityPostId === 'string' && communityPostId) return communityPostPath(communityPostId);
+  if (typeof communityMessageFrom === 'string' && communityMessageFrom) return communityConversationPath(communityMessageFrom);
   if (typeof careShareId === 'string' && careShareId) return '/mes-animaux/garde';
   return careLink(data);
 }

@@ -11,7 +11,7 @@ export { useCommunityAvailability } from './useCommunityAvailability';
 
 /**
  * Texte d'un membre, rendu en TEXTE BRUT : React échappe tout, les sauts de ligne sont conservés
- * par CSS, aucun lien n'est rendu cliquable (même une URL écrite en clair). Jamais de
+ * par CSS, aucune adresse web n'est rendue cliquable (pseudos et mots-clés : `RichText`). Jamais de
  * `dangerouslySetInnerHTML` dans la communauté.
  */
 export function PlainText({
@@ -20,7 +20,7 @@ export function PlainText({
   className,
   as: Element = 'p',
 }: {
-  text: string;
+  text: ReactNode;
   /** Fil : coupé à 6 lignes (le détail montre tout). */
   clamp?: boolean;
   className?: string;

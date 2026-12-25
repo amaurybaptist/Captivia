@@ -132,6 +132,10 @@ describe('sw.js', () => {
     expect(await open({ communityPostId: 'p 1', locale: 'de' })).toBe('/de/communaute/publication/p%201');
   });
 
+  it('toucher : ouvre la conversation d’un message privé', async () => {
+    expect(await open({ communityMessageFrom: 'gecko.lea', locale: 'it' })).toBe('/it/communaute/messages/gecko.lea');
+  });
+
   it('toucher : un mot laissé par la personne qui garde ouvre la page des gardes', async () => {
     expect(await open({ careShareId: 's1', locale: 'de' })).toBe('/de/mes-animaux/garde');
   });

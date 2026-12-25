@@ -21,6 +21,8 @@ export interface PendingCounts {
   reports: number;
   /** Membres portant au moins un signalement ouvert. */
   members: number;
+  /** Messages privés signalés. */
+  messages: number;
   appeals: number;
 }
 
@@ -50,7 +52,7 @@ export class CommunityAlertsService implements OnModuleDestroy {
   }
 
   async pending(): Promise<PendingCounts> {
-    const [contents, members, appeals] = await Promise.all([
+    const [contents, members, messages, appeals] = await Promise.all([
       this.prisma.communityReport.groupBy({
         by: ['postId', 'commentId'],
         where: OPEN_CONTENT_REPORTS,
@@ -59,23 +61,30 @@ export class CommunityAlertsService implements OnModuleDestroy {
         by: ['profileUserId'],
         where: { status: 'OPEN' },
       }),
+      this.prisma.communityMessageReport.count({ where: { status: 'OPEN' } }),
       this.prisma.communityModerationAction.count({
         where: { appealStatus: 'PENDING' },
       }),
     ]);
-    return { reports: contents.length, members: members.length, appeals };
+    return {
+      reports: contents.length,
+      members: members.length,
+      messages,
+      appeals,
+    };
   }
 
   /** Signalement enregistré, sans masquage : alerte seulement si la file était vide. */
   reported(): void {
     this.background.run('Alerte aux opérateurs (signalement)', async () => {
       const counts = await this.pending();
-      if (counts.reports + counts.members !== 1) return;
+      if (counts.reports + counts.members + counts.messages !== 1) return;
       const [contents, members] = await Promise.all([
         this.prisma.communityReport.count({ where: OPEN_CONTENT_REPORTS }),
         this.prisma.communityUserReport.count({ where: { status: 'OPEN' } }),
       ]);
-      if (contents + members === 1) await this.send('report', counts);
+      if (contents + members + counts.messages === 1)
+        await this.send('report', counts);
     });
   }
 
@@ -121,6 +130,9 @@ export class CommunityAlertsService implements OnModuleDestroy {
       this.prisma.communityUserReport.count({
         where: { status: 'OPEN', createdAt: { lt: before } },
       }),
+      this.prisma.communityMessageReport.count({
+        where: { status: 'OPEN', createdAt: { lt: before } },
+      }),
       this.prisma.communityModerationAction.count({
         where: { appealStatus: 'PENDING', appealedAt: { lt: before } },
       }),
@@ -161,11 +173,12 @@ export class CommunityAlertsService implements OnModuleDestroy {
 /** Onglet annoncé par le message, sinon le premier qui attend : le lien n'ouvre pas une file vide. */
 function tabFor(
   kind: OperatorAlertKind,
-  { reports, members, appeals }: PendingCounts,
+  { reports, members, messages, appeals }: PendingCounts,
 ): string {
   if (kind === 'appeal') return '?onglet=recours';
   if (reports > 0) return '';
   if (members > 0) return '?onglet=membres';
+  if (messages > 0) return '?onglet=messages';
   return appeals > 0 ? '?onglet=recours' : '';
 }
 

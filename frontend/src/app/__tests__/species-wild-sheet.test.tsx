@@ -3,6 +3,7 @@ import { act, render, screen } from '@testing-library/react';
 
 jest.unmock('next-intl');
 jest.mock('@/i18n/navigation', () => ({ Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a> }));
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: null, token: null, isLoading: false }) }));
 jest.mock('@/lib/api', () => ({
   ApiError: class ApiError extends Error {},
   api: {

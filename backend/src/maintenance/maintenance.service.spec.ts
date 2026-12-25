@@ -85,6 +85,8 @@ describe('MaintenanceService (Prisma simulé)', () => {
       communityModerationActions: 0,
       communityReports: 0,
       communityUserReports: 0,
+      communityMessageReports: 0,
+      communityConversations: 0,
       communityNotifications: 0,
       communityMedia: 0,
       communityHandleHolds: 0,
@@ -138,6 +140,8 @@ describe('MaintenanceService (Prisma simulé)', () => {
         if (table === 'CommunityModerationAction') return 4;
         if (table === 'CommunityReport') return 5;
         if (table === 'CommunityUserReport') return 10;
+        if (table === 'CommunityMessageReport') return 14;
+        if (table === 'CommunityConversation') return 15;
         if (table === 'CommunityNotification') return 12;
         if (table === 'CommunityHandleHold') return 6;
         if (table === 'CommunityUploadAttempt') return 8;
@@ -159,6 +163,8 @@ describe('MaintenanceService (Prisma simulé)', () => {
       communityModerationActions: 4,
       communityReports: 5,
       communityUserReports: 10,
+      communityMessageReports: 14,
+      communityConversations: 15,
       communityNotifications: 12,
       // Sans service de médias (test unitaire) : aucune image purgée.
       communityMedia: 0,
@@ -211,6 +217,13 @@ describe('MaintenanceService (Prisma simulé)', () => {
     const [memberReports] = deletesFor(statements, 'CommunityUserReport');
     expect(memberReports.sql).toContain(`"status" <> 'OPEN'`);
     // Activité de la communauté : 90 jours après la dernière nouveauté, lue ou non.
+    const [messageReports] = deletesFor(statements, 'CommunityMessageReport');
+    expect(messageReports.sql).toContain(`"status" <> 'OPEN'`);
+    expect(messageReports.values[0]).toEqual(cutoffs.moderationBefore);
+    const [conversations] = deletesFor(statements, 'CommunityConversation');
+    expect(conversations.values[0]).toEqual(
+      new Date(NOW.getTime() - 365 * DAY_MS),
+    );
     const [activity] = deletesFor(statements, 'CommunityNotification');
     expect(activity.sql).toContain('"updatedAt" <');
     expect(activity.values[0]).toEqual(new Date(NOW.getTime() - 90 * DAY_MS));

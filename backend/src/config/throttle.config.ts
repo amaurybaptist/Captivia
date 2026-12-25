@@ -40,3 +40,11 @@ export const DEVICE_TOKEN_THROTTLE = {
 export const TEST_REMINDER_THROTTLE = {
   default: { ttl: WINDOW_MS, limit: IS_TEST ? TEST_LIMIT : 3 },
 };
+
+/** Communauté : recherche de membres et de thèmes, puis fil (qui porte aussi la recherche de texte). */
+export const COMMUNITY_SEARCH_THROTTLE = {
+  default: { ttl: WINDOW_MS, limit: IS_TEST ? TEST_LIMIT : 60 },
+};
+export const COMMUNITY_FEED_THROTTLE = {
+  default: { ttl: WINDOW_MS, limit: IS_TEST ? TEST_LIMIT : 120 },
+};

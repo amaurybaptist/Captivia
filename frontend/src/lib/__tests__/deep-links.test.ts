@@ -253,6 +253,18 @@ describe('mapWebUrlToAppRoute — communauté', () => {
     expect(map(`/communaute/publication/${ID}#reponse-${ID}`)).toBe(`/fr/communaute/publication/?id=${ID}#reponse-${ID}`);
   });
 
+  it('thème, conversation, abonnements et enregistrements', () => {
+    expect(map('/communaute/theme/2445')).toBe('/fr/communaute/theme/?id=2445');
+    expect(map('/es/communaute/messages/gecko.lea')).toBe('/es/communaute/messages/?handle=gecko.lea');
+    expect(map('/communaute/messages')).toBe('/fr/communaute/messages/');
+    expect(map('/communaute/messages?boite=demandes&autre=1')).toBe('/fr/communaute/messages/?boite=demandes');
+    expect(map('/communaute/abonnements?vue=abonnes')).toBe('/fr/communaute/abonnements/?vue=abonnes');
+    expect(map('/communaute/enregistrements')).toBe('/fr/communaute/enregistrements/');
+    expect(map('/communaute?fil=abonnements&dans=membres')).toBe('/fr/communaute/?fil=abonnements&dans=membres');
+    expect(map('/communaute/messages/a%20b')).toBe('/fr/mes-animaux/');
+    expect(map('/communaute/theme')).toBe('/fr/mes-animaux/');
+  });
+
   it('paramètres invalides ou chemins inconnus → accueil', () => {
     expect(map('/communaute/u/a%20b')).toBe('/fr/mes-animaux/');
     expect(map('/communaute/publication')).toBe('/fr/mes-animaux/');

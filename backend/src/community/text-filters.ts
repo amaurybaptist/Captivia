@@ -97,13 +97,26 @@ export function cleanText(text: string | null | undefined): string {
 }
 
 /**
- * Texte alternatif d'une image : nettoyé comme les autres textes (`cleanText`), ramené à une seule
- * ligne, tronqué à MEDIA_ALT_MAX_LENGTH ; null s'il est vide ou n'affiche rien.
+ * Texte d'une seule ligne (présentation d'un profil) : nettoyé comme les autres textes
+ * (`cleanText`), tronqué à `max` caractères ; null s'il est vide ou n'affiche rien.
  */
-export function cleanAlt(text: string | null | undefined): string | null {
-  const alt = Array.from(cleanText(text).replace(/\s+/g, ' '))
-    .slice(0, MEDIA_ALT_MAX_LENGTH)
+export function cleanLine(
+  text: string | null | undefined,
+  max: number,
+): string | null {
+  const line = Array.from(cleanText(text).replace(/\s+/g, ' '))
+    .slice(0, max)
     .join('')
     .trim();
-  return hasVisibleText(alt) ? alt : null;
+  return hasVisibleText(line) ? line : null;
+}
+
+/** Texte alternatif d'une image. */
+export function cleanAlt(text: string | null | undefined): string | null {
+  return cleanLine(text, MEDIA_ALT_MAX_LENGTH);
+}
+
+/** Prisma transmet `%`, `_` et `\` tels quels à ILIKE : sans échappement, « __ » trouverait tout. */
+export function literal(term: string): string {
+  return term.replace(/[\\%_]/g, '\\$&');
 }

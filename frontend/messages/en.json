@@ -1834,7 +1834,8 @@
         "formality": "{country}: according to the official texts we read, keeping this animal requires a notification or a permit."
       },
       "conditionsWild": "For an animal that is not of the domestic form, these texts add"
-    }
+    },
+    "communityTopic": "See what members are saying"
   },
   "store": {
     "pageTitle": "Shops",
@@ -2005,7 +2006,11 @@
     "whoAmIDescription": "Guess the animal in seven clues at most. One riddle a day, the same for everyone, plus free play.",
     "gardeTitle": "Pet sitting",
     "gardeDescription": "Today’s care and instructions for the person looking after the animals.",
-    "careShareTitle": "Pet sitting"
+    "careShareTitle": "Pet sitting",
+    "communityTopicTitle": "Community topic",
+    "communitySavedTitle": "Saved posts",
+    "communityFollowingTitle": "Following",
+    "communityMessagesTitle": "Private messages"
   },
   "agenda": {
     "title": "Care agenda",
@@ -2551,7 +2556,9 @@
       "profile": "Profile",
       "moderation": "Moderation",
       "unread": "{count, plural, one {# unread update} other {# unread updates}}",
-      "pending": "{count, plural, one {# case to review} other {# cases to review}}"
+      "pending": "{count, plural, one {# case to review} other {# cases to review}}",
+      "messages": "Messages",
+      "unreadMessages": "{count, plural, one {# message or request to read} other {# messages or requests to read}}"
     },
     "time": {
       "justNow": "just now"
@@ -2733,6 +2740,30 @@
       "statementRequired": {
         "title": "Explanation missing",
         "body": "A few words are needed to explain the decision."
+      },
+      "cannotFollowSelf": {
+        "title": "This is your profile",
+        "body": "You can't follow yourself."
+      },
+      "tooManyMentions": {
+        "title": "Too many mentions",
+        "body": "You can mention up to 5 members in one text. Remove a few, then try again."
+      },
+      "tooManyTopics": {
+        "title": "You already follow 100 topics",
+        "body": "Unfollow one to add this one."
+      },
+      "cannotMessageSelf": {
+        "title": "This is your profile",
+        "body": "You can't write to yourself."
+      },
+      "messagesClosed": {
+        "title": "This member isn't taking new messages",
+        "body": "They have chosen who can write to them. You can still reply to their posts."
+      },
+      "messagePending": {
+        "title": "Your request has already been sent",
+        "body": "You can carry on as soon as this member accepts it."
       }
     },
     "type": {
@@ -2828,7 +2859,9 @@
       "reportShort": "Report",
       "edited": "edited",
       "share": "Share this post",
-      "shareShort": "Share"
+      "shareShort": "Share",
+      "save": "Save this post",
+      "topic": "See the topic:"
     },
     "feed": {
       "title": "Community",
@@ -2855,7 +2888,21 @@
       "searchResults": "Results for “{q}”",
       "clearSearch": "Clear the search",
       "emptySearchTitle": "Nothing for “{q}”",
-      "emptySearchBody": "Try a shorter word, or ask the members."
+      "emptySearchBody": "Try a shorter word, or ask the members.",
+      "scopeLabel": "Choose the feed",
+      "scope": {
+        "all": "Everyone",
+        "following": "Following"
+      },
+      "withinLabel": "Search in",
+      "within": {
+        "posts": "Posts",
+        "members": "Members",
+        "topics": "Species"
+      },
+      "emptyFollowingTitle": "Your own feed starts here",
+      "emptyFollowingBody": "Follow species and members: their new posts will arrive in this tab, newest first.",
+      "refreshFollowing": "See my feed"
     },
     "activity": {
       "title": "Activity",
@@ -2882,7 +2929,9 @@
       "appeal": {
         "UPHELD": "Your appeal was reviewed: decision upheld",
         "REVERSED": "Your appeal was accepted: decision reversed"
-      }
+      },
+      "mention": "{count, plural, one {{name} mentioned you} other {# new mentions of your username (latest: {name})}}",
+      "follow": "{others, plural, =0 {{name} follows you} one {{name} and one other person follow you} other {{name} and # other people follow you}}"
     },
     "aside": {
       "label": "My community space",
@@ -2960,7 +3009,10 @@
       "titleUser": "Report @{handle}",
       "introUser": "A username, a profile photo or behaviour that isn't right? A person on the team reviews your report. This member doesn't know who reported them.",
       "alreadyUser": "You've already reported this member: the team is reviewing their profile.",
-      "nextUser": "If just one post is the problem, report that post: you'll get an answer sooner. You can also block this member."
+      "nextUser": "If just one post is the problem, report that post: you'll get an answer sooner. You can also block this member.",
+      "titleMessage": "Report this message",
+      "introMessage": "The team will receive this message and at most the three before it, nothing else from the conversation. Its author doesn't know who reported it.",
+      "nextMessage": "A person on the team reviews it. In the meantime, you can block this member: they won't be able to write to you any more."
     },
     "compose": {
       "title": "New post",
@@ -3016,7 +3068,12 @@
       "submit": "Post",
       "uploading": "Uploading photo {n} of {total}…",
       "publishing": "Posting…",
-      "privacy": "Your posts are visible to signed-in members. You can delete them at any time, photos included."
+      "privacy": "Your posts are visible to signed-in members. You can delete them at any time, photos included.",
+      "topicLabel": "Which species is it about?",
+      "topicHint": "Optional: your post joins that species' topic.",
+      "topicPlaceholder": "Leopard gecko, rabbit…",
+      "topicResults": "Suggested species",
+      "topicRemove": "Remove the species: {name}"
     },
     "profile": {
       "title": "My community profile",
@@ -3058,7 +3115,7 @@
       "rulesAccepted": "Rules accepted",
       "seePublic": "See my public profile",
       "leaveTitle": "Leave the community",
-      "leaveBody": "Your profile, posts, replies, likes and photos are deleted. Your account and your pets' records stay untouched.",
+      "leaveBody": "Your profile, posts, replies, likes and photos are deleted. So are your private conversations, for you and for the other member. Your account and your pets' records stay untouched.",
       "leave": "Leave the community",
       "leaveConfirmTitle": "Leave the community?",
       "leaveConfirmBody": "Everything you've posted disappears, photos included. This can't be undone.",
@@ -3076,11 +3133,43 @@
         },
         "notifyPush": {
           "label": "Also notify me on my devices",
-          "hint": "For replies, at the times you chose for your reminders."
+          "hint": "For replies, mentions and private messages, at the times you chose for your reminders."
         },
         "saved": "Saved",
         "decisionsNote": "Decisions from the team always reach you, here and by e-mail.",
-        "devicesLink": "Set up my devices and times"
+        "devicesLink": "Set up my devices and times",
+        "notifyMentions": {
+          "label": "Mentions",
+          "hint": "When a member writes your username with an @."
+        },
+        "notifyFollows": {
+          "label": "New followers",
+          "hint": "Grouped on the Activity page: never on your phone."
+        },
+        "notifyMessages": {
+          "label": "Private messages",
+          "hint": "One notification per conversation, without the text of the message. A request never makes a sound."
+        }
+      },
+      "bioLabel": "About you",
+      "bioHint": "Optional and public: your animals, what you enjoy.",
+      "saveBio": "Save the text",
+      "animalsTitle": "Animals shown on my profile",
+      "animalsHint": "Up to {max}. Members see their name, their species and the photo from their latest post. Nothing else.",
+      "policyTitle": "Who can write to me",
+      "policy": {
+        "EVERYONE": {
+          "label": "All members",
+          "hint": "A member you don't follow sends a request first: it's up to you to accept it or not."
+        },
+        "FOLLOWING": {
+          "label": "Members I follow",
+          "hint": "Nobody else can write to you."
+        },
+        "NOBODY": {
+          "label": "Nobody",
+          "hint": "No new conversations. The ones you already have carry on."
+        }
       }
     },
     "member": {
@@ -3095,7 +3184,18 @@
       "emptyBody": "This member hasn't posted anything yet.",
       "emptyMineTitle": "Your first post is waiting",
       "emptyMineBody": "A photo, a question: members will discover your pets here.",
-      "report": "Report"
+      "report": "Report",
+      "followsMe": "Follows you",
+      "write": "Write",
+      "shareTitle": "@{handle} in the Captivia community",
+      "animals": "Their animals",
+      "view": {
+        "posts": "Posts",
+        "photos": "Photos"
+      },
+      "noPhotos": "No photos here yet.",
+      "photosLabel": "Photos by @{handle}",
+      "morePhotos": "{count, plural, one {# photo} other {# photos}}"
     },
     "blocks": {
       "title": "Blocked people",
@@ -3137,7 +3237,9 @@
         "POST": "Post",
         "COMMENT": "Reply",
         "USER": "Your profile",
-        "gone": "Content deleted. It is no longer shown."
+        "gone": "Content deleted. It is no longer shown.",
+        "BIO": "Your “About you” text",
+        "MESSAGE": "Private message"
       },
       "automatedYes": "Yes: hidden after several reports, pending review by a person",
       "automatedNo": "No: decided by a person on the team",
@@ -3168,7 +3270,9 @@
         "OTHER": "Moderation decision",
         "HIDE_USER": "Username replaced",
         "DELETE_USER": "Profile photo removed",
-        "RESTORE_USER": "Username restored"
+        "RESTORE_USER": "Username restored",
+        "DELETE_BIO": "“About you” text removed",
+        "DELETE_MESSAGE": "Private message deleted"
       },
       "appealStatus": {
         "PENDING": "Appeal under review",
@@ -3179,7 +3283,10 @@
       "appealDeleted": "Deleted content can't be brought back. If your appeal succeeds, you can post it again.",
       "reversedDeleted": "The decision is reversed. The content couldn't be restored: you can post it again.",
       "chooseHandle": "Choose another username",
-      "chooseAvatar": "Choose another profile photo"
+      "chooseAvatar": "Choose another profile photo",
+      "writeBio": "Write a new one",
+      "appealDeletedMessage": "A deleted message doesn't return to the conversation, even if your appeal succeeds.",
+      "reversedMessage": "The decision is reversed. The deleted message couldn't be restored."
     },
     "reports": {
       "title": "My reports",
@@ -3199,7 +3306,8 @@
       "goneByAuthor": "Deleted by its author before we decided.",
       "goneMember": "This member left the community before we decided.",
       "reasonKept": "Reason: {reason}.",
-      "sentOn": "Reported on {date}"
+      "sentOn": "Reported on {date}",
+      "messageFrom": "Message from @{handle}"
     },
     "rules": {
       "title": "Community rules",
@@ -3239,9 +3347,13 @@
       "process": {
         "report": "Any member can report a post, a reply or a profile. After several reports, content is hidden until a person on the team reviews it.",
         "decision": "Every decision (hiding, deletion, suspension) is explained to you by e-mail and in the app, with its reason.",
-        "appeal": "You can challenge it for free for 6 months: a person reviews your case and answers you."
+        "appeal": "You can challenge it for free for 6 months: a person reviews your case and answers you.",
+        "messages": "Private messages aren't monitored. If a member reports one, the team reads that message and at most the three before it."
       },
-      "backToCommunity": "The community"
+      "backToCommunity": "The community",
+      "orderTitle": "The order of posts",
+      "orderBody": "The feed, topics, profiles and search show posts by date, from newest to oldest. Likes, your activity and advertising change nothing. The “Following” tab only keeps the members and species you follow.",
+      "orderSuggestions": "Suggested species are those of your own animals, then those people have talked about lately. Suggested members are the ones who posted most recently."
     },
     "moderation": {
       "title": "Moderation",
@@ -3255,12 +3367,15 @@
         "hidden": "Hidden",
         "appeals": "Appeals",
         "log": "Log",
-        "members": "Members"
+        "members": "Members",
+        "messages": "Messages"
       },
       "target": {
         "POST": "Post",
         "COMMENT": "Reply",
-        "USER": "Member"
+        "USER": "Member",
+        "BIO": "“About you” text",
+        "MESSAGE": "Private message"
       },
       "status": {
         "VISIBLE": "Visible",
@@ -3336,9 +3451,11 @@
         "suspend": {
           "short": "Suspend the author",
           "title": "Suspend @{handle}",
-          "body": "The member can still read and like, but can no longer post, reply, or change username or avatar.",
+          "body": "The member can still read and like, but can no longer post, reply, send messages, or change username or avatar.",
           "confirm": "Suspend",
-          "shortMember": "Suspend this member"
+          "shortMember": "Suspend this member",
+          "titleFormer": "Suspend this former member",
+          "bodyFormer": "This person has left the community. They will not be able to come back before the suspension ends."
         },
         "unsuspend": {
           "short": "Lift the suspension",
@@ -3357,7 +3474,8 @@
           "title": "Reverse the decision",
           "body": "The hidden content is restored, the username given back or the suspension lifted. The member receives your answer.",
           "confirm": "Reverse the decision",
-          "bodyDeleted": "The deleted content won't come back: tell the member they can post it again. They receive your answer."
+          "bodyDeleted": "The deleted content won't come back: tell the member they can post it again. They receive your answer.",
+          "bodyMessage": "The deleted message won't return to the conversation. The member receives your answer."
         },
         "removeAvatar": {
           "short": "Remove profile photo",
@@ -3376,6 +3494,24 @@
           "title": "Dismiss the reports about @{handle}",
           "body": "The profile doesn't change. This member isn't notified; the people who reported see that their report was reviewed.",
           "confirm": "Dismiss"
+        },
+        "removeBio": {
+          "short": "Remove the “About you” text",
+          "title": "Remove @{handle}'s “About you” text",
+          "body": "The text is erased. The member receives your explanation and can write another one.",
+          "confirm": "Remove the text"
+        },
+        "deleteMessage": {
+          "short": "Delete the message",
+          "title": "Delete this message",
+          "body": "The message disappears for both members, for good. Its author receives your explanation.",
+          "confirm": "Delete the message"
+        },
+        "dismissMessage": {
+          "short": "Dismiss",
+          "title": "Dismiss this report",
+          "body": "The message stays in the conversation. Its author isn't notified; the person who reported it sees that it has been reviewed.",
+          "confirm": "Dismiss"
         }
       },
       "done": {
@@ -3390,7 +3526,10 @@
         "reverse": "Decision reversed, member notified",
         "removeAvatar": "Photo removed, member notified",
         "resetHandle": "Username replaced, member notified",
-        "dismissMember": "Reports dismissed"
+        "dismissMember": "Reports dismissed",
+        "removeBio": "Text removed, member notified",
+        "deleteMessage": "Message deleted, author notified",
+        "dismissMessage": "Report dismissed"
       },
       "editedOn": "edited on {date}",
       "ownContent": "This is your content: someone else on the team will decide.",
@@ -3403,7 +3542,122 @@
       "blockedBy": {
         "OWN_CASE": "This appeal is yours: someone else on the team will review it.",
         "SAME_OPERATOR": "You made the decision being challenged: someone else on the team will review this appeal."
-      }
+      },
+      "messagesNote": "You see the reported message and at most the three before it, copied when the report was made. The rest of the conversation isn't available here.",
+      "messagesEmptyTitle": "No reported messages",
+      "messagesEmptyBody": "Reported private messages will appear here, oldest report first.",
+      "messageContext": "Just before",
+      "reportedMessage": "Reported message",
+      "fromReporter": "Person reporting",
+      "fromSender": "Author of the message",
+      "reportedOn": "reported on {date}",
+      "reporterDetails": "Details from the person reporting",
+      "ownMessage": "This is your own message: someone else on the team will decide.",
+      "appealDeletedMessage": "The message has been deleted: reversing the decision won't bring it back into the conversation."
+    },
+    "welcome": {
+      "title": "Welcome to the community",
+      "read": "Read at your own pace: posts run from newest to oldest, and that's all there is to it.",
+      "follow": "Follow a species or a member you like: everything they post shows up under “Following”.",
+      "private": "You choose what you show. Your animals' health records stay private.",
+      "dismiss": "Got it"
+    },
+    "follow": {
+      "off": "Follow",
+      "on": "Following",
+      "offLabel": "Follow {name}",
+      "onLabel": "Following: unfollow {name}"
+    },
+    "discover": {
+      "topics": "Species to follow",
+      "members": "Members to get to know",
+      "membersHint": "They have posted recently."
+    },
+    "people": {
+      "title": "Following",
+      "lead": "The members and species you follow, and the people who follow you. Only you can see these lists.",
+      "loading": "Loading the list…",
+      "viewLabel": "Show",
+      "view": {
+        "following": "Members",
+        "topics": "Species",
+        "followers": "Followers"
+      },
+      "followers": "{count, plural, one {# follower} other {# followers}}",
+      "following": "{count, plural, one {# following} other {# following}}",
+      "removeFollower": "Remove @{handle} from my followers",
+      "noMember": "No username contains these letters. Check the spelling or try something shorter.",
+      "noTopic": "No species has this name. Try its common name or its Latin name.",
+      "noFollowingTitle": "You don't follow anyone yet",
+      "noFollowingBody": "Open a profile and tap “Follow”: their posts will arrive in your feed.",
+      "noTopicsTitle": "No species followed",
+      "noTopicsBody": "Follow your own animal's species so you don't miss what people say about it.",
+      "noFollowersTitle": "No followers yet",
+      "noFollowersBody": "A photo, a helpful answer: that's how people find you.",
+      "followersNote": "A follower you remove isn't told. They can follow you again; to prevent that, block them from their profile."
+    },
+    "saved": {
+      "title": "Saved",
+      "lead": "The posts you like to keep close. Nobody else sees this list.",
+      "loading": "Loading your saved posts…",
+      "emptyTitle": "Nothing saved yet",
+      "emptyBody": "A tip or a photo you want to find again? Tap the bookmark under the post."
+    },
+    "topic": {
+      "loading": "Loading the topic…",
+      "notFoundTitle": "Topic not found",
+      "notFoundBody": "This species isn't in our catalogue. Look it up by name from the feed.",
+      "share": "Share this topic",
+      "shareTitle": "{name} in the Captivia community",
+      "speciesSheet": "See the species page",
+      "emptyTitle": "A story still to be told",
+      "emptyBody": "Nobody has posted about this species yet. Your photo or question opens the topic.",
+      "emptyTypeBody": "No posts of this kind about this species.",
+      "emptyAction": "Post in this topic",
+      "showAll": "See the whole topic",
+      "listLabel": "Posts about {name}"
+    },
+    "messages": {
+      "title": "Messages",
+      "lead": "One-to-one conversations, text only.",
+      "boxLabel": "Show",
+      "box": {
+        "inbox": "Conversations",
+        "requests": "Requests"
+      },
+      "loading": "Loading your messages…",
+      "loadingOne": "Loading the conversation…",
+      "emptyTitle": "No conversations",
+      "emptyBody": "To write to a member, open their profile and tap “Write”.",
+      "noRequestsTitle": "No requests",
+      "noRequestsBody": "When a member you don't follow writes to you, their message waits here. Quietly.",
+      "mine": "You: {text}",
+      "you": "You",
+      "unread": "{count, plural, one {# unread message} other {# unread messages}}",
+      "back": "All messages",
+      "goneTitle": "Conversation unavailable",
+      "goneBody": "This username doesn't exist, has changed, or you can no longer see this member.",
+      "thread": "Conversation with @{handle}",
+      "older": "See earlier messages",
+      "label": "Your message to @{handle}",
+      "send": "Send",
+      "requestNote": "@{handle} doesn't follow you: your first message goes as a request. You can carry on once it is accepted.",
+      "receivedTitle": "@{handle} would like to chat with you",
+      "receivedBody": "Accept to reply. Until you decide, no other message from them can reach you.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "declineTitle": "Decline this request?",
+      "declineBody": "The message disappears on your side. @{handle} isn't told and can't send another one.",
+      "sentTitle": "Request sent",
+      "sentBody": "The conversation will open if @{handle} accepts it.",
+      "delete": "Delete the conversation",
+      "deleteTitle": "Delete this conversation?",
+      "deleteBody": "It disappears on your side. @{handle} keeps their copy.",
+      "report": "Report this message",
+      "privacy": "This conversation stays between the two of you. The team only sees a message if one of you reports it.",
+      "settings": "Choose who can write to me",
+      "privacyAll": "Only you and the person you write to can see your conversations. The team only sees a message if it is reported.",
+      "requestsWaiting": "{count, plural, one {# request to review} other {# requests to review}}"
     }
   },
   "apiErrors": {

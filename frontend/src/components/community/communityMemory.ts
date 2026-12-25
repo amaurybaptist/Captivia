@@ -1,4 +1,5 @@
 import type { CommunityMe, CommunityPost } from '@/lib/community';
+import { FOLLOWING_SLUG } from './filters';
 
 /**
  * Ce que le volet retient d'une page à l'autre, le temps de la visite (mémoire vive, rien sur
@@ -42,6 +43,11 @@ export function rememberFeed(snapshot: FeedSnapshot): void {
 
 export function forgetFeed(): void {
   feed = null;
+}
+
+/** Suivre ou ne plus suivre change le fil « Abonnements » : il se relira. */
+export function forgetFollowingFeed(): void {
+  if (feed?.query.includes(FOLLOWING_SLUG)) feed = null;
 }
 
 function currentFeed(userId: string): FeedSnapshot | null {
