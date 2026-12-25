@@ -2,6 +2,7 @@
 /**
  * Données de l'atelier d'habitat : docs/HABITAT-SOURCES.json (citations complètes, relues) →
  * src/content/habitat/{species,rules,match,readings}.json (valeurs et liens seulement, chargés par le navigateur).
+ * docs/HABITAT-CATALOGUE.json (les autres espèces du catalogue, mêmes règles) → catalog.json et catalog-match.json.
  * docs/HABITAT-JEU.json (erreurs que le jeu peut mettre en scène, chacune adossée à une citation) → game.json.
  *
  *   node scripts/build-habitat-data.mjs          écrit les fichiers
@@ -13,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 const SOURCE = path('../../docs/HABITAT-SOURCES.json');
 const GAME_SOURCE = path('../../docs/HABITAT-JEU.json');
+const CATALOGUE_SOURCE = path('../../docs/HABITAT-CATALOGUE.json');
 const OUT = {
   species: path('../src/content/habitat/species.json'),
   rules: path('../src/content/habitat/rules.json'),
@@ -22,6 +24,9 @@ const OUT = {
   readings: path('../src/content/habitat/readings.json'),
   // Jeu « Qu'est-ce qui cloche ? » : erreurs prouvées par espèce.
   game: path('../src/content/habitat/game.json'),
+  // Espèces sans guide détaillé, sous forme compacte : dépliées par `lib/habitat/studio/catalog.ts`.
+  catalog: path('../src/content/habitat/catalog.json'),
+  catalogMatch: path('../src/content/habitat/catalog-match.json'),
 };
 
 const GROUPS = {
@@ -257,10 +262,59 @@ function game(species) {
   };
 }
 
+/**
+ * Catalogue : une valeur sans phrase citée arrête la construction.
+ * Les adresses sont mises en commun : beaucoup d'espèces partagent la même page.
+ */
+function catalog(detailed) {
+  const { species: entries } = JSON.parse(readFileSync(CATALOGUE_SOURCE, 'utf8'));
+  const urls = [];
+  const taken = new Set(detailed.flatMap(({ id, scientificName, synonyms }) => [id, scientificName, ...(synonyms ?? [])]));
+  const page = (id, evidence) => {
+    if (!evidence?.quote?.trim() || !/^https?:\/\//.test(evidence.url ?? '')) throw new Error(`HABITAT-CATALOGUE.json : ${id}, valeur sans citation`);
+    if (!urls.includes(evidence.url)) urls.push(evidence.url);
+    return urls.indexOf(evidence.url);
+  };
+  const bounds = (id, range) => {
+    if (!range) return undefined;
+    const [low, high] = [range.min, range.max];
+    return [low?.value ?? null, high?.value ?? null, page(id, low ?? high)];
+  };
+  const measures = (id, m) =>
+    [m.width, m.depth, m.height, m.litres, m.areaM2 && Math.round(m.areaM2 * 10000)].map((v) => number(v) ?? 0).concat(m.forCount, m.perAnimal ? 1 : 0, page(id, m.evidence));
+  const species = entries.map((entry) => {
+    const { id, minimum: m } = entry;
+    if (!/^[a-z0-9_]{1,40}$/.test(id) || taken.has(id) || taken.has(entry.scientificName)) throw new Error(`HABITAT-CATALOGUE.json : « ${id} » en double ou illisible`);
+    taken.add(id).add(entry.scientificName);
+    return {
+      id,
+      sheet: entry.speciesId,
+      latin: entry.scientificName,
+      names: entry.names,
+      group: entry.group,
+      layout: entry.layout,
+      length: entry.drawnLengthCm,
+      ...(entry.drawnCount ? { count: entry.drawnCount } : {}),
+      ...(m ? { min: measures(id, m) } : {}),
+      ...(entry.recommended ? { best: measures(id, entry.recommended) } : {}),
+      ...(m?.scope ? { scope: m.scope } : {}),
+      ...(entry.temperature ? { temperature: bounds(id, entry.temperature) } : {}),
+      ...(entry.humidity ? { humidity: bounds(id, entry.humidity) } : {}),
+      ...(entry.uvb ? { uvb: [entry.uvb.need === 'required' ? 1 : 0, page(id, entry.uvb.evidence)] } : {}),
+      ...(entry.substrate ? { substrate: entry.substrate } : {}),
+      ...(entry.substrateDepth ? { depth: [entry.substrateDepth.cm, page(id, entry.substrateDepth.evidence)] } : {}),
+      ...(entry.furnishings ? { items: entry.furnishings.map((f) => [f.code, f.required ? 1 : 0, page(id, f.evidence)]) } : {}),
+      ...(entry.euInvasive ? { invasive: entry.euInvasive } : {}),
+    };
+  });
+  return { catalog: { urls, species }, catalogMatch: species.map(({ id, latin }) => [id, latin]) };
+}
+
 function build() {
   const data = JSON.parse(readFileSync(SOURCE, 'utf8'));
   const adults = new Map((data.adultSizes ?? []).map((a) => [a.id, a.adultLengthCm]));
   return {
+    ...catalog(data.species),
     game: game(data.species),
     match: data.species.map(({ id, scientificName, synonyms }) => [id, scientificName, ...(synonyms ?? [])]),
     species: data.species.map((entry) => species(entry, adults.get(entry.id))),
@@ -274,7 +328,12 @@ function build() {
 const built = build();
 let stale = false;
 for (const [key, file] of Object.entries(OUT)) {
-  const text = `${JSON.stringify(built[key], null, 1)}\n`;
+  // Le catalogue tient une espèce par ligne : lisible dans un diff, sans mille lignes de nombres.
+  const text = key === 'catalog'
+    ? `{"urls":${JSON.stringify(built.catalog.urls, null, 0)},\n"species":[\n${built.catalog.species.map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`
+    : key === 'catalogMatch'
+      ? `[\n${built.catalogMatch.map((m) => JSON.stringify(m)).join(',\n')}\n]\n`
+      : `${JSON.stringify(built[key], null, 1)}\n`;
   if (process.argv.includes('--check')) {
     let current = '';
     try {
@@ -289,4 +348,4 @@ for (const [key, file] of Object.entries(OUT)) {
   } else writeFileSync(file, text);
 }
 if (stale) process.exit(1);
-if (!process.argv.includes('--check')) console.log(`${built.species.length} espèces, ${Object.keys(built.rules).length} règles`);
+if (!process.argv.includes('--check')) console.log(`${built.species.length} espèces détaillées, ${built.catalog.species.length} au catalogue, ${Object.keys(built.rules).length} règles`);
