@@ -33,6 +33,9 @@ const DATABASE_HELP = [
   `  docker run -d --rm --name captivia-check -p 5432:5432 -e POSTGRES_USER=user -e POSTGRES_PASSWORD=password -e POSTGRES_DB=${DATABASE_NAME} postgres:17-alpine`,
 ].join('\n');
 
+/** Tests rangés avec les unitaires qui écrivent dans la base : laissés au contrôle complet. */
+export const DATABASE_SPECS = ['notifications-scheduler.service.spec.ts'];
+
 /** Adresse des API simulées (frontend/e2e/support/mock-api.ts), écrite dans le build. */
 const MOCK_API = 'http://127.0.0.1:4010';
 
@@ -105,7 +108,7 @@ export function stepsOf(part, { fast = false, database = CI_DATABASE } = {}) {
     };
     const step = (name, run) => ({ name, run, cwd: 'backend', env });
     const checks = [step('Serveur : types', 'npx tsc --noEmit'), step('Serveur : lint', 'npm run lint:check')];
-    if (fast) return [[step('Serveur : client Prisma', 'npx prisma generate')], checks, [step('Serveur : tests unitaires', 'npm run test:unit')]];
+    if (fast) return [[step('Serveur : client Prisma', 'npx prisma generate')], checks, [step('Serveur : tests unitaires', `npm run test:unit -- --testPathIgnorePatterns ${DATABASE_SPECS.join(' ')}`)]];
     return [
       [step('Serveur : build', 'npm run build')],
       [...checks, step('Serveur : migrations et catalogue', 'npx prisma migrate deploy && npx prisma db seed')],
@@ -252,7 +255,7 @@ async function main() {
   console.log(`\n${results.length - failed.length} contrôle(s) sur ${results.length} réussis en ${seconds(started)}.`);
   if (failed.length > 0) console.log(`À corriger : ${failed.map(({ name }) => name).join(', ')}.`);
   if (skipped.length > 0) console.log(`Non lancés ici, la CI les fera : ${skipped.join(', ')}.`);
-  if (options.fast && failed.length === 0) console.log('Avant de pousser : npm run check, qui ajoute builds, base de données et navigateur.');
+  if (options.fast && failed.length === 0) console.log('Avant de pousser : npm run check, qui ajoute builds, tests avec base de données et navigateur.');
   if (failed.length > 0) process.exitCode = 1;
 }
 

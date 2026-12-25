@@ -1,8 +1,8 @@
 /** Tests de `npm run check` : `node --test scripts/*.test.mjs`. */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { CI_DATABASE, databaseProblem, parseArguments, partsOf, readFilters, stepsOf } from './check.mjs';
+import { CI_DATABASE, DATABASE_SPECS, databaseProblem, parseArguments, partsOf, readFilters, stepsOf } from './check.mjs';
 
 const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
 const filters = readFilters(workflow);
@@ -51,6 +51,14 @@ describe('npm run check', () => {
   it('le mode rapide ne construit rien et ne touche à aucune base', () => {
     const fast = [...names('backend', { fast: true }), ...names('frontend', { fast: true })];
     assert.ok(!fast.some((run) => /build|playwright|migrate|seed|npm test -- --runInBand/.test(run)));
+  });
+
+  it('le mode rapide n’écarte que les tests unitaires qui ouvrent la base', () => {
+    const source = new URL('../backend/src/', import.meta.url);
+    const opening = readdirSync(source, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.spec.ts') && /\.get\(PrismaService\)|new Prisma(Client|Service)\(/.test(readFileSync(new URL(file.replaceAll('\\', '/'), source), 'utf8')))
+      .map((file) => file.split(/[\\/]/).pop());
+    assert.deepEqual(opening.sort(), [...DATABASE_SPECS].sort());
   });
 
   it('refuse une option inconnue au lieu de l’ignorer', () => {
