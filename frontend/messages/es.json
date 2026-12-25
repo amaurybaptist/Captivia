@@ -1094,7 +1094,7 @@
       },
       "habitat": {
         "label": "Taller de hábitat",
-        "title": "Mira su terrario o su acuario antes de comprarlo.",
+        "title": "Mira su hábitat antes de comprarlo.",
         "body": "Elige una de las {count} especies y el tamaño del recinto: el taller dibuja el hábitat en 3D, a escala, con las temperaturas de referencia y la lista de lo que hace falta. Los parámetros vienen de fuentes citadas.",
         "cta": "Abrir el taller, sin cuenta"
       },
@@ -1964,8 +1964,8 @@
     "speciesSearchTitle": "Fichas de especies",
     "speciesSearchDescription": "Busca una especie y abre su ficha: alimentación, hábitat, comportamiento, salud y normativa, con fuentes.",
     "communityTitle": "Comunidad",
-    "habitatTitle": "Taller de hábitat: acuario y terrario en 3D",
-    "habitatDescription": "Acuario o terrario a escala en 3D, parámetros según el tamaño del recinto y lista de material, con fuentes. No hace falta cuenta.",
+    "habitatTitle": "Taller de hábitat: acuario, terrario, jaula y aviario en 3D",
+    "habitatDescription": "Acuario, terrario, jaula, aviario, recinto o estanque a escala en 3D, con tamaños publicados y lista de material con fuentes. No hace falta cuenta.",
     "readingsTitle": "Parámetros del hábitat",
     "expensesTitle": "Gastos",
     "offlineTitle": "Sin conexión",
@@ -3938,8 +3938,8 @@
   },
   "habitatStudio": {
     "title": "Taller de hábitat",
-    "lead": "Elige una especie y el tamaño de su recinto: la escena se dibuja a escala, con los parámetros de referencia y la lista de lo que hace falta.",
-    "settings": "Ajustes del recinto",
+    "lead": "Elige una especie y el tamaño de su hábitat, del acuario al aviario: la escena se dibuja a escala, con los valores que buscar y la lista de lo que hace falta.",
+    "settings": "Ajustes del hábitat",
     "source": "Fuente: {host}",
     "animal": {
       "label": "¿Para qué animal?",
@@ -3947,7 +3947,11 @@
       "unknownSpecies": "La especie de este animal todavía no está en el taller. Consulta su ficha o elige una especie parecida de la lista."
     },
     "species": {
-      "label": "Especie"
+      "label": "Especie",
+      "search": "Buscar una especie",
+      "suggestions": "Especies sugeridas",
+      "count": "{count, plural, =0 {Ninguna especie coincide.} one {1 especie sugerida} other {# especies sugeridas}}",
+      "sheet": "Leer su ficha"
     },
     "layouts": {
       "freshwater": "Acuario de agua dulce",
@@ -3955,7 +3959,11 @@
       "terrestrial": "Terrario terrestre",
       "arboreal": "Terrario arborícola",
       "paludarium": "Acuaterrario",
-      "burrowing": "Suelo para excavar"
+      "burrowing": "Suelo para excavar",
+      "pond": "Estanque",
+      "cage": "Jaula",
+      "aviary": "Aviario",
+      "enclosure": "Recinto"
     },
     "dimensions": {
       "adjust": "Medidas",
@@ -3972,11 +3980,13 @@
       "met": "Cumple el mínimo publicado",
       "comfortable": "Cumple el tamaño recomendado",
       "unknown": "Sin referencia",
-      "tooSmallDetail": "Hace falta un mínimo de {size} {count, plural, one {para un adulto} other {para un grupo de #}}.",
+      "tooSmallDetail": "Hacen falta al menos {size}{count, plural, =0 {} one { para un adulto} other { para un grupo de #}}.",
       "minimumDetail": "El tamaño recomendado es de {size}.",
-      "comfortableDetail": "Este recinto alcanza el tamaño que recomiendan las fuentes.",
+      "comfortableDetail": "Este hábitat alcanza el tamaño recomendado por las fuentes.",
       "metDetail": "Las fuentes publican un tamaño mínimo, pero ninguno recomendado. Dar más espacio sigue siendo una buena opción.",
-      "unknownDetail": "No se ha podido verificar ningún tamaño publicado para esta especie."
+      "unknownDetail": "No se ha podido verificar ningún tamaño publicado para esta especie. Las dimensiones mostradas son un ejemplo.",
+      "perAnimal": "La fuente cuenta {area} por animal.",
+      "housing": "Esta superficie cubre el refugio y su zona de salida. El pasto va aparte."
     },
     "scene": {
       "loading": "Cargando la escena",
@@ -3993,7 +4003,7 @@
       "pause": "Detener el agua",
       "play": "Animar el agua",
       "shuffle": "Otra disposición",
-      "hint": "Arrastra para girar alrededor del recinto; acércate con la rueda o con dos dedos. Toca un número y verás para qué sirve el elemento.",
+      "hint": "Arrastra para girar alrededor del hábitat; la rueda o dos dedos acercan. Toca un número para saber para qué sirve el elemento.",
       "unavailable": "La vista 3D no funciona en este dispositivo. El plano acotado muestra la misma disposición.",
       "closeDetail": "Cerrar el detalle"
     },
@@ -4002,8 +4012,8 @@
     },
     "figures": {
       "title": "{species}, {size}",
-      "population": "{min, plural, one {Un solo animal en este recinto.} other {{species}: {range} ejemplares en este recinto.}}",
-      "gross": "Volumen del recinto",
+      "population": "{min, plural, one {Un solo animal en este hábitat.} other {{species}: {range} individuos en este hábitat.}}",
+      "gross": "Volumen interior",
       "net": "Agua real",
       "weight": "Peso una vez montado",
       "floor": "Superficie del suelo",
@@ -4013,7 +4023,9 @@
       "circulation": "Movimiento del agua",
       "waterChange": "Cambio de agua",
       "uvb": "Longitud del tubo UVB",
-      "note": "Estas cantidades se calculan con el tamaño indicado y reglas publicadas. Consulta siempre las instrucciones del equipo que elijas y comprueba la carga que soporta tu mueble."
+      "note": "Estas cantidades se calculan con el tamaño indicado y reglas publicadas. Consulta siempre las instrucciones del equipo que elijas y comprueba la carga que soporta tu mueble.",
+      "drawn": "Los animales dibujados muestran la escala. La fuente no precisa cuántos pueden vivir aquí.",
+      "noteOpen": "Esta superficie sale de las dimensiones introducidas. Tu ayuntamiento puede tener sus propias normas para un refugio, una valla o un estanque."
     },
     "units": {
       "weeks": "semanas",
@@ -4030,7 +4042,7 @@
       "showInScene": "Ver el marcador {number}"
     },
     "groups": {
-      "enclosure": "Recinto",
+      "enclosure": "El hábitat",
       "heat": "Calor",
       "light": "Luz",
       "water": "Agua",
@@ -4065,7 +4077,8 @@
       "night": "Noche",
       "humidity": "Humedad del aire",
       "light": "Iluminación",
-      "sources": "Fuentes:"
+      "sources": "Fuentes:",
+      "ambient": "Temperatura"
     },
     "warnings": {
       "title": "Lo que conviene saber antes de empezar",
@@ -4233,8 +4246,8 @@
       }
     },
     "suited": {
-      "title": "¿Qué otras especies pueden vivir en este recinto?",
-      "lead": "Una sola especie a la vez: estos animales necesitan un recinto de este tamaño o más pequeño.",
+      "title": "¿Quién más puede vivir en este hábitat?",
+      "lead": "Una especie a la vez: estos animales necesitan un hábitat de este tamaño o más pequeño.",
       "none": "Ninguna otra especie del taller cabe en estas dimensiones.",
       "minimum": "tamaño mínimo",
       "together": "Antes de mezclar especies, compara su temperatura, su agua y su carácter: no basta con que haya sitio."
@@ -4243,8 +4256,8 @@
       "print": "Imprimir",
       "copy": "Copiar lista",
       "image": "Guardar imagen",
-      "heading": "{species}, recinto de {size}",
-      "copied": "La lista y el enlace a este recinto se han copiado.",
+      "heading": "{species}, hábitat de {size}",
+      "copied": "La lista y el enlace a este hábitat están copiados.",
       "copyFailed": "No se ha podido copiar. Imprime la lista o copia la dirección de la página.",
       "imageFailed": "No se ha podido guardar la imagen. Inténtalo de nuevo cuando se vea la escena.",
       "sheet": "Compartir plano y lista",
@@ -4253,7 +4266,7 @@
     "editor": {
       "start": "Editar decoración",
       "stop": "Terminar",
-      "lead": "Mueve, añade o quita elementos; el equipo técnico se adapta al tamaño del recinto.",
+      "lead": "Mueve, añade o quita elementos; el equipo técnico sigue el tamaño del hábitat.",
       "hint": "Toca un elemento de la escena y arrástralo o usa los botones.",
       "undo": "Deshacer",
       "redo": "Rehacer",
@@ -4268,9 +4281,9 @@
       "smaller": "Reducir",
       "remove": "Quitar",
       "add": "Añadir",
-      "locked": "Este equipo no se mueve: su sitio depende del tamaño del recinto.",
+      "locked": "Este equipo conserva su sitio: depende del tamaño del hábitat.",
       "overlap": "Estos elementos se solapan: {first} y {second}. Sepáralos para dejar un paso libre.",
-      "full": "El recinto ya tiene el número máximo de elementos."
+      "full": "El hábitat ya contiene el número máximo de elementos."
     },
     "projects": {
       "title": "Mis proyectos",
@@ -4505,8 +4518,89 @@
       "feeding_ledge": {
         "name": "Comedero en altura",
         "why": "El animal come donde vive, lejos del suelo."
+      },
+      "cage": {
+        "name": "Jaula",
+        "why": "Barrotes lo bastante juntos para el animal, un fondo fácil de lavar y una puerta grande."
+      },
+      "aviary": {
+        "name": "Aviario",
+        "why": "Espacio para volar o trepar, una malla sin puntas y una doble puerta contra las fugas."
+      },
+      "run": {
+        "name": "Valla del recinto",
+        "why": "A la altura del animal, sin huecos por donde pasar ni partes cortantes."
+      },
+      "pond_basin": {
+        "name": "Estanque",
+        "why": "Impermeable, con una zona lo bastante profunda y orillas por las que pueda salir un animal que caiga."
+      },
+      "terrarium_heating": {
+        "name": "Calefacción del terrario",
+        "why": "Colocada en un solo lado, deja que el animal elija su temperatura dentro de este margen."
+      },
+      "hides": {
+        "name": "Escondites",
+        "why": "Al menos uno por animal, con anchura para darse la vuelta."
+      },
+      "perches": {
+        "name": "Perchas",
+        "why": "De distintos diámetros, en los dos extremos, para dejar libre el centro."
+      },
+      "bird_bath": {
+        "name": "Bañera",
+        "why": "Agua tibia y poco profunda, que se retira al acabar el baño."
+      },
+      "sand_bath": {
+        "name": "Baño de arena",
+        "why": "Arena vendida para este uso, tamizada a menudo, para cuidar el pelaje o el plumaje."
+      },
+      "chew_toys": {
+        "name": "Para roer",
+        "why": "Madera sin tratar, de un árbol sin peligro para la especie."
+      },
+      "toys": {
+        "name": "Juguetes",
+        "why": "Altérnalos durante la semana, sin piezas pequeñas que tragar."
+      },
+      "tunnels": {
+        "name": "Túneles",
+        "why": "Con anchura para pasar sin atascarse, abiertos por los dos extremos."
+      },
+      "hay": {
+        "name": "Heno",
+        "why": "Siempre disponible, seco, en un henil donde el animal no pueda engancharse."
+      },
+      "shelves": {
+        "name": "Pisos",
+        "why": "Macizos y estables, lo bastante cercanos para que una caída no tenga importancia."
+      },
+      "shelter": {
+        "name": "Refugio",
+        "why": "Seco y resguardado del viento, con sitio para todos los animales a la vez."
+      },
+      "climbing_structure": {
+        "name": "Para trepar",
+        "why": "Bloques o plataformas estables, lejos de la valla para evitar fugas."
+      },
+      "feeder": {
+        "name": "Comedero",
+        "why": "Limpio, lejos de los excrementos, con un sitio para cada uno."
+      },
+      "pool": {
+        "name": "Zona de agua para bañarse",
+        "why": "Una entrada en pendiente suave y agua renovada a menudo."
+      },
+      "shade": {
+        "name": "Sombra",
+        "why": "Un árbol, un seto o una lona, para las horas de calor."
+      },
+      "drinker": {
+        "name": "Bebedero",
+        "why": "Agua limpia en todo momento, revisada también los días de helada."
       }
-    }
+    },
+    "invasive": "Esta especie figura en la lista de especies exóticas invasoras de la Unión Europea: su tenencia está regulada."
   },
   "learnNav": {
     "label": "Sección Especies",

@@ -64,7 +64,21 @@ const SCENE_KINDS = new Set([
   'wheel',
   'nest_box',
   'leaf_litter',
+  'perch',
+  'swing',
+  'shelf',
+  'hay_rack',
+  'feeder',
+  'shelter',
+  'tunnel',
+  'toy',
+  'sand_bath',
+  'pool',
+  'tree',
+  'climbing_frame',
 ]);
+/** Plus grand côté d'un enclos (cm), miroir de `DIMENSION_LIMIT` ; l'ancien concepteur s'arrête à 300. */
+const STUDIO_LIMIT = 10000;
 const code = (v: unknown, max: number): v is string =>
   text(v, max) && /^[a-z0-9_]+$/.test(v);
 
@@ -75,11 +89,11 @@ const fail = (): never => {
 };
 
 /** Champs communs aux deux versions : taille, variante, animal, notes. */
-function validateCommon(input: Record<string, unknown>) {
+function validateCommon(input: Record<string, unknown>, limit: number) {
   const d = input.dimensions;
   if (
     !record(d) ||
-    !['width', 'depth', 'height'].every((key) => number(d[key], 10, 300)) ||
+    !['width', 'depth', 'height'].every((key) => number(d[key], 10, limit)) ||
     !Number.isSafeInteger(input.variant) ||
     !number(input.variant, 0, 99999) ||
     !text(input.animalId, 100) ||
@@ -107,7 +121,7 @@ function validateCommon(input: Record<string, unknown>) {
 function validateStudio(
   input: Record<string, unknown>,
 ): Prisma.InputJsonObject {
-  const common = validateCommon(input);
+  const common = validateCommon(input, STUDIO_LIMIT);
   const checked = input.checked as unknown[];
   if (!code(input.speciesId, 40) || !checked.every((id) => code(id, 60)))
     return fail();
@@ -124,7 +138,7 @@ function validateStudio(
       !code(item.code, 40) ||
       !text(item.kind, 20) ||
       !SCENE_KINDS.has(item.kind) ||
-      !tuple(item.position, -5, 5) ||
+      !tuple(item.position, -STUDIO_LIMIT / 200, STUDIO_LIMIT / 200) ||
       !tuple(item.size, 0.003, 5) ||
       !number(item.rotation, -7, 7) ||
       typeof item.locked !== 'boolean' ||
@@ -172,7 +186,7 @@ export function validateHabitatSnapshot(
     !PROFILES.has(input.profileId)
   )
     return fail();
-  const common = validateCommon(input);
+  const common = validateCommon(input, 300);
   if (
     !Array.isArray(input.items) ||
     input.items.length < 1 ||

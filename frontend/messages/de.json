@@ -1094,8 +1094,8 @@
       },
       "habitat": {
         "label": "Habitatplaner",
-        "title": "Sehen Sie Terrarium oder Aquarium, bevor Sie es kaufen.",
-        "body": "Wählen Sie eine von {count} Arten und die Beckengröße: Der Planer zeichnet das Habitat in 3D und maßstabsgetreu, mit den Zieltemperaturen und einer Liste mit allem, was Sie brauchen. Die Werte stammen aus genannten Quellen.",
+        "title": "Sehen Sie sein Zuhause, bevor Sie es kaufen.",
+        "body": "Wählen Sie eine von {count} Arten und die Größe des Habitats: Der Planer zeichnet das Habitat in 3D und maßstabsgetreu, mit den Zieltemperaturen und einer Liste mit allem, was Sie brauchen. Die Werte stammen aus genannten Quellen.",
         "cta": "Planer öffnen, ohne Konto"
       },
       "more": {
@@ -1964,8 +1964,8 @@
     "speciesSearchTitle": "Artenporträts",
     "speciesSearchDescription": "Suchen Sie eine Art und öffnen Sie ihr Porträt: Ernährung, Haltung, Verhalten, Gesundheit und Rechtslage, mit Quellen.",
     "communityTitle": "Community",
-    "habitatTitle": "Habitatplaner: Aquarium und Terrarium in 3D",
-    "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar.",
+    "habitatTitle": "Habitatplaner: Aquarium, Terrarium, Käfig und Voliere in 3D",
+    "habitatDescription": "Aquarium, Terrarium, Käfig, Voliere, Gehege oder Teich maßstabsgetreu in 3D, mit veröffentlichten Größen und Materialliste mit Quellen. Ohne Konto nutzbar.",
     "readingsTitle": "Habitatwerte",
     "expensesTitle": "Ausgaben",
     "offlineTitle": "Offline",
@@ -3938,8 +3938,8 @@
   },
   "habitatStudio": {
     "title": "Habitatplaner",
-    "lead": "Wählen Sie eine Art und die Beckengröße: Sie sehen das Becken maßstabsgetreu, dazu die Zielwerte und eine Liste mit allem, was Sie brauchen.",
-    "settings": "Einstellungen zum Becken",
+    "lead": "Wählen Sie eine Art und die Größe ihres Zuhauses, vom Aquarium bis zur Voliere: Die Szene entsteht maßstabsgetreu, mit den Zielwerten und der Liste dessen, was Sie brauchen.",
+    "settings": "Einstellungen des Habitats",
     "source": "Quelle: {host}",
     "animal": {
       "label": "Für welches Tier?",
@@ -3947,7 +3947,11 @@
       "unknownSpecies": "Die Art dieses Tieres gibt es im Habitatplaner noch nicht. Wählen Sie eine ähnliche Art aus der Liste oder lesen Sie das Artenporträt."
     },
     "species": {
-      "label": "Art"
+      "label": "Art",
+      "search": "Art suchen",
+      "suggestions": "Vorgeschlagene Arten",
+      "count": "{count, plural, =0 {Keine passende Art.} one {1 Art vorgeschlagen} other {# Arten vorgeschlagen}}",
+      "sheet": "Zum Steckbrief"
     },
     "layouts": {
       "freshwater": "Süßwasseraquarium",
@@ -3955,7 +3959,11 @@
       "terrestrial": "Terrarium für Bodenbewohner",
       "arboreal": "Hochterrarium",
       "paludarium": "Aquaterrarium",
-      "burrowing": "Tiefer Bodengrund zum Graben"
+      "burrowing": "Tiefer Bodengrund zum Graben",
+      "pond": "Teich",
+      "cage": "Käfig",
+      "aviary": "Voliere",
+      "enclosure": "Gehege"
     },
     "dimensions": {
       "adjust": "Maße",
@@ -3972,11 +3980,13 @@
       "met": "Mindestgröße erreicht",
       "comfortable": "Empfohlene Größe erreicht",
       "unknown": "Kein Richtwert",
-      "tooSmallDetail": "{count, plural, one {Ein ausgewachsenes Tier braucht} other {Eine Gruppe von # Tieren braucht}} mindestens {size}.",
+      "tooSmallDetail": "Nötig sind mindestens {size}{count, plural, =0 {} one { für ein ausgewachsenes Tier} other { für eine Gruppe von #}}.",
       "minimumDetail": "Empfohlen sind {size}.",
-      "comfortableDetail": "Dieses Becken erreicht die in den Quellen empfohlene Größe.",
+      "comfortableDetail": "Dieses Habitat erreicht die von den Quellen empfohlene Größe.",
       "metDetail": "Die Quellen nennen eine Mindestgröße, aber keine empfohlene Größe. Mehr Platz ist trotzdem sinnvoll.",
-      "unknownDetail": "Für diese Art ließ sich keine veröffentlichte Größenangabe überprüfen."
+      "unknownDetail": "Für diese Art ließ sich keine veröffentlichte Größe prüfen. Die angezeigten Maße sind ein Beispiel.",
+      "perAnimal": "Die Quelle rechnet mit {area} pro Tier.",
+      "housing": "Diese Fläche umfasst Stall und Auslauf. Die Weide kommt hinzu."
     },
     "scene": {
       "loading": "Ansicht wird geladen",
@@ -3993,7 +4003,7 @@
       "pause": "Wasser anhalten",
       "play": "Wasser bewegen",
       "shuffle": "Andere Anordnung",
-      "hint": "Ziehen Sie, um das Becken zu drehen; mit dem Mausrad oder zwei Fingern zoomen Sie. Tippen Sie auf eine Nummer, um zu erfahren, wozu das Element dient.",
+      "hint": "Ziehen Sie, um das Habitat zu drehen; mit dem Mausrad oder zwei Fingern kommen Sie näher heran. Tippen Sie auf eine Nummer, um zu sehen, wozu das Element dient.",
       "unavailable": "Die 3D-Ansicht funktioniert auf diesem Gerät nicht. Der bemaßte Grundriss zeigt dieselbe Anordnung.",
       "closeDetail": "Details schließen"
     },
@@ -4002,8 +4012,8 @@
     },
     "figures": {
       "title": "{species}, {size}",
-      "population": "{min, plural, one {In dieses Becken gehört nur ein Tier.} other {{species}: {range} Tiere in diesem Becken.}}",
-      "gross": "Beckenvolumen",
+      "population": "{min, plural, one {Nur ein Tier in diesem Habitat.} other {{species}: {range} Tiere in diesem Habitat.}}",
+      "gross": "Innenvolumen",
       "net": "Tatsächliche Wassermenge",
       "weight": "Gesamtgewicht",
       "floor": "Grundfläche",
@@ -4013,7 +4023,9 @@
       "circulation": "Strömung",
       "waterChange": "Wasserwechsel",
       "uvb": "Länge der UVB-Röhre",
-      "note": "Diese Angaben ergeben sich aus der eingegebenen Größe und aus veröffentlichten Richtwerten. Beachten Sie immer die Anleitung der gewählten Geräte und die Tragfähigkeit Ihres Unterschranks."
+      "note": "Diese Angaben ergeben sich aus der eingegebenen Größe und aus veröffentlichten Richtwerten. Beachten Sie immer die Anleitung der gewählten Geräte und die Tragfähigkeit Ihres Unterschranks.",
+      "drawn": "Die gezeichneten Tiere zeigen den Maßstab. Wie viele hier leben können, gibt die Quelle nicht an.",
+      "noteOpen": "Diese Fläche ergibt sich aus den eingegebenen Maßen. Ihre Gemeinde kann eigene Regeln für Stall, Zaun oder Teich haben."
     },
     "units": {
       "weeks": "Wochen",
@@ -4030,7 +4042,7 @@
       "showInScene": "Markierung {number} zeigen"
     },
     "groups": {
-      "enclosure": "Becken",
+      "enclosure": "Das Habitat",
       "heat": "Wärme",
       "light": "Licht",
       "water": "Wasser",
@@ -4065,7 +4077,8 @@
       "night": "Nachts",
       "humidity": "Luftfeuchtigkeit",
       "light": "Beleuchtung",
-      "sources": "Quellen:"
+      "sources": "Quellen:",
+      "ambient": "Temperatur"
     },
     "warnings": {
       "title": "Das sollten Sie vorher wissen",
@@ -4233,8 +4246,8 @@
       }
     },
     "suited": {
-      "title": "Für welche anderen Arten eignet sich dieses Becken?",
-      "lead": "Jeweils nur eine Art: Diesen Tieren genügt ein Becken dieser Größe oder ein kleineres.",
+      "title": "Wer könnte noch in diesem Habitat leben?",
+      "lead": "Immer nur eine Art: Diese Tiere brauchen ein Habitat dieser Größe oder ein kleineres.",
       "none": "Für keine andere Art im Planer reichen diese Maße aus.",
       "minimum": "Mindestgröße",
       "together": "Bevor Sie Arten vergesellschaften, vergleichen Sie Temperatur, Wasserwerte und Verhalten: Platz allein genügt nicht."
@@ -4243,8 +4256,8 @@
       "print": "Drucken",
       "copy": "Liste kopieren",
       "image": "Bild speichern",
-      "heading": "{species}, Becken {size}",
-      "copied": "Die Liste und der Link zu diesem Becken sind kopiert.",
+      "heading": "{species}, Habitat {size}",
+      "copied": "Die Liste und der Link zu diesem Habitat sind kopiert.",
       "copyFailed": "Das Kopieren hat nicht geklappt. Drucken Sie die Liste aus oder kopieren Sie die Adresse der Seite.",
       "imageFailed": "Das Bild konnte nicht gespeichert werden. Versuchen Sie es erneut, sobald die Ansicht zu sehen ist.",
       "sheet": "Plan und Liste teilen",
@@ -4253,7 +4266,7 @@
     "editor": {
       "start": "Einrichtung ändern",
       "stop": "Fertig",
-      "lead": "Verschieben, ergänzen oder entfernen Sie Elemente; die Technik richtet sich nach der Größe des Beckens.",
+      "lead": "Verschieben, ergänzen oder entfernen Sie Elemente; die Technik richtet sich nach der Größe des Habitats.",
       "hint": "Tippen Sie in der Ansicht auf ein Element. Ziehen Sie es dann an die gewünschte Stelle oder nutzen Sie die Schaltflächen.",
       "undo": "Rückgängig",
       "redo": "Wiederholen",
@@ -4268,9 +4281,9 @@
       "smaller": "Verkleinern",
       "remove": "Entfernen",
       "add": "Hinzufügen",
-      "locked": "Dieses Gerät lässt sich nicht verschieben: Sein Platz hängt von der Größe des Beckens ab.",
+      "locked": "Dieses Gerät behält seinen Platz: Er hängt von der Größe des Habitats ab.",
       "overlap": "{first} und {second} überschneiden sich. Rücken Sie beides auseinander, damit ein Durchgang frei bleibt.",
-      "full": "Das Becken enthält bereits die maximale Anzahl an Elementen."
+      "full": "Das Habitat enthält bereits die maximale Anzahl an Elementen."
     },
     "projects": {
       "title": "Meine Projekte",
@@ -4505,8 +4518,89 @@
       "feeding_ledge": {
         "name": "Erhöhter Futterplatz",
         "why": "Das Tier frisst dort, wo es lebt, nicht unten am Boden."
+      },
+      "cage": {
+        "name": "Käfig",
+        "why": "Gitterstäbe im passenden Abstand für das Tier, eine leicht zu reinigende Wanne und eine große Tür."
+      },
+      "aviary": {
+        "name": "Voliere",
+        "why": "Raum zum Fliegen oder Klettern, ein Gitter ohne scharfe Enden und eine Schleuse gegen das Entwischen."
+      },
+      "run": {
+        "name": "Zaun des Geheges",
+        "why": "Hoch genug für das Tier, ohne Lücke zum Durchschlüpfen und ohne scharfe Teile."
+      },
+      "pond_basin": {
+        "name": "Teichbecken",
+        "why": "Dicht, mit einer ausreichend tiefen Zone und Rändern, über die ein hineingefallenes Tier wieder herauskommt."
+      },
+      "terrarium_heating": {
+        "name": "Terrarienheizung",
+        "why": "Nur auf einer Seite angebracht, lässt sie dem Tier die Wahl innerhalb dieser Spanne."
+      },
+      "hides": {
+        "name": "Verstecke",
+        "why": "Mindestens eines pro Tier, breit genug zum Umdrehen."
+      },
+      "perches": {
+        "name": "Sitzstangen",
+        "why": "In verschiedenen Durchmessern an beiden Enden, damit die Mitte frei bleibt."
+      },
+      "bird_bath": {
+        "name": "Badeschale",
+        "why": "Flaches, lauwarmes Wasser, das nach dem Bad wieder herauskommt."
+      },
+      "sand_bath": {
+        "name": "Sandbad",
+        "why": "Dafür verkaufter Sand, oft gesiebt, zur Pflege von Fell oder Gefieder."
+      },
+      "chew_toys": {
+        "name": "Zum Nagen",
+        "why": "Unbehandeltes Holz einer für die Art unbedenklichen Baumart."
+      },
+      "toys": {
+        "name": "Spielzeug",
+        "why": "Unter der Woche abwechseln, ohne verschluckbare Kleinteile."
+      },
+      "tunnels": {
+        "name": "Tunnel",
+        "why": "Breit genug, um nicht stecken zu bleiben, an beiden Enden offen."
+      },
+      "hay": {
+        "name": "Heu",
+        "why": "Immer verfügbar, trocken, in einer Raufe, in der das Tier nicht hängen bleibt."
+      },
+      "shelves": {
+        "name": "Etagen",
+        "why": "Durchgehend und stabil, so nah beieinander, dass ein Sturz folgenlos bleibt."
+      },
+      "shelter": {
+        "name": "Unterstand",
+        "why": "Trocken und windgeschützt, mit Platz für alle Tiere gleichzeitig."
+      },
+      "climbing_structure": {
+        "name": "Klettermöglichkeit",
+        "why": "Stabile Blöcke oder Podeste, weit weg vom Zaun, damit kein Tier entwischt."
+      },
+      "feeder": {
+        "name": "Futterstelle",
+        "why": "Sauber, abseits vom Kot, mit einem Platz für jedes Tier."
+      },
+      "pool": {
+        "name": "Wasserstelle zum Baden",
+        "why": "Ein flacher Einstieg und häufig gewechseltes Wasser."
+      },
+      "shade": {
+        "name": "Schatten",
+        "why": "Ein Baum, eine Hecke oder ein Segel für die heißen Stunden."
+      },
+      "drinker": {
+        "name": "Tränke",
+        "why": "Ständig sauberes Wasser, auch an Frosttagen kontrolliert."
       }
-    }
+    },
+    "invasive": "Diese Art steht auf der EU-Liste invasiver gebietsfremder Arten: Ihre Haltung ist gesetzlich geregelt."
   },
   "learnNav": {
     "label": "Bereich Arten",

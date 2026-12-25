@@ -1094,7 +1094,7 @@
       },
       "habitat": {
         "label": "Habitat studio",
-        "title": "See the terrarium or the aquarium before you buy it.",
+        "title": "See its home before you buy it.",
         "body": "Pick one of {count} species and the size of the enclosure: the studio draws the habitat in 3D, to scale, with the temperatures to aim for and a list of what you need. The settings come from cited sources.",
         "cta": "Open the studio, no account needed"
       },
@@ -1964,8 +1964,8 @@
     "speciesSearchTitle": "Species guides",
     "speciesSearchDescription": "Look up a species and open its guide: diet, habitat, behaviour, health and regulations, with sources.",
     "communityTitle": "Community",
-    "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
-    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
+    "habitatTitle": "Habitat studio: aquarium, terrarium, cage and aviary in 3D",
+    "habitatDescription": "Aquarium, terrarium, cage, aviary, outdoor enclosure or pond to scale in 3D, with published sizes and a sourced equipment list. No account needed.",
     "readingsTitle": "Habitat readings",
     "expensesTitle": "Expenses",
     "offlineTitle": "Offline",
@@ -3938,8 +3938,8 @@
   },
   "habitatStudio": {
     "title": "Habitat studio",
-    "lead": "Choose a species and an enclosure size. The scene is drawn to scale, with the conditions to aim for and a list of what you need.",
-    "settings": "Enclosure settings",
+    "lead": "Choose a species and the size of its home, from aquarium to aviary: the scene is drawn to scale, with the settings to aim for and the list of what you need.",
+    "settings": "Habitat settings",
     "source": "Source: {host}",
     "animal": {
       "label": "Which animal is it for?",
@@ -3947,7 +3947,11 @@
       "unknownSpecies": "This animal’s species is not in the studio yet. Choose a similar species from the list, or read this animal’s species guide."
     },
     "species": {
-      "label": "Species"
+      "label": "Species",
+      "search": "Search for a species",
+      "suggestions": "Suggested species",
+      "count": "{count, plural, =0 {No matching species.} one {1 species suggested} other {# species suggested}}",
+      "sheet": "Read its profile"
     },
     "layouts": {
       "freshwater": "Freshwater aquarium",
@@ -3955,7 +3959,11 @@
       "terrestrial": "Terrestrial terrarium",
       "arboreal": "Arboreal terrarium",
       "paludarium": "Land and water",
-      "burrowing": "Deep substrate for digging"
+      "burrowing": "Deep substrate for digging",
+      "pond": "Pond",
+      "cage": "Cage",
+      "aviary": "Aviary",
+      "enclosure": "Outdoor enclosure"
     },
     "dimensions": {
       "adjust": "Size",
@@ -3972,11 +3980,13 @@
       "met": "Meets the published minimum",
       "comfortable": "Meets the recommended size",
       "unknown": "No reference size",
-      "tooSmallDetail": "{count, plural, one {An adult needs} other {A group of # needs}} at least {size}.",
+      "tooSmallDetail": "It needs at least {size}{count, plural, =0 {} one { for one adult} other { for a group of #}}.",
       "minimumDetail": "The recommended size is {size}.",
-      "comfortableDetail": "This enclosure meets the size our sources recommend.",
+      "comfortableDetail": "This habitat reaches the size the sources recommend.",
       "metDetail": "Our sources give a minimum size but no recommended one. More space is still a good choice.",
-      "unknownDetail": "We could not verify any published size for this species."
+      "unknownDetail": "No published size could be verified for this species. The dimensions shown are an example.",
+      "perAnimal": "The source allows {area} per animal.",
+      "housing": "This area covers the shelter and its yard. Pasture comes on top."
     },
     "scene": {
       "loading": "Loading the scene",
@@ -3993,7 +4003,7 @@
       "pause": "Pause water",
       "play": "Animate water",
       "shuffle": "Shuffle layout",
-      "hint": "Drag to rotate the view; scroll or pinch to zoom. Tap a number to see what that item is for.",
+      "hint": "Drag to turn around the habitat; the wheel or two fingers zoom in. Touch a number to see what the item is for.",
       "unavailable": "The 3D view does not work on this device. The scale plan shows the same layout.",
       "closeDetail": "Close details"
     },
@@ -4002,8 +4012,8 @@
     },
     "figures": {
       "title": "{species}, {size}",
-      "population": "{min, plural, one {One animal only in this enclosure.} other {{species}: {range} animals in this enclosure.}}",
-      "gross": "Enclosure volume",
+      "population": "{min, plural, one {Just one animal in this habitat.} other {{species}: {range} animals in this habitat.}}",
+      "gross": "Inside volume",
       "net": "Actual water volume",
       "weight": "Weight when set up",
       "floor": "Floor area",
@@ -4013,7 +4023,9 @@
       "circulation": "Water movement",
       "waterChange": "Water change",
       "uvb": "UVB tube length",
-      "note": "These figures are based on the size you entered and on published guidelines. Always check the instructions for the equipment you choose and the load your furniture can carry."
+      "note": "These figures are based on the size you entered and on published guidelines. Always check the instructions for the equipment you choose and the load your furniture can carry.",
+      "drawn": "The animals drawn show the scale. The source does not say how many can live here.",
+      "noteOpen": "This area comes from the dimensions entered. Your local council may have its own rules for a shelter, a fence or a pond."
     },
     "units": {
       "weeks": "weeks",
@@ -4030,7 +4042,7 @@
       "showInScene": "Show marker {number}"
     },
     "groups": {
-      "enclosure": "The enclosure",
+      "enclosure": "The habitat",
       "heat": "Heating",
       "light": "Lighting",
       "water": "Water",
@@ -4065,7 +4077,8 @@
       "night": "Night",
       "humidity": "Humidity",
       "light": "Lighting",
-      "sources": "Sources:"
+      "sources": "Sources:",
+      "ambient": "Temperature"
     },
     "warnings": {
       "title": "What to know before you start",
@@ -4233,8 +4246,8 @@
       }
     },
     "suited": {
-      "title": "What other species would this enclosure suit?",
-      "lead": "One species at a time: each of these needs an enclosure this size or smaller.",
+      "title": "Who else could live in this habitat?",
+      "lead": "One species at a time: these animals need a habitat this size or smaller.",
       "none": "No other species in the studio fits these dimensions.",
       "minimum": "minimum size",
       "together": "Before mixing species, compare their temperature range, water needs and temperament. Space alone is not enough."
@@ -4243,8 +4256,8 @@
       "print": "Print",
       "copy": "Copy list",
       "image": "Save image",
-      "heading": "{species}, {size} enclosure",
-      "copied": "The list and a link to this enclosure have been copied.",
+      "heading": "{species}, {size} habitat",
+      "copied": "The list and the link to this habitat are copied.",
       "copyFailed": "The list could not be copied. Print it, or copy the page address.",
       "imageFailed": "The image could not be saved. Try again once the scene has loaded.",
       "sheet": "Share plan and list",
@@ -4253,7 +4266,7 @@
     "editor": {
       "start": "Edit layout",
       "stop": "Done",
-      "lead": "Move, add or remove items. The equipment adjusts to the size of the enclosure.",
+      "lead": "Move, add or remove items; the technical equipment follows the size of the habitat.",
       "hint": "Tap an item in the scene, then drag it or use the buttons.",
       "undo": "Undo",
       "redo": "Redo",
@@ -4268,9 +4281,9 @@
       "smaller": "Make smaller",
       "remove": "Remove",
       "add": "Add",
-      "locked": "This equipment stays in place: its position depends on the size of the enclosure.",
+      "locked": "This equipment keeps its place: it depends on the size of the habitat.",
       "overlap": "{first} and {second} overlap. Move them apart to leave room to get through.",
-      "full": "The enclosure already has the maximum number of items."
+      "full": "The habitat already holds the maximum number of items."
     },
     "projects": {
       "title": "My projects",
@@ -4505,8 +4518,89 @@
       "feeding_ledge": {
         "name": "Raised feeding ledge",
         "why": "The animal eats where it lives, well above the ground."
+      },
+      "cage": {
+        "name": "Cage",
+        "why": "Bars close enough for the animal, a base that washes easily and a wide door."
+      },
+      "aviary": {
+        "name": "Aviary",
+        "why": "Room to fly or climb, mesh with no sharp ends and a double door against escapes."
+      },
+      "run": {
+        "name": "Enclosure fence",
+        "why": "High enough for the animal, with no gap to slip through and nothing sharp."
+      },
+      "pond_basin": {
+        "name": "Pond",
+        "why": "Watertight, with a zone deep enough and edges a fallen animal can climb out of."
+      },
+      "terrarium_heating": {
+        "name": "Terrarium heating",
+        "why": "Placed on one side only, it lets the animal choose its temperature within this range."
+      },
+      "hides": {
+        "name": "Hides",
+        "why": "At least one per animal, wide enough to turn around in."
+      },
+      "perches": {
+        "name": "Perches",
+        "why": "In different diameters, at both ends, so the middle stays clear."
+      },
+      "bird_bath": {
+        "name": "Bird bath",
+        "why": "Shallow, lukewarm water, taken away once the bath is over."
+      },
+      "sand_bath": {
+        "name": "Sand bath",
+        "why": "Sand sold for this purpose, sieved often, to keep fur or feathers in good order."
+      },
+      "chew_toys": {
+        "name": "Things to chew",
+        "why": "Untreated wood, from a tree that is safe for the species."
+      },
+      "toys": {
+        "name": "Toys",
+        "why": "Rotate them through the week, with no small part to swallow."
+      },
+      "tunnels": {
+        "name": "Tunnels",
+        "why": "Wide enough to pass through without getting stuck, open at both ends."
+      },
+      "hay": {
+        "name": "Hay",
+        "why": "Always available, kept dry, in a rack the animal cannot get caught in."
+      },
+      "shelves": {
+        "name": "Shelves",
+        "why": "Solid and steady, close enough together that a fall does no harm."
+      },
+      "shelter": {
+        "name": "Shelter",
+        "why": "Dry and out of the wind, with room for every animal at once."
+      },
+      "climbing_structure": {
+        "name": "Something to climb",
+        "why": "Steady blocks or platforms, away from the fence to prevent escapes."
+      },
+      "feeder": {
+        "name": "Feeder",
+        "why": "Kept clean, away from droppings, with a place for everyone."
+      },
+      "pool": {
+        "name": "Water to bathe in",
+        "why": "A gentle slope to get in, and water changed often."
+      },
+      "shade": {
+        "name": "Shade",
+        "why": "A tree, a hedge or a canvas, for the hot hours."
+      },
+      "drinker": {
+        "name": "Water trough",
+        "why": "Clean water at all times, checked on frosty days too."
       }
-    }
+    },
+    "invasive": "This species is on the European Union list of invasive alien species: keeping it is regulated."
   },
   "learnNav": {
     "label": "Species section",

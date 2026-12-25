@@ -4,7 +4,7 @@
  */
 import { clampItem } from './layout';
 import { clampDimension, validDimensions } from './sizing';
-import type { Dimensions, SceneItem, SceneKind, Vec3 } from './types';
+import { DIMENSION_LIMIT, type Dimensions, type SceneItem, type SceneKind, type Vec3 } from './types';
 
 export const SNAPSHOT_VERSION = 3;
 export const MAX_ITEMS = 80;
@@ -25,7 +25,10 @@ export interface HabitatSnapshot {
 const KINDS = new Set<SceneKind>([
   'rock', 'live_rock', 'driftwood', 'branch', 'ribbon_plant', 'stem_plant', 'broad_plant', 'fern', 'moss', 'floating_plant', 'cork_hide', 'cave',
   'cork_panel', 'dish', 'ledge', 'platform', 'heater', 'filter', 'pump', 'skimmer', 'lamp', 'uvb', 'led', 'probe', 'mister', 'wheel', 'nest_box', 'leaf_litter',
+  'perch', 'swing', 'shelf', 'hay_rack', 'feeder', 'shelter', 'tunnel', 'toy', 'sand_bath', 'pool', 'tree', 'climbing_frame',
 ]);
+/** Demi-côté du plus grand enclos, en mètres. */
+const REACH = DIMENSION_LIMIT / 200;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const finite = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
@@ -40,7 +43,7 @@ function parseItem(input: unknown): SceneItem | null {
   if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(id)) return null;
   if (typeof code !== 'string' || !/^[a-z0-9_]{1,40}$/.test(code)) return null;
   if (typeof kind !== 'string' || !KINDS.has(kind as SceneKind)) return null;
-  if (!vec3(position, -5, 5) || !vec3(size, 0.003, 5) || !finite(rotation, -7, 7)) return null;
+  if (!vec3(position, -REACH, REACH) || !vec3(size, 0.003, 5) || !finite(rotation, -7, 7)) return null;
   if (typeof locked !== 'boolean' || typeof custom !== 'boolean') return null;
   return { id, code, kind: kind as SceneKind, position: [...position] as Vec3, size: [...size] as Vec3, rotation, locked, custom };
 }
@@ -103,7 +106,7 @@ export function fromQuery(params: Pick<URLSearchParams, 'get'>, knownSpecies: Re
   return {
     speciesId,
     dimensions: sides.every((n) => Number.isFinite(n) && n > 0)
-      ? { width: clampDimension(sides[0]), depth: clampDimension(sides[1]), height: clampDimension(sides[2]) }
+      ? { width: clampDimension(sides[0], DIMENSION_LIMIT), depth: clampDimension(sides[1], DIMENSION_LIMIT), height: clampDimension(sides[2], DIMENSION_LIMIT) }
       : null,
     variant: Number.isSafeInteger(variant) && variant >= 0 && variant <= 99999 ? variant : 0,
   };

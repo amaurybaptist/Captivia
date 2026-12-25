@@ -17,15 +17,16 @@ import { fileSlug, saveOrShareFile } from '@/lib/save-file';
 import { webPageUrl } from '@/lib/site-url';
 import { storedChecks, workshopChecksKey, writeChecks } from '@/lib/guide-checks';
 import { placeOfHabitat } from '@/lib/place';
-import { habitatSpeciesId } from '@/lib/habitat/studio/match';
+import { studioSpeciesId } from '@/lib/habitat/studio/match';
 import { buildChecklist } from '@/lib/habitat/studio/checklist';
 import { HABITAT_CSS, habitatBodyHtml } from '@/lib/habitat/studio/printable';
 import { DECOR_CATALOG, buildScene, clampItem, groundHeight, overlaps } from '@/lib/habitat/studio/layout';
 import { readDraft, writeDraft } from '@/lib/habitat/studio/projects';
-import { fitOf, isAquatic, speciesFitting, startingDimensions } from '@/lib/habitat/studio/sizing';
+import { drawnAnimals, fitOf, heatSource, isOpenAir, speciesFitting, startingDimensions } from '@/lib/habitat/studio/sizing';
 import { MAX_ITEMS, fromQuery, newSnapshot, toQuery, type HabitatSnapshot } from '@/lib/habitat/studio/snapshot';
-import { HABITAT_RULES, HABITAT_SPECIES, HABITAT_SPECIES_IDS, getHabitatSpecies, habitatSpeciesName } from '@/lib/habitat/studio/species';
-import { CHECKLIST_GROUPS, type Dimensions, type SceneItem, type Vec3 } from '@/lib/habitat/studio/types';
+import { STUDIO_SPECIES, STUDIO_SPECIES_IDS, getStudioSpecies } from '@/lib/habitat/studio/catalog';
+import { HABITAT_RULES, habitatSpeciesName } from '@/lib/habitat/studio/species';
+import { CHECKLIST_GROUPS, type Dimensions, type HabitatLayout, type SceneItem, type Vec3 } from '@/lib/habitat/studio/types';
 import { SceneLoading, webglAvailable } from './SceneLoading';
 import { BuyNote } from '@/components/shop/BuyLinks';
 import { studioAisle } from '@/lib/shop/terms';
@@ -47,13 +48,17 @@ const StudioScene = dynamic(() => import('./StudioScene'), { ssr: false, loading
 const MARKER_ORDER = [
   'heat_lamp', 'uvb', 'basking_platform', 'hide_warm', 'hide_humid', 'hide_cool', 'heater', 'filter', 'circulation_pump', 'skimmer', 'led', 'climbing_branches', 'cork_bark',
   'live_rock', 'driftwood', 'caves', 'smooth_rocks', 'live_plants', 'vertical_cover', 'floating_plants', 'moss', 'misting', 'feeding_ledge', 'wheel', 'nest_box', 'water_dish',
-  'large_water_area', 'leaf_litter', 'thermometer', 'hygrometer',
+  'large_water_area', 'leaf_litter',
+  'terrarium_heating', 'shelter', 'hides', 'perches', 'pool', 'hay', 'feeder', 'drinker', 'shelves', 'tunnels', 'climbing_structure', 'sand_bath', 'bird_bath', 'toys', 'chew_toys', 'shade',
+  'thermometer', 'hygrometer',
 ];
+/** Habitats qui se comparent : une cage ne remplace pas un aquarium. */
+const COMPARABLE: HabitatLayout[][] = [['freshwater', 'marine', 'paludarium'], ['terrestrial', 'arboreal', 'burrowing'], ['cage'], ['aviary'], ['enclosure'], ['pond']];
 const DEFAULT_SPECIES = 'betta';
 const HISTORY_LIMIT = 40;
 
 function initialSnapshot(): HabitatSnapshot {
-  const species = getHabitatSpecies(DEFAULT_SPECIES) ?? HABITAT_SPECIES[0];
+  const species = getStudioSpecies(DEFAULT_SPECIES) ?? STUDIO_SPECIES[0];
   return newSnapshot(species.id, startingDimensions(species));
 }
 
@@ -101,7 +106,7 @@ export default function HabitatStudio() {
   const stage = useRef<HTMLElement>(null);
   const wantedAnimal = params.get('animal');
 
-  const species = getHabitatSpecies(snapshot.speciesId) ?? HABITAT_SPECIES[0];
+  const species = getStudioSpecies(snapshot.speciesId) ?? STUDIO_SPECIES[0];
   const { dimensions } = snapshot;
 
   // Première ouverture : le lien partagé d'abord, sinon la dernière cuve ouverte sur cet appareil.
@@ -109,10 +114,10 @@ export default function HabitatStudio() {
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
-      const shared = fromQuery(params, HABITAT_SPECIES_IDS);
+      const shared = fromQuery(params, STUDIO_SPECIES_IDS);
       const draft = readDraft();
       if (shared) {
-        const chosen = getHabitatSpecies(shared.speciesId)!;
+        const chosen = getStudioSpecies(shared.speciesId)!;
         const same = draft && draft.speciesId === shared.speciesId && !shared.dimensions ? draft : null;
         setSnapshot(withChecks(same ?? { ...newSnapshot(chosen.id, shared.dimensions ?? startingDimensions(chosen)), variant: shared.variant }));
       } else if (draft) setSnapshot(withChecks(draft));
@@ -149,7 +154,7 @@ export default function HabitatStudio() {
       const sheets = await Promise.all(
         ids.map(async (id) => {
           const sheet = (await api.getSpecies(String(id)).catch(() => null)) as { canonicalName?: string; scientificName?: string; profile?: { scientificName?: string } } | null;
-          return [id, habitatSpeciesId(sheet?.profile?.scientificName ?? sheet?.canonicalName ?? sheet?.scientificName)] as const;
+          return [id, studioSpeciesId(sheet?.profile?.scientificName ?? sheet?.canonicalName ?? sheet?.scientificName)] as const;
         }),
       );
       if (cancelled) return;
@@ -162,7 +167,7 @@ export default function HabitatStudio() {
       const wanted = known.find((animal) => animal.id === wantedAnimal);
       if (wanted) {
         setSnapshot((previous) =>
-          previous.speciesId === wanted.speciesId ? { ...previous, animalId: wanted.id } : withChecks(newSnapshot(wanted.speciesId, startingDimensions(getHabitatSpecies(wanted.speciesId)!), wanted.id)),
+          previous.speciesId === wanted.speciesId ? { ...previous, animalId: wanted.id } : withChecks(newSnapshot(wanted.speciesId, startingDimensions(getStudioSpecies(wanted.speciesId)!), wanted.id)),
         );
       } else if (wantedAnimal && mine.some((animal) => animal.id === wantedAnimal)) setNotice(t('animal.unknownSpecies'));
     })().catch(() => {
@@ -184,7 +189,7 @@ export default function HabitatStudio() {
 
   const chooseSpecies = useCallback(
     (id: string, options: { keepSize?: boolean; animalId?: string } = {}) => {
-      const next = getHabitatSpecies(id);
+      const next = getStudioSpecies(id);
       if (!next) return;
       setSnapshot((previous) => ({ ...withChecks(newSnapshot(id, options.keepSize ? previous.dimensions : startingDimensions(next), options.animalId ?? '')), notes: previous.notes }));
       setPast([]);
@@ -226,6 +231,7 @@ export default function HabitatStudio() {
     const z = dimensions.depth / 100;
     const mirror = snapshot.variant % 2 === 0 ? 1 : -1;
     const { air, water } = species;
+    const ambient = species.catalog?.ambient;
     const list: SceneTag[] = [];
     const hasBasking = air && (air.baskingMin !== null || air.baskingMax !== null);
     const warm = hasBasking ? formatNeed(locale, air.baskingMin, air.baskingMax, '°C') : formatNeed(locale, air?.warmMin, air?.warmMax, '°C');
@@ -233,6 +239,7 @@ export default function HabitatStudio() {
       if (text) list.push({ id, text, position, tone });
     };
     if (sizing.waterLevelCm !== null) add('water', formatNeed(locale, water?.tempMin, water?.tempMax, '°C'), [0, (sizing.waterLevelCm / 100) * 0.62, z / 2], 'water');
+    if (ambient) add('ambient', formatNeed(locale, ambient.min, ambient.max, '°C'), [-w * 0.31 * mirror, h * 0.74, z * 0.2], heatSource(species) === 'range' ? 'warm' : 'neutral');
     add('basking', warm, [-w * 0.31 * mirror, h * 0.74, z * 0.2], 'warm');
     add('cool', formatNeed(locale, air?.coolMin, air?.coolMax, '°C'), [w * 0.33 * mirror, h * 0.74, z * 0.2], 'cool');
     add('humidity', formatNeed(locale, air?.humidityMin, air?.humidityMax, '%'), [w * 0.02, h * 0.9, -z * 0.3], 'neutral');
@@ -240,7 +247,10 @@ export default function HabitatStudio() {
   }, [dimensions, locale, sizing.waterLevelCm, snapshot.variant, species]);
 
   const nf = useMemo(() => new Intl.NumberFormat(locale), [locale]);
-  const measures = { width: `${nf.format(dimensions.width)} cm`, depth: `${nf.format(dimensions.depth)} cm`, height: `${nf.format(dimensions.height)} cm` };
+  // Au-delà de trois mètres, un côté se lit mieux en mètres.
+  const side = (cm: number) => (cm > 300 ? `${nf.format(cm / 100)} m` : `${nf.format(cm)} cm`);
+  const measures = { width: side(dimensions.width), depth: side(dimensions.depth), height: side(dimensions.height) };
+  const open = isOpenAir(species);
   const name = habitatSpeciesName(species, locale);
   const fit = fitOf(species, dimensions);
   const selected = items.find((item) => item.id === active) ?? null;
@@ -250,11 +260,11 @@ export default function HabitatStudio() {
   const overlapping = useMemo(() => (snapshot.items ? overlaps(items) : []), [items, snapshot.items]);
 
   const figures = [
-    { key: 'gross', value: formatQuantity(locale, { min: sizing.grossLitres, max: sizing.grossLitres, unit: 'L' }) },
+    ...(open ? [] : [{ key: 'gross', value: formatQuantity(locale, { min: sizing.grossLitres, max: sizing.grossLitres, unit: 'L' }) }]),
     ...(sizing.netLitres !== null ? [{ key: 'net', value: formatQuantity(locale, { min: sizing.netLitres, max: sizing.netLitres, unit: 'L' }) }] : []),
     ...(sizing.totalWeightKg ? [{ key: 'weight', value: formatQuantity(locale, sizing.totalWeightKg) }] : []),
     ...(sizing.waterLevelCm === null ? [{ key: 'floor', value: `${nf.format(sizing.floorCm2 / 10000)} m²` }] : []),
-    ...(sizing.substrateLitres > 0 ? [{ key: 'substrate', value: `${formatQuantity(locale, { min: sizing.substrateCm, max: sizing.substrateCm, unit: 'cm' })} · ${formatQuantity(locale, { min: sizing.substrateLitres, max: sizing.substrateLitres, unit: 'L' })}` }] : []),
+    ...(sizing.substrateLitres > 0 && (!species.catalog || species.substrate.depthMinCm !== null) ? [{ key: 'substrate', value: `${formatQuantity(locale, { min: sizing.substrateCm, max: sizing.substrateCm, unit: 'cm' })} · ${formatQuantity(locale, { min: sizing.substrateLitres, max: sizing.substrateLitres, unit: 'L' })}` }] : []),
     ...(sizing.heaterWatts && species.water?.heater === 'required' ? [{ key: 'heater', value: formatQuantity(locale, sizing.heaterWatts) }] : []),
     ...(sizing.filterLitresPerHour ? [{ key: 'filter', value: formatQuantity(locale, sizing.filterLitresPerHour) }] : []),
     ...(sizing.circulationLitresPerHour ? [{ key: 'circulation', value: formatQuantity(locale, sizing.circulationLitresPerHour) }] : []),
@@ -263,7 +273,9 @@ export default function HabitatStudio() {
   ];
   const conditions = conditionRows(locale, species, sizing.lightHours, t('units.hoursPerDay'));
   const suited = useMemo(
-    () => speciesFitting(HABITAT_SPECIES, dimensions, isAquatic(species) ? ['freshwater', 'marine', 'paludarium'] : ['terrestrial', 'arboreal', 'burrowing']).filter((s) => s.id !== species.id),
+    () => speciesFitting(STUDIO_SPECIES, dimensions, COMPARABLE.find((layouts) => layouts.includes(species.layout)))
+        // En plein air, un canari ne se compare pas à un hamster.
+        .filter((s) => s.id !== species.id && (!isOpenAir(species) || s.group === species.group)).slice(0, 24),
     [dimensions, species],
   );
 
@@ -390,7 +402,7 @@ export default function HabitatStudio() {
                     onMove={premium && editing ? (id, position) => { const item = items.find((entry) => entry.id === id); if (item) editItem({ ...item, position }, false); } : undefined}
                     view={view}
                     animate={animate}
-                    animals={Math.min(population?.min ?? 1, 12)}
+                    animals={drawnAnimals(species, sizing)}
                     onCapture={keepCapture}
                     onFailure={() => {
                       setSceneFailed(true);
@@ -528,8 +540,19 @@ export default function HabitatStudio() {
             }}
             onDimensions={setDimensions}
           />
+          {species.catalog ? (
+            <Link href={`/species/${species.catalog.sheetId}`} className="mt-3 inline-flex min-h-11 items-center font-medium text-accent-text">
+              {t('species.sheet')}
+            </Link>
+          ) : null}
         </aside>
       </div>
+
+      {species.catalog?.euInvasive ? (
+        <Alert severity="warning" title={t('invasive')}>
+          <ExternalLink href={species.catalog.euInvasive}>{sourceHost(species.catalog.euInvasive)}</ExternalLink>
+        </Alert>
+      ) : null}
 
       {notice ? (
         <p role="status" className="noprint m-0 rounded-control bg-sunken px-4 py-3 text-ui text-ink">
@@ -542,7 +565,7 @@ export default function HabitatStudio() {
           level={2}
           id="habitat-figures"
           title={t('figures.title', { species: name, size: formatDimensions(locale, dimensions) })}
-          description={population ? t('figures.population', { species: name, min: population.min, max: population.max, range: formatQuantity(locale, population, '').trim() }) : undefined}
+          description={population ? t('figures.population', { species: name, min: population.min, max: population.max, range: formatQuantity(locale, population, '').trim() }) : species.catalog ? t('figures.drawn') : undefined}
         />
         <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-4">
           {figures.map(({ key, value }) => (
@@ -552,7 +575,7 @@ export default function HabitatStudio() {
             </div>
           ))}
         </dl>
-        <p className="m-0 max-w-[68ch] text-ui text-ink-2">{t('figures.note')}</p>
+        <p className="m-0 max-w-[68ch] text-ui text-ink-2">{t(species.layout === 'enclosure' || species.layout === 'aviary' || species.layout === 'pond' ? 'figures.noteOpen' : 'figures.note')}</p>
       </section>
 
       <section aria-labelledby="habitat-list" className="grid gap-6">

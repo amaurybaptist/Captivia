@@ -4,6 +4,7 @@
  * (`content/habitat/rules.json`) : sans règle, la valeur n'est pas calculée, donc pas affichée.
  */
 import {
+  DIMENSION_LIMIT,
   DIMENSION_MAX,
   DIMENSION_MIN,
   type Dimensions,
@@ -47,9 +48,12 @@ const DRAWN_SUBSTRATE_CM = 4;
 
 /**
  * Chaleur à prévoir hors de l'eau : `lamp` quand l'espèce a un point chaud (ou un reptile un côté chaud),
- * `room` quand il suffit de tenir la pièce, ou un appoint, dans une plage ; `null` sinon.
+ * `room` quand il suffit de tenir la pièce, ou un appoint, dans une plage ; `range` quand la source d'un reptile
+ * ne publie qu'une plage d'ensemble ; `null` sinon.
  */
-export function heatSource({ air, group }: HabitatSpecies): 'lamp' | 'room' | null {
+export function heatSource({ air, group, catalog }: HabitatSpecies): 'lamp' | 'room' | 'range' | null {
+  if (catalog?.ambient && group === 'reptile') return 'range';
+  if (catalog?.ambient && (group === 'amphibian' || group === 'invertebrate')) return 'room';
   if (!air || group === 'mammal' || group === 'fish') return null;
   if (air.baskingMin !== null || air.baskingMax !== null) return 'lamp';
   if (air.warmMin === null) return null;
@@ -57,7 +61,24 @@ export function heatSource({ air, group }: HabitatSpecies): 'lamp' | 'room' | nu
 }
 
 export const isAquatic = (species: Pick<HabitatSpecies, 'layout'>) =>
-  species.layout === 'freshwater' || species.layout === 'marine';
+  species.layout === 'freshwater' || species.layout === 'marine' || species.layout === 'pond';
+/** Barreaux, grillage ou clôture : ni vitre, ni volume en litres. */
+export const isOpenAir = (species: Pick<HabitatSpecies, 'layout'>) =>
+  species.layout === 'cage' || species.layout === 'aviary' || species.layout === 'enclosure';
+
+/** Plus grand côté proposé par les curseurs ; une taille publiée plus grande repousse la borne. */
+const MAX_SIDES: Partial<Record<HabitatSpecies['layout'], Dimensions>> = {
+  pond: { width: 1000, depth: 1000, height: 250 },
+  aviary: { width: 1500, depth: 1000, height: 400 },
+  enclosure: { width: 5000, depth: 5000, height: 250 },
+};
+export function maxSide(species: Pick<HabitatSpecies, 'layout' | 'minimum' | 'recommended'>, side: keyof Dimensions): number {
+  const usual = MAX_SIDES[species.layout]?.[side] ?? (side === 'width' ? DIMENSION_MAX : 200);
+  // Une surface sans côtés (un hectare pour des daims) : le carré correspondant.
+  const floor = side === 'height' ? 0 : Math.sqrt(species.minimum?.floorCm2 ?? 0);
+  const published = Math.max(species.minimum?.[side] ?? 0, species.recommended?.[side] ?? 0, floor);
+  return Math.min(DIMENSION_LIMIT, Math.max(usual, Math.ceil((published * 1.5) / 10) * 10));
+}
 /** Vrai si l'habitat contient un vrai volume d'eau à chauffer et à filtrer. */
 export const holdsWater = (species: Pick<HabitatSpecies, 'layout' | 'water'>) =>
   isAquatic(species) || (species.layout === 'paludarium' && species.water !== null);
@@ -65,12 +86,12 @@ export const holdsWater = (species: Pick<HabitatSpecies, 'layout' | 'water'>) =>
 export const grossLitres = ({ width, depth, height }: Dimensions) => (width * depth * height) / 1000;
 
 export function validDimensions(d: Dimensions): boolean {
-  return [d.width, d.depth, d.height].every((n) => Number.isFinite(n) && n >= DIMENSION_MIN && n <= DIMENSION_MAX);
+  return [d.width, d.depth, d.height].every((n) => Number.isFinite(n) && n >= DIMENSION_MIN && n <= DIMENSION_LIMIT);
 }
 
-export function clampDimension(value: number): number {
+export function clampDimension(value: number, max = DIMENSION_MAX): number {
   if (!Number.isFinite(value)) return DIMENSION_MIN;
-  return Math.min(DIMENSION_MAX, Math.max(DIMENSION_MIN, Math.round(value)));
+  return Math.min(max, Math.max(DIMENSION_MIN, Math.round(value)));
 }
 
 function range(rule: SizingRule | undefined, unit: Quantity['unit'], factor = 1): Quantity | null {
@@ -90,11 +111,12 @@ export function meetsReference(d: Dimensions, reference: SizeReference): boolean
   ] as const;
   if (sides.some(([value, wanted]) => wanted !== null && value + 0.5 < wanted)) return false;
   if (reference.litres !== null && grossLitres(d) + 0.5 < reference.litres) return false;
+  if (reference.floorCm2 && d.width * d.depth + 1 < reference.floorCm2) return false;
   return true;
 }
 
 const hasData = (reference: SizeReference | null): reference is SizeReference =>
-  reference !== null && [reference.width, reference.depth, reference.height, reference.litres].some((v) => v !== null);
+  reference !== null && [reference.width, reference.depth, reference.height, reference.litres, reference.floorCm2 ?? null].some((v) => v !== null);
 
 export function fitOf(species: HabitatSpecies, d: Dimensions): Fit {
   if (!hasData(species.minimum)) return 'unknown';
@@ -115,24 +137,52 @@ const COMMON_TANKS: Dimensions[] = [
   { width: 200, depth: 60, height: 60 },
 ];
 
+/** Côtés dessinés quand la source n'en dit rien : une mise en scène, jamais un conseil (le verdict reste « pas de référence »). */
+function drawnDimensions({ layout, group, adultLengthCm }: HabitatSpecies): Dimensions {
+  const body = adultLengthCm?.max ?? 20;
+  if (layout === 'cage') return group === 'bird' ? { width: Math.max(80, body * 4), depth: Math.max(50, body * 2.5), height: Math.max(60, body * 3) } : { width: 100, depth: 50, height: 60 };
+  if (layout === 'aviary') return { width: Math.max(200, body * 7), depth: Math.max(100, body * 4), height: 200 };
+  if (layout === 'enclosure') return { width: Math.max(150, body * 7), depth: Math.max(100, body * 5), height: group === 'reptile' ? Math.max(50, body * 0.8) : Math.min(200, Math.max(100, body * 1.1)) };
+  if (layout === 'pond') return { width: 300, depth: 200, height: 120 };
+  return { width: 80, depth: 40, height: 45 };
+}
+
 /** Des dimensions concrètes qui satisfont la référence (côtés manquants complétés). */
-export function dimensionsFor(reference: SizeReference | null): Dimensions {
-  if (!hasData(reference)) return { width: 80, depth: 40, height: 45 };
-  const base =
-    COMMON_TANKS.find((tank) => meetsReference(tank, reference)) ?? COMMON_TANKS[COMMON_TANKS.length - 1];
+export function dimensionsFor(reference: SizeReference | null, species?: HabitatSpecies): Dimensions {
+  const open = species && (isOpenAir(species) || species.layout === 'pond');
+  if (!hasData(reference)) return species && open ? rounded(drawnDimensions(species), species) : { width: 80, depth: 40, height: 45 };
+  const drawn = species && open ? drawnDimensions(species) : null;
+  const base = drawn ?? COMMON_TANKS.find((tank) => meetsReference(tank, reference)) ?? COMMON_TANKS[COMMON_TANKS.length - 1];
   const d: Dimensions = {
     width: reference.width ?? base.width,
     depth: reference.depth ?? Math.min(base.depth, reference.width ?? base.depth),
     height: reference.height ?? base.height,
   };
+  // Une surface sans côtés : un rectangle deux fois plus long que large, une fois et demie en plein air.
+  if (reference.floorCm2 && reference.width === null) {
+    d.width = Math.min(species ? maxSide(species, 'width') : DIMENSION_LIMIT, Math.ceil(Math.sqrt(reference.floorCm2 * (open ? 1.5 : 2)) / 5) * 5);
+    d.depth = Math.ceil(reference.floorCm2 / d.width);
+  }
   // Un volume publié avec des côtés trop petits (cuve plus haute, par exemple) : on allonge.
   if (reference.litres !== null && grossLitres(d) < reference.litres) {
     d.width = Math.ceil((reference.litres * 1000) / (d.depth * d.height) / 5) * 5;
   }
-  return { width: clampDimension(d.width), depth: clampDimension(d.depth), height: clampDimension(d.height) };
+  return rounded(d, species);
 }
 
-export const startingDimensions = (species: HabitatSpecies) => dimensionsFor(species.recommended ?? species.minimum);
+const rounded = (d: Dimensions, species?: HabitatSpecies): Dimensions => {
+  const max = (side: keyof Dimensions) => (species ? Math.max(DIMENSION_MAX, maxSide(species, side)) : DIMENSION_LIMIT);
+  return { width: clampDimension(d.width, max('width')), depth: clampDimension(d.depth, max('depth')), height: clampDimension(d.height, max('height')) };
+};
+
+/** Taille d'ouverture : la conseillée, sinon la minimale, pour l'effectif courant quand la surface vaut par animal. */
+export function startingDimensions(species: HabitatSpecies): Dimensions {
+  const reference = species.recommended ?? species.minimum;
+  const each = species.extraPerAnimal?.floorCm2;
+  const animals = species.catalog?.drawnCount ?? 1;
+  if (!reference?.floorCm2 || !each) return dimensionsFor(reference, species);
+  return dimensionsFor({ ...reference, floorCm2: reference.floorCm2 + each * Math.max(0, animals - reference.forCount) }, species);
+}
 
 /** Les espèces dont la taille publiée tient dans cette cuve, les mieux logées d'abord. */
 export function speciesFitting(all: HabitatSpecies[], d: Dimensions, layouts?: HabitatSpecies['layout'][]): HabitatSpecies[] {
@@ -149,6 +199,8 @@ const SAND_TYPES = new Set(['sand', 'topsoil_sand']);
 const GRAVEL_TYPES = new Set(['fine_gravel']);
 
 function substrateDepth(species: HabitatSpecies, d: Dimensions, rules: RuleSet): number {
+  // Cage à oiseaux, volière, enclos et bassin dessinent leur propre sol.
+  if (species.layout === 'pond' || species.layout === 'aviary' || species.layout === 'enclosure' || (species.layout === 'cage' && species.group === 'bird')) return 0;
   const published = species.substrate.depthMinCm;
   if (published !== null) return Math.min(published, d.height * 0.6);
   if (species.substrate.types[0] === 'bare') return 0;
@@ -159,12 +211,16 @@ function substrateDepth(species: HabitatSpecies, d: Dimensions, rules: RuleSet):
 function population(species: HabitatSpecies, d: Dimensions): Quantity | null {
   if (species.social?.mode === 'solitary' || species.cohabitation?.mode === 'alone') return { min: 1, max: 1, unit: 'animals' };
   const minimum = species.minimum;
+  // Effectif non publié : l'atelier n'en annonce aucun.
+  if (minimum?.forCount === 0 || (species.catalog && !minimum)) return null;
   const start = Math.max(minimum?.forCount ?? 1, species.social?.groupMin ?? 1);
   if (!minimum || fitOf(species, d) === 'too_small') return null;
   const extra = species.extraPerAnimal;
   let max = start;
   if (extra?.litres && minimum.litres !== null) {
     max = minimum.forCount + Math.floor((grossLitres(d) - minimum.litres) / extra.litres);
+  } else if (extra?.floorCm2 && minimum.floorCm2) {
+    max = minimum.forCount + Math.floor((d.width * d.depth - minimum.floorCm2) / extra.floorCm2 + 1e-6);
   } else if (extra?.floorCm2 && minimum.width !== null && minimum.depth !== null) {
     max = minimum.forCount + Math.floor((d.width * d.depth - minimum.width * minimum.depth) / extra.floorCm2);
   }
@@ -215,7 +271,7 @@ export function computeSizing(species: HabitatSpecies, d: Dimensions, rules: Rul
     substrateCm,
     substrateLitres,
     substrateKg: density,
-    totalWeightKg: isAquatic(species) ? range(rules.total_weight_kg_per_litre, 'kg', grossLitres(d)) : null,
+    totalWeightKg: isAquatic(species) && species.layout !== 'pond' ? range(rules.total_weight_kg_per_litre, 'kg', grossLitres(d)) : null,
     heaterWatts: netLitres !== null && heated ? range(rules.heater_w_per_litre, 'W', netLitres) : null,
     filterLitresPerHour: netLitres !== null ? range(turnover, 'L/h', netLitres) : null,
     circulationLitresPerHour: netLitres !== null && species.layout === 'marine' ? range(rules.marine_circulation_per_hour, 'L/h', netLitres) : null,
@@ -223,7 +279,7 @@ export function computeSizing(species: HabitatSpecies, d: Dimensions, rules: Rul
     uvbLengthCm: uvb ? range(rules.uvb_coverage_fraction, 'cm', d.width) : null,
     lightHours: species.light && (species.light.hoursMin ?? species.light.hoursMax) !== null
       ? { min: species.light.hoursMin ?? species.light.hoursMax!, max: species.light.hoursMax ?? species.light.hoursMin!, unit: 'h' }
-      : isAquatic(species)
+      : isAquatic(species) && species.layout !== 'pond'
         ? range(species.layout === 'marine' ? rules.lighting_hours_reef : rules.lighting_hours_aquarium, 'h')
         : null,
     drainageLitres: drainage ? (floorCm2 * (drainage.min ?? drainage.max ?? 0)) / 1000 || null : null,
@@ -251,4 +307,12 @@ export function roundQuantity(value: number, unit: Quantity['unit']): number {
   if (v < 100) return Math.round(value);
   if (v < 500) return Math.round(value / 5) * 5;
   return Math.round(value / 10) * 10;
+}
+
+/** Animaux dessinés : l'effectif publié ou, à défaut, un repère de dessin (`drawnCount`), dans la limite de la place. */
+export function drawnAnimals(species: HabitatSpecies, sizing: Pick<Sizing, 'population'>): number {
+  const people = sizing.population;
+  const wanted = Math.max(people?.min ?? 1, species.catalog?.drawnCount ?? 1);
+  // Une taille publiée pour un seul cheval n'en montre pas deux.
+  return Math.min(12, species.catalog && people ? Math.min(wanted, people.max) : wanted);
 }
