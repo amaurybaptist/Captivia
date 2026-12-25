@@ -8,6 +8,7 @@ import path from 'node:path';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { checkProduction, gitContains, report } from './check-production.mjs';
+import { deployApi, hookUrl } from './deploy-api.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const tmp = () => mkdtempSync(path.join(os.tmpdir(), 'captivia-ci-'));
@@ -46,6 +47,77 @@ async function production() {
     checkProduction({ site: site.url, legacy: legacy.url, api: api.url, pause: 1, ...options });
   return { site, legacy, api, run };
 }
+
+describe('deploy-api', () => {
+  const KEY = 'cle-tres-secrete';
+  /** API qui passe à la version `next` dès que le hook est appelé. */
+  async function render({ status = 200, version = 'old', next = 'new' } = {}) {
+    const calls = [];
+    const lines = [];
+    let current = version;
+    const server = createServer((req, res) => {
+      if (req.url === '/health') return res.end(JSON.stringify({ version: current }));
+      calls.push(`${req.method} ${req.url}`);
+      if (status < 300) current = next;
+      res.writeHead(status);
+      return res.end('{}');
+    });
+    servers.push(server);
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const url = `http://127.0.0.1:${server.address().port}`;
+    const run = (options = {}) =>
+      deployApi({
+        api: url,
+        hook: `${url}/deploy/srv-1?key=${KEY}`,
+        hookOrigin: url,
+        commit: 'abc',
+        wanted: 'new',
+        contains: (deployed, wanted) => deployed === wanted,
+        interval: 1,
+        timeout: 60,
+        log: (line) => lines.push(line),
+        ...options,
+      });
+    return { calls, lines, run };
+  }
+
+  it('déploie le commit voulu puis attend la nouvelle version', async () => {
+    const { calls, run } = await render();
+    assert.equal((await run()).outcome, 'live');
+    assert.deepEqual(calls, [`POST /deploy/srv-1?key=${KEY}&ref=abc`]);
+  });
+
+  it("n'appelle rien si l'API est à jour, ni sans le secret", async () => {
+    const upToDate = await render({ version: 'new' });
+    assert.equal((await upToDate.run()).outcome, 'current');
+    const late = await render();
+    assert.equal((await late.run({ hook: ' ' })).outcome, 'no-hook');
+    assert.deepEqual([...upToDate.calls, ...late.calls], []);
+  });
+
+  it('attend aussi quand un autre déploiement est en cours', async () => {
+    const { run } = await render({ status: 202 });
+    assert.equal((await run()).outcome, 'live');
+  });
+
+  it("échoue quand Render refuse ou que la version n'arrive pas, sans jamais montrer la clé", async () => {
+    for (const options of [{ status: 401 }, { status: 404 }, { status: 500 }, { next: 'old' }]) {
+      const { lines, run } = await render(options);
+      const { outcome, message } = await run();
+      assert.equal(outcome, 'failed', JSON.stringify(options));
+      assert.doesNotMatch([message, ...lines].join(' '), new RegExp(KEY));
+    }
+  });
+
+  it("n'envoie le secret qu'à Render", async () => {
+    assert.equal(hookUrl('https://example.com/deploy/srv-1?key=a', 'abc'), null);
+    assert.equal(hookUrl('https://api.render.com/deploy/srv-1', 'abc'), null);
+    assert.equal(hookUrl('pas une adresse', 'abc'), null);
+    assert.equal(hookUrl(' "https://api.render.com/deploy/srv-1?key=a"\n', 'abc').href, 'https://api.render.com/deploy/srv-1?key=a&ref=abc');
+    const { run } = await render();
+    assert.equal((await run({ hook: 'https://example.com/deploy/srv-1?key=a' })).outcome, 'failed');
+  });
+});
 
 describe('check-production', () => {
   it('ne signale rien quand tout va bien', async () => {
@@ -303,7 +375,14 @@ describe('workflows : la production hors de portée d’une PR', () => {
   it('la migration attend tous les autres jobs de la CI', () => {
     const ci = jobs.filter((job) => job.file === 'ci.yml');
     const needs = ci.find((job) => job.name === 'migrate-production').text.match(/needs: \[([^\]]+)\]/)[1].split(', ');
-    assert.deepEqual(needs.sort(), ci.map((job) => job.name).filter((name) => name !== 'migrate-production').sort());
+    assert.deepEqual(needs.sort(), ci.map((job) => job.name).filter((name) => !['migrate-production', 'deploy-api'].includes(name)).sort());
+  });
+
+  it("l'API n'est déployée qu'après les migrations réussies", () => {
+    const job = jobs.find((entry) => entry.file === 'ci.yml' && entry.name === 'deploy-api').text;
+    assert.match(job, /needs: migrate-production$/m);
+    assert.match(job, /needs\.migrate-production\.result == 'success'/);
+    assert.match(job, /environment: production/);
   });
 
   // Un push du site seul, après un push du backend resté rouge, appliquait des migrations jamais

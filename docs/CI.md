@@ -1,7 +1,7 @@
 # Vérifications GitHub
 
-Ce que chaque workflow vérifie, et ce qu'il peut bloquer. Les commandes à lancer en local avant de
-pousser sont dans [`../AGENTS.md`](../AGENTS.md) § 4 ; les secrets et l'ordre de mise en production dans
+Ce que chaque workflow vérifie, et ce qu'il peut bloquer. En local, `npm run check` (racine) lance les
+mêmes contrôles avant de pousser ; le détail est dans [`../AGENTS.md`](../AGENTS.md) § 4 ; les secrets et l'ordre de mise en production dans
 [`DEPLOY.md`](DEPLOY.md) § 1 et § 3.2.
 
 ## `ci.yml` : bloquant
@@ -13,14 +13,15 @@ le même commit.
 
 | Job | Vérifie |
 |---|---|
-| `scripts` | ShellCheck et tests des scripts de sauvegarde, de restauration et de supervision (`scripts/`) |
-| `test-backend` | build, `tsc`, migrations et seed sur un PostgreSQL 17 jetable, puis toutes les suites Jest, unitaires et e2e. Une garde échoue si une suite `test/*e2e-spec.ts` n'est plus exécutée |
+| `scripts` | ShellCheck et tests des scripts de contrôle, de sauvegarde, de déploiement et de supervision (`scripts/`) |
+| `test-backend` | build, `tsc`, migrations et seed sur un PostgreSQL 17 jetable, aucun écart entre `schema.prisma` et les migrations, puis toutes les suites Jest, unitaires et e2e. Une garde échoue si une suite `test/*e2e-spec.ts` n'est plus exécutée |
 | `lint-backend` | ESLint sur `src/` et `test/`, 0 erreur |
 | `build-frontend` | `tsc`, Jest (dont la parité des six langues), build de production, puis budget de poids par page |
-| `quality` | ESLint du frontend, 0 erreur ; garde-fou du système visuel |
+| `quality` | ESLint du frontend, 0 erreur ; garde-fou du système visuel (`npm run style:check`) |
 | `e2e` | smoke Playwright : build de production face à une API simulée, sur ordinateur et téléphone. Accessibilité (axe), CSP, espèces, animaux, agenda et calendrier des soins, atelier d'habitat (avec et sans 3D), quiz, communauté, adresse publique et hreflang |
 | `docker-build` | les deux images se construisent (`main` et lancement manuel seulement) |
 | `migrate-production` | push sur `main` seulement, si rien n'a échoué et si les tests du backend ont réussi : applique les migrations sur Neon et contrôle que la base est à jour. Rouge sans secret ou si une migration ne passe pas, et Render ne déploie alors pas |
+| `deploy-api` | après `migrate-production` : met l'API en ligne et attend que `/health` renvoie la nouvelle version. Rouge si elle n'arrive pas en 25 minutes. Sans le secret `RENDER_DEPLOY_HOOK_URL`, ou si l'API est déjà à jour, il ne fait rien ([`DEPLOY.md`](DEPLOY.md) § 3.3) |
 
 ### Budget de poids par page
 
@@ -49,11 +50,12 @@ côté ne se voit qu'au navigateur.
 | `backup.yml` | chaque jour, 03:17 UTC | sauvegarde chiffrée de la base, après une restauration de contrôle. Manque ou échec : ticket « Sauvegarde de la base absente » |
 | `uptime.yml` | chaque heure | site, API, adresse publique, notifications, version déployée ; la base toutes les 6 heures. Tickets « Production : panne en cours » et « Production : points à régler » |
 | `seed-production.yml` | à la main | migrations puis catalogue en production (idempotent) |
+| `deploy-api.yml` | à la main | relance la mise en ligne de l'API si elle est en retard |
 | `mobile.yml` | à la main | export statique et projets natifs ([`MOBILE.md`](MOBILE.md) § 10) |
 | `release.yml` | à la main | changelogs et versions (release-please) |
 
-**Une PR ne peut pas écrire en production** : `migrate-production`, `seed-production.yml` et
-`backup.yml` ne tournent que depuis `main`, et leurs secrets sont rangés dans l'environnement GitHub
+**Une PR ne peut pas écrire en production** : `migrate-production`, `deploy-api`,
+`seed-production.yml` et `backup.yml` ne tournent que depuis `main`, et leurs secrets sont rangés dans l'environnement GitHub
 `production`, limité à cette branche.
 
 ## Dépendances
@@ -63,14 +65,16 @@ côté ne se voit qu'au navigateur.
   outils de développement.
 - `overrides` des `package.json` : versions corrigées de dépendances indirectes que leur parent n'a pas
   encore prises. À retirer quand le parent est à jour.
-- Dependabot n'ouvre que des correctifs de sécurité, groupés par partie du dépôt
-  (`.github/dependabot.yml`). Il doit être activé dans *Settings → Advanced Security*.
+- Dependabot (`.github/dependabot.yml`) ouvre une PR par mois et par partie du dépôt : versions mineures
+  et correctifs réunis. Marche à suivre et versions majeures : [`AJOUTER.md`](AJOUTER.md) § 10. Les
+  correctifs de sécurité arrivent dès leur parution, une fois activés dans *Settings → Advanced Security*.
 
 ## Scripts du dossier `scripts/ci`
 
-Tous se lancent aussi à la main, sans rien écrire en production :
+`deploy-api.mjs` se lance par « Déployer l'API ». Les autres se lancent aussi à la main, sans rien
+écrire en production :
 
 ```bash
 node scripts/ci/check-production.mjs   # contrôle du site et de l'API en ligne, lecture anonyme
-node --test scripts/ci/*.test.mjs      # leurs tests
+node --test scripts/*.test.mjs scripts/ci/*.test.mjs   # leurs tests
 ```

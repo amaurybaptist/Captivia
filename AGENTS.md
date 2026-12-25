@@ -44,7 +44,8 @@ Chaque règle : ce qu'il faut faire, pourquoi, où est la référence.
 3. **i18n.** Aucun texte en dur : tout passe par `frontend/messages/<locale>.json`, dans les **six**
    langues (`fr` source, `en`, `es`, `de`, `it`, `pt` = **portugais européen**, pt-PT). Le test
    `src/lib/__tests__/i18n-parity.test.ts` échoue si une clé manque. Jamais de texte français
-   recopié comme « traduction provisoire » dans une autre langue.
+   recopié comme « traduction provisoire » dans une autre langue. `npm run messages` (`frontend/`)
+   écrit les six fichiers d'un coup.
    *Pourquoi* : l'app est publiée dans six langues ; une clé manquante casse l'écran.
 4. **Contenu des espèces et santé.** Toute donnée éditoriale (alimentation, habitat, santé,
    reproduction…) est appuyée par une **citation exacte** d'une source réellement consultée et
@@ -58,7 +59,7 @@ Chaque règle : ce qu'il faut faire, pourquoi, où est la référence.
    dans la même livraison. Format du projet : dossier `AAAAMMJJHHMMSS_nom_en_snake_case/migration.sql`,
    en-tête commenté (tâche, pourquoi, compatibilité N-1), contraintes nommées
    (`"<Table>_<colonne>_check"`), `TIMESTAMPTZ(3)`. Une seule tâche à la fois touche `schema.prisma`.
-   Le schéma et les migrations doivent rester sans écart (`migrate diff --exit-code`, § 4).
+   Le schéma et les migrations doivent rester sans écart (`npm run db:drift`, § 4).
    *Pourquoi* : Render déploie l'API **après** la migration ; un rollback de code ne défait pas la base.
    *Référence* : [`docs/DEPLOY.md`](docs/DEPLOY.md) § 7.
 6. **Paiements.** Pas de Stripe ni d'aucun paiement web : Premium passe uniquement par les achats
@@ -124,21 +125,32 @@ frontend/                     Next.js 16 App Router + next-intl, Capacitor 7
 docs/                         produit, message, plan, déploiement, exploitation, mobile, paiements,
                               legal/ (registre RGPD), store/ (fiches), archive/ (périmé, ne pas suivre)
 .github/workflows/            ci.yml et security.yml (bloquants), codeql.yml, backup.yml (quotidien), uptime.yml
-                              (horaire), seed-production.yml, mobile.yml, release.yml (manuels) ; docs/CI.md
-scripts/                      sauvegarde et restauration de la base ; ci/ : scripts des workflows, testés
+                              (horaire), seed-production.yml, deploy-api.yml, mobile.yml, release.yml (manuels) ; docs/CI.md
+scripts/                      check.mjs (`npm run check`), sauvegarde et restauration de la base ;
+                              ci/ : scripts des workflows, testés
 render.yaml, netlify.toml, docker-compose.yml
 ```
 
 ## 4. Vérifier avant de livrer (mêmes commandes que la CI)
 
-La CI (`.github/workflows/ci.yml`) ignore les changements purement documentaires (`docs/**`,
-`**/*.md`). **Lancez ces commandes en local** avant de pousser. Détail des jobs :
-[`docs/CI.md`](docs/CI.md).
+Une commande, à la racine, lance tout ce que la CI bloquerait sur les parties modifiées, avec les mêmes
+réglages :
+
+```bash
+npm run check                # avant de pousser : builds, base de données, navigateur compris
+npm run check:fast           # pendant le travail : types, lint, style, tests unitaires
+npm run check -- --all       # toutes les parties ; --list dit ce qui serait lancé
+```
+
+Elle demande les dépendances (`npm run install:all`), Chromium (`npx playwright install chromium`, une
+fois, dans `frontend/`) et une base PostgreSQL jetable sur la machine ; si celle-ci manque, elle donne la
+commande qui la démarre. La CI (`.github/workflows/ci.yml`) ignore les changements purement documentaires
+(`docs/**`, `**/*.md`). Détail des jobs : [`docs/CI.md`](docs/CI.md). Pour lancer un contrôle seul :
 
 **Backend** (`cd backend`, PostgreSQL local, base dédiée) :
 
 ```bash
-export DATABASE_URL='postgresql://<user>:<mdp>@localhost:5432/captivia_test?schema=public'
+export CI=true DATABASE_URL='postgresql://<user>:<mdp>@localhost:5432/captivia_ci_test?schema=public'
 export JWT_SECRET='ci-test-secret-at-least-16-chars-long'
 npm ci
 npm run build                         # prisma generate + nest build (avant tsc : client Prisma requis)
@@ -146,10 +158,7 @@ npx tsc --noEmit
 npx prisma migrate deploy && npx prisma db seed
 npm run lint:check                    # 0 erreur, src/ et test/
 npm test -- --runInBand               # unitaires + e2e
-# Schéma et migrations sans écart (base fantôme vide dédiée, détruite ensuite) :
-npx prisma migrate diff --from-migrations prisma/migrations \
-  --to-schema-datamodel prisma/schema.prisma \
-  --shadow-database-url 'postgresql://<user>:<mdp>@localhost:5432/captivia_test_shadow' --exit-code
+npm run db:drift                      # une modification du schéma sans migration échoue ici
 ```
 
 **Frontend** (`cd frontend`) :
@@ -158,6 +167,7 @@ npx prisma migrate diff --from-migrations prisma/migrations \
 npm ci
 rm -rf .next && npx tsc --noEmit
 npx eslint "src/**/*.{ts,tsx}" "e2e/**/*.ts" "mobile/**/*.tsx" --no-fix
+npm run style:check                   # garde-fou de style : motifs dans scripts/check-style.mjs
 npx jest                              # avant le build (voir pièges)
 NEXT_PUBLIC_API_URL=http://127.0.0.1:4010 npm run build
 npx playwright install chromium       # une fois
@@ -166,21 +176,13 @@ npm run build:mobile                  # export statique de l'app (out/)
 git status --porcelain -- src i18n    # rien d'autre que vos modifications : build:mobile a tout restauré
 ```
 
-**Garde-fou de style** (job `quality`, doit ne rien afficher) :
-
-```bash
-cd frontend && grep -rnE --include='*.ts' --include='*.tsx' --include='*.css' --exclude-dir=__tests__ --exclude='*.test.*' \
-  'dark:|\b(bg|text|border|ring|outline|fill|stroke|from|via|to|divide|decoration|placeholder|shadow)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\b|\b(bg|text|border)-(white|black)\b|bg-gradient-|\brounded-(lg|xl|2xl|3xl)\b|\bshadow-(sm|md|lg|xl|2xl)\b|backdrop-blur|\buppercase\b|tracking-(wider|widest)|var\(--captivia-' \
-  src mobile
-```
-
 Textes des stores modifiés : `npm run store:check` (longueurs, `frontend/scripts/check-store-texts.mjs`).
 
 **Pièges connus**
 
 - Le smoke doit tourner sur un build fait avec `NEXT_PUBLIC_API_URL=http://127.0.0.1:4010` : l'URL
   est inlinée dans le bundle **et** dans la CSP, et les mocks (`e2e/support/mock-api.ts`) l'attendent.
-  Un build fait pour une autre API fait échouer le smoke (violations CSP).
+  Un build fait pour une autre API est refusé au démarrage des tests.
 - Après `npm run build:mobile`, `.next/` contient les types de l'export : faire `rm -rf .next`
   avant `npx tsc --noEmit`, sinon `tsc` signale des erreurs qui n'existent pas.
 - Lancer Jest avant `next build` (ou après `rm -rf .next`) : les `package.json` copiés dans `.next/`
@@ -196,24 +198,25 @@ Textes des stores modifiés : `npm run store:check` (longueurs, `frontend/script
 
 - **Une demande du propriétaire = une seule PR**, référence de tâche du plan dans le titre quand
   elle existe (ex. `W4-09`). Jamais de push direct sur `main`.
-- **Économie de minutes Actions** (dépôt privé, quota payant) : chaque push sur une PR prête
-  relance la CI. Donc :
+- **Une PR, un seul passage de CI.** Le dépôt est public, les minutes GitHub sont gratuites ; mais
+  chaque push sur une PR prête relance vingt minutes de contrôles et un aperçu Netlify, eux comptés. Donc :
   - ouvrir la PR **en brouillon** (rien ne tourne en brouillon), tout vérifier **en local** avec
-    les commandes du § 4, pousser **en une fois**, puis passer la PR « prête » : un seul passage
+    `npm run check`, pousser **en une fois**, puis passer la PR « prête » : un seul passage
     de CI ;
   - ne pas pousser commit par commit pour « voir si la CI passe » ; regrouper les corrections ;
   - avant de fusionner, vérifier le contenu de l'aperçu Netlify (lien direct du déploiement), pas
     seulement son statut, pour ne pas devoir rouvrir une PR de correctif ;
   - sur une PR, la CI ne lance que les jobs concernés (backend ou frontend, job `changes`) ;
-    Netlify construit un aperçu à chaque push ; Dependabot n'ouvre plus de PR de version
-    (seulement les correctifs de sécurité) ;
+    Netlify construit un aperçu à chaque push ; Dependabot ouvre une
+    PR par mois et par partie du dépôt (`docs/AJOUTER.md` § 10) ;
     release-please se lance à la main (Actions → Release).
 - **CI verte obligatoire** avant fusion (`test-backend`, `lint-backend`, `build-frontend`,
   `docker-build`, `quality`, `e2e`, audit `security.yml`).
 - Après fusion sur `main` : le job `migrate-production` applique les migrations sur Neon (secret
   `NEON_DATABASE_URL_DIRECT` ; s'il manque ou si une migration échoue, le job est rouge et Render ne
-  déploie pas), puis **Render** déploie l'API quand tous les checks sont verts
-  (`autoDeployTrigger: checksPass`) ; **Netlify**, relié à GitHub, construit et publie le site (et
+  déploie pas), puis le job `deploy-api` met l'API en ligne sur **Render** et attend qu'elle réponde
+  avec la nouvelle version (secret `RENDER_DEPLOY_HOOK_URL` ; sans lui, Render suit son propre
+  déclencheur, `checksPass`) ; **Netlify**, relié à GitHub, construit et publie le site (et
   une preview par PR). Le seed du catalogue est manuel (workflow « Seed production »).
 - Commits en **français**, petits et clairs, au format Conventional Commits (`feat:`, `fix:`,
   `docs:`, `refactor:`…, release-please s'en sert pour les changelogs quand on le lance).
@@ -240,6 +243,7 @@ Textes des stores modifiés : `npm run store:check` (longueurs, `frontend/script
 
 | Besoin | Document |
 |---|---|
+| Ajouter une espèce, un texte, un magasin, une page, une route… | [`docs/AJOUTER.md`](docs/AJOUTER.md) |
 | État, priorités, décisions D-xx, actions du propriétaire | [`docs/PLAN-PRODUCTION.md`](docs/PLAN-PRODUCTION.md) § 0 et § 3 |
 | Vision, offre, ton | [`docs/PRODUCT.md`](docs/PRODUCT.md) |
 | Mots publiés | [`docs/MESSAGING.md`](docs/MESSAGING.md) |

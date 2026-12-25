@@ -23,7 +23,9 @@
     "screenshots:pwa": "node scripts/store-screenshots.mjs --pwa && node scripts/make-web-app.mjs --manifests",
     "legal:check": "node scripts/check-legal.mjs",
     "tablet:check": "node scripts/tablet-check.mjs",
-    "store:check": "node scripts/check-store-texts.mjs"
+    "store:check": "node scripts/check-store-texts.mjs",
+    "style:check": "node scripts/check-style.mjs",
+    "messages": "node scripts/messages.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.9",
@@ -53,6 +55,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.9",
+    "@formatjs/icu-messageformat-parser": "*",
     "@netlify/plugin-nextjs": "^5.16.2",
     "@playwright/test": "^1.58.1",
     "@tailwindcss/postcss": "^4",

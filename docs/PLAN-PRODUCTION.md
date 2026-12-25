@@ -122,6 +122,7 @@ Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (
 | WH-04 | Fichiers inutiles, ports | ✅ | `start.bat` et `.cursorindexingignore` supprimés, ports alignés. Le 2026-10-03 : `scripts/vercel-open.js` (et le script `vercel:open`), `scripts/start.js`, `start-db.sh`, `stop-db.sh`, `verify-implementation.js`, `api-functional-test.py`, `i18n_propagate.py`, `frontend/scripts/i18n_module_{a,c}.py` et `frontend/e2e-*.js` supprimés (aucune référence, obsolètes). |
 | WH-05 | `.nvmrc` et `engines` | ✅ | Node 22 ; `engines` dans les trois `package.json`. |
 | WH-06 | Fichier `LICENSE` | ✅ | `LICENSE` : tous droits réservés. Remplacer « Captivia » par la raison sociale une fois D-01 tranchée. |
+| WH-08 | Entretien et ajouts | ✅ | Une commande de contrôle identique à la CI (`npm run check`), recettes dans `docs/AJOUTER.md`, textes des six langues en une commande (`npm run messages`), dépendances proposées chaque mois. Mise en ligne de l'API par la CI (`deploy-api`) : secret `RENDER_DEPLOY_HOOK_URL` à créer, 👤 (`docs/DEPLOY.md` § 3.3). |
 | WH-07 | Issues du backlog | ⏳ | Aucune issue ouverte dans le dépôt GitHub. |
 | **Hors plan initial** | | | |
 | PRD-01 | Vision produit et message | ✅ | `docs/PRODUCT.md`, `docs/MESSAGING.md` ; **D-16 validée** (carnet complet pour l'animal unique de l'invité et du compte gratuit). |

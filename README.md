@@ -108,6 +108,7 @@ une fois les dépendances de `backend/` et `frontend/` installées (`npm run ins
 | Document | Contenu |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Règles du dépôt, carte du code, commandes de vérification (à lire avant toute contribution) |
+| [`docs/AJOUTER.md`](docs/AJOUTER.md) | Recettes : texte, magasin, espèce, page, route, variable, dépendances |
 | [`docs/PRODUCT.md`](docs/PRODUCT.md) | Vision produit, offre, ton (fait foi) |
 | [`docs/MESSAGING.md`](docs/MESSAGING.md) | Textes publiés : landing, stores, boutons |
 | [`frontend/docs/DESIGN.md`](frontend/docs/DESIGN.md) | Système visuel, composants, garde-fous |
