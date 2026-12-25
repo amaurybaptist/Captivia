@@ -20,7 +20,7 @@ export const BUDGETS = {
   '/[locale]/agenda': { js: 352, html: 52, fonts: 165 },
   '/[locale]/mes-animaux/[id]': { js: 350, fonts: 165 },
   '/[locale]/species/[id]': { js: 360, fonts: 165 },
-  '/[locale]/habitat': { js: 342, html: 62, fonts: 165 },
+  '/[locale]/habitat': { js: 368, html: 62, fonts: 165 },
   '/[locale]/dangers': { js: 352, html: 86, fonts: 165 },
   '/[locale]/especes': { js: 335, html: 62, fonts: 165 },
   '/[locale]/cgu': { js: 275, html: 21, fonts: 165 },

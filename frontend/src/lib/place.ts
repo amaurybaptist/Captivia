@@ -28,9 +28,11 @@ const PLACE_OF_KIND: Record<SilhouetteKind, Place> = {
 
 export const placeOf = (kind: SilhouetteKind): Place => PLACE_OF_KIND[kind];
 
-/** Milieu d'un habitat de l'atelier : l'eau, le sec des espèces de sol, la verdure de celles qui grimpent. */
+/** Milieu d'un habitat de l'atelier : l'eau, le sec des espèces de sol, la verdure de celles qui grimpent ou vivent dehors, la volière. */
 export function placeOfHabitat({ group, layout }: { group: string; layout: string }): Place {
-  if (layout === 'freshwater' || layout === 'marine' || layout === 'paludarium') return 'water';
+  if (layout === 'freshwater' || layout === 'marine' || layout === 'paludarium' || layout === 'pond') return 'water';
+  if (layout === 'enclosure') return 'garden';
+  if (group === 'bird' || layout === 'aviary') return 'aviary';
   if (group === 'mammal') return 'cat';
   return layout === 'burrowing' || (group === 'reptile' && layout === 'terrestrial') ? 'desert' : 'garden';
 }

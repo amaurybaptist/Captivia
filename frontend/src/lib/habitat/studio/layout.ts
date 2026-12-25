@@ -3,7 +3,7 @@
  * C'est un dessin d'aménagement, pas une simulation thermique ni hydraulique. Déterministe : la même
  * espèce, la même taille et la même variante donnent toujours la même scène.
  */
-import { computeSizing, heatSource, holdsWater, isAquatic, type RuleSet, type Sizing } from './sizing';
+import { computeSizing, heatSource, holdsWater, isAquatic, isOpenAir, type RuleSet, type Sizing } from './sizing';
 import type { Dimensions, HabitatSpecies, SceneItem, SceneKind, Vec3 } from './types';
 
 /** Éléments techniques dont l'emplacement suit la notice : ils ne se déplacent pas à la main. */
@@ -22,6 +22,9 @@ function seeded(seed: number) {
     return state / 4294967296;
   };
 }
+
+/** Serpents : dessinés lovés, ils tiennent dans une fraction de leur longueur. */
+const isSnake = (id: string) => /^(corn|python|hognose|boa|corallus|epicrates|eryx|lampropeltis|malayopython|morelia|opheodrys|pantherophis)(_|$)/.test(id);
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
@@ -73,11 +76,66 @@ export function restingSpot(species: HabitatSpecies, d: Dimensions, sizing: Pick
       rotation: [0, branch.rotation, Math.atan2(h, w) * 0.92],
     };
   }
+  if (isOpenAir(species)) return openAirSpot(species, d, items, index);
   if (index > 0) return null;
   if (platform) return { position: [platform.position[0], platform.position[1] + platform.size[1], platform.position[2]], rotation: [0, 0.5, 0] };
   const pz = (d.depth / 100) * 0.24;
   return { position: [(d.width / 100) * 0.06, groundHeight(sizing, species, d, pz) + 0.002, pz], rotation: [0, 0.5, 0] };
 }
+
+/** Oiseau de cage ou de volière : sur un perchoir. Les autres : au sol, à l'écart du mobilier et des congénères. */
+function openAirSpot(species: HabitatSpecies, d: Dimensions, items: SceneItem[], index: number): { position: Vec3; rotation: Vec3 } | null {
+  const w = d.width / 100;
+  const z = d.depth / 100;
+  const body = (species.adultLengthCm?.max ?? 20) / 100;
+  const perches = items.filter((item) => item.kind === 'perch');
+  if (species.group === 'bird' && species.layout !== 'enclosure' && !GROUND_BIRDS.test(species.id) && perches.length) {
+    const perch = perches[index % perches.length];
+    const slot = Math.floor(index / perches.length);
+    const along = ((slot % 2 ? 1 : -1) * Math.ceil(slot / 2) + (index % 2 ? 0.45 : -0.45)) * body * 0.8;
+    if (Math.abs(along) > perch.size[0] / 2) return null;
+    const facing = perch.rotation + Math.PI / 2 + (index % 2 ? Math.PI : 0) - 0.35;
+    return {
+      position: [perch.position[0] + along * Math.cos(perch.rotation), perch.position[1] + perch.size[1], perch.position[2] - along * Math.sin(perch.rotation)],
+      rotation: [0, facing, 0],
+    };
+  }
+  const solid = items.filter((item) => SOLID.has(item.kind) && item.position[1] < 0.3);
+  // À l'étroit, l'animal se place dans la longueur ; au large, il se tourne librement.
+  const caged = species.layout !== 'enclosure';
+  const tight = Math.min(w, z) < body * (caged ? 3.2 : 2.4);
+  // La queue d'un rongeur dépasse la longueur du corps : elle ne doit pas traverser les barreaux.
+  const [head, tail] = caged ? [0.56, 1.42] : [0.6, 0.6];
+  const room = (side: number) => Math.max(0, side - body * (caged && !tight ? tail * 2 : 1.15));
+  // Dans un très grand enclos, le groupe reste au premier plan : on le voit.
+  const [spanX, spanZ] = [Math.min(room(w), body * 9), Math.min(tight ? Math.max(0, z - body * 0.55) : room(z), body * 6)];
+  const front = Math.max(0, (room(z) - spanZ) / 2) * 0.5;
+  const placed: { x: number; pz: number; turn: number }[] = [];
+  const random = seeded(3);
+  for (let n = 0; n <= index; n += 1) {
+    for (let attempt = 0; attempt < 24; attempt += 1) {
+      const drawnX = (random() - 0.5) * spanX;
+      const pz = (random() - 0.5) * spanZ + front;
+      const turn = tight ? (random() - 0.5) * (caged ? 0.3 : 0.5) + (n % 2 ? Math.PI : 0) : 0.4 + random() * 2.4 * (n % 2 ? 1 : -1);
+      const [left, right] = n % 2 ? [head, tail] : [tail, head];
+      const x = tight ? Math.min(w / 2 - body * right, Math.max(-w / 2 + body * left, drawnX)) : drawnX;
+      const free = solid.every((item) => {
+        const [fw, fd] = footprint(item);
+        return Math.abs(x - item.position[0]) > fw / 2 + body * 0.45 || Math.abs(pz - item.position[2]) > fd / 2 + body * (tight ? 0.2 : 0.42);
+      });
+      const apart = placed.every((other) => (tight ? Math.abs(x - other.x) > body * 1.45 || Math.abs(pz - other.pz) > body * 0.36 : Math.hypot(x - other.x, pz - other.pz) > body * 0.95));
+      if (!(free && apart) && (n > 0 || attempt < 23)) continue;
+      placed.push({ x, pz, turn });
+      break;
+    }
+    // Plus de place : l'animal n'est pas dessiné plutôt que posé dans un autre.
+    if (placed.length <= n) return null;
+  }
+  const { x, pz, turn } = placed[index];
+  return { position: [x, 0.004 + (species.layout === 'cage' ? 0.02 : 0), pz], rotation: [0, turn, 0] };
+}
+/** Vivent au sol, même en volière. */
+const GROUND_BIRDS = /^(coturnix|chrysolophus)_/;
 
 export interface Scene {
   items: SceneItem[];
@@ -130,7 +188,101 @@ export function buildScene(species: HabitatSpecies, d: Dimensions, rules: RuleSe
     }
   };
 
-  if (isAquatic(species)) {
+  /** Cage, volière, enclos : du mobilier posé au sol ou accroché aux parois, à la taille de l'animal. */
+  function openAirScene() {
+    const body = (species.adultLengthCm?.max ?? 20) / 100;
+    const bird = species.group === 'bird';
+    const cage = species.layout === 'cage';
+    /** Fractions de demi-côté pour poser une chose de cette largeur contre une paroi. */
+    const wallX = (width: number, side: number) => side * Math.max(0, 1 - (width / 2 + 0.03) / (w / 2));
+    const back = (depth: number) => -Math.max(0, 1 - (depth / 2 + 0.03) / (z / 2));
+    const dish = clamp(body * 0.55, 0.06, 0.6);
+
+    if (species.layout === 'enclosure') {
+      const stable = species.catalog?.housing === true;
+      const reptile = species.group === 'reptile';
+      const s: Vec3 = [clamp(body * 2.2, 0.3, Math.min(5, w * 0.4)), clamp(body * 1.35, 0.18, Math.min(3, h * 0.9)), clamp(body * 1.7, 0.25, Math.min(4, z * 0.42))];
+      if (!stable) add('shelter', 'shelter', wallX(s[0], -1), back(s[2]), s, { rotation: 0 });
+      if (has('hay') || stable) add('hay', 'hay_rack', wallX(clamp(body * 0.9, 0.2, 1.6), 1), back(clamp(body * 0.35, 0.1, 0.6)), [clamp(body * 0.9, 0.2, 1.6), clamp(body * 0.6, 0.18, 1.2), clamp(body * 0.35, 0.1, 0.6)]);
+      if (has('pool')) add('pool', 'pool', 0.45, 0.3, [clamp(body * 3, 0.4, Math.min(5, w * 0.4)), clamp(body * 0.3, 0.05, 0.3), clamp(body * 2.2, 0.3, Math.min(5, z * 0.4))]);
+      if (has('perches')) for (let i = 0; i < 2; i += 1) add('perches', 'perch', 0.25, -0.5 + i * 0.22, [Math.min(w * 0.5, 1.2), 0.04, 0.05], { y: Math.min(h * 0.6, 0.35 + i * 0.3) });
+      if (has('nest_box')) add('nest_box', 'nest_box', wallX(0.34, 1), 0.35, [0.34, 0.36, 0.34], { rotation: -Math.PI / 2 });
+      if (has('sand_bath')) add('sand_bath', 'sand_bath', 0.45, has('pool') ? -0.4 : 0.55, [clamp(body * 1.4, 0.3, 1.2), 0.1, clamp(body * 1.1, 0.25, 1)]);
+      if (has('climbing_structure')) add('climbing_structure', 'climbing_frame', 0.1, -0.45, [Math.min(w * 0.4, 1.4), Math.min(h * 0.55, 0.8), Math.min(z * 0.35, 0.8)]);
+      if (has('tunnels')) add('tunnels', 'tunnel', 0.3, -0.35, [body * 1.9, body * 0.62, body * 0.62], { rotation: 0.35 });
+      if (has('chew_toys')) add('chew_toys', 'toy', 0.05, 0.6, [body * 0.45, body * 0.18, body * 0.3], { rotation: 0.5 });
+      if (has('toys')) add('toys', 'toy', -0.35, 0.62, [clamp(body * 0.4, 0.08, 0.4), clamp(body * 0.2, 0.05, 0.2), clamp(body * 0.3, 0.06, 0.3)], { rotation: 1.1 });
+      if (has('smooth_rocks') || reptile) add('smooth_rocks', 'rock', 0.35, -0.5, [body * 1.2, body * 0.35, body * 0.9], { sink: 0.01 });
+      if (has('caves')) add('caves', 'cave', 0.1, -0.6, [body * 1.5, body * 0.9, body * 1.4]);
+      add(reptile ? 'water_dish' : 'drinker', 'dish', wallX(dish, 1), 0.72, [dish, clamp(dish * 0.3, 0.02, 0.3), dish]);
+      add('feeder', reptile ? 'dish' : 'feeder', reptile ? 0.35 : wallX(dish, 1) - Math.min(0.6, (dish * 3) / w), 0.72, [dish * (reptile ? 1 : 1.5), clamp(dish * (reptile ? 0.15 : 0.5), 0.015, 0.4), dish * 0.8]);
+      if (!stable && !reptile && w > 6) {
+        const n = clamp(Math.round((w * z) / 60), 1, 6);
+        // Un jeune arbre dans un petit parc, de grands arbres dans un pré.
+        const grown = clamp(Math.min(w, z) / 11, 0.42, 1);
+        for (let i = 0; i < n; i += 1) add('shade', 'tree', 0.72 - random() * 0.8 - i * 0.12, -0.94 + random() * 0.3, [(2.4 + random()) * grown, (3.4 + random() * 1.2) * grown, (2.4 + random()) * grown], { rotation: random() * 6 });
+      }
+      if (reptile) {
+        const heat = heatSource(species);
+        if (has('live_plants') || w > 1.5) for (let i = 0; i < 3; i += 1) add('live_plants', 'fern', -0.1 + i * 0.42, -0.86 + random() * 0.2, [0.28, 0.2, 0.28], { rotation: random() * 6 });
+        if (heat === 'range') add('terrarium_heating', 'lamp', 0.35, -0.5, [0.18, 0.14, 0.18], { y: h + 0.02 });
+        if (species.air?.uvb && species.air.uvb !== 'not_needed') add('uvb', 'uvb', 0.2, -0.2, [Math.min(1.1, w * 0.5), 0.028, 0.05], { y: h + 0.02 });
+      }
+      return;
+    }
+
+    if (bird) {
+      const ground = GROUND_BIRDS.test(species.id);
+      const thick = clamp(body * 0.07, 0.01, 0.045);
+      // Des perchoirs d'un bout à l'autre, à des hauteurs différentes : le milieu reste libre pour voler.
+      const pairs = ground ? 1 : clamp(Math.round(w / 1.6), 1, 3);
+      for (let i = 0; i < pairs; i += 1) {
+        const spread = 0.62 - i * 0.2;
+        add('perches', 'perch', -spread, -0.05 - i * 0.12, [z * 0.9, thick, thick], { y: h * (0.62 - i * 0.12), rotation: Math.PI / 2 });
+        add('perches', 'perch', spread, 0.05 + i * 0.1, [z * 0.9, thick * 1.2, thick * 1.2], { y: h * (0.46 + i * 0.14), rotation: Math.PI / 2 });
+      }
+      if (has('climbing_branches')) add('climbing_branches', 'branch', 0, -0.4, [w * 0.6, h * 0.36, 0.05], { y: h * 0.12, rotation: 0.2 });
+      if (!cage) {
+        const s: Vec3 = [clamp(w * 0.26, 0.5, 1.8), h * 0.34, clamp(z * 0.4, 0.4, 1.4)];
+        add('shelter', 'shelter', wallX(s[0], -1), back(s[2]), s, { y: ground ? 0 : h * 0.62 - 0.02 });
+        if (w >= 2) for (let i = 0; i < 2; i += 1) add('shade', 'broad_plant', i ? 0.8 : -0.15, -0.72, [0.6, clamp(h * 0.4, 0.4, 0.9), 0.6], { rotation: i * 2 });
+      }
+      if (has('toys')) add('toys', 'swing', 0.12, 0.1, [clamp(body * 0.9, 0.08, 0.4), clamp(h * 0.34, 0.16, 0.7), 0.03], { y: h - clamp(h * 0.34, 0.16, 0.7) - 0.004 });
+      if (has('chew_toys')) add('chew_toys', 'toy', -0.15, 0.55, [clamp(body * 0.5, 0.05, 0.25), clamp(body * 0.2, 0.03, 0.1), clamp(body * 0.35, 0.04, 0.18)], { rotation: 0.6 });
+      if (has('bird_bath')) add('bird_bath', 'dish', 0.2, 0.55, [clamp(body * 1.1, 0.1, 0.4), clamp(body * 0.25, 0.03, 0.08), clamp(body * 0.9, 0.08, 0.34)]);
+      if (has('sand_bath')) add('sand_bath', 'sand_bath', 0.3, 0.5, [Math.min(0.5, w * 0.3), 0.07, Math.min(0.4, z * 0.4)]);
+      if (has('nest_box')) add('nest_box', 'nest_box', 0.6, -0.8, [0.24, 0.16, 0.2]);
+      const cup = clamp(body * 0.35, 0.05, 0.16);
+      add('feeder', 'feeder', wallX(cup * 1.4, 1), 0.5, [cup * 1.4, cup, cup], { y: ground ? undefined : h * 0.3 });
+      add('water_dish', 'dish', wallX(cup * 1.2, 1), 0.1, [cup * 1.2, cup * 0.5, cup * 1.2], { y: ground ? undefined : h * 0.3 });
+      return;
+    }
+
+    // Petits mammifères : le sol est leur première surface, les étages s'y ajoutent quand la source en parle.
+    const house = clamp(body * 1.25, 0.09, 0.5);
+    if (has('shelves')) {
+      add('shelves', 'shelf', wallX(w * 0.4, 1), -0.25, [w * 0.4, 0.016, z * 0.62], { y: h * 0.42 });
+      add('shelves', 'shelf', wallX(w * 0.34, -1), -0.3, [w * 0.34, 0.016, z * 0.56], { y: h * 0.68 });
+    }
+    if (has('hides')) add('hides', 'nest_box', wallX(house, -1), back(house * 0.85), [house, house * 0.62, house * 0.85]);
+    if (has('nest_box')) add('nest_box', 'nest_box', wallX(house, -1), back(house * 0.85), [house, house * 0.62, house * 0.85], cage ? {} : { y: h * 0.55 });
+    if (has('wheel')) {
+      const wheel = Math.min(clamp(body * 1.9, 0.2, 0.34), h * 0.7);
+      add('wheel', 'wheel', 0.25, -0.5, [wheel, wheel * 1.03, 0.11]);
+    }
+    if (has('tunnels')) add('tunnels', 'tunnel', -0.1, 0.35, [clamp(body * 2.2, 0.16, 0.6), clamp(body * 0.55, 0.05, 0.2), clamp(body * 0.55, 0.05, 0.2)], { rotation: 0.3 });
+    if (has('climbing_branches')) add('climbing_branches', 'branch', 0.15, -0.55, [w * 0.6, h * 0.5, 0.045], { y: 0.03, rotation: 0.15 });
+    if (has('hay')) add('hay', 'hay_rack', wallX(clamp(body, 0.12, 0.3), 1), back(0.08), [clamp(body, 0.12, 0.3), clamp(body * 0.8, 0.1, 0.24), 0.08], { y: 0.05 });
+    if (has('sand_bath')) add('sand_bath', 'sand_bath', -0.3, 0.55, [clamp(body * 1.7, 0.12, 0.4), clamp(body * 0.4, 0.035, 0.12), clamp(body * 1.3, 0.1, 0.3)]);
+    if (has('toys')) add('toys', 'swing', 0.2, 0.15, [0.12, h * 0.3, 0.03], { y: h * 0.7 - 0.004 });
+    if (has('chew_toys')) add('chew_toys', 'toy', 0.12, 0.6, [clamp(body * 0.6, 0.05, 0.16), clamp(body * 0.24, 0.02, 0.06), clamp(body * 0.4, 0.04, 0.1)], { rotation: 0.5 });
+    add('water_dish', 'dish', 0.72, 0.55, [clamp(body * 0.5, 0.05, 0.2), clamp(body * 0.16, 0.018, 0.06), clamp(body * 0.5, 0.05, 0.2)]);
+    add('feeder', 'feeder', 0.42, 0.72, [clamp(body * 0.6, 0.05, 0.2), clamp(body * 0.2, 0.02, 0.07), clamp(body * 0.4, 0.04, 0.14)]);
+  }
+
+  if (isOpenAir(species)) {
+    openAirScene();
+  } else if (isAquatic(species)) {
     const column = (water ?? h) - sizing.substrateCm / 100;
     if (species.layout === 'marine') {
       add('live_rock', 'live_rock', -0.42, -0.2, [w * 0.36, column * 0.58, z * 0.5], { sink: 0.01 });
@@ -167,6 +319,8 @@ export function buildScene(species: HabitatSpecies, d: Dimensions, rules: RuleSe
     }
     if (sizing.filterLitresPerHour) add('filter', 'filter', -0.94, -0.74, [clamp(w * 0.07, 0.045, 0.1), Math.min(column * 0.62, 0.3), 0.055], { y: Math.max(0.05, (water ?? h) - Math.min(column * 0.62, 0.3) - 0.02) });
     if (sizing.heaterWatts && species.water?.heater === 'required') add('heater', 'heater', 0.95, -0.84, [0.022, Math.min(column * 0.7, 0.32), 0.022], { y: sizing.substrateCm / 100 + 0.05 });
+    if (has('hides')) add('hides', 'cork_hide', -0.5, 0.1, [clamp(w * 0.2, 0.1, 0.3), clamp(column * 0.3, 0.05, 0.14), Math.min(z * 0.5, 0.2)], { rotation: 0.3 });
+    if (species.layout === 'pond') return { items, sizing };
     add('thermometer', 'probe', 0.96, 0.5, [0.018, 0.09, 0.018], { y: (water ?? h) - 0.12 });
     add('led', 'led', 0, -0.1, [w * 0.86, 0.018, Math.min(0.09, z * 0.3)], { y: h + 0.055 });
   } else if (species.layout === 'paludarium') {
@@ -180,14 +334,15 @@ export function buildScene(species: HabitatSpecies, d: Dimensions, rules: RuleSe
     add('filter', 'filter', 0.94, -0.74, [0.08, Math.min(level * 0.7, 0.28), 0.06], { y: Math.max(0.04, level * 0.2) });
     if (sizing.heaterWatts && species.water?.heater === 'required') add('heater', 'heater', 0.7, -0.88, [0.022, Math.min(level * 0.7, 0.28), 0.022], { y: 0.05 });
     add('thermometer', 'probe', 0.96, 0.5, [0.018, 0.09, 0.018], { y: level * 0.5 });
-    if (heatSource(species) === 'lamp') add('heat_lamp', 'lamp', -0.72, -0.2, [0.14, 0.11, 0.14], { y: h + 0.02 });
+    if (heatSource(species) === 'lamp' || heatSource(species) === 'range') add(heatSource(species) === 'range' ? 'terrarium_heating' : 'heat_lamp', 'lamp', -0.72, -0.2, [0.14, 0.11, 0.14], { y: h + 0.02 });
     if (species.air?.uvb && species.air.uvb !== 'not_needed') add('uvb', 'uvb', -0.3, -0.45, [clamp(sizing.uvbLengthCm ? (sizing.uvbLengthCm.max + sizing.uvbLengthCm.min) / 200 : w * 0.5, 0.15, w * 0.95), 0.028, 0.05], { y: h + 0.02 });
   } else {
     const body = (species.adultLengthCm?.max ?? 20) / 100;
-    const snake = /^(corn|python|hognose)$/.test(species.id);
+    const snake = isSnake(species.id);
     const den = snake ? clamp(body * 0.24, 0.18, 0.42) : clamp(body * 1.05, 0.1, 0.34);
     const hide: Vec3 = [Math.min(den * 1.2, w * 0.28), Math.min(den * 0.5, h * 0.24), Math.min(den, z * 0.42)];
-    const heated = heatSource(species) === 'lamp';
+    const heat = heatSource(species);
+    const heated = heat === 'lamp' || heat === 'range';
 
     if (species.layout === 'arboreal') {
       const n = has('climbing_branches') || has('anchor_points') ? 3 : 2;
@@ -200,10 +355,18 @@ export function buildScene(species: HabitatSpecies, d: Dimensions, rules: RuleSe
       if (has('water_dish')) add('water_dish', 'dish', 0.5, 0.5, [clamp(w * 0.2, 0.05, 0.14), 0.025, clamp(w * 0.2, 0.05, 0.14)]);
       if (species.id === 'crested' || species.id === 'daygecko') add('feeding_ledge', 'ledge', 0.74, 0.1, [0.09, 0.03, 0.07], { y: h * 0.52 });
       if (has('hide_cool') || has('hide_warm') || has('hide_humid')) add('hide_cool', 'cork_hide', -0.5, 0.2, hide);
+      if (has('hides')) add('hides', 'cork_hide', -0.5, 0.2, hide);
+      if (has('pool')) add('pool', 'pool', 0.45, 0.3, [w * 0.42, 0.06, z * 0.5]);
+      else if (species.catalog) add('water_dish', 'dish', 0.55, 0.5, [clamp(w * 0.2, 0.05, 0.3), 0.025, clamp(w * 0.2, 0.05, 0.3)]);
+      if (has('leaf_litter')) add('leaf_litter', 'leaf_litter', -0.1, 0.4, [w * 0.44, 0.014, z * 0.34]);
     } else {
       // Sol : refuges répartis d'un bout à l'autre du gradient, chaud à gauche (avant la symétrie).
       if (has('hide_warm')) add('hide_warm', 'cork_hide', -0.66, -0.4, hide, { rotation: 0.15 });
       if (has('hide_cool')) add('hide_cool', 'cork_hide', 0.68, -0.38, hide, { rotation: -0.2 });
+      if (has('hides')) {
+        add('hides', 'cork_hide', -0.66, -0.4, hide, { rotation: 0.15 });
+        if (w > hide[0] * 3.4) add('hides', 'cork_hide', 0.68, -0.38, hide, { rotation: -0.2 });
+      }
       if (has('hide_humid')) add('hide_humid', 'cave', 0.04, -0.42, [hide[0] * 0.8, hide[1], hide[2] * 0.85]);
       else if (has('caves')) add('caves', 'cave', 0.04, -0.42, [hide[0] * 0.8, hide[1], hide[2] * 0.85]);
       if (has('basking_platform') || (heated && !snake && species.group === 'reptile')) {
@@ -213,10 +376,11 @@ export function buildScene(species: HabitatSpecies, d: Dimensions, rules: RuleSe
       // Avec une roue au centre, les branches passent du côté libre.
       if (has('climbing_branches')) add('climbing_branches', 'branch', has('wheel') ? 0.62 : 0.02, -0.55, [w * (has('wheel') ? 0.32 : 0.62), Math.min(h * 0.42, 0.4), 0.05], { y: sizing.substrateCm / 100, rotation: 0.12 });
       if (has('cork_bark') && !has('hide_warm')) add('cork_bark', 'cork_hide', -0.5, -0.1, hide, { rotation: 0.3 });
-      if (has('water_dish') || !has('large_water_area')) {
+      if (has('water_dish') || !(has('large_water_area') || has('pool'))) {
         const s = clamp(snake ? body * 0.2 : body * 0.6, 0.05, Math.min(0.32, w * 0.24));
         add('water_dish', 'dish', 0.62, 0.45, [s, clamp(s * 0.24, 0.015, 0.07), Math.min(s, z * 0.4)]);
       }
+      if (has('pool')) add('pool', 'pool', 0.55, 0.25, [w * 0.36, Math.min(0.3, h * 0.12), z * 0.56]);
       if (has('large_water_area')) add('large_water_area', 'dish', 0.6, 0.3, [w * 0.3, 0.05, z * 0.5]);
       if (has('wheel')) add('wheel', 'wheel', 0.05, -0.45, [0.3, 0.31, 0.12]);
       if (has('nest_box')) add('nest_box', 'nest_box', -0.62, -0.35, [0.2, 0.13, 0.16], { rotation: 0.2 });
@@ -226,7 +390,7 @@ export function buildScene(species: HabitatSpecies, d: Dimensions, rules: RuleSe
       if (has('leaf_litter')) add('leaf_litter', 'leaf_litter', 0.1, 0.35, [w * 0.44, 0.014, z * 0.4]);
       if (has('moss')) add('moss', 'moss', -0.2, 0.3, [w * 0.18, 0.03, z * 0.24]);
     }
-    if (heated) add('heat_lamp', 'lamp', -0.62, 0.05, [clamp(w * 0.16, 0.09, 0.18), 0.12, clamp(w * 0.16, 0.09, 0.18)], { y: h + 0.02 });
+    if (heated) add(heat === 'range' ? 'terrarium_heating' : 'heat_lamp', 'lamp', -0.62, 0.05, [clamp(w * 0.16, 0.09, 0.18), 0.12, clamp(w * 0.16, 0.09, 0.18)], { y: h + 0.02 });
     if (species.air?.uvb && species.air.uvb !== 'not_needed') {
       const length = sizing.uvbLengthCm ? (sizing.uvbLengthCm.min + sizing.uvbLengthCm.max) / 200 : w * 0.5;
       add('uvb', 'uvb', -0.94 + length / w, -0.5, [Math.min(length, w * 0.96), 0.028, 0.05], { y: h + 0.02 });
@@ -251,10 +415,19 @@ export const DECOR_CATALOG: { code: string; kind: SceneKind; size: Vec3; layouts
   { code: 'caves', kind: 'cave', size: [0.16, 0.09, 0.16], layouts: ['freshwater', 'paludarium', 'marine'] },
   { code: 'water_dish', kind: 'dish', size: [0.14, 0.03, 0.14], layouts: ['terrestrial', 'arboreal', 'burrowing'] },
   { code: 'moss', kind: 'moss', size: [0.12, 0.03, 0.1], layouts: ['freshwater', 'paludarium', 'arboreal', 'terrestrial'] },
+  { code: 'live_plants', kind: 'ribbon_plant', size: [0.4, 0.6, 0.4], layouts: ['pond'] },
+  { code: 'perches', kind: 'perch', size: [0.5, 0.02, 0.02], layouts: ['cage', 'aviary'] },
+  { code: 'climbing_branches', kind: 'branch', size: [0.5, 0.3, 0.05], layouts: ['cage', 'aviary'] },
+  { code: 'hides', kind: 'nest_box', size: [0.26, 0.17, 0.22], layouts: ['cage', 'aviary'] },
+  { code: 'tunnels', kind: 'tunnel', size: [0.36, 0.1, 0.1], layouts: ['cage', 'enclosure'] },
+  { code: 'toys', kind: 'toy', size: [0.12, 0.05, 0.08], layouts: ['cage', 'aviary', 'enclosure'] },
+  { code: 'shelter', kind: 'shelter', size: [1.2, 0.9, 0.9], layouts: ['enclosure'] },
+  { code: 'pool', kind: 'pool', size: [1.2, 0.12, 0.9], layouts: ['enclosure'] },
+  { code: 'water_dish', kind: 'dish', size: [0.12, 0.04, 0.12], layouts: ['cage', 'aviary', 'enclosure'] },
 ];
 
 /** Deux volumes solides se croisent : signalé, jamais corrigé d'office. */
-const SOLID = new Set<SceneKind>(['rock', 'live_rock', 'cork_hide', 'cave', 'dish', 'filter', 'heater', 'pump', 'skimmer', 'wheel', 'nest_box', 'platform']);
+const SOLID = new Set<SceneKind>(['rock', 'live_rock', 'cork_hide', 'cave', 'dish', 'filter', 'heater', 'pump', 'skimmer', 'wheel', 'nest_box', 'platform', 'shelter', 'pool', 'sand_bath', 'hay_rack', 'feeder', 'climbing_frame']);
 export function overlaps(items: SceneItem[]): [SceneItem, SceneItem][] {
   const solid = items.filter((item) => SOLID.has(item.kind));
   const pairs: [SceneItem, SceneItem][] = [];

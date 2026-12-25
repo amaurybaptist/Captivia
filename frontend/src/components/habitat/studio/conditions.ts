@@ -2,11 +2,12 @@
 import type { Dimensions, HabitatSpecies, Quantity, SizeReference } from '@/lib/habitat/studio/types';
 import { formatDimensions, formatNeed, formatQuantity } from './format';
 
-export type ConditionKey = 'waterTemp' | 'ph' | 'hardness' | 'salinity' | 'basking' | 'warm' | 'cool' | 'night' | 'humidity' | 'light';
+export type ConditionKey = 'ambient' | 'waterTemp' | 'ph' | 'hardness' | 'salinity' | 'basking' | 'warm' | 'cool' | 'night' | 'humidity' | 'light';
 
-export function conditionRows(locale: string, { water, air }: Pick<HabitatSpecies, 'water' | 'air'>, lightHours: Quantity | null, hoursPerDay: string): [ConditionKey, string][] {
+export function conditionRows(locale: string, { water, air, catalog }: Pick<HabitatSpecies, 'water' | 'air' | 'catalog'>, lightHours: Quantity | null, hoursPerDay: string): [ConditionKey, string][] {
   const density = new Intl.NumberFormat(locale, { minimumFractionDigits: 3 });
   const rows: [ConditionKey, string | null][] = [
+    ['ambient', formatNeed(locale, catalog?.ambient?.min, catalog?.ambient?.max, '°C')],
     ['waterTemp', formatNeed(locale, water?.tempMin, water?.tempMax, '°C')],
     ['ph', formatNeed(locale, water?.phMin, water?.phMax)],
     ['hardness', formatNeed(locale, water?.hardnessMinDgh, water?.hardnessMaxDgh, '°dGH')],
@@ -29,5 +30,6 @@ export function publishedSize(locale: string, reference: SizeReference, sideName
   const nf = new Intl.NumberFormat(locale);
   const sides = (['width', 'depth', 'height'] as const).filter((side) => reference[side] !== null);
   const box = sides.length === 3 ? formatDimensions(locale, reference as Dimensions) : sides.map((side) => `${sideName(side)} ${nf.format(reference[side]!)}\u00a0cm`).join(', ');
-  return [box, reference.litres ? `${nf.format(reference.litres)}\u00a0L` : ''].filter(Boolean).join(' · ');
+  const floor = reference.floorCm2 ? `${nf.format(reference.floorCm2 / 10000)}\u00a0m²` : '';
+  return [box, floor, reference.litres ? `${nf.format(reference.litres)}\u00a0L` : ''].filter(Boolean).join(' · ');
 }

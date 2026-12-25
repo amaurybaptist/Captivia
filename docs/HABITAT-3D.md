@@ -1,14 +1,14 @@
 # Atelier d'habitat 3D
 
-`/habitat` montre, à l'échelle, l'aquarium ou le terrarium d'une espèce : la cuve, son décor et son
-matériel numérotés, les réglages à viser, un verdict sur la taille et la liste complète de ce qu'il faut.
+`/habitat` montre, à l'échelle, l'habitat d'une espèce : aquarium, bassin, terrarium, cage, volière ou enclos,
+avec son décor et son matériel numérotés, les réglages à viser, un verdict sur la taille et la liste de ce qu'il faut.
 Tout se recalcule quand une dimension change. Les anciennes adresses `/guide` et `/guide?animal=…` y mènent.
 
 ## Ce qui est ouvert, ce qui est Premium
 
 | Pour tout le monde, sans compte | Premium |
 | --- | --- |
-| Vue 3D et plan coté, 27 espèces, toutes les tailles | Déplacer, tourner, agrandir, ajouter, retirer un élément |
+| Vue 3D et plan coté, 225 espèces, toutes les tailles | Déplacer, tourner, agrandir, ajouter, retirer un élément |
 | Verdict de taille, quantités, réglages, avertissements sourcés | Annuler / rétablir, retour à la disposition d'origine |
 | Liste à cocher, impression, image, lien à partager | Jusqu'à 50 projets gardés dans le compte |
 
@@ -18,13 +18,20 @@ jamais du navigateur. Un abonnement terminé ne supprime aucun projet.
 
 ## D'où viennent les chiffres
 
-[`HABITAT-SOURCES.json`](HABITAT-SOURCES.json) est la seule source : chaque valeur (taille, température,
+L'atelier réunit deux jeux de données :
+
+- 27 espèces détaillées ([`HABITAT-SOURCES.json`](HABITAT-SOURCES.json)) : réglages complets, avertissements, jeu ;
+- 198 espèces au catalogue ([`HABITAT-CATALOGUE.json`](HABITAT-CATALOGUE.json)) : habitat, taille minimale,
+  température, humidité, UVB et aménagements, chacun seulement si une page citée le donne. 179 ont une taille citée ;
+  les 19 autres s'ouvrent sur un exemple, avec le verdict « pas de repère de taille ».
+
+Dans [`HABITAT-SOURCES.json`](HABITAT-SOURCES.json), chaque valeur (taille, température,
 humidité, UVB, pH, substrat, matériel, avertissement, règle de calcul) porte la citation exacte et l'adresse de
 la page consultée. Une valeur sans citation vaut `null` et ne s'affiche pas.
 
 ```sh
 cd frontend
-node scripts/build-habitat-data.mjs           # régénère src/content/habitat/{species,rules,match,readings,game}.json
+node scripts/build-habitat-data.mjs           # régénère src/content/habitat/*.json
 node scripts/build-habitat-data.mjs --check   # échoue si le contenu publié n'est plus à jour (lancé par Jest)
 ```
 
@@ -43,13 +50,23 @@ script, ajouter les textes `habitatStudio.warnings.<espèce>` dans les six langu
 `npx jest src/lib/habitat`. Les tests refusent un code sans traduction, un élément hors de la cuve ou une
 taille de départ inférieure au minimum publié.
 
+Pour le catalogue, `minimum.evidence.quote` porte la phrase exacte et son adresse ; le script refuse une taille sans
+phrase. Quelques champs demandent de l'attention :
+
+- `forCount` : nombre d'animaux que la source loge dans cette taille ; `0` quand elle ne le dit pas, et l'écran
+  n'annonce alors aucun effectif ;
+- `perAnimal` : surface par animal ; elle borne le nombre d'animaux annoncé ;
+- `scope: "housing"` : la source parle de l'abri et de son aire de sortie, l'écran précise que la pâture s'y ajoute ;
+- `drawnLengthCm` et `drawnCount` servent au dessin, jamais à un conseil ;
+- `euInvasive` : règlement de l'Union européenne, affiché en tête de page.
+
 Règles de prudence :
 
 - le verdict ne dit « Taille conseillée atteinte » que si une source publie une taille conseillée ; sinon il dit
   seulement que le minimum est atteint ;
 - une lampe chauffante n'est proposée qu'aux espèces qui ont un point chaud (`heatSource`), jamais à un hamster ;
   en eau tempérée ou fraîche, le chauffage est un appoint facultatif ;
-- les cuves ne se mélangent pas : « Qui d'autre peut vivre dans cette cuve ? » propose une espèce à la place
+- les cuves ne se mélangent pas : « Qui d'autre peut vivre dans cet habitat ? » propose une espèce à la place
   d'une autre, pas une cohabitation ;
 - les quantités sont des ordres de grandeur : la notice du matériel et la charge du meuble priment.
 
@@ -57,11 +74,12 @@ Règles de prudence :
 
 | Fichier | Rôle |
 | --- | --- |
+| `src/lib/habitat/studio/catalog.ts` | espèces du catalogue, dépliées au format de l'atelier ; `STUDIO_SPECIES` réunit tout |
 | `src/lib/habitat/studio/sizing.ts` | volumes, masses, puissances, population, verdict (fonctions pures) |
 | `src/lib/habitat/studio/layout.ts` | disposition du décor : même espèce + taille + variante = même scène |
 | `src/lib/habitat/studio/checklist.ts` | liste de ce qu'il faut, déduite de la scène et des règles |
 | `src/lib/habitat/studio/snapshot.ts` | format enregistré (v3), lecture des projets v1 et v2, lien partagé |
-| `src/lib/habitat/studio/match.ts` | nom scientifique → espèce de l'atelier (petit, utilisé par les fiches) |
+| `src/lib/habitat/studio/match.ts` | nom scientifique → espèce de l'atelier (petit, utilisé par les fiches) : `habitatSpeciesId` pour les 27 détaillées, `studioSpeciesId` pour toutes |
 | `src/components/habitat/studio/` | scène Three.js, plan SVG, réglages, éditeur, projets, liste |
 | `backend/src/habitats/` | projets du compte : appartenance, Premium, révision, validation stricte |
 
@@ -70,6 +88,10 @@ Règles de prudence :
 - Three.js, React Three Fiber et Drei, chargés à l'ouverture de la page seulement. Le décor et les animaux sont
   construits par le code (`geometry.ts`, `creatures.ts`) : aucun modèle à télécharger. Trois textures de sol
   ambientCG (CC0, provenance dans `public/textures/habitat/`).
+- Cages, volières, enclos et bassins : `StudioStructures.tsx`, en mètres réels. Barreaux et grillage s'espacent sur les
+  grandes tailles pour rester lisibles : leur écart à l'écran n'est pas un conseil d'achat.
+- Les silhouettes (`creatures-catalog.ts`) donnent l'échelle et l'allure, ce ne sont pas des planches d'identification.
+- Un enclos où l'animal ne serait qu'un point s'ouvre cadré sur lui ; éloigner montre l'ensemble.
 - Les couleurs d'un animal restent entre 0 et 1 : un mélange poussé au-delà change de teinte (le brun du python
   royal devenait rouge). `creatures.test.ts` le contrôle pour chaque espèce.
 - Repères, cotes et étiquettes sont du HTML posé sur la scène : lisibles, atteignables au clavier, traduits.
