@@ -3451,9 +3451,11 @@
         "suspend": {
           "short": "Suspender o autor",
           "title": "Suspender @{handle}",
-          "body": "O membro continua a poder ler e gostar, mas deixa de poder publicar, responder ou mudar de nome ou de avatar.",
+          "body": "O membro continua a poder ler e gostar, mas deixa de poder publicar, responder, enviar mensagens ou mudar de nome ou de avatar.",
           "confirm": "Suspender",
-          "shortMember": "Suspender o membro"
+          "shortMember": "Suspender o membro",
+          "titleFormer": "Suspender este antigo membro",
+          "bodyFormer": "Esta pessoa saiu da comunidade. Não poderá voltar antes do fim da suspensão."
         },
         "unsuspend": {
           "short": "Levantar a suspensão",

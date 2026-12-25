@@ -131,9 +131,11 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
         case 'dismiss':
           await moderationApi.dismiss(token, kind, c!.targetId, { statement: text });
           break;
-        case 'suspend':
-          await moderationApi.suspend(token, action.handle!, { reason: reason as CommunityReason, statement: text, days: dayCount });
+        case 'suspend': {
+          const body = { reason: reason as CommunityReason, statement: text, days: dayCount };
+          await (action.reportId ? moderationApi.suspendSender(token, action.reportId, body) : moderationApi.suspend(token, action.handle!, body));
           break;
+        }
         case 'unsuspend':
           await moderationApi.liftSuspension(token, action.decisionId!, { statement: text });
           break;
@@ -172,12 +174,14 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
 
   const destructive = action !== null && DESTRUCTIVE.includes(action.kind);
   const text = action === null ? 'statement' : INTERNAL.includes(action.kind) ? 'note' : ANSWER.includes(action.kind) ? 'answer' : 'statement';
-  const description = !action ? undefined : t(action.kind === 'reverse' && action.irreversible ? (action.reportedMessage ? 'moderation.actions.reverse.bodyMessage' : 'moderation.actions.reverse.bodyDeleted') : `moderation.actions.${action.kind}.body`);
+  /** Auteur d'un message signalé, parti depuis : plus de pseudo à nommer. */
+  const former = action?.kind === 'suspend' && action.reportId !== undefined && !action.handle;
+  const description = !action ? undefined : former ? t('moderation.actions.suspend.bodyFormer') : t(action.kind === 'reverse' && action.irreversible ? (action.reportedMessage ? 'moderation.actions.reverse.bodyMessage' : 'moderation.actions.reverse.bodyDeleted') : `moderation.actions.${action.kind}.body`);
   return (
     <Modal
       open={action !== null}
       onClose={close}
-      title={action ? t(`moderation.actions.${action.kind}.title`, { handle: action.handle ?? action.content?.authorHandle ?? '' }) : ''}
+      title={former ? t('moderation.actions.suspend.titleFormer') : action ? t(`moderation.actions.${action.kind}.title`, { handle: action.handle ?? action.content?.authorHandle ?? '' }) : ''}
       description={description}
       dismissible={!busy}
       size="lg"
@@ -528,11 +532,9 @@ function MessagesPanel({ version, onAction }: { version: number; onAction: (a: P
                 <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'dismissMessage', reportId: item.id })}>
                   {t('moderation.actions.dismissMessage.short')}
                 </Button>
-                {item.senderHandle ? (
-                  <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'suspend', handle: item.senderHandle! })}>
-                    {t('moderation.actions.suspend.shortMember')}
-                  </Button>
-                ) : null}
+                <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'suspend', reportId: item.id, handle: item.senderHandle ?? undefined })}>
+                  {t('moderation.actions.suspend.shortMember')}
+                </Button>
               </div>
             )}
           </>

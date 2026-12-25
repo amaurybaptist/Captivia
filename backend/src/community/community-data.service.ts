@@ -83,11 +83,8 @@ export class CommunityDataService {
         where: { senderId: userId },
       });
     } else {
-      await db.communityMessageReport.updateMany({
-        where: { senderId: userId, status: 'OPEN' },
-        data: { status: 'DISMISSED', resolvedAt: new Date() },
-      });
-      // Plus de profil à examiner : la file ne garde pas un membre parti.
+      // Plus de profil à examiner : la file ne garde pas un membre parti. Un message signalé, lui, y
+      // reste : le signalement porte sa copie et la suspension porte sur le compte.
       await db.communityUserReport.updateMany({
         where: { profileUserId: userId, status: 'OPEN' },
         data: { status: 'DISMISSED', resolvedAt: new Date() },

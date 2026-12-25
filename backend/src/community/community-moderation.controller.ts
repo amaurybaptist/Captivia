@@ -163,6 +163,19 @@ export class CommunityModerationController {
     return this.moderation.dismissMessage(req.user.id, id, dto);
   }
 
+  @Post('messages/:id/suspend')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Suspend the author of a reported message (even after they left)',
+  })
+  suspendMessageSender(
+    @Request() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: SuspendDto,
+  ) {
+    return this.moderation.suspendMessageSender(req.user.id, id, dto);
+  }
+
   @Post('users/:handle/handle/reset')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({

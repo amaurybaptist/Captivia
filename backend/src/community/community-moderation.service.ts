@@ -664,11 +664,39 @@ export class CommunityModerationService {
   async suspend(operatorId: string, handle: string, dto: SuspendDto) {
     const statement = this.statement(dto.statement);
     const profile = await this.memberToDecide(operatorId, handle);
+    return this.suspendAccount(operatorId, profile.userId, dto, statement);
+  }
+
+  /**
+   * Suspension de l'auteur d'un message signalé, tranché ou non : reste possible après son départ,
+   * quand son pseudo ne mène plus nulle part. Le signalement garde son état.
+   */
+  async suspendMessageSender(
+    operatorId: string,
+    reportId: string,
+    dto: SuspendDto,
+  ) {
+    const statement = this.statement(dto.statement);
+    const report = await this.prisma.communityMessageReport.findUnique({
+      where: { id: reportId },
+      select: { senderId: true },
+    });
+    if (!report?.senderId) throw notFound();
+    this.assertNotOwnCase(operatorId, report.senderId);
+    return this.suspendAccount(operatorId, report.senderId, dto, statement);
+  }
+
+  private async suspendAccount(
+    operatorId: string,
+    userId: string,
+    dto: SuspendDto,
+    statement: string,
+  ) {
     const until = new Date(Date.now() + dto.days * DAY_MS);
-    await this.setSuspension(profile.userId, until);
-    return this.decideMember(profile.userId, 'ACTIONED', {
+    await this.setSuspension(userId, until);
+    return this.decideMember(userId, 'ACTIONED', {
       action: 'SUSPEND',
-      targetId: profile.userId,
+      targetId: userId,
       operatorId,
       reason: dto.reason,
       statement,

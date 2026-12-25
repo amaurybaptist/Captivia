@@ -916,6 +916,8 @@ export const moderationApi = {
   /** Par le signalement : l'opérateur n'a aucun accès à la conversation. */
   removeMessage: (token: string, reportId: string, body: Decision) => decide(token, `messages/${enc(reportId)}/delete`, body),
   dismissMessage: (token: string, reportId: string, body: Statement) => decide(token, `messages/${enc(reportId)}/dismiss`, body),
+  /** L'auteur a pu quitter la communauté : son pseudo ne mène plus nulle part, son compte reste. */
+  suspendSender: (token: string, reportId: string, body: Decision & { days: number }) => decide(token, `messages/${enc(reportId)}/suspend`, body),
   resetHandle: (token: string, handle: string, body: Decision) => decide(token, `users/${enc(handle)}/handle/reset`, body),
   dismissMember: (token: string, handle: string, body: Statement) => decide(token, `users/${enc(handle)}/dismiss`, body),
   resolveAppeal: (token: string, id: string, body: Statement & { outcome: 'UPHELD' | 'REVERSED' }) => decide(token, `appeals/${enc(id)}/resolve`, body),

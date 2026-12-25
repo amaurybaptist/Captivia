@@ -502,6 +502,82 @@ describe('Communauté : messages privés (E2E)', () => {
       );
     });
 
+    it('partir n’efface pas le dossier : suspension, suppression et classement restent possibles', async () => {
+      const [ann, ben] = await talking();
+      await say(ann, ben, 'Insulte');
+      const op = await w.operator('op');
+      for (const message of (await open(ben, ann)).items) {
+        await w.call('post', ben, `/messages/${message.id}/report`, 200, {
+          reason: 'HARASSMENT',
+          details: `Dossier ${ann.handle}`,
+        });
+      }
+      await w.call('delete', ann, '/profile', 204);
+
+      const queue = async () =>
+        (
+          await w.call<{ items: (ReportedMessage & { details: string })[] }>(
+            'get',
+            op,
+            '/moderation/messages?limit=50',
+          )
+        ).items.filter((r) => r.details === `Dossier ${ann.handle}`);
+      const items = await queue();
+      expect(items.map((r) => r.body).sort()).toEqual(['Insulte', 'Un']);
+      expect(items.every((r) => r.senderHandle === null)).toBe(true);
+      const insult = items.find((r) => r.body === 'Insulte')!;
+      const other = items.find((r) => r.body === 'Un')!;
+
+      const decision = {
+        reason: 'HARASSMENT',
+        statement: 'Insulte envers un membre.',
+      };
+      const suspend = `/moderation/messages/${insult.id}/suspend`;
+      await w.refused('post', ben, suspend, 403, { ...decision, days: 7 });
+      await w.refused('post', op, suspend, 400, decision);
+      await w.call('post', op, suspend, 200, { ...decision, days: 7 });
+      const account = await w.prisma.user.findUniqueOrThrow({
+        where: { id: ann.userId },
+        select: { communitySuspendedUntil: true },
+      });
+      expect(account.communitySuspendedUntil!.getTime()).toBeGreaterThan(
+        Date.now() + 6 * DAY_MS,
+      );
+      // Suspendre ne tranche pas le signalement.
+      expect(await queue()).toHaveLength(2);
+
+      await w.call(
+        'post',
+        op,
+        `/moderation/messages/${insult.id}/delete`,
+        200,
+        decision,
+      );
+      expect((await w.mailsTo(ann)).at(-1)!.text).toContain(
+        'Un de vos messages privés',
+      );
+      await w.call(
+        'post',
+        op,
+        `/moderation/messages/${other.id}/dismiss`,
+        200,
+        { statement: 'Aucun manquement dans ce message.' },
+      );
+      expect(await queue()).toEqual([]);
+      // Sans profil, l'auteur lit toujours les deux décisions prises contre lui.
+      const mine = await w.call<
+        Page<{ action: string; targetType: string; canAppeal: boolean }>
+      >('get', ann, '/me/decisions');
+      expect(mine.items).toMatchObject([
+        { action: 'DELETE', targetType: 'MESSAGE', canAppeal: true },
+        { action: 'SUSPEND', targetType: 'USER', canAppeal: true },
+      ]);
+
+      // Compte supprimé : plus personne à suspendre, et les copies sont parties.
+      await w.app.get(AccountService).deleteAccount(ann.userId, PASSWORD);
+      await w.refused('post', op, suspend, 404, { ...decision, days: 7 });
+    });
+
     it('classé sans suite : le message reste, seul l’auteur du signalement est prévenu', async () => {
       const [ann, ben] = await talking();
       const op = await w.operator('op');
@@ -547,7 +623,7 @@ describe('Communauté : messages privés (E2E)', () => {
       expect(JSON.stringify(data.conversations)).not.toContain(ben.userId);
     });
 
-    it('le départ de l’un efface la conversation pour les deux ; la copie signalée reste jusqu’à la purge', async () => {
+    it('le départ de l’un efface la conversation pour les deux ; le signalement reste ouvert', async () => {
       const [ann, ben] = await talking();
       const [message] = (await open(ben, ann)).items;
       await w.call('post', ben, `/messages/${message.id}/report`, 200, {
@@ -559,7 +635,14 @@ describe('Communauté : messages privés (E2E)', () => {
       const mine = { where: { reporterId: ben.userId } };
       expect(
         await w.prisma.communityMessageReport.findMany(mine),
-      ).toMatchObject([{ status: 'DISMISSED', messageId: null, body: 'Un' }]);
+      ).toMatchObject([
+        {
+          status: 'OPEN',
+          senderId: ann.userId,
+          messageId: null,
+          body: 'Un',
+        },
+      ]);
       // Compte supprimé : la copie part avec lui.
       await w.app.get(AccountService).deleteAccount(ann.userId, PASSWORD);
       expect(await w.prisma.communityMessageReport.count(mine)).toBe(0);

@@ -3451,9 +3451,11 @@
         "suspend": {
           "short": "Suspend the author",
           "title": "Suspend @{handle}",
-          "body": "The member can still read and like, but can no longer post, reply, or change username or avatar.",
+          "body": "The member can still read and like, but can no longer post, reply, send messages, or change username or avatar.",
           "confirm": "Suspend",
-          "shortMember": "Suspend this member"
+          "shortMember": "Suspend this member",
+          "titleFormer": "Suspend this former member",
+          "bodyFormer": "This person has left the community. They will not be able to come back before the suspension ends."
         },
         "unsuspend": {
           "short": "Lift the suspension",

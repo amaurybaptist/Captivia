@@ -395,7 +395,7 @@ export function buildEnContent(locale: string): LegalContent {
                 Community, once open: your content until it or your profile is deleted; handled reports and moderation
                 decisions, one year; activity (replies, likes), 90 days; private
                 messages, one year after the last message of the conversation, or as soon as both members have deleted it
-                or one of them leaves the community.
+                or one of them leaves the community. The copy of a reported message is kept as long as the report.
               </li>
             </UL>
           ),

@@ -160,7 +160,7 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
   - profil, publications, commentaires, réactions, blocages, images : jusqu'à leur suppression par l'utilisateur, son départ de la communauté (`DELETE /community/profile` : tout est effacé, fichiers compris), la suppression par un opérateur ou la suppression du compte ;
   - abonnements, publications enregistrées, animaux montrés : même règle ;
   - messages privés : une conversation appartient à ses deux membres. La supprimer la retire du côté de celui qui le fait ; elle est effacée pour les deux quand les deux l'ont supprimée, quand l'un quitte la communauté ou supprime son compte, ou **365 jours** après le dernier message `[À VALIDER : durée et règle d'effacement, avec un professionnel du droit]` ;
-  - signalements d'un message : **365 jours** après leur traitement, copie comprise `[À VALIDER]` ; effacés avec le compte de l'auteur du message ou du signalement ;
+  - signalements d'un message : ouverts jusqu'à leur traitement, même si l'auteur du message quitte la communauté (la copie et le lien vers son compte servent à trancher) ; traités : **365 jours**, copie comprise `[À VALIDER]` ; effacés avec le compte de l'auteur du message ou du signalement ;
   - contenus masqués : conservés (visibles de leur seul auteur et des opérateurs) jusqu'à la décision de l'opérateur, la suppression par l'auteur ou celle du compte ;
   - images téléversées jamais rattachées à une publication ou un avatar : **24 heures** (job de maintenance, fichier compris) ;
   - signalements : ouverts jusqu'à leur traitement ; traités : **365 jours** ; supprimés avec le compte de leur auteur ; la cible d'un signalement est conservée après la suppression du contenu ;

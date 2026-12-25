@@ -243,6 +243,25 @@ it('message signalé : classer sans suite ; jamais de décision sur le sien', as
   await waitFor(() => expect(dismiss).toHaveBeenCalledWith('t', 'r1', { statement: 'Échange tendu, sans menace.' }));
 });
 
+it('message signalé : son auteur se suspend par le signalement, même parti', async () => {
+  address = 'onglet=messages';
+  jest.spyOn(moderationApi, 'messages').mockResolvedValue(page([reported({ senderHandle: null })]));
+  const byHandle = jest.spyOn(moderationApi, 'suspend');
+  const suspend = jest.spyOn(moderationApi, 'suspendSender').mockResolvedValue(undefined as never);
+  show();
+  expect(await screen.findByText('Ancien membre')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Supprimer le message' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Suspendre ce membre' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Suspendre cet ancien membre' });
+  expect(dialog).toHaveTextContent('Cette personne a quitté la communauté.');
+  fireEvent.change(within(dialog).getByRole('combobox'), { target: { value: 'HARASSMENT' } });
+  fireEvent.change(within(dialog).getByRole('spinbutton'), { target: { value: '30' } });
+  fireEvent.change(within(dialog).getByRole('textbox'), { target: { value: 'Demandes répétées après un refus.' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Suspendre' }));
+  await waitFor(() => expect(suspend).toHaveBeenCalledWith('t', 'r1', { reason: 'HARASSMENT', statement: 'Demandes répétées après un refus.', days: 30 }));
+  expect(byHandle).not.toHaveBeenCalled();
+});
+
 it('présentation d’un membre signalé : lue et retirable', async () => {
   (moderationApi.members as jest.Mock).mockResolvedValue(page([member({ bio: 'Vente de tortues' })]));
   const remove = jest.spyOn(moderationApi, 'removeBio').mockResolvedValue(undefined as never);

@@ -72,7 +72,7 @@ Aujourd'hui le carnet de santé détaillé (soins, mesures, vaccins) est réserv
 - **Profil** : présentation de 160 caractères, jusqu'à 6 animaux choisis (nom, espèce, photo de leur dernière publication ; rien du carnet).
 - **Messages privés**, à deux et en texte seul. On écrit directement à un membre qui nous suit ; sinon, le premier message est une demande, et un seul message part tant qu'elle n'est pas acceptée. Chacun choisit qui peut lui écrire : tous les membres, ceux qu'il suit, personne. Pas de « vu », pas de « en ligne ». Refuser une demande n'est pas annoncé à son auteur.
 - **À qui appartient une conversation** : aux deux. La supprimer ne l'efface que de son côté ; quand les deux l'ont supprimée, ou quand l'un quitte la communauté ou supprime son compte, elle est effacée pour les deux.
-- **L'équipe ne lit pas les messages** : elle voit celui qu'un membre signale, et trois messages avant lui au plus.
+- **L'équipe ne lit pas les messages** : elle voit celui qu'un membre signale, et trois messages avant lui au plus. Quitter la communauté n'efface pas ce signalement.
 
 ## Ton
 Précis, chaleureux sans mièvrerie, factuel : des chiffres plutôt que des adjectifs (« 3 soins aujourd'hui », « dernière pesée il y a 12 jours »). Pas de superlatifs creux ni de jargon technique visible.

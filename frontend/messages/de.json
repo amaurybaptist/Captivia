@@ -3451,9 +3451,11 @@
         "suspend": {
           "short": "Person aussetzen",
           "title": "@{handle} aussetzen",
-          "body": "Das Mitglied kann weiter lesen und Beiträge mögen, aber nicht mehr posten, antworten oder Benutzernamen und Avatar ändern.",
+          "body": "Das Mitglied kann weiter lesen und Beiträge mögen, aber nicht mehr posten, antworten, Nachrichten schreiben oder Benutzernamen und Avatar ändern.",
           "confirm": "Aussetzen",
-          "shortMember": "Mitglied aussetzen"
+          "shortMember": "Mitglied aussetzen",
+          "titleFormer": "Dieses ehemalige Mitglied aussetzen",
+          "bodyFormer": "Diese Person hat die Community verlassen. Vor dem Ende der Aussetzung kann sie nicht zurückkehren."
         },
         "unsuspend": {
           "short": "Aussetzung aufheben",
