@@ -18,10 +18,7 @@ import { computeBackoffDelay, parseRetryAfterMs } from './retry';
 
 /** Fournisseurs tiers appelés par le backend : un disjoncteur chacun. */
 export type ExternalProvider =
-  | 'gbif'
-  | 'openpetfoodfacts'
-  | 'pubmed'
-  | 'speciesplus';
+  'gbif' | 'openpetfoodfacts' | 'pubmed' | 'speciesplus';
 
 /** Garde-fous communs à tous les appels sortants. */
 export const EXTERNAL_TIMEOUT_MS = 5000;

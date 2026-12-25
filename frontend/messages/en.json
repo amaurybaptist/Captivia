@@ -2852,7 +2852,7 @@
       "open": "open the post",
       "formerMember": "Former member",
       "hidden": "Hidden",
-      "likeLabel": "Like ({count})",
+      "likeLabel": "Like, {count}",
       "repliesLabel": "{count, plural, one {# reply} other {# replies}}",
       "answered": "Helpful answer found",
       "report": "Report this post",

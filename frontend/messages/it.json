@@ -2852,7 +2852,7 @@
       "open": "apri il post",
       "formerMember": "Ex membro",
       "hidden": "Nascosto",
-      "likeLabel": "Mi piace ({count})",
+      "likeLabel": "Mi piace, {count}",
       "repliesLabel": "{count, plural, one {# risposta} other {# risposte}}",
       "answered": "Risposta utile trovata",
       "report": "Segnala questo post",

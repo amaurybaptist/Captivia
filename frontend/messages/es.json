@@ -2852,7 +2852,7 @@
       "open": "abrir la publicación",
       "formerMember": "Antiguo miembro",
       "hidden": "Oculta",
-      "likeLabel": "Me gusta ({count})",
+      "likeLabel": "Me gusta, {count}",
       "repliesLabel": "{count, plural, one {# respuesta} other {# respuestas}}",
       "answered": "Respuesta útil encontrada",
       "report": "Denunciar esta publicación",

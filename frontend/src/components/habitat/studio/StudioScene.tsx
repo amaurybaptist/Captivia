@@ -784,19 +784,23 @@ const EDGE = 6;
 const CONTROLS = { width: 108, height: 60 };
 const PHONE = 600;
 
+const show = (node: HTMLElement, visible: boolean) => {
+  node.style.visibility = visible ? 'visible' : 'hidden';
+};
+
 /**
  * Place les repères HTML sur la scène, à chaque image dessinée. Ils restent de vrais boutons dans la
  * page (clavier, lecteurs d'écran, thème) et s'écartent les uns des autres quand ils se recouvrent.
  */
 function Projector({ points, layer }: { points: Point[]; layer: RefObject<HTMLDivElement | null> }) {
   const invalidate = useThree((state) => state.invalidate);
-  const boxes = useRef<{ node: HTMLElement; point: Vector3; w: number; h: number; x: number; y: number }[]>([]);
+  const boxes = useRef<{ node: HTMLElement; point: Vector3; w: number; h: number }[]>([]);
   const signature = points.map((point) => `${point.key}${point.text ?? ''}@${point.position.map((n) => n.toFixed(3)).join()}`).join('|');
   useEffect(() => {
     const nodes = new Map([...(layer.current?.querySelectorAll<HTMLElement>('[data-point]') ?? [])].map((node) => [node.dataset.point, node]));
     boxes.current = points.flatMap(({ key, position }) => {
       const node = nodes.get(key);
-      return node ? [{ node, point: new Vector3(...position), w: node.offsetWidth, h: node.offsetHeight, x: 0, y: 0 }] : [];
+      return node ? [{ node, point: new Vector3(...position), w: node.offsetWidth, h: node.offsetHeight }] : [];
     });
     invalidate();
     // `signature` résume `points`, reconstruit à chaque rendu.
@@ -804,15 +808,15 @@ function Projector({ points, layer }: { points: Point[]; layer: RefObject<HTMLDi
   }, [signature, layer, invalidate]);
   const projected = useMemo(() => new Vector3(), []);
   useFrame(({ camera, size }) => {
-    const list: typeof boxes.current = [];
+    const list: ((typeof boxes.current)[number] & { x: number; y: number })[] = [];
     for (const box of boxes.current) {
       projected.copy(box.point).project(camera);
-      box.x = ((projected.x + 1) / 2) * size.width;
-      box.y = ((1 - projected.y) / 2) * size.height;
-      const away = projected.z > 1 || box.x < -24 || box.y < -24 || box.x > size.width + 24 || box.y > size.height + 24;
-      box.node.style.visibility = away ? 'hidden' : 'visible';
+      const x = ((projected.x + 1) / 2) * size.width;
+      const y = ((1 - projected.y) / 2) * size.height;
+      const away = projected.z > 1 || x < -24 || y < -24 || x > size.width + 24 || y > size.height + 24;
+      show(box.node, !away);
       // Un repère sorti de l'image ne pousse pas ceux qu'on voit.
-      if (!away) list.push(box);
+      if (!away) list.push({ ...box, x, y });
     }
     const phone = size.width < PHONE;
     // Une colonne serrée contre un bord met plusieurs tours à se détendre ; sinon un ou deux suffisent.

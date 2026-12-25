@@ -47,6 +47,8 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
   const { user, token, isLoading: authLoading } = useAuth();
 
   const [today, setToday] = useState(() => new Date());
+  const thisYear = today.getFullYear();
+  const [filters, setFilters] = useState<ExpenseFilters>({ year: thisYear, animalId: initialAnimalId, category: '' });
   // Page rouverte le lendemain : le mois et l'année en cours suivent le calendrier de la personne.
   useEffect(() => {
     const refresh = () => {
@@ -59,10 +61,8 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     document.addEventListener('visibilitychange', refresh);
     return () => document.removeEventListener('visibilitychange', refresh);
   }, [today]);
-  const thisYear = today.getFullYear();
   const monthOf = useCallback((year: number) => (year === thisYear ? today.getMonth() + 1 : 12), [thisYear, today]);
 
-  const [filters, setFilters] = useState<ExpenseFilters>({ year: thisYear, animalId: initialAnimalId, category: '' });
   const [animals, setAnimals] = useState<NamedAnimal[] | null>(null);
   /** Animaux rencontrés hors de la liste (archivés) : leur filtre garde un nom, même sur une année sans dépense. */
   const [others, setOthers] = useState<NamedAnimal[]>([]);

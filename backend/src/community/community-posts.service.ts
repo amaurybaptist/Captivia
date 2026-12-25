@@ -20,7 +20,6 @@ import {
 } from './community.constants';
 import { badRequest, conflict, forbidden, notFound } from './community.errors';
 import {
-  CommentRow,
   CommentView,
   CommunityPresenter,
   PostView,
@@ -408,11 +407,7 @@ export class CommunityPostsService {
     return {
       items: await this.withMentions(
         page.items.map((c) => ({
-          ...this.presenter.comment(
-            c as CommentRow,
-            viewerId,
-            helpfulCommentId,
-          ),
+          ...this.presenter.comment(c, viewerId, helpfulCommentId),
           replies: c.replies.map((r) =>
             this.presenter.comment(r, viewerId, helpfulCommentId),
           ),

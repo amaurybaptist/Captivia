@@ -64,7 +64,7 @@ export function CareRow({
   // Le bouton touché disparaît avec le panneau : le focus revient d'abord à celui qui l'a ouvert (et
   // une fenêtre ouverte ensuite l'y rendra).
   const opener = useRef<HTMLButtonElement>(null);
-  const close = (run: () => void) => () => {
+  const close = (run: () => void) => {
     opener.current?.focus({ preventScroll: true });
     setOpen(false);
     run();
@@ -204,22 +204,22 @@ export function CareRow({
                 size="sm"
                 variant="secondary"
                 className="min-h-11"
-                onClick={close(() => (vaccination && onVaccine ? onVaccine(item) : void actions.mark([item], 'done')))}
+                onClick={() => close(() => (vaccination && onVaccine ? onVaccine(item) : void actions.mark([item], 'done')))}
               >
                 {t('care.row.markDone')}
               </Button>
             ) : null}
             {canSnooze && !lead ? (
-              <Button size="sm" variant="secondary" className="min-h-11" onClick={close(() => void actions.snooze(item, snoozeMinutes))}>
+              <Button size="sm" variant="secondary" className="min-h-11" onClick={() => close(() => void actions.snooze(item, snoozeMinutes))}>
                 {t('care.row.snooze', { minutes: snoozeMinutes })}
               </Button>
             ) : null}
             {locked ? null : pending ? (
-              <Button size="sm" variant="secondary" className="min-h-11" onClick={close(() => void actions.mark([item], 'skipped'))}>
+              <Button size="sm" variant="secondary" className="min-h-11" onClick={() => close(() => void actions.mark([item], 'skipped'))}>
                 {t(appointment ? 'care.row.cancelAppointment' : 'care.row.skip')}
               </Button>
             ) : (
-              <Button size="sm" variant="secondary" className="min-h-11" onClick={close(() => void actions.mark([item], 'pending'))}>
+              <Button size="sm" variant="secondary" className="min-h-11" onClick={() => close(() => void actions.mark([item], 'pending'))}>
                 {t('care.row.restore')}
               </Button>
             )}
@@ -228,7 +228,7 @@ export function CareRow({
                 {t('common.edit')}
               </Link>
             ) : onEdit ? (
-              <Button size="sm" variant="quiet" className="min-h-11" onClick={close(() => onEdit(item))}>
+              <Button size="sm" variant="quiet" className="min-h-11" onClick={() => close(() => onEdit(item))}>
                 {t('common.edit')}
               </Button>
             ) : null}

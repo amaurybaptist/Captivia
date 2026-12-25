@@ -269,6 +269,20 @@ export class CommunityWorld {
     ).items;
   }
 
+  /**
+   * Active les notifications du membre à toute heure. Sans heures calmes choisies, rien ne sonne de
+   * 22 h à 8 h : le test échouerait la nuit. « 00:01 → 00:00 » passe minuit et couvre les 24 h.
+   */
+  async enablePush(a: Member): Promise<void> {
+    await this.call('patch', a, '/profile', 200, { notifyPush: true });
+    const schedule = { start: '00:01', end: '00:00' };
+    await this.prisma.notificationPreference.upsert({
+      where: { userId: a.userId },
+      create: { userId: a.userId, types: {}, schedule },
+      update: { schedule },
+    });
+  }
+
   /** Notifications push parties vers ce compte, une fois les envois en cours terminés. */
   async pushesTo(a: Member): Promise<PushReminderPayload[]> {
     await this.app.get(CommunityActivityService).settled();

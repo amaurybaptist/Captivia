@@ -147,7 +147,7 @@ export function MonthView({ items, loading, day, today, onDay, onAdd, ...row }: 
                   const settled = list.length > 0 && list.every(({ status }) => status !== 'pending');
                   const shown = [...visits, ...list.filter((item) => !isVisit(item))].slice(0, TITLES);
                   return (
-                    <td key={cell} role="gridcell" aria-selected={active} className="border-t border-l border-line p-0 align-top first:border-l-0">
+                    <td key={cell} role="gridcell" aria-selected={active} className="relative border-t border-l border-line p-0 align-top first:border-l-0">
                       <button
                         type="button"
                         data-day={cell}
@@ -156,7 +156,7 @@ export function MonthView({ items, loading, day, today, onDay, onAdd, ...row }: 
                         aria-label={label(cell, list)}
                         onClick={() => onDay(cell)}
                         className={cx(
-                          'flex h-full min-h-15 w-full flex-col items-stretch gap-1 p-1 text-left transition-colors focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus lg:min-h-26 lg:p-1.5',
+                          'absolute inset-0 flex flex-col items-stretch p-1 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus lg:p-1.5',
                           active ? 'bg-accent-soft shadow-[inset_0_0_0_2px_var(--accent)]' : 'hover:bg-sunken',
                           outside && !active && 'bg-sunken',
                         )}
@@ -169,7 +169,10 @@ export function MonthView({ items, loading, day, today, onDay, onAdd, ...row }: 
                         >
                           {Number(cell.slice(8))}
                         </span>
-                        <span aria-hidden="true" className="flex items-center justify-center gap-1 lg:hidden">
+                      </button>
+                      {/* Repères visuels hors du bouton : son nom, qui les résume, commence ainsi par la date affichée. */}
+                      <div aria-hidden="true" className="pointer-events-none relative grid min-h-15 content-start p-1 pt-9 lg:min-h-26 lg:p-1.5 lg:pt-9.5">
+                        <span className="flex items-center justify-center gap-1 lg:hidden">
                           {settled ? (
                             <Check size={14} strokeWidth={2.5} className="text-ok" />
                           ) : (
@@ -179,7 +182,7 @@ export function MonthView({ items, loading, day, today, onDay, onAdd, ...row }: 
                             </>
                           )}
                         </span>
-                        <span aria-hidden="true" className="hidden min-w-0 gap-0.5 lg:grid">
+                        <span className="hidden min-w-0 gap-0.5 lg:grid">
                           {shown.map((item) => (
                             <span
                               key={item.id}
@@ -199,7 +202,7 @@ export function MonthView({ items, loading, day, today, onDay, onAdd, ...row }: 
                           ))}
                           {list.length > shown.length ? <span className="text-meta text-ink-2">{t('more', { count: list.length - shown.length })}</span> : null}
                         </span>
-                      </button>
+                      </div>
                     </td>
                   );
                 })}

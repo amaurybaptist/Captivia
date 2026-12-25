@@ -187,7 +187,7 @@ function Composer() {
     if (errors.length === 0) setFieldError((e) => (e === 'photos' ? null : e));
   };
 
-  const picker = usePhotoPicker({
+  const { inputRef: photoInput, open: openPhotos } = usePhotoPicker({
     target: { kind: 'post' },
     onFile: (file) => addFiles([file]),
     onError: (message) => setPhotoErrors([message]),
@@ -336,7 +336,7 @@ function Composer() {
                 <li>
                   <button
                     type="button"
-                    onClick={() => void picker.open()}
+                    onClick={() => void openPhotos()}
                     disabled={busy}
                     aria-describedby={`${formId}-photo-hint${fieldError === 'photos' ? ` ${formId}-photo-error` : ''}`}
                     data-invalid={fieldError === 'photos' ? '' : undefined}
@@ -354,7 +354,7 @@ function Composer() {
                 <li key={`preparing-${i}`} className="cv-photo aspect-square motion-safe:animate-pulse" aria-hidden="true" />
               ))}
             </ul>
-            <input ref={picker.inputRef} type="file" accept={ACCEPT} multiple={type === 'PHOTO'} onChange={onInputChange} className="hidden" tabIndex={-1} aria-hidden="true" />
+            <input ref={photoInput} type="file" accept={ACCEPT} multiple={type === 'PHOTO'} onChange={onInputChange} className="hidden" tabIndex={-1} aria-hidden="true" />
             <p id={`${formId}-photo-hint`} className="m-0 text-meta text-ink-2">
               {t('compose.photoHint')}
             </p>

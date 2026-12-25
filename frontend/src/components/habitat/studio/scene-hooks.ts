@@ -6,7 +6,7 @@ import { RepeatWrapping, SRGBColorSpace, TextureLoader, type BufferGeometry, typ
 export function useDisposable(build: () => BufferGeometry | null, key: string) {
   // La clé résume toutes les entrées de `build` : la géométrie ne se recalcule que si elle change.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const geometry = useMemo(build, [key]);
+  const geometry = useMemo(() => build(), [key]);
   useEffect(() => () => geometry?.dispose(), [geometry]);
   return geometry;
 }

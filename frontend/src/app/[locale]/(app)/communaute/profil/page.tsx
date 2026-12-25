@@ -53,7 +53,7 @@ function ActivationForm() {
   const [busy, setBusy] = useState(false);
   const [avatarWarning, setAvatarWarning] = useState(false);
 
-  const picker = usePhotoPicker({
+  const { inputRef: avatarInput, open: chooseAvatar, onChange: onAvatarChange } = usePhotoPicker({
     target: { kind: 'community-avatar' },
     onFile: async (file) => {
       setAvatarError(null);
@@ -140,7 +140,7 @@ function ActivationForm() {
               ) : (
                 <CommunityAvatar url={null} size={64} />
               )}
-              <Button variant="secondary" size="sm" onClick={() => void picker.open()}>
+              <Button variant="secondary" size="sm" onClick={() => void chooseAvatar()}>
                 {avatar ? t('profile.avatarChange') : t('profile.avatarChoose')}
               </Button>
               {avatar ? (
@@ -149,7 +149,7 @@ function ActivationForm() {
                 </Button>
               ) : null}
             </div>
-            <input ref={picker.inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={picker.onChange} className="hidden" tabIndex={-1} aria-hidden="true" />
+            <input ref={avatarInput} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={onAvatarChange} className="hidden" tabIndex={-1} aria-hidden="true" />
             <p className="m-0 text-meta text-ink-2">{t('profile.avatarHint')}</p>
             {avatarError ? (
               <p role="alert" className="m-0 text-meta font-medium text-danger">
@@ -340,7 +340,7 @@ function ProfileSettings() {
     }
   };
 
-  const picker = usePhotoPicker({
+  const { inputRef: avatarInput, open: chooseAvatar, onChange: onAvatarChange } = usePhotoPicker({
     target: { kind: 'community-avatar' },
     onFile: async (file) => {
       setAvatarError(null);
@@ -431,7 +431,7 @@ function ProfileSettings() {
               <div className="flex flex-wrap items-center gap-4">
                 <CommunityAvatar url={profile.avatarUrl} size={72} />
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="secondary" size="sm" onClick={() => void picker.open()} loading={saving === 'avatar'} disabled={Boolean(suspended)} aria-describedby={blockedBy}>
+                  <Button variant="secondary" size="sm" onClick={() => void chooseAvatar()} loading={saving === 'avatar'} disabled={Boolean(suspended)} aria-describedby={blockedBy}>
                     {profile.avatarUrl ? t('profile.avatarChange') : t('profile.avatarChoose')}
                   </Button>
                   {profile.avatarUrl ? (
@@ -446,7 +446,7 @@ function ProfileSettings() {
                     </Button>
                   ) : null}
                 </div>
-                <input ref={picker.inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={picker.onChange} className="hidden" tabIndex={-1} aria-hidden="true" />
+                <input ref={avatarInput} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={onAvatarChange} className="hidden" tabIndex={-1} aria-hidden="true" />
               </div>
               {avatarError ? (
                 <p role="alert" className="m-0 text-meta font-medium text-danger">
