@@ -4,7 +4,8 @@ import { buttonClasses } from '@/components/ui/Button';
 import { formatDimensions, formatNeed } from '@/components/habitat/studio/format';
 import { grossLitres, isAquatic } from '@/lib/habitat/studio/sizing';
 import { placeOfHabitat } from '@/lib/place';
-import { HABITAT_SPECIES, getHabitatSpecies, habitatSpeciesName } from '@/lib/habitat/studio/species';
+import { STUDIO_SPECIES } from '@/lib/habitat/studio/catalog';
+import { getHabitatSpecies, habitatSpeciesName } from '@/lib/habitat/studio/species';
 import type { HabitatSpecies } from '@/lib/habitat/studio/types';
 import captures from './habitat-captures.json';
 
@@ -53,7 +54,7 @@ export async function HabitatShowcase({ locale }: { locale: string }) {
         <div className="lg:col-span-8">
           <p className="m-0 text-ui text-ink-2">{t('tour.habitat.label')}</p>
           <h3 className="mt-3 mb-0 text-h3 text-ink">{t('tour.habitat.title')}</h3>
-          <p className="mt-3 mb-0 max-w-[40rem] text-body text-ink-2">{t('tour.habitat.body', { count: HABITAT_SPECIES.length })}</p>
+          <p className="mt-3 mb-0 max-w-[40rem] text-body text-ink-2">{t('tour.habitat.body', { count: STUDIO_SPECIES.length })}</p>
         </div>
         <div className="lg:col-span-4 lg:justify-self-end">
           {/* Pas de préchargement : l'atelier pèse plus lourd que l'accueil. */}

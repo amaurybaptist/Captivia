@@ -9,7 +9,7 @@ import { sourceHost } from './format';
 import { useQuantityLabel } from './quantity-label';
 
 export interface StudioChecklistProps {
-  species: Pick<HabitatSpecies, 'group' | 'layout'>;
+  species: Pick<HabitatSpecies, 'id' | 'group' | 'layout'>;
   entries: ChecklistEntry[];
   checked: ReadonlySet<string>;
   numbers: ReadonlyMap<string, number>;

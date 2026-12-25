@@ -3,10 +3,10 @@
  * Aucun texte ici : tout ce qui s'affiche passe par un code, traduit sous `habitatStudio.*`.
  */
 
-export const HABITAT_LAYOUTS = ['freshwater', 'marine', 'terrestrial', 'arboreal', 'paludarium', 'burrowing'] as const;
+export const HABITAT_LAYOUTS = ['freshwater', 'marine', 'terrestrial', 'arboreal', 'paludarium', 'burrowing', 'pond', 'cage', 'aviary', 'enclosure'] as const;
 export type HabitatLayout = (typeof HABITAT_LAYOUTS)[number];
 
-export type AnimalGroup = 'fish' | 'reptile' | 'amphibian' | 'invertebrate' | 'mammal';
+export type AnimalGroup = 'fish' | 'reptile' | 'amphibian' | 'invertebrate' | 'mammal' | 'bird';
 
 /** Dimensions intérieures en centimètres : longueur (gradient, nage), profondeur, hauteur. */
 export interface Dimensions {
@@ -15,9 +15,11 @@ export interface Dimensions {
   height: number;
 }
 
-/** Bornes de saisie de l'atelier, en centimètres. */
+/** Bornes de saisie de l'atelier, en centimètres : cuves, terrariums et cages. Volières et enclos vont plus loin (`maxSide`). */
 export const DIMENSION_MIN = 10;
 export const DIMENSION_MAX = 300;
+/** Le plus grand côté qu'un projet peut avoir, tous milieux confondus (miroir du serveur). */
+export const DIMENSION_LIMIT = 10000;
 
 /** Taille publiée par une source. `width/depth/height` ou `litres` peuvent manquer. */
 export interface SizeReference {
@@ -25,6 +27,8 @@ export interface SizeReference {
   depth: number | null;
   height: number | null;
   litres: number | null;
+  /** Surface au sol, quand la source ne donne pas de côtés. */
+  floorCm2?: number | null;
   /** Nombre d'animaux pour lequel la source donne cette taille. */
   forCount: number;
   source: string;
@@ -86,6 +90,19 @@ export interface HabitatSpecies {
   adultLengthCm: { min: number; max: number } | null;
   /** Pages consultées, sans doublon (la première porte la fiche). */
   sources: string[];
+  /** Espèce du catalogue (`catalog.json`), sans guide détaillé : voir `catalog.ts`. */
+  catalog?: {
+    /** Fiche de l'espèce. */
+    sheetId: number;
+    /** Plage de température de l'air publiée sans distinguer point chaud et côté frais. */
+    ambient: { min: number | null; max: number | null; source: string } | null;
+    /** Animaux dessinés quand aucun effectif n'est publié : un repère de dessin, pas un conseil. */
+    drawnCount: number;
+    /** La taille publiée est celle de l'abri et de son aire d'exercice : la pâture s'y ajoute. */
+    housing: boolean;
+    /** Règlement européen, pour une espèce exotique envahissante. */
+    euInvasive: string | null;
+  };
 }
 
 export interface SizingRule {
@@ -124,7 +141,19 @@ export type SceneKind =
   | 'mister'
   | 'wheel'
   | 'nest_box'
-  | 'leaf_litter';
+  | 'leaf_litter'
+  | 'perch'
+  | 'swing'
+  | 'shelf'
+  | 'hay_rack'
+  | 'feeder'
+  | 'shelter'
+  | 'tunnel'
+  | 'toy'
+  | 'sand_bath'
+  | 'pool'
+  | 'tree'
+  | 'climbing_frame';
 
 export type Vec3 = [number, number, number];
 
