@@ -488,7 +488,8 @@ test.describe('Communauté', () => {
       await page.goto(path);
       const tabs = page.getByRole('navigation', { name: 'Seiten der Community' });
       await expect(tabs.getByRole('link', { name: /Nachrichten 1 ungelesene/ })).toBeAttached();
-      await expect(tabs.locator('[aria-current="page"]')).toBeInViewport({ ratio: 1 });
+      // Visible en entier, à la fraction de pixel du défilement près.
+      await expect(tabs.locator('[aria-current="page"]')).toBeInViewport({ ratio: 0.99 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     }
   });
