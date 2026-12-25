@@ -393,7 +393,9 @@ export function buildEnContent(locale: string): LegalContent {
               <li>Error reports (if tracking is enabled): 90 days at most.</li>
               <li>
                 Community, once open: your content until it or your profile is deleted; handled reports and moderation
-                decisions, one year; activity (replies, likes), 90 days.
+                decisions, one year; activity (replies, likes), 90 days; private
+                messages, one year after the last message of the conversation, or as soon as both members have deleted it
+                or one of them leaves the community.
               </li>
             </UL>
           ),

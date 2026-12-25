@@ -413,7 +413,8 @@ Les durées ci-dessous sont celles du registre des traitements ([`docs/legal/reg
 | `CommunityUploadAttempt` | essais (image, publication, réponse, signalement, modification) de plus de **24 h** |
 | `CommunityHandleHold` | pseudos abandonnés depuis 60 jours, retirés par un opérateur depuis 183 jours |
 | `CommunityModerationAction` | décisions de modération de plus de **365 jours** (journal DSA) |
-| `CommunityReport`, `CommunityUserReport` | signalements **traités** (`ACTIONED` / `DISMISSED`) de plus de **365 jours** ; jamais les signalements ouverts |
+| `CommunityReport`, `CommunityUserReport`, `CommunityMessageReport` | signalements **traités** (`ACTIONED` / `DISMISSED`) de plus de **365 jours** ; jamais les signalements ouverts |
+| `CommunityConversation` | conversations privées sans message depuis **365 jours** (`MESSAGE_RETENTION_DAYS`), avec leurs messages |
 | `CommunityMedia` | images orphelines (ni publication ni avatar) dont le propriétaire est supprimé ou téléversées depuis plus de **24 h** : **fichier effacé du stockage** puis ligne supprimée (1 000 au plus par exécution ; un échec de suppression du fichier garde la ligne, reprise le lendemain) |
 
 - **Jamais purgé** : `PaymentEvent` (journal des notifications de paiement RevenueCat : obligations comptables et preuve des transactions ; `userId` passe à NULL à la suppression du compte). Sa durée de conservation reste à fixer par le propriétaire (registre, T6).
@@ -545,6 +546,7 @@ Volet désactivé tant que `COMMUNITY_ENABLED` n'est pas à `true` (toutes les r
 - **Journal** : chaque décision (y compris automatique, classement, rétablissement, issue d'un recours) est consignée dans `CommunityModerationAction`, conservée 365 jours (§6.5), sans lien vers un compte supprimé.
 - **Suspension** : portée par le compte (`User.communitySuspendedUntil`), pas par le profil. Un membre suspendu peut quitter la communauté (droit de partir) ; il ne peut pas réactiver de profil avant la fin de la suspension (403 `COMMUNITY_SUSPENDED`).
 - **Signaler une personne** : pseudo ou photo de profil déplacés se signalent aussi (`CommunityUserReport`), dans une file à part (`GET members`).
+- **Signaler un message privé** (`CommunityMessageReport`) : seul un des deux membres le peut, sur un message reçu. L'équipe lit la copie du message et trois messages avant lui au plus, jamais la conversation : aucune route ne l'ouvre, même à un opérateur. Il n'y a pas de masquage automatique.
 - **Impartialité** : un opérateur ne juge ni son propre contenu ni son propre compte ; il faut donc **deux opérateurs** avant l'ouverture.
 - **Alertes** : les opérateurs reçoivent un e-mail, sans contenu ni pseudo, quand la file se remplit, puis un rappel si elle attend.
 - **Pseudos** : un pseudo abandonné (changement, départ, suppression du compte) reste réservé 60 jours à son ancien titulaire, 183 jours s'il a été retiré par un opérateur (`CommunityHandleHold`, anti-usurpation) ; les sosies des mots réservés (« adm1n », « m0derateur », « Captlvia ») sont refusés.
@@ -553,14 +555,15 @@ Volet désactivé tant que `COMMUNITY_ENABLED` n'est pas à `true` (toutes les r
 
 Toutes les routes sont sous `/community/moderation` (jeton d'un compte `OPERATOR`) :
 
-1. **Lire la file** : `GET queue` (contenus avec signalements ouverts, du plus ancien au plus récent : motifs, nombre, précisions, pseudo de l'auteur — jamais son e-mail), `GET hidden` (contenus masqués), `GET members` (personnes signalées), `GET appeals` (recours en attente), `GET log` (journal), `GET counts` (nombre d'éléments dans chaque file).
+1. **Lire la file** : `GET queue` (contenus avec signalements ouverts, du plus ancien au plus récent : motifs, nombre, précisions, pseudo de l'auteur — jamais son e-mail), `GET hidden` (contenus masqués), `GET members` (personnes signalées), `GET messages` (messages privés signalés ; onglet « Messages » de l'écran Modération), `GET appeals` (recours en attente), `GET log` (journal), `GET counts` (nombre d'éléments dans chaque file).
 2. **Décider**, pour une publication (`posts/:id`) ou un commentaire (`comments/:id`) :
    - `POST …/hide` `{ "reason": "<MOTIF>", "statement": "<explication ≥ 10 caractères>" }` : masque, clôt les signalements, notifie l'auteur ;
    - `POST …/delete` (même corps) : supprime définitivement (images effacées du stockage), notifie l'auteur. Réserver aux contenus manifestement illicites ou graves : une suppression ne peut pas être annulée par un recours ;
    - `POST …/restore` `{ "statement": "…" }` : rétablit un contenu masqué (notifie l'auteur) et le protège du masquage automatique ;
    - `POST …/dismiss` `{ "statement": "…" }` : classe les signalements sans suite (aucune notification à l'auteur).
 3. **Suspendre** un membre qui récidive : `POST users/:pseudo/suspend` `{ "reason", "statement", "days": 1-365 }` ; il garde la lecture et les « j'aime » mais ne peut plus publier, commenter ni changer de pseudo ou d'avatar. Lever : `POST users/:pseudo/unsuspend` `{ "statement" }`, ou `POST decisions/:id/unsuspend` depuis une décision du journal.
-   **Personne signalée** : `POST users/:pseudo/avatar/remove` retire la photo de profil, `POST users/:pseudo/handle/reset` retire le pseudo (un pseudo neutre le remplace), `POST users/:pseudo/dismiss` classe sans suite.
+   **Personne signalée** : `POST users/:pseudo/avatar/remove` retire la photo de profil, `POST users/:pseudo/bio/remove` retire la présentation, `POST users/:pseudo/handle/reset` retire le pseudo (un pseudo neutre le remplace), `POST users/:pseudo/dismiss` classe sans suite.
+   **Message signalé** (`:id` est celui du signalement) : `POST messages/:id/delete` `{ "reason", "statement" }` l'efface pour les deux et prévient son auteur, qui peut contester ; `POST messages/:id/dismiss` `{ "statement" }` classe sans suite. Un membre suspendu n'écrit plus de message.
 4. **Recours** : `POST appeals/:id/resolve` `{ "outcome": "UPHELD" | "REVERSED", "statement" }`. `REVERSED` rétablit le contenu masqué ou lève la suspension ; l'auteur reçoit la réponse.
 5. **Contenus manifestement illicites** (maltraitance, trafic d'espèces protégées, menaces) : supprimer, suspendre, puis conserver hors ligne les éléments utiles et signaler aux autorités (PHAROS en France) `[À COMPLÉTER : procédure et contact du propriétaire]`.
 
@@ -571,12 +574,13 @@ SELECT count(*) FILTER (WHERE status = 'OPEN') AS signalements_ouverts,
        min("createdAt") FILTER (WHERE status = 'OPEN') AS plus_ancien
   FROM "CommunityReport";
 SELECT count(*) FILTER (WHERE status = 'OPEN') AS personnes_signalees FROM "CommunityUserReport";
+SELECT count(*) FILTER (WHERE status = 'OPEN') AS messages_signales FROM "CommunityMessageReport";
 SELECT count(*) AS recours_en_attente FROM "CommunityModerationAction" WHERE "appealStatus" = 'PENDING';
 ```
 
 ### 9.3 Incidents
 
-- **Vague de spam** : baisser `COMMUNITY_POSTS_PER_HOUR` / `COMMUNITY_COMMENTS_PER_MINUTE` (Render, redéploiement), traiter la file, suspendre les comptes concernés. **Ne pas baisser `COMMUNITY_HIDE_THRESHOLD`** : un seuil bas permet à quelques comptes coordonnés de masquer n'importe quel contenu (abus des signalements) ; le seuil ne se relève qu'avec `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS` (plus d'ancienneté exigée), jamais l'inverse. En dernier recours, `COMMUNITY_ENABLED=false` ferme tout le volet (404) sans perte de données.
+- **Vague de spam** : baisser `COMMUNITY_POSTS_PER_HOUR` / `COMMUNITY_COMMENTS_PER_MINUTE`, et pour les messages privés `COMMUNITY_MESSAGE_REQUESTS_PER_DAY` / `COMMUNITY_MESSAGES_PER_MINUTE` (Render, redéploiement), traiter la file, suspendre les comptes concernés. **Ne pas baisser `COMMUNITY_HIDE_THRESHOLD`** : un seuil bas permet à quelques comptes coordonnés de masquer n'importe quel contenu (abus des signalements) ; le seuil ne se relève qu'avec `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS` (plus d'ancienneté exigée), jamais l'inverse. En dernier recours, `COMMUNITY_ENABLED=false` ferme tout le volet (404) sans perte de données.
 - **Campagne de signalements abusifs** (un contenu légitime masqué automatiquement) : `POST …/restore` (le contenu est protégé du masquage automatique), puis examiner les comptes signalants dans `GET queue` (précisions) et les suspendre si besoin.
 - **Image illicite** : `POST posts/:id/delete` efface le fichier du stockage ; l'URL publique répond ensuite 404. Les images sont servies avec `Cache-Control: public, max-age=86400` (24 h au plus dans les caches) : **purger l'URL dans le cache CDN Cloudflare** (Caching → Configuration → Custom Purge → URL) pour un retrait immédiat.
 - **Contenu masqué (pilote `s3`)** : le masquage retire le contenu des fils et de l'API, et l'image ne s'affiche plus dans l'application, mais l'objet reste dans le bucket sous sa clé aléatoire (non devinable, connue des seuls lecteurs antérieurs) et dans les caches jusqu'à 24 h. Avec `MEDIA_PRIVATE_BUCKET` (second bucket sans accès public), l'objet est déplacé hors du bucket public dès le masquage et y revient s'il est rétabli. Pour un contenu illicite ou sensible, préférer `POST …/delete` (objet supprimé) puis purger l'URL dans Cloudflare. Avec le pilote `local`, l'image d'un contenu masqué répond 404 (sauf à son auteur et aux opérateurs authentifiés).
@@ -620,6 +624,7 @@ Aucune valeur secrète n'est notée ici. Sources : `render.yaml`, `netlify.toml`
 | `COMMUNITY_ENABLED` | Dashboard (`sync: false`) | Défaut `false` : routes `/community/*` en 404 ; `true` exige `MEDIA_DRIVER=s3` en production (§9) |
 | `COMMUNITY_CONTACT_EMAIL` | Dashboard (`sync: false`) | Point de contact DSA cité dans les notifications de modération |
 | `COMMUNITY_HIDE_THRESHOLD`, `COMMUNITY_POSTS_PER_HOUR`, `COMMUNITY_COMMENTS_PER_MINUTE`, `COMMUNITY_UPLOADS_PER_HOUR` | Dashboard (`sync: false`) | Défauts 3, 5, 5, 30 (ne pas baisser le seuil de masquage : §9.3) |
+| `COMMUNITY_MESSAGES_PER_MINUTE`, `COMMUNITY_MESSAGE_REQUESTS_PER_DAY` | Dashboard (`sync: false`) | Défauts 20 et 10 : messages privés, et demandes à de nouvelles personnes |
 | `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS` | Dashboard (`sync: false`) | Défaut 7 : ancienneté minimale du compte pour qu'un signalement compte dans le seuil de masquage |
 | `MEDIA_DRIVER`, `MEDIA_MAX_BYTES`, `MEDIA_BUCKET`, `MEDIA_PRIVATE_BUCKET`, `MEDIA_PUBLIC_BASE_URL` | Dashboard (`sync: false`) | Stockage des images (R2) : `docs/DEPLOY.md` |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | Dashboard (`sync: false`) | Identifiants R2 (secret : jeton limité au bucket) |

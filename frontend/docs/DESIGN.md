@@ -616,7 +616,7 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
   (404 = fermée). Fermée : « Bientôt » dans la coquille et page d'annonce, jamais de lien mort.
   Annonce et invitation à créer un compte partagent `Introduction` : trois raisons de venir, les
   règles, une photo.
-- **Navigation** (`CommunityNav`, sous le `SectionHeader`) : Fil, Activité, Profil et, pour l'équipe,
+- **Navigation** (`CommunityNav`, sous le `SectionHeader`) : Fil, Messages, Activité, Profil et, pour l'équipe,
   Modération ; `aria-current`, pastille chiffrée (`CountPill`) dont le sens est lu par les lecteurs
   d'écran. Un invité ne lit que le fil : pas de navigation. Une page de détail a un lien de retour.
 - **Fil** : `SectionHeader` + un seul bouton plein « Publier » ; filtres type (contrôle segmenté
@@ -628,7 +628,7 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
 - **Carte de publication** : surface + filet + rayon 10 comme `MediaCard` ; avatar rond (photo ou
   patte au trait, jamais d'initiales), pseudo, date relative en chiffres tabulaires ; photos en `Figure userPhoto`
   (sans crédit, `alt` composé à partir de la légende, de l'animal ou de l'auteur) ; texte en
-  `PlainText` (texte brut, aucun lien cliquable) ; question en Fraunces ; animal montré : nom,
+  `PlainText` (texte brut ; seuls `@pseudo` et `#mot` sont des liens, internes) ; question en Fraunces ; animal montré : nom,
   espèce (nom français en français, nom latin dans les autres langues), rien d'autre. Pied :
   « j'aime » (`aria-pressed`, cœur qui se remplit en 180 ms, coupé sous mouvement réduit), réponses,
   signalement ; sur la page de la publication s'y ajoutent partager, modifier, supprimer et bloquer
@@ -925,6 +925,16 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   quand elle reproche, « votre réponse » quand elle répond, « note » quand personne ne la reçoit.
 - **Un contenu masqué ne se classe pas sans suite** : il se rétablit ou reste masqué, avec un motif.
 - **Photo en plein écran sur fond papier**, pas sur noir : la visionneuse garde les deux thèmes.
+
+### 10.19 bis — Suivre, chercher, s'écrire (décembre 2026)
+
+- **Aucun chiffre ne pousse** : ni classement, ni « populaire ». Les compteurs du profil sont en petit, sans couleur.
+- **« Suivre » est plein, « Suivi » est encadré** : l'action se voit, l'état se tait. Même largeur de cible, 44 px au doigt.
+- **Accueil** : une carte à fermer, une fois par appareil. Jamais de fenêtre par-dessus le fil.
+- **Conversation** : reçus à gauche (`sunken`), envoyés à droite (`accent-soft`), heure sous le texte ; le drapeau de
+  signalement reste à côté de chaque message reçu. Un envoi en échec laisse le texte dans le champ.
+- **Une demande se lit avant de répondre** : accepter, refuser, bloquer et signaler sont sur le même écran.
+- **Pas de « vu », pas de « en ligne »** : personne ne doit une réponse.
 
 ### 10.20 — L'animal et son milieu (décembre 2026)
 

@@ -410,7 +410,8 @@ export function buildFrContent(locale: string): LegalContent {
               <li>
                 Communauté, dès son ouverture : vos contenus jusqu&apos;à leur suppression ou celle de votre profil ;
                 signalements traités et décisions de modération, un an ; activité (réponses, mentions « j&apos;aime »),
-                90 jours.
+                90 jours ; messages privés, un an après le dernier message de la conversation, ou dès que les deux
+                membres l&apos;ont supprimée ou que l&apos;un d&apos;eux quitte la communauté.
               </li>
             </UL>
           ),

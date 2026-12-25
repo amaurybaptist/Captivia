@@ -64,6 +64,16 @@ Aujourd'hui le carnet de santé détaillé (soins, mesures, vaccins) est réserv
 - Stockage des médias : stockage objet (ex. Cloudflare R2, offre gratuite) avec redimensionnement et retrait des métadonnées EXIF (géolocalisation).
 - Ne jamais mélanger les données de santé privées et le contenu public : partage explicite uniquement.
 
+### Ce que fait le volet (décembre 2026, fermé par défaut)
+- **Suivre** un membre ou une espèce (« thème »). Seuls les nombres d'abonnés et d'abonnements sont publics ; les listes ne sont lues que par le membre, qui peut retirer un abonné. Bloquer rompt le suivi dans les deux sens ; débloquer ne le rétablit pas.
+- **Fil** « Pour tous » ou « Abonnements », **toujours par date**, de la plus récente à la plus ancienne. Ni score, ni recommandation calculée ; les membres proposés sont ceux qui ont publié récemment. L'écran des règles le dit (DSA, art. 27) : si l'ordre change un jour, ce texte change avec lui.
+- **Recherche** dans les publications, les membres et les espèces ; `@pseudo` et `#mot` deviennent des liens, les seuls d'un texte de membre.
+- **Enregistrer** une publication est privé : son auteur n'en sait rien.
+- **Profil** : présentation de 160 caractères, jusqu'à 6 animaux choisis (nom, espèce, photo de leur dernière publication ; rien du carnet).
+- **Messages privés**, à deux et en texte seul. On écrit directement à un membre qui nous suit ; sinon, le premier message est une demande, et un seul message part tant qu'elle n'est pas acceptée. Chacun choisit qui peut lui écrire : tous les membres, ceux qu'il suit, personne. Pas de « vu », pas de « en ligne ». Refuser une demande n'est pas annoncé à son auteur.
+- **À qui appartient une conversation** : aux deux. La supprimer ne l'efface que de son côté ; quand les deux l'ont supprimée, ou quand l'un quitte la communauté ou supprime son compte, elle est effacée pour les deux.
+- **L'équipe ne lit pas les messages** : elle voit celui qu'un membre signale, et trois messages avant lui au plus.
+
 ## Ton
 Précis, chaleureux sans mièvrerie, factuel : des chiffres plutôt que des adjectifs (« 3 soins aujourd'hui », « dernière pesée il y a 12 jours »). Pas de superlatifs creux ni de jargon technique visible.
 
