@@ -150,8 +150,12 @@ ressource d'un autre compte répond 404. Ajouter un test dans `backend/test/`. U
 
 Dependabot ouvre une fois par mois une PR par partie du dépôt, avec les mises à jour mineures et les
 correctifs réunis. La CI rejoue tout : si elle est verte, regarder l'aperçu Netlify et fusionner. Si elle
-est rouge, la version fautive est dans la description de la PR : la retirer du groupe en commentant
-`@dependabot ignore <paquet> minor version`.
+est rouge, deux cas :
+
+- un outil de contrôle est devenu plus strict (ESLint, prettier, axe) : adapter le code dans la même PR,
+  sans éteindre la règle ;
+- une version casse quelque chose : la retirer du groupe en commentant
+  `@dependabot ignore <paquet> minor version`.
 
 Les versions majeures ne sont pas proposées ; elles se font une par une, dans leur propre PR :
 

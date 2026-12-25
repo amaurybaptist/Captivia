@@ -6,8 +6,9 @@ version: 2
 # Correctifs de SÉCURITÉ : proposés dès leur parution, groupés eux aussi, si « Dependabot alerts » et
 # « Dependabot security updates » sont activés dans Settings → Advanced Security.
 updates:
+  # Une entrée par dossier : avec `directories`, un groupe réunirait tout dans une seule PR.
   - package-ecosystem: npm
-    directories: ["/", "/backend", "/frontend"]
+    directory: /
     schedule:
       interval: monthly
       time: "06:40"
@@ -18,10 +19,48 @@ updates:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     groups:
-      versions-npm:
+      versions-racine:
         applies-to: version-updates
         patterns: ["*"]
-      securite-npm:
+      securite-racine:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /backend
+    schedule:
+      interval: monthly
+      time: "06:40"
+      timezone: Europe/Paris
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      versions-serveur:
+        applies-to: version-updates
+        patterns: ["*"]
+      securite-serveur:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+      time: "06:40"
+      timezone: Europe/Paris
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      versions-site:
+        applies-to: version-updates
+        patterns: ["*"]
+      securite-site:
         applies-to: security-updates
         patterns: ["*"]
 

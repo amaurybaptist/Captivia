@@ -29,9 +29,10 @@ le même commit.
 navigateur ni serveur, et échoue quand une page suivie dépasse un plafond : scripts du premier
 chargement (gzip), HTML pré-rendu en français (gzip) et polices préchargées. Pages suivies : accueil,
 Aujourd'hui, agenda, fiche d'un animal, fiche espèce, atelier d'habitat, dangers, espèces, CGU,
-lien de garde. Les plafonds sont dans `frontend/scripts/check-page-budgets.mjs` (`BUDGETS`), environ
-5 % au-dessus des mesures du 2026-12-22 (l'accueil : 279 Ko de scripts, dont environ 150 Ko pour
-React et Next). Pour un dépassement :
+lien de garde. Les plafonds sont dans `frontend/scripts/check-page-budgets.mjs` (`BUDGETS`), au plus
+5 % au-dessus des mesures du 2026-12-25 (l'accueil : 254 Ko de scripts, dont environ 150 Ko pour
+React et Next). Le découpage des scripts dépend de `turbopackChunking` (`frontend/next.config.ts`) : un
+seuil plus haut recopie davantage de code commun dans chaque page. Pour un dépassement :
 
 1. chercher ce qui est entré dans la page : import d'un module volumineux dans un composant du cadre,
    textes ajoutés au socle (`src/lib/route-messages.ts`) plutôt qu'à une section, police ou image
