@@ -487,7 +487,7 @@ test.describe('Communauté', () => {
     for (const path of ['/de/communaute', '/de/communaute/messages', '/de/communaute/profil']) {
       await page.goto(path);
       const tabs = page.getByRole('navigation', { name: 'Seiten der Community' });
-      await expect(tabs.getByRole('link', { name: /Nachrichten.*2/ })).toBeAttached();
+      await expect(tabs.getByRole('link', { name: /Nachrichten 1 ungelesene/ })).toBeAttached();
       await expect(tabs.locator('[aria-current="page"]')).toBeInViewport({ ratio: 1 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     }
