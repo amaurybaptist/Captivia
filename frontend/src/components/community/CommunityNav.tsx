@@ -9,7 +9,7 @@ import { feedPath, forgetFeed } from './communityMemory';
 import { useCommunityStatus } from './communityStatus';
 import { BackLink } from './primitives';
 
-export type CommunitySection = 'feed' | 'activity' | 'profile' | 'moderation';
+export type CommunitySection = 'feed' | 'messages' | 'activity' | 'profile' | 'moderation';
 
 /** Nombre en attente : chiffre visible, phrase complète pour les lecteurs d'écran. */
 export function CountPill({ count, label, active = true }: { count: number; label: string; active?: boolean }) {
@@ -35,13 +35,13 @@ export function FeedBackLink({ children }: { children: ReactNode }) {
 }
 
 /**
- * Les pages du volet, en tête de chacune : fil, activité, profil et, pour l'équipe, modération.
+ * Les pages du volet, en tête de chacune : fil, messages, activité, profil et, pour l'équipe, modération.
  * Un invité ne lit que le fil : rien à relier.
  */
 export default function CommunityNav({ current }: { current: CommunitySection }) {
   const t = useTranslations('community.nav');
   const { isGuest } = useCommunity();
-  const { unread, isOperator, pending } = useCommunityStatus();
+  const { unread, messages, isOperator, pending } = useCommunityStatus();
   // Une autre page du volet, et non une publication lue en passant : le fil se relira du début.
   useEffect(() => {
     if (current !== 'feed') forgetFeed();
@@ -50,6 +50,7 @@ export default function CommunityNav({ current }: { current: CommunitySection })
 
   const items: { key: CommunitySection; href: string; count?: number; label?: string }[] = [
     { key: 'feed', href: '/communaute' },
+    { key: 'messages', href: '/communaute/messages', count: messages, label: t('unreadMessages', { count: messages }) },
     { key: 'activity', href: '/communaute/activite', count: unread, label: t('unread', { count: unread }) },
     { key: 'profile', href: '/communaute/profil' },
     ...(isOperator ? [{ key: 'moderation' as const, href: '/communaute/moderation', count: pending, label: t('pending', { count: pending }) }] : []),

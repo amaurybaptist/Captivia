@@ -1,7 +1,7 @@
 'use client';
 
 import { use, useCallback, useEffect, useRef, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Alert, Button, Card, EmptyState, Skeleton, SkeletonGroup, SkeletonText, Toast, buttonClasses } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
@@ -10,6 +10,7 @@ import { feedPath, forgetFeed, patchFeedPost } from '@/components/community/comm
 import PostCard from '@/components/community/PostCard';
 import { CommentForm, CommentItem, type CommentActions } from '@/components/community/Comments';
 import EditPostModal from '@/components/community/EditPostModal';
+import { postSharePath, useCommunityShare } from '@/components/community/PostList';
 import { setUnreadActivity, useCommunityStatus } from '@/components/community/communityStatus';
 import ReportModal, { type ReportTarget } from '@/components/community/ReportModal';
 import { ConfirmModal } from '@/components/community/primitives';
@@ -22,7 +23,6 @@ import {
   type PostDetail,
 } from '@/lib/community';
 import { communityDecisionPath } from '@/lib/platform';
-import { shareWebPage } from '@/lib/share-page';
 
 type Confirm = { kind: 'post' } | { kind: 'comment'; comment: CommunityComment } | { kind: 'block'; handle: string };
 
@@ -54,7 +54,6 @@ function DetailSkeleton() {
 
 function PostView({ id }: { id: string }) {
   const t = useTranslations('community');
-  const locale = useLocale();
   const router = useRouter();
   const { token, userId, isGuest, me } = useCommunity();
   const { unread } = useCommunityStatus();
@@ -71,6 +70,7 @@ function PostView({ id }: { id: string }) {
   const [editing, setEditing] = useState(false);
   const [helpfulBusy, setHelpfulBusy] = useState<string | null>(null);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const share = useCommunityShare(setToast);
 
   useEffect(() => {
     let cancelled = false;
@@ -112,8 +112,8 @@ function PostView({ id }: { id: string }) {
   // Le fil où l'on revient montre la publication telle qu'on vient de la lire, de l'aimer ou de la corriger.
   useEffect(() => {
     if (!post) return;
-    const { body, media, editedAt, likedByMe, likeCount, commentCount, helpfulCommentId } = post;
-    patchFeedPost(post.id, { body, media, editedAt, likedByMe, likeCount, commentCount, helpfulCommentId });
+    const { body, mentions, media, editedAt, likedByMe, likeCount, savedByMe, commentCount, helpfulCommentId } = post;
+    patchFeedPost(post.id, { body, mentions, media, editedAt, likedByMe, likeCount, savedByMe, commentCount, helpfulCommentId });
   }, [post]);
 
   const helpfulId = post?.helpfulCommentId ?? null;
@@ -179,12 +179,6 @@ function PostView({ id }: { id: string }) {
   const canWrite = !isGuest && me.canPublish && visible;
   const canEdit = post.isMine && canWrite;
 
-  const share = async () => {
-    const outcome = await shareWebPage({ locale, path: `/communaute/publication/${encodeURIComponent(post.id)}`, title: t('post.shareTitle') });
-    if (outcome === 'copied') setToast({ type: 'success', message: t('post.linkCopied') });
-    if (outcome === 'failed') setToast({ type: 'error', message: t('post.shareFailed') });
-  };
-
   const actions: CommentActions = {
     canReply: canWrite,
     canEdit: canWrite,
@@ -194,7 +188,7 @@ function PostView({ id }: { id: string }) {
     onDelete: (comment) => setConfirm({ kind: 'comment', comment }),
     onEdited: (edited) => {
       // La réponse de l'API ne redonne pas les réponses déjà affichées sous elle.
-      setComments((prev) => mapComments(prev, (c) => (c.id === edited.id ? { ...c, body: edited.body, editedAt: edited.editedAt } : c)));
+      setComments((prev) => mapComments(prev, (c) => (c.id === edited.id ? { ...c, body: edited.body, mentions: edited.mentions, editedAt: edited.editedAt } : c)));
       setToast({ type: 'success', message: t('comments.edited') });
     },
     onReplyCreated: (parentId, reply) => {
@@ -290,7 +284,8 @@ function PostView({ id }: { id: string }) {
         headingLevel={1}
         readOnly={isGuest}
         onReport={(p) => setReport({ kind: 'post', id: p.id })}
-        onShare={visible ? () => void share() : undefined}
+        onShare={visible ? () => void share(postSharePath(post.id), t('post.shareTitle')) : undefined}
+        onSave={(savedByMe) => setPost((p) => (p ? { ...p, savedByMe } : p))}
         onEdit={canEdit ? () => setEditing(true) : undefined}
         onDelete={post.isMine ? () => setConfirm({ kind: 'post' }) : undefined}
         onBlock={!post.isMine && post.author.handle ? () => setConfirm({ kind: 'block', handle: post.author.handle as string }) : undefined}

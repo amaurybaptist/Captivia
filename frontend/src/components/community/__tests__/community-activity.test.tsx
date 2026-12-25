@@ -50,6 +50,7 @@ beforeEach(() => {
   resetCommunityStatusForTests();
   jest.spyOn(api, 'getProfile').mockResolvedValue({ role: 'USER' } as never);
   jest.spyOn(communityApi, 'unreadActivity').mockResolvedValue({ count: 2 });
+  jest.spyOn(communityApi, 'unreadMessages').mockResolvedValue({ unread: 0, requests: 0 });
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -66,6 +67,9 @@ it('chaque ligne dit qui, combien et sur quoi, et mène au bon endroit', async (
       activity({ id: 'a6', kind: 'helpful', read: true }),
       activity({ id: 'a7', kind: 'moderation', actor: null, post: null, commentId: null, excerpt: null, read: true, decision: { id: 'd1', action: 'HIDE', targetType: 'USER', appealStatus: 'NONE' } }),
       activity({ id: 'a8', kind: 'moderation', actor: null, post: null, commentId: null, excerpt: null, read: true, decision: { id: 'd2', action: 'DELETE', targetType: 'POST', appealStatus: 'REVERSED' } }),
+      activity({ id: 'a9', kind: 'mention', read: true }),
+      activity({ id: 'a10', kind: 'follow', post: null, commentId: null, excerpt: null, read: true }),
+      activity({ id: 'a11', kind: 'follow', count: 3, post: null, commentId: null, excerpt: null, read: true }),
     ]),
   );
   show();
@@ -79,6 +83,9 @@ it('chaque ligne dit qui, combien et sur quoi, et mène au bon endroit', async (
   expect(read[5][0]).toContain('@tom a marqué votre réponse comme utile');
   expect(read[6]).toEqual([expect.stringMatching(/Pseudo remplacé.*Lire le motif et les recours possibles/), '/communaute/decisions/d1']);
   expect(read[7]).toEqual([expect.stringMatching(/Votre recours a été accepté\u00a0: décision annulée.*Lire la réponse de l'équipe/), '/communaute/decisions/d2']);
+  expect(read[8]).toEqual([expect.stringContaining('@tom vous a mentionné'), '/communaute/publication/post-1#reponse-com-1']);
+  expect(read[9]).toEqual([expect.stringContaining('@tom vous suit'), '/communaute/u/tom']);
+  expect(read[10]).toEqual([expect.stringContaining('@tom et 2 autres personnes vous suivent'), '/communaute/abonnements?vue=abonnes']);
 });
 
 it('ouvrir une ligne la marque lue ; « tout marquer » vide la pastille', async () => {

@@ -118,7 +118,7 @@ export function CommunitySoon() {
 }
 
 /** Pages que l'on ouvre par un lien reçu (partage, e-mail) : on dit pourquoi elles demandent un compte. */
-const LINKED_PAGES = /^\/communaute\/(publication|u|decisions)(\/|$)/;
+const LINKED_PAGES = /^\/communaute\/(publication|u|theme|messages|decisions)(\/|$)/;
 
 /** Visiteur sans session : la communauté demande un compte ; la page demandée s'ouvre après la connexion. */
 function JoinInvite() {

@@ -7,7 +7,7 @@ import { BackLink, useCommunityAvailability } from '@/components/community/primi
 import { COMMUNITY_RULES_TEXT_VERSION, formatRulesVersion } from '@/lib/community';
 
 const RULES = ['kind', 'animals', 'health', 'trade', 'privacy', 'spam', 'honest'] as const;
-const PROCESS = ['report', 'decision', 'appeal'] as const;
+const PROCESS = ['report', 'messages', 'decision', 'appeal'] as const;
 
 /**
  * Règles de la communauté, versionnées (`COMMUNITY_RULES_TEXT_VERSION`) : lisibles sans compte, avant
@@ -40,6 +40,13 @@ export default function CommunityRulesPage() {
           </li>
         ))}
       </ol>
+      <section className="grid gap-2" aria-labelledby="ordre">
+        <h2 id="ordre" className="m-0 font-display text-h3 font-semibold text-ink">
+          {t('rules.orderTitle')}
+        </h2>
+        <p className="m-0 max-w-prose text-body text-ink-2">{t('rules.orderBody')}</p>
+        <p className="m-0 max-w-prose text-body text-ink-2">{t('rules.orderSuggestions')}</p>
+      </section>
       <Card as="section" tone="sunken" title={t('rules.processTitle')} titleId="moderation">
         <ol className="m-0 grid list-none gap-3 p-0 text-body text-ink-2">
           {PROCESS.map((key, index) => (
