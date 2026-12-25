@@ -270,7 +270,8 @@ export function CommunityNotice({
 /**
  * Garde de toutes les pages de la communauté :
  *  1. volet fermé (drapeau de build, ou 404 de l'API) → annonce « Bientôt » ;
- *  2. pas de session → invitation à créer un compte (la communauté exige un compte) ;
+ *  2. pas de session → invitation à créer un compte (la communauté exige un compte), une fois
+ *     l'ouverture confirmée : sans réponse de l'API, rien ne promet un volet peut-être fermé ;
  *  3. session → `GET /community/profile` (éligibilité), puis la page avec `useCommunity()`.
  * Un invité (« Essayer sans compte ») lit le fil ; écrire lui est refusé avec une invitation.
  */
@@ -328,7 +329,7 @@ export default function CommunityGate({ children }: { children: ReactNode }) {
   const instead = (content: ReactNode) => <CommunityPage>{content}</CommunityPage>;
   if (availability === 'unavailable') return instead(<CommunitySoon />);
   if (isLoading) return instead(<GateSkeleton />);
-  if (!token || !user || !userId) return instead(<JoinInvite />);
+  if (!token || !user || !userId) return instead(availability === 'available' ? <JoinInvite /> : <CommunitySoon />);
   // Compte déjà lu pendant la visite : la page s'affiche tout de suite, il est relu derrière.
   const me = loaded?.userId === userId ? loaded.me : knownMe(userId);
   if (error && !(me && error === 'network')) {
