@@ -60,9 +60,10 @@ jobs:
               - 'netlify.toml'
             scripts:
               - 'scripts/**'
+              - 'package.json'
               - '.github/workflows/**'
 
-  # Scripts de sauvegarde, de restauration et de supervision (scripts/, scripts/ci/).
+  # Scripts de contrôle, de sauvegarde, de déploiement et de supervision (scripts/, scripts/ci/).
   scripts:
     needs: changes
     if: needs.changes.outputs.scripts == 'true'
@@ -77,7 +78,7 @@ jobs:
       - name: ShellCheck
         run: shellcheck -x scripts/*.sh scripts/lib/*.sh scripts/ci/*.sh
       - name: Tests
-        run: node --test scripts/ci/*.test.mjs
+        run: node --test scripts/*.test.mjs scripts/ci/*.test.mjs
 
   test-backend:
     needs: changes
@@ -124,6 +125,11 @@ jobs:
       - name: Migrate
         working-directory: backend
         run: npx prisma migrate deploy && npx prisma db seed
+      # Une colonne ajoutée à schema.prisma sans sa migration passerait les tests unitaires et
+      # manquerait en production.
+      - name: Schéma et migrations sans écart
+        working-directory: backend
+        run: npm run db:drift
       # Les e2e backend (test/*.e2e-spec.ts, Postgres ci-dessus) tournent DANS ce job, sur
       # pull_request et push : la config Jest (roots src + test) les inclut dans `npm test`.
       # Garde : échec si elle venait à les exclure (ils ne tourneraient alors plus nulle part).
@@ -228,18 +234,11 @@ jobs:
         # NB : pas de `--format compact` (formateur retiré du cœur d'ESLint 9, il faisait
         # échouer la commande, ce que l'ancien `|| true` masquait).
         run: npx eslint "src/**/*.{ts,tsx}" "e2e/**/*.ts" "mobile/**/*.tsx" --no-fix
-      # Garde-fou du système visuel (frontend/docs/DESIGN.md § 9) : aucun reste de l'ancien
-      # style (variante sombre, couleurs Tailwind brutes, dégradés, grands rayons, ombres
-      # floues, verre dépoli, capitales espacées, anciennes variables) hors tests.
+      # Garde-fou du système visuel (frontend/docs/DESIGN.md § 9) : la liste des
+      # motifs est dans frontend/scripts/check-style.mjs.
       - name: Garde — motifs de style interdits
         working-directory: frontend
-        run: |
-          pattern='dark:|\b(bg|text|border|ring|outline|fill|stroke|from|via|to|divide|decoration|placeholder|shadow)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\b|\b(bg|text|border)-(white|black)\b|bg-gradient-|\brounded-(lg|xl|2xl|3xl)\b|\bshadow-(sm|md|lg|xl|2xl)\b|backdrop-blur|\buppercase\b|tracking-(wider|widest)|var\(--captivia-'
-          if grep -rnE --include='*.ts' --include='*.tsx' --include='*.css' --exclude-dir=__tests__ --exclude='*.test.*' "$pattern" src mobile; then
-            echo "::error title=Style interdit::Motifs hors système visuel trouvés ci-dessus (voir frontend/docs/DESIGN.md § 9)."
-            exit 1
-          fi
-          echo "Aucun motif interdit."
+        run: npm run style:check
 
   # Lint backend : BLOQUANT (0 erreur ESLint, règles typées de typescript-eslint incluses).
   # Couvre src/ ET test/ (e2e, utilitaires, mocks) : `npm run lint:check` = eslint sur
@@ -317,6 +316,36 @@ jobs:
       - name: Contrôle — base à jour
         working-directory: backend
         run: DATABASE_URL="$NEON_URL" npx prisma migrate status
+
+  # Met l'API en ligne sur Render une fois la base à jour, puis attend que la nouvelle version
+  # réponde : un déploiement qui n'aboutit pas se voit ici. Sans le secret
+  # RENDER_DEPLOY_HOOK_URL, le job dit seulement si l'API est en retard et reste vert : Render
+  # garde son propre déclencheur (docs/DEPLOY.md § 3.3). Ne fait rien si l'API est déjà à jour.
+  deploy-api:
+    if: ${{ !cancelled() && needs.migrate-production.result == 'success' }}
+    needs: migrate-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: production
+    concurrency:
+      group: deploy-api
+      cancel-in-progress: false
+    steps:
+      # Historique complet, sans le contenu des fichiers : sert à comparer la version déployée.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Déployer et attendre la nouvelle version
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          API_URL: ${{ vars.API_URL }}
+          COMMIT: ${{ github.sha }}
+        run: node scripts/ci/deploy-api.mjs
 
   # Smoke Playwright (bloquant, sur pull_request et push) : frontend de production + API SIMULÉE
   # (page.route + frontend/e2e/fixtures). Aucun backend ni base de données.

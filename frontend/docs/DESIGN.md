@@ -691,17 +691,12 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
 
 ## 9. Garde-fous
 
-**Motifs interdits** — doit être vide (exécuté par la CI, job `quality`, étape « Garde — motifs de
-style interdits ») :
+**Motifs interdits** : `npm run style:check` (depuis `frontend/`) ne doit rien trouver. La CI le lance
+(job `quality`). La liste est dans `scripts/check-style.mjs` : variante `dark:`, couleurs Tailwind
+brutes, blanc et noir purs, dégradés, rayons au-delà de `md`, ombres floues, verre dépoli, capitales,
+interlettrage large, `var(--captivia-*)`.
 
-```bash
-cd frontend
-grep -rnE --include='*.ts' --include='*.tsx' --include='*.css' --exclude-dir=__tests__ --exclude='*.test.*' \
-  'dark:|\b(bg|text|border|ring|outline|fill|stroke|from|via|to|divide|decoration|placeholder|shadow)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\b|\b(bg|text|border)-(white|black)\b|bg-gradient-|\brounded-(lg|xl|2xl|3xl)\b|\bshadow-(sm|md|lg|xl|2xl)\b|backdrop-blur|\buppercase\b|tracking-(wider|widest)|var\(--captivia-' \
-  src mobile
-```
-
-Même si un motif échappait au grep, la remise à zéro `--color-*: initial` (§ 4) empêche une
+Même si un motif échappait au contrôle, la remise à zéro `--color-*: initial` (§ 4) empêche une
 couleur brute de produire du CSS.
 
 **Vérifications d'une livraison** (toutes bloquantes en CI) :
@@ -710,6 +705,7 @@ couleur brute de produire du CSS.
 | --- | --- |
 | Types | `npx tsc --noEmit` |
 | Lint (0 erreur, 0 avertissement visé) | `npx eslint "src/**/*.{ts,tsx}" "e2e/**/*.ts" "mobile/**/*.tsx" --no-fix` |
+| Style | `npm run style:check` |
 | Unitaires + parité i18n des six langues | `npx jest` |
 | Builds | `npm run build`, `npm run build:mobile` |
 | Smoke + axe | `NEXT_PUBLIC_API_URL=http://127.0.0.1:4010 npm run build && npx playwright test --project=smoke --project=smoke-mobile` |

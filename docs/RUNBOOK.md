@@ -81,7 +81,7 @@ Le champ `version` de `/health` indique le SHA du commit déployé (`dev` si la 
 2. Render → `Captiviacaptivia-api` → *Logs* : l'API valide ses variables d'environnement au démarrage (schéma Joi, `backend/src/config/env.validation.ts`). En production elle refuse de démarrer si : `JWT_SECRET` fait moins de 32 caractères ou ressemble à une valeur d'exemple, `CORS_ORIGIN` est absent, `FRONTEND_URL` est absent ou n'est pas en https, `DATABASE_URL` est absent, ou `IAP_ENABLED=true` sans `REVENUECAT_WEBHOOK_SECRET` d'au moins 32 caractères.
 3. `/health` répond mais `/health/ready` renvoie 503 : problème de base de données (§2.2).
 4. Panne apparue juste après un déploiement : rollback (§2.4).
-5. Sinon : Render → *Manual Deploy* → *Deploy latest commit*.
+5. Sinon : *Actions → « Déployer l'API » → Run workflow*, ou Render → *Manual Deploy* → *Deploy latest commit*.
 
 ### 2.2 Base de données lente ou inaccessible
 
@@ -113,8 +113,8 @@ Le champ `version` de `/health` indique le SHA du commit déployé (`dev` si la 
 
 1. Render → service `Captiviacaptivia-api` → *Events* (ou *Deploys*) → choisir le dernier déploiement sain → bouton **Rollback**. L'ancienne image redémarre sans rebuild. Render désactive alors l'auto-déploiement du service (comportement à confirmer dans l'interface, voir `docs/DEPLOY.md` §7).
 2. Vérifier `GET /health` et `GET /health/ready` (§1.6).
-3. Corriger sur `main` (par exemple `git revert <commit>` puis push) : la CI exécute les tests puis `migrate-production`, et Render redéploie.
-4. Réactiver l'auto-déploiement (*Settings* → *Auto-Deploy*) ou lancer *Manual Deploy* → *Deploy latest commit*.
+3. Corriger sur `main` (par exemple `git revert <commit>` puis push) : la CI exécute les tests puis `migrate-production`, et l'API est redéployée. Ne rien fusionner d'autre avant : avec le secret `RENDER_DEPLOY_HOOK_URL`, toute fusion remet en ligne la dernière version de `main`.
+4. Sans ce secret, réactiver l'auto-déploiement (*Settings* → *Auto-Deploy*) ou lancer *Manual Deploy* → *Deploy latest commit*.
 
 Un rollback de code **ne défait pas les migrations** : les migrations doivent rester compatibles avec la version précédente de l'API (règle expand / contract, `docs/DEPLOY.md` §7).
 
@@ -516,7 +516,7 @@ Pas de délai de réponse garanti connu pour les offres gratuites : voir les con
 
 ### Après un déploiement
 
-- [ ] Job `migrate-production` vert dans l'exécution CI de `main`
+- [ ] Jobs `migrate-production` et `deploy-api` verts dans l'exécution CI de `main`
 - [ ] `GET /health` répond 200 (champ `version` = SHA attendu)
 - [ ] `GET /health/ready` répond 200
 - [ ] Pas de nouvelle erreur dans Sentry

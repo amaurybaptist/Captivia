@@ -1,28 +1,43 @@
 version: 2
 
-# Mises à jour de VERSION désactivées (open-pull-requests-limit: 0) : elles se font à la main,
-# regroupées dans une seule PR.
+# Une fois par mois, une PR par partie du dépôt : versions mineures et correctifs réunis, contrôlés
+# par la CI. Les versions majeures se font à la main, une par une (docs/AJOUTER.md § 10).
 #
-# Correctifs de SÉCURITÉ : cette limite ne les concerne pas, mais ils n'arrivent que si « Dependabot
-# alerts » et « Dependabot security updates » sont activés dans Settings → Advanced Security. Les
-# groupes ci-dessous les rassemblent en une PR par partie du dépôt.
+# Correctifs de SÉCURITÉ : proposés dès leur parution, groupés eux aussi, si « Dependabot alerts » et
+# « Dependabot security updates » sont activés dans Settings → Advanced Security.
 updates:
   - package-ecosystem: npm
     directories: ["/", "/backend", "/frontend"]
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
+      interval: monthly
+      time: "06:40"
+      timezone: Europe/Paris
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
+      versions-npm:
+        applies-to: version-updates
+        patterns: ["*"]
       securite-npm:
         applies-to: security-updates
         patterns: ["*"]
 
+  # Les actions ne publient que des versions majeures (`@v7`) : elles sont proposées aussi.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
+      interval: monthly
+      time: "06:40"
+      timezone: Europe/Paris
+    commit-message:
+      prefix: "chore(ci)"
     groups:
+      versions-actions:
+        applies-to: version-updates
+        patterns: ["*"]
       securite-actions:
         applies-to: security-updates
         patterns: ["*"]

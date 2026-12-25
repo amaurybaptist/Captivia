@@ -25,6 +25,19 @@ if (!serverFile) {
   process.exit(1);
 }
 
+// L'adresse de l'API est écrite dans le build (scripts et CSP). Un build fait pour une autre API
+// donne des dizaines d'échecs sans rapport avec le code : autant le dire tout de suite.
+const API_ORIGIN = 'http://127.0.0.1:4010';
+const headers = JSON.parse(fs.readFileSync(path.join(frontendDir, '.next', 'routes-manifest.json'), 'utf8')).headers;
+const csp = headers.flatMap((entry) => entry.headers).find((header) => header.key === 'Content-Security-Policy');
+if (csp && !csp.value.includes(API_ORIGIN)) {
+  console.error(
+    `[e2e] Ce build ne vise pas l'API simulée (${API_ORIGIN}).\n` +
+      `[e2e] Le refaire : NEXT_PUBLIC_API_URL=${API_ORIGIN} npm run build`,
+  );
+  process.exit(1);
+}
+
 const appDir = path.dirname(serverFile);
 const copies = [
   [path.join(frontendDir, '.next', 'static'), path.join(appDir, '.next', 'static')],
