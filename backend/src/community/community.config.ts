@@ -43,6 +43,16 @@ export function uploadsPerHour(): number {
   return intEnv('COMMUNITY_UPLOADS_PER_HOUR', 30, 1);
 }
 
+/** Messages privés envoyés par compte et par minute (défaut 20). */
+export function messagesPerMinute(): number {
+  return intEnv('COMMUNITY_MESSAGES_PER_MINUTE', 20, 1);
+}
+
+/** Demandes de message (à un membre qui ne vous suit pas) par compte et par jour (défaut 10). */
+export function messageRequestsPerDay(): number {
+  return intEnv('COMMUNITY_MESSAGE_REQUESTS_PER_DAY', 10, 1);
+}
+
 /** Taille maximale d'une image téléversée, en octets (défaut 8 Mo). */
 export function mediaMaxBytes(): number {
   return intEnv('MEDIA_MAX_BYTES', 8 * 1024 * 1024, 1024);

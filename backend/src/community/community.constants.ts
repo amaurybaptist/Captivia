@@ -55,6 +55,29 @@ export const REPORTS_PER_HOUR = 30;
 /** Modifications (publications et réponses) par compte et par heure. */
 export const EDITS_PER_HOUR = 30;
 
+/** Présentation du profil : une ligne. */
+export const BIO_MAX_LENGTH = 160;
+/** Animaux montrés sur le profil public. */
+export const SHOWN_ANIMALS_MAX = 6;
+/** Membres mentionnés (`@pseudo`) dans un même texte. */
+export const MENTIONS_MAX = 5;
+/** Membres suivis par compte et par heure. */
+export const FOLLOWS_PER_HOUR = 60;
+/** Thèmes suivis par compte. */
+export const TOPIC_FOLLOWS_MAX = 100;
+
+/** Propositions de membres : ceux qui ont publié depuis ce nombre de jours, les plus récents d'abord. */
+export const SUGGESTION_WINDOW_DAYS = 30;
+export const SUGGESTED_MEMBERS_MAX = 6;
+export const SUGGESTED_TOPICS_MAX = 8;
+
+/** Messages privés : longueur, page, messages précédents joints à un signalement. */
+export const MESSAGE_BODY_MAX_LENGTH = 1000;
+export const MESSAGES_PAGE_SIZE = 30;
+export const MESSAGE_REPORT_CONTEXT = 3;
+/** Conversation effacée ce nombre de jours après son dernier message (maintenance). */
+export const MESSAGE_RETENTION_DAYS = 365;
+
 /** Activité (réponses, « j'aime ») : conservation (jours) avant purge par la maintenance. */
 export const ACTIVITY_RETENTION_DAYS = 90;
 
@@ -164,4 +187,10 @@ export const CommunityErrorCode = {
   BLOCKED: 'COMMUNITY_BLOCKED',
   APPEAL_NOT_ALLOWED: 'COMMUNITY_APPEAL_NOT_ALLOWED',
   MEDIA_BUSY: 'MEDIA_BUSY',
+  CANNOT_FOLLOW_SELF: 'COMMUNITY_CANNOT_FOLLOW_SELF',
+  TOO_MANY_MENTIONS: 'COMMUNITY_TOO_MANY_MENTIONS',
+  TOO_MANY_TOPICS: 'COMMUNITY_TOO_MANY_TOPICS',
+  CANNOT_MESSAGE_SELF: 'COMMUNITY_CANNOT_MESSAGE_SELF',
+  MESSAGES_CLOSED: 'COMMUNITY_MESSAGES_CLOSED',
+  MESSAGE_REQUEST_PENDING: 'COMMUNITY_MESSAGE_REQUEST_PENDING',
 } as const;

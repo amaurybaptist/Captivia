@@ -180,6 +180,16 @@ const variables = Joi.object({
     .min(1)
     .max(100)
     .default(5),
+  COMMUNITY_MESSAGES_PER_MINUTE: Joi.number()
+    .integer()
+    .min(1)
+    .max(1000)
+    .default(20),
+  COMMUNITY_MESSAGE_REQUESTS_PER_DAY: Joi.number()
+    .integer()
+    .min(1)
+    .max(1000)
+    .default(10),
   COMMUNITY_UPLOADS_PER_HOUR: Joi.number()
     .integer()
     .min(1)
