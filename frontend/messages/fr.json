@@ -1834,7 +1834,8 @@
         "formality": "{country} : d'après les textes officiels que nous avons lus, la détention de cet animal demande une déclaration ou une autorisation."
       },
       "conditionsWild": "Pour un animal qui n'est pas de forme domestique, ces textes ajoutent"
-    }
+    },
+    "communityTopic": "Voir ce qu'en disent les membres"
   },
   "store": {
     "pageTitle": "Magasins",
@@ -2005,7 +2006,11 @@
     "whoAmIDescription": "Devinez l’animal en sept indices au plus. Une énigme par jour, la même pour tous, et des parties libres.",
     "gardeTitle": "Garde d’animaux",
     "gardeDescription": "Les soins du jour et les consignes pour la personne qui garde les animaux.",
-    "careShareTitle": "Faire garder mes animaux"
+    "careShareTitle": "Faire garder mes animaux",
+    "communityTopicTitle": "Thème de la communauté",
+    "communitySavedTitle": "Publications enregistrées",
+    "communityFollowingTitle": "Abonnements",
+    "communityMessagesTitle": "Messages privés"
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -2551,7 +2556,9 @@
       "profile": "Profil",
       "moderation": "Modération",
       "unread": "{count, plural, one {# nouveauté à lire} other {# nouveautés à lire}}",
-      "pending": "{count, plural, one {# dossier à examiner} other {# dossiers à examiner}}"
+      "pending": "{count, plural, one {# dossier à examiner} other {# dossiers à examiner}}",
+      "messages": "Messages",
+      "unreadMessages": "{count, plural, one {# message ou demande à lire} other {# messages ou demandes à lire}}"
     },
     "time": {
       "justNow": "à l'instant"
@@ -2733,6 +2740,30 @@
       "statementRequired": {
         "title": "Explication manquante",
         "body": "Quelques mots sont nécessaires pour motiver la décision."
+      },
+      "cannotFollowSelf": {
+        "title": "C'est votre profil",
+        "body": "Vous ne pouvez pas vous suivre vous-même."
+      },
+      "tooManyMentions": {
+        "title": "Trop de mentions",
+        "body": "Vous pouvez citer jusqu'à 5 membres dans un même texte. Retirez-en, puis réessayez."
+      },
+      "tooManyTopics": {
+        "title": "Vous suivez déjà 100 thèmes",
+        "body": "Arrêtez d'en suivre un pour ajouter celui-ci."
+      },
+      "cannotMessageSelf": {
+        "title": "C'est votre profil",
+        "body": "Vous ne pouvez pas vous écrire à vous-même."
+      },
+      "messagesClosed": {
+        "title": "Ce membre ne reçoit pas de nouveaux messages",
+        "body": "Il a choisi qui peut lui écrire. Vous pouvez toujours répondre à ses publications."
+      },
+      "messagePending": {
+        "title": "Votre demande est déjà partie",
+        "body": "Vous pourrez continuer dès que ce membre l'aura acceptée."
       }
     },
     "type": {
@@ -2828,7 +2859,9 @@
       "reportShort": "Signaler",
       "edited": "modifié",
       "share": "Partager cette publication",
-      "shareShort": "Partager"
+      "shareShort": "Partager",
+      "save": "Enregistrer cette publication",
+      "topic": "Voir le thème :"
     },
     "feed": {
       "title": "Communauté",
@@ -2855,7 +2888,21 @@
       "searchResults": "Résultats pour « {q} »",
       "clearSearch": "Effacer la recherche",
       "emptySearchTitle": "Rien pour « {q} »",
-      "emptySearchBody": "Essayez un mot plus court, ou posez la question aux membres."
+      "emptySearchBody": "Essayez un mot plus court, ou posez la question aux membres.",
+      "scopeLabel": "Choisir le fil",
+      "scope": {
+        "all": "Pour tous",
+        "following": "Abonnements"
+      },
+      "withinLabel": "Chercher dans",
+      "within": {
+        "posts": "Publications",
+        "members": "Membres",
+        "topics": "Espèces"
+      },
+      "emptyFollowingTitle": "Votre fil se compose ici",
+      "emptyFollowingBody": "Suivez des espèces et des membres : leurs nouvelles publications arriveront dans cet onglet, les plus récentes d'abord.",
+      "refreshFollowing": "Voir mon fil"
     },
     "activity": {
       "title": "Activité",
@@ -2882,7 +2929,9 @@
       "appeal": {
         "UPHELD": "Votre recours a été examiné : décision maintenue",
         "REVERSED": "Votre recours a été accepté : décision annulée"
-      }
+      },
+      "mention": "{count, plural, one {{name} vous a mentionné} other {# nouvelles mentions de votre pseudo (dernière : {name})}}",
+      "follow": "{others, plural, =0 {{name} vous suit} one {{name} et une autre personne vous suivent} other {{name} et # autres personnes vous suivent}}"
     },
     "aside": {
       "label": "Mon espace communauté",
@@ -2960,7 +3009,10 @@
       "titleUser": "Signaler @{handle}",
       "introUser": "Un pseudo, une photo de profil ou un comportement qui pose problème ? Une personne de l'équipe examine votre signalement. Ce membre ne sait pas qui l'a signalé.",
       "alreadyUser": "Vous avez déjà signalé ce membre : l'équipe examine son profil.",
-      "nextUser": "Si une seule publication pose problème, signalez-la directement : la réponse sera plus rapide. Vous pouvez aussi bloquer ce membre."
+      "nextUser": "Si une seule publication pose problème, signalez-la directement : la réponse sera plus rapide. Vous pouvez aussi bloquer ce membre.",
+      "titleMessage": "Signaler ce message",
+      "introMessage": "L'équipe recevra ce message et les trois qui le précèdent au plus, rien d'autre de la conversation. Son auteur ne sait pas qui l'a signalé.",
+      "nextMessage": "Une personne de l'équipe l'examine. En attendant, vous pouvez bloquer ce membre : il ne pourra plus vous écrire."
     },
     "compose": {
       "title": "Nouvelle publication",
@@ -3016,7 +3068,12 @@
       "submit": "Publier",
       "uploading": "Envoi de la photo {n} sur {total}…",
       "publishing": "Publication…",
-      "privacy": "Vos publications sont visibles des membres connectés. Vous pouvez les supprimer à tout moment, photos comprises."
+      "privacy": "Vos publications sont visibles des membres connectés. Vous pouvez les supprimer à tout moment, photos comprises.",
+      "topicLabel": "De quelle espèce parlez-vous ?",
+      "topicHint": "Facultatif : votre publication rejoint le thème de cette espèce.",
+      "topicPlaceholder": "Gecko léopard, lapin…",
+      "topicResults": "Espèces proposées",
+      "topicRemove": "Retirer l'espèce : {name}"
     },
     "profile": {
       "title": "Mon profil communauté",
@@ -3076,11 +3133,43 @@
         },
         "notifyPush": {
           "label": "Me prévenir aussi sur mes appareils",
-          "hint": "Pour les réponses, aux heures que vous avez choisies pour vos rappels."
+          "hint": "Pour les réponses, les mentions et les messages privés, aux heures que vous avez choisies pour vos rappels."
         },
         "saved": "Enregistré",
         "decisionsNote": "Les décisions de l'équipe vous parviennent toujours, ici et par e-mail.",
-        "devicesLink": "Régler mes appareils et mes horaires"
+        "devicesLink": "Régler mes appareils et mes horaires",
+        "notifyMentions": {
+          "label": "Les mentions",
+          "hint": "Quand un membre écrit votre pseudo avec un @."
+        },
+        "notifyFollows": {
+          "label": "Les nouveaux abonnés",
+          "hint": "Regroupés dans la page Activité : jamais sur votre téléphone."
+        },
+        "notifyMessages": {
+          "label": "Les messages privés",
+          "hint": "Une seule notification par conversation, sans le texte du message. Une demande ne sonne jamais."
+        }
+      },
+      "bioLabel": "Présentation",
+      "bioHint": "Facultative et publique : vos animaux, ce que vous aimez.",
+      "saveBio": "Enregistrer la présentation",
+      "animalsTitle": "Animaux montrés sur mon profil",
+      "animalsHint": "Jusqu'à {max}. Les membres voient leur nom, leur espèce et la photo de leur dernière publication. Rien d'autre.",
+      "policyTitle": "Qui peut m'écrire",
+      "policy": {
+        "EVERYONE": {
+          "label": "Tous les membres",
+          "hint": "Un membre que vous ne suivez pas envoie d'abord une demande : à vous de l'accepter ou non."
+        },
+        "FOLLOWING": {
+          "label": "Les membres que je suis",
+          "hint": "Les autres ne peuvent pas vous écrire."
+        },
+        "NOBODY": {
+          "label": "Personne",
+          "hint": "Aucune nouvelle conversation. Celles que vous avez déjà continuent."
+        }
       }
     },
     "member": {
@@ -3095,7 +3184,18 @@
       "emptyBody": "Ce membre n'a rien publié pour l'instant.",
       "emptyMineTitle": "Votre première publication vous attend",
       "emptyMineBody": "Une photo, une question : les membres découvriront vos animaux ici.",
-      "report": "Signaler"
+      "report": "Signaler",
+      "followsMe": "Vous suit",
+      "write": "Écrire",
+      "shareTitle": "@{handle} dans la communauté Captivia",
+      "animals": "Ses animaux",
+      "view": {
+        "posts": "Publications",
+        "photos": "Photos"
+      },
+      "noPhotos": "Pas encore de photo ici.",
+      "photosLabel": "Photos de @{handle}",
+      "morePhotos": "{count, plural, one {# photo} other {# photos}}"
     },
     "blocks": {
       "title": "Personnes bloquées",
@@ -3137,7 +3237,9 @@
         "POST": "Publication",
         "COMMENT": "Réponse",
         "USER": "Votre profil",
-        "gone": "Contenu supprimé. Il n'est plus affiché."
+        "gone": "Contenu supprimé. Il n'est plus affiché.",
+        "BIO": "Votre présentation",
+        "MESSAGE": "Message privé"
       },
       "automatedYes": "Oui : masquage après plusieurs signalements, en attendant l'examen d'une personne",
       "automatedNo": "Non : décision prise par une personne de l'équipe",
@@ -3168,7 +3270,9 @@
         "OTHER": "Décision de modération",
         "HIDE_USER": "Pseudo remplacé",
         "DELETE_USER": "Photo de profil retirée",
-        "RESTORE_USER": "Pseudo rétabli"
+        "RESTORE_USER": "Pseudo rétabli",
+        "DELETE_BIO": "Présentation retirée",
+        "DELETE_MESSAGE": "Message privé supprimé"
       },
       "appealStatus": {
         "PENDING": "Recours en cours d'examen",
@@ -3179,7 +3283,10 @@
       "appealDeleted": "Un contenu supprimé ne peut pas revenir. Si le recours vous donne raison, vous pourrez le publier de nouveau.",
       "reversedDeleted": "La décision est annulée. Le contenu n'a pas pu être rétabli : vous pouvez le publier de nouveau.",
       "chooseHandle": "Choisir un autre pseudo",
-      "chooseAvatar": "Choisir une autre photo de profil"
+      "chooseAvatar": "Choisir une autre photo de profil",
+      "writeBio": "Écrire une autre présentation",
+      "appealDeletedMessage": "Un message supprimé ne revient pas dans la conversation, même si le recours vous donne raison.",
+      "reversedMessage": "La décision est annulée. Le message supprimé n'a pas pu être rétabli."
     },
     "reports": {
       "title": "Mes signalements",
@@ -3199,7 +3306,8 @@
       "goneByAuthor": "Supprimé par son auteur avant notre décision.",
       "goneMember": "Ce membre a quitté la communauté avant notre décision.",
       "reasonKept": "Motif retenu : {reason}.",
-      "sentOn": "Signalé le {date}"
+      "sentOn": "Signalé le {date}",
+      "messageFrom": "Message de @{handle}"
     },
     "rules": {
       "title": "Règles de la communauté",
@@ -3239,9 +3347,13 @@
       "process": {
         "report": "Chaque membre peut signaler une publication, une réponse ou un profil. Après plusieurs signalements, un contenu est masqué en attendant l'examen d'une personne de l'équipe.",
         "decision": "Chaque décision (masquage, suppression, suspension) vous est expliquée par e-mail et dans l'application, avec son motif.",
-        "appeal": "Vous pouvez la contester gratuitement pendant 6 mois : une personne réexamine votre cas et vous répond."
+        "appeal": "Vous pouvez la contester gratuitement pendant 6 mois : une personne réexamine votre cas et vous répond.",
+        "messages": "Les messages privés ne sont pas surveillés. Si un membre en signale un, l'équipe lit ce message et les trois qui le précèdent au plus."
       },
-      "backToCommunity": "La communauté"
+      "backToCommunity": "La communauté",
+      "orderTitle": "L'ordre des publications",
+      "orderBody": "Le fil, les thèmes, les profils et la recherche affichent les publications par date, de la plus récente à la plus ancienne. Ni les « j'aime », ni votre activité, ni la publicité n'y changent rien. L'onglet « Abonnements » ne garde que les membres et les espèces que vous suivez.",
+      "orderSuggestions": "Les espèces proposées sont celles de vos animaux, puis celles dont on a parlé dernièrement. Les membres proposés sont ceux qui ont publié le plus récemment."
     },
     "moderation": {
       "title": "Modération",
@@ -3255,12 +3367,15 @@
         "hidden": "Masqués",
         "appeals": "Recours",
         "log": "Journal",
-        "members": "Membres"
+        "members": "Membres",
+        "messages": "Messages"
       },
       "target": {
         "POST": "Publication",
         "COMMENT": "Réponse",
-        "USER": "Membre"
+        "USER": "Membre",
+        "BIO": "Présentation",
+        "MESSAGE": "Message privé"
       },
       "status": {
         "VISIBLE": "Visible",
@@ -3357,7 +3472,8 @@
           "title": "Revenir sur la décision",
           "body": "Le contenu masqué est rétabli, le pseudo rendu ou la suspension levée. Le membre reçoit votre réponse.",
           "confirm": "Revenir sur la décision",
-          "bodyDeleted": "Le contenu supprimé ne reviendra pas : dites au membre qu'il peut le publier de nouveau. Il reçoit votre réponse."
+          "bodyDeleted": "Le contenu supprimé ne reviendra pas : dites au membre qu'il peut le publier de nouveau. Il reçoit votre réponse.",
+          "bodyMessage": "Le message supprimé ne reviendra pas dans la conversation. Le membre reçoit votre réponse."
         },
         "removeAvatar": {
           "short": "Retirer la photo de profil",
@@ -3376,6 +3492,24 @@
           "title": "Classer les signalements de @{handle}",
           "body": "Le profil ne change pas. Ce membre n'est pas prévenu, les signalants voient que leur signalement a été examiné.",
           "confirm": "Classer sans suite"
+        },
+        "removeBio": {
+          "short": "Retirer la présentation",
+          "title": "Retirer la présentation de @{handle}",
+          "body": "Le texte est effacé. Le membre reçoit votre explication et peut en écrire un autre.",
+          "confirm": "Retirer la présentation"
+        },
+        "deleteMessage": {
+          "short": "Supprimer le message",
+          "title": "Supprimer ce message",
+          "body": "Le message disparaît pour les deux membres, pour de bon. Son auteur reçoit votre explication.",
+          "confirm": "Supprimer le message"
+        },
+        "dismissMessage": {
+          "short": "Classer sans suite",
+          "title": "Classer ce signalement sans suite",
+          "body": "Le message reste dans la conversation. Son auteur n'est pas prévenu, le signalant voit que son signalement a été examiné.",
+          "confirm": "Classer sans suite"
         }
       },
       "done": {
@@ -3390,7 +3524,10 @@
         "reverse": "Décision annulée, membre prévenu",
         "removeAvatar": "Photo retirée, membre prévenu",
         "resetHandle": "Pseudo remplacé, membre prévenu",
-        "dismissMember": "Signalements classés"
+        "dismissMember": "Signalements classés",
+        "removeBio": "Présentation retirée, membre prévenu",
+        "deleteMessage": "Message supprimé, auteur prévenu",
+        "dismissMessage": "Signalement classé"
       },
       "editedOn": "modifié le {date}",
       "ownContent": "C'est votre contenu : une autre personne de l'équipe décidera.",
@@ -3403,7 +3540,120 @@
       "blockedBy": {
         "OWN_CASE": "Ce recours est le vôtre : une autre personne de l'équipe l'examinera.",
         "SAME_OPERATOR": "Vous avez pris la décision contestée : une autre personne de l'équipe examinera ce recours."
-      }
+      },
+      "messagesNote": "Vous voyez le message signalé et les trois qui le précèdent au plus, copiés au moment du signalement. Le reste de la conversation n'est pas accessible ici.",
+      "messagesEmptyTitle": "Aucun message signalé",
+      "messagesEmptyBody": "Les messages privés signalés apparaîtront ici, du plus ancien signalement au plus récent.",
+      "messageContext": "Juste avant",
+      "reportedMessage": "Message signalé",
+      "fromReporter": "Signalant",
+      "fromSender": "Auteur du message",
+      "reportedOn": "signalé le {date}",
+      "reporterDetails": "Précision du signalant",
+      "ownMessage": "C'est votre message : une autre personne de l'équipe décidera.",
+      "appealDeletedMessage": "Le message a été supprimé : revenir sur la décision ne le rétablira pas dans la conversation."
+    },
+    "welcome": {
+      "title": "Bienvenue dans la communauté",
+      "read": "Lisez à votre rythme : les publications se suivent de la plus récente à la plus ancienne, et c'est tout.",
+      "follow": "Suivez une espèce ou un membre qui vous plaît : tout ce qu'ils publient se retrouve dans « Abonnements ».",
+      "private": "Vous choisissez ce que vous montrez. Le carnet de santé de vos animaux reste privé.",
+      "dismiss": "C'est compris"
+    },
+    "follow": {
+      "off": "Suivre",
+      "on": "Suivi",
+      "offLabel": "Suivre {name}",
+      "onLabel": "Suivi : ne plus suivre {name}"
+    },
+    "discover": {
+      "topics": "Des espèces à suivre",
+      "members": "Des membres à découvrir",
+      "membersHint": "Ils ont publié récemment."
+    },
+    "people": {
+      "title": "Abonnements",
+      "lead": "Les membres et les espèces que vous suivez, et vos abonnés. Ces listes ne sont visibles que de vous.",
+      "loading": "Chargement de la liste…",
+      "viewLabel": "Afficher",
+      "view": {
+        "following": "Membres",
+        "topics": "Espèces",
+        "followers": "Abonnés"
+      },
+      "followers": "{count, plural, one {# abonné} other {# abonnés}}",
+      "following": "{count, plural, one {# abonnement} other {# abonnements}}",
+      "removeFollower": "Retirer @{handle} de mes abonnés",
+      "noMember": "Aucun pseudo ne contient ces lettres. Vérifiez l'orthographe ou essayez plus court.",
+      "noTopic": "Aucune espèce ne porte ce nom. Essayez son nom courant ou son nom latin.",
+      "noFollowingTitle": "Vous ne suivez encore personne",
+      "noFollowingBody": "Ouvrez un profil et touchez « Suivre » : ses publications arriveront dans votre fil.",
+      "noTopicsTitle": "Aucune espèce suivie",
+      "noTopicsBody": "Suivez celle de votre animal pour ne rien manquer de ce qui s'en dit.",
+      "noFollowersTitle": "Pas encore d'abonné",
+      "noFollowersBody": "Une photo, une réponse utile : c'est ainsi qu'on vous découvre.",
+      "followersNote": "Un abonné retiré n'en est pas averti. Il peut vous suivre à nouveau ; pour l'en empêcher, bloquez-le depuis son profil."
+    },
+    "saved": {
+      "title": "Enregistrements",
+      "lead": "Les publications que vous gardez sous la main. Personne d'autre ne voit cette liste.",
+      "loading": "Chargement de vos enregistrements…",
+      "emptyTitle": "Rien d'enregistré pour l'instant",
+      "emptyBody": "Une astuce, une photo à retrouver ? Touchez le marque-page sous la publication."
+    },
+    "topic": {
+      "loading": "Chargement du thème…",
+      "notFoundTitle": "Thème introuvable",
+      "notFoundBody": "Cette espèce n'est pas dans notre catalogue. Cherchez-la par son nom depuis le fil.",
+      "share": "Partager ce thème",
+      "shareTitle": "{name} dans la communauté Captivia",
+      "speciesSheet": "Voir la fiche de l'espèce",
+      "emptyTitle": "Tout reste à raconter",
+      "emptyBody": "Personne n'a encore publié sur cette espèce. Votre photo ou votre question ouvre le thème.",
+      "emptyTypeBody": "Aucune publication de ce type sur cette espèce.",
+      "emptyAction": "Publier dans ce thème",
+      "showAll": "Voir tout le thème",
+      "listLabel": "Publications sur {name}"
+    },
+    "messages": {
+      "title": "Messages",
+      "lead": "Des conversations à deux, en texte seul.",
+      "boxLabel": "Afficher",
+      "box": {
+        "inbox": "Conversations",
+        "requests": "Demandes"
+      },
+      "loading": "Chargement de vos messages…",
+      "loadingOne": "Chargement de la conversation…",
+      "emptyTitle": "Aucune conversation",
+      "emptyBody": "Pour écrire à un membre, ouvrez son profil et touchez « Écrire ».",
+      "noRequestsTitle": "Aucune demande",
+      "noRequestsBody": "Quand un membre que vous ne suivez pas vous écrit, son message vous attend ici. Rien ne sonne.",
+      "mine": "Vous : {text}",
+      "you": "Vous",
+      "unread": "{count, plural, one {# message non lu} other {# messages non lus}}",
+      "back": "Tous les messages",
+      "goneTitle": "Conversation indisponible",
+      "goneBody": "Ce pseudo n'existe pas, a changé, ou ce membre ne vous est plus visible.",
+      "thread": "Conversation avec @{handle}",
+      "older": "Voir les messages précédents",
+      "label": "Votre message à @{handle}",
+      "send": "Envoyer",
+      "requestNote": "@{handle} ne vous suit pas : votre premier message part en demande. Vous pourrez continuer quand elle sera acceptée.",
+      "receivedTitle": "@{handle} aimerait échanger avec vous",
+      "receivedBody": "Acceptez pour répondre. Tant que vous n'avez pas choisi, aucun autre message ne peut vous arriver de sa part.",
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "declineTitle": "Refuser cette demande ?",
+      "declineBody": "Le message disparaît de votre côté. @{handle} n'en est pas averti et ne peut pas en envoyer d'autre.",
+      "sentTitle": "Demande envoyée",
+      "sentBody": "La conversation s'ouvrira si @{handle} l'accepte.",
+      "delete": "Supprimer la conversation",
+      "deleteTitle": "Supprimer cette conversation ?",
+      "deleteBody": "Elle disparaît de votre côté. @{handle} garde sa copie.",
+      "report": "Signaler ce message",
+      "privacy": "Cette conversation reste entre vous deux. L'équipe ne voit un message que si l'un de vous le signale.",
+      "settings": "Choisir qui peut m'écrire"
     }
   },
   "apiErrors": {

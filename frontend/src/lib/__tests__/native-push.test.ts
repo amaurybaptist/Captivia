@@ -32,6 +32,7 @@ jest.mock('../platform', () => ({
   getPlatform: () => mockPlatform(),
   animalDetailPath: (id: string) => `/mes-animaux/detail?id=${encodeURIComponent(id)}`,
   communityPostPath: (id: string) => `/communaute/publication?id=${encodeURIComponent(id)}`,
+  communityConversationPath: (handle: string) => `/communaute/messages?handle=${encodeURIComponent(handle)}`,
   tokenStorage: {
     getItem: (k: string) => localStorage.getItem(k),
     setItem: (k: string, v: string) => localStorage.setItem(k, v),
@@ -312,6 +313,11 @@ describe('pushNotificationRoute', () => {
     expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, communityPostId: 'p1' })).toBe('/communaute/publication?id=p1');
     expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, communityPostId: '../x' })).toBe('/communaute/publication?id=..%2Fx');
     expect(pushNotificationRoute({ kind: 'autre', communityPostId: 'p1' })).toBeNull();
+  });
+
+  it('message privé : la conversation avec ce membre', () => {
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, communityMessageFrom: 'gecko.lea' })).toBe('/communaute/messages?handle=gecko.lea');
+    expect(pushNotificationRoute({ kind: 'autre', communityMessageFrom: 'lea' })).toBeNull();
   });
 
   it('nouvelles de la garde : la page des gardes, quelle que soit la valeur reçue', () => {

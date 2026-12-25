@@ -46,7 +46,10 @@ const STATIC_ROUTES = new Set([
   '/forgot-password',
   '/sauvegarder',
   '/communaute',
+  '/communaute/abonnements',
   '/communaute/activite',
+  '/communaute/enregistrements',
+  '/communaute/messages',
   '/communaute/nouvelle',
   '/communaute/profil',
   '/communaute/blocages',
@@ -66,8 +69,10 @@ const KEPT_QUERY: Record<string, readonly string[]> = {
   '/jeu/qui-suis-je': ['partie'],
   '/dangers': ['fiche', 'q', 'groupe'],
   '/guides': ['category', 'species', 'animal'],
-  '/communaute': ['type', 'espece', 'q'],
-  '/communaute/nouvelle': ['type'],
+  '/communaute': ['type', 'espece', 'q', 'fil', 'dans'],
+  '/communaute/abonnements': ['vue'],
+  '/communaute/messages': ['boite'],
+  '/communaute/nouvelle': ['type', 'theme'],
   '/communaute/moderation': ['onglet'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
@@ -173,12 +178,14 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
     return `/${first}?${name}=${enc(value)}`;
   }
 
-  // Communauté : publication, profil public, décision de modération (lien de l'e-mail, y compris
+  // Communauté : publication, profil public, thème, conversation, décision de modération (lien de l'e-mail, y compris
   // l'ancienne forme `/community/decisions/<id>` envoyée par le backend).
   if (first === 'communaute' || (first === 'community' && second === 'decisions')) {
     const kinds: Record<string, [string, RegExp]> = {
       publication: ['id', SAFE_SEGMENT],
       u: ['handle', SAFE_HANDLE],
+      theme: ['id', SAFE_SEGMENT],
+      messages: ['handle', SAFE_HANDLE],
       decisions: ['id', SAFE_SEGMENT],
     };
     const kind = second && Object.prototype.hasOwnProperty.call(kinds, second) ? kinds[second] : undefined;
@@ -186,8 +193,8 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
       const [name, pattern] = kind;
       const value = segments.length === 3 ? third : params.get(name);
       if (value && pattern.test(value)) return `/communaute/${second}?${name}=${enc(value)}`;
-      // `/communaute/decisions` sans identifiant : la liste des décisions (page statique).
-      if (segments.length === 3 || second !== 'decisions' || first === 'community') return null;
+      // `/communaute/decisions` et `/communaute/messages` seuls : les listes (pages statiques).
+      if (segments.length === 3 || !['decisions', 'messages'].includes(second) || first === 'community') return null;
     }
     if (first === 'community') return null;
   }
@@ -241,7 +248,7 @@ export function mapWebUrlToAppRoute(url: string, options: DeepLinkOptions = {}):
 }
 
 /** Fiches de l'app ouvertes par `?id=` : sans équivalent de même adresse sur le web. */
-const RECORD_PAGES = new Set(['/mes-animaux/detail', '/mes-animaux/carnet', '/mes-animaux/releves', '/mes-animaux/affiche', '/species', '/animal-public', '/communaute/publication', '/communaute/u', '/communaute/decisions']);
+const RECORD_PAGES = new Set(['/mes-animaux/detail', '/mes-animaux/carnet', '/mes-animaux/releves', '/mes-animaux/affiche', '/species', '/animal-public', '/communaute/publication', '/communaute/u', '/communaute/theme', '/communaute/decisions']);
 
 /** Pages de session : y revenir après la connexion n'aurait pas de sens. */
 const AUTH_PAGES = new Set(['/login', '/register', '/forgot-password', '/sauvegarder', '/reset-password', '/verifier-email', '/confirmer-adresse']);

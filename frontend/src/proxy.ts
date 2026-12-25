@@ -14,9 +14,10 @@ export default function proxy(request: NextRequest) {
   // Next.js build with "The string did not match the expected pattern"), so we
   // do it here with an early return.
   // /.well-known/* (apple-app-site-association, assetlinks.json…) ne doit jamais être localisé.
-  // Exception : un pseudo de la communauté peut contenir un point (`/communaute/u/gecko.lea`).
-  const isMemberProfile = /^(\/[a-z]{2})?\/communaute\/u\/[^/]+\/?$/.test(pathname);
-  if (pathname.startsWith('/.well-known/') || (/\.[a-zA-Z0-9]+$/.test(pathname) && !isMemberProfile)) {
+  // Exception : un pseudo de la communauté peut contenir un point (`/communaute/u/gecko.lea`,
+  // `/communaute/messages/gecko.lea`).
+  const isMemberPage = /^(\/[a-z]{2})?\/communaute\/(?:u|messages)\/[^/]+\/?$/.test(pathname);
+  if (pathname.startsWith('/.well-known/') || (/\.[a-zA-Z0-9]+$/.test(pathname) && !isMemberPage)) {
     // Adresse à extension qui ne mène à aucun fichier : la 404 parle la langue de l'adresse. À la racine,
     // `/inconnu.png` passerait pour une langue : on le range sous la langue par défaut.
     const atRoot = /^\/[^/]+$/.test(pathname) && !ROOT_FILES.includes(pathname.slice(1));
