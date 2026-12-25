@@ -69,10 +69,21 @@ export const EXPORTED_USER_RELATIONS: Record<string, string | null> = {
   communityModerationSubject: 'community',
   communityNotifications: 'community',
   communityUserReportsMade: 'community',
+  communityFollowing: 'community',
+  communityFollowers: 'community',
+  communityTopicFollows: 'community',
+  communitySavedPosts: 'community',
+  communityShownAnimals: 'community',
+  communityConversations: 'community',
+  communityMessagesSent: 'community',
+  communityMessageReportsMade: 'community',
   // Données d'autres personnes : qui m'a bloqué ou signalé, activité que j'ai déclenchée chez elles.
   communityBlocksReceived: null,
   communityUserReportsReceived: null,
+  communityMessageReportsReceived: null,
   communityNotificationsCaused: null,
+  // Dans l'export, chaque conversation dit déjà qui l'a ouverte.
+  communityConversationsAsked: null,
   // Travail de modération d'un opérateur, pseudos réservés et compteur anti-abus : données internes.
   communityModerationTaken: null,
   communityHandleHolds: null,
@@ -92,6 +103,7 @@ export const EXPORTED_ANIMAL_RELATIONS: Record<string, string | null> = {
   // Déjà exportés au niveau du compte, avec l'identifiant de l'animal.
   notificationEvents: null,
   communityPosts: null,
+  communityShown: null,
   habitatProjects: null,
   expenses: null,
   careShares: null,

@@ -70,6 +70,16 @@ export const GUEST_RELATIONS: Record<string, 'move' | 'merge' | 'drop'> = {
   communityNotificationsCaused: 'drop',
   communityUserReportsMade: 'drop',
   communityUserReportsReceived: 'drop',
+  communityFollowing: 'drop',
+  communityFollowers: 'drop',
+  communityTopicFollows: 'drop',
+  communitySavedPosts: 'drop',
+  communityShownAnimals: 'drop',
+  communityConversations: 'drop',
+  communityConversationsAsked: 'drop',
+  communityMessagesSent: 'drop',
+  communityMessageReportsMade: 'drop',
+  communityMessageReportsReceived: 'drop',
 };
 
 /**

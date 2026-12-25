@@ -20,6 +20,8 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
+import { COMMUNITY_FEED_THROTTLE } from '../config/throttle.config';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CommunityActivityService } from './community-activity.service';
 import { CommunityEnabledGuard } from './community-enabled.guard';
@@ -40,6 +42,7 @@ import {
   UpdateCommentDto,
   UpdatePostDto,
   UpdateProfileDto,
+  UserPostsQueryDto,
 } from './dto/community.dto';
 
 /** `role` et `emailVerified` : posés par la stratégie JWT, relus en base à chaque requête. */
@@ -96,7 +99,7 @@ export class CommunityController {
   @Patch('profile')
   @ApiOperation({
     summary:
-      'Change handle, avatar or activity preferences, or accept new rules',
+      'Change handle, avatar, bio, shown animals or preferences, or accept new rules',
   })
   update(@Request() req: AuthedRequest, @Body() dto: UpdateProfileDto) {
     return this.profiles.update(req.user.id, dto);
@@ -126,7 +129,7 @@ export class CommunityController {
   userPosts(
     @Request() req: AuthedRequest,
     @Param('handle') handle: string,
-    @Query() q: CursorQueryDto,
+    @Query() q: UserPostsQueryDto,
   ) {
     return this.posts.userFeed(req.user.id, handle, q);
   }
@@ -146,7 +149,8 @@ export class CommunityController {
 
   @Get('me/notifications')
   @ApiOperation({
-    summary: 'My activity: replies, likes, helpful answers, decisions (cursor)',
+    summary:
+      'My activity: replies, mentions, likes, followers, decisions (cursor)',
   })
   notifications(@Request() req: AuthedRequest, @Query() q: CursorQueryDto) {
     return this.activity.list(req.user.id, q.cursor, q.limit);
@@ -192,8 +196,10 @@ export class CommunityController {
   // ------------------------------------------------------------ Publications
 
   @Get('posts')
+  @Throttle(COMMUNITY_FEED_THROTTLE)
   @ApiOperation({
-    summary: 'Recent feed (cursor; optional category, type and text filters)',
+    summary:
+      'Recent feed, newest first (cursor; all or followed members and topics; optional filters)',
   })
   feed(@Request() req: AuthedRequest, @Query() q: FeedQueryDto) {
     return this.posts.feed(req.user.id, q);

@@ -6,6 +6,11 @@ import { closeOrphanReports } from './community-reports';
 import { holdHandle } from './handle-hold';
 import { CommunityMediaService } from './media/community-media.service';
 
+/** Un autre membre, dans l'export : son pseudo seulement. */
+const handleOf = {
+  select: { communityProfile: { select: { handle: true } } },
+} satisfies Prisma.UserDefaultArgs;
+
 type Db = Prisma.TransactionClient | PrismaService;
 
 /**
@@ -51,6 +56,9 @@ export class CommunityDataService {
     await db.communityReaction.deleteMany({ where: { userId } });
     await db.communityReport.deleteMany({ where: { reporterId: userId } });
     await db.communityUserReport.deleteMany({ where: { reporterId: userId } });
+    await db.communityMessageReport.deleteMany({
+      where: { reporterId: userId },
+    });
     await CommunityActivityService.deleteRows(db, userId);
     await db.communityBlock.deleteMany({
       where: includeIncomingBlocks
@@ -70,7 +78,15 @@ export class CommunityDataService {
         },
         data: { targetId: 'deleted' },
       });
+      // Copies de ses messages jointes à des signalements : effacées avec le compte.
+      await db.communityMessageReport.deleteMany({
+        where: { senderId: userId },
+      });
     } else {
+      await db.communityMessageReport.updateMany({
+        where: { senderId: userId, status: 'OPEN' },
+        data: { status: 'DISMISSED', resolvedAt: new Date() },
+      });
       // Plus de profil à examiner : la file ne garde pas un membre parti.
       await db.communityUserReport.updateMany({
         where: { profileUserId: userId, status: 'OPEN' },
@@ -83,6 +99,18 @@ export class CommunityDataService {
     });
     if (profile) await holdHandle(db, profile.handleKey, userId);
     await db.communityProfile.deleteMany({ where: { userId } });
+    // Après le profil : un suivi ou un message en cours de création l'a verrouillé, il est donc
+    // déjà enregistré quand la suppression passe (`CommunityAccessService.lockVisiblePair`).
+    await db.communityFollow.deleteMany({
+      where: { OR: [{ followerId: userId }, { followedId: userId }] },
+    });
+    await db.communityTopicFollow.deleteMany({ where: { userId } });
+    await db.communitySavedPost.deleteMany({ where: { userId } });
+    await db.communityShownAnimal.deleteMany({ where: { userId } });
+    // Une conversation appartient à ses deux membres : sans l'un d'eux, elle est effacée en entier.
+    await db.communityConversation.deleteMany({
+      where: { members: { some: { userId } } },
+    });
     await db.communityMedia.updateMany({
       where: { ownerId: userId },
       data: { postId: null },
@@ -115,6 +143,12 @@ export class CommunityDataService {
       suspension,
       memberReports,
       activity,
+      follows,
+      topics,
+      saved,
+      shownAnimals,
+      conversations,
+      messageReports,
     ] = await Promise.all([
       this.prisma.communityProfile.findUnique({
         where: { userId },
@@ -126,6 +160,11 @@ export class CommunityDataService {
           notifyReplies: true,
           notifyReactions: true,
           notifyPush: true,
+          notifyFollows: true,
+          notifyMentions: true,
+          notifyMessages: true,
+          messagePolicy: true,
+          bio: true,
           createdAt: true,
           updatedAt: true,
           avatar: { select: { key: true } },
@@ -139,6 +178,7 @@ export class CommunityDataService {
           type: true,
           body: true,
           speciesCategory: true,
+          speciesId: true,
           animalId: true,
           status: true,
           hiddenAt: true,
@@ -259,6 +299,67 @@ export class CommunityDataService {
           updatedAt: true,
         },
       }),
+      this.prisma.communityFollow.findMany({
+        where: { OR: [{ followerId: userId }, { followedId: userId }] },
+        orderBy: { createdAt: 'asc' },
+        select: {
+          followerId: true,
+          createdAt: true,
+          follower: handleOf,
+          followed: handleOf,
+        },
+      }),
+      this.prisma.communityTopicFollow.findMany({
+        where: { userId },
+        orderBy: { createdAt: 'asc' },
+        select: { speciesId: true, createdAt: true },
+      }),
+      this.prisma.communitySavedPost.findMany({
+        where: { userId },
+        orderBy: { createdAt: 'asc' },
+        select: { postId: true, createdAt: true },
+      }),
+      this.prisma.communityShownAnimal.findMany({
+        where: { userId },
+        orderBy: { position: 'asc' },
+        select: { animalId: true },
+      }),
+      this.prisma.communityConversationMember.findMany({
+        where: { userId },
+        orderBy: { conversation: { createdAt: 'asc' } },
+        select: {
+          clearedAt: true,
+          conversation: {
+            select: {
+              requesterId: true,
+              acceptedAt: true,
+              createdAt: true,
+              members: {
+                where: { userId: { not: userId } },
+                select: { user: handleOf },
+              },
+              messages: {
+                orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+                select: { senderId: true, body: true, createdAt: true },
+              },
+            },
+          },
+        },
+      }),
+      this.prisma.communityMessageReport.findMany({
+        where: { reporterId: userId },
+        orderBy: { createdAt: 'asc' },
+        select: {
+          body: true,
+          sentAt: true,
+          reason: true,
+          details: true,
+          status: true,
+          createdAt: true,
+          resolvedAt: true,
+          sender: handleOf,
+        },
+      }),
     ]);
 
     const url = (key: string) => this.media.url(key);
@@ -273,6 +374,11 @@ export class CommunityDataService {
             notifyReplies: profile.notifyReplies,
             notifyReactions: profile.notifyReactions,
             notifyPush: profile.notifyPush,
+            notifyFollows: profile.notifyFollows,
+            notifyMentions: profile.notifyMentions,
+            notifyMessages: profile.notifyMessages,
+            messagePolicy: profile.messagePolicy,
+            bio: profile.bio,
             suspendedUntil: suspension?.communitySuspendedUntil ?? null,
             createdAt: profile.createdAt,
             updatedAt: profile.updatedAt,
@@ -295,6 +401,43 @@ export class CommunityDataService {
         handle: profile.communityProfile?.handle ?? null,
       })),
       activity,
+      following: follows
+        .filter((f) => f.followerId === userId)
+        .map((f) => ({
+          handle: f.followed.communityProfile?.handle ?? null,
+          createdAt: f.createdAt,
+        })),
+      followers: follows
+        .filter((f) => f.followerId !== userId)
+        .map((f) => ({
+          handle: f.follower.communityProfile?.handle ?? null,
+          createdAt: f.createdAt,
+        })),
+      topicsFollowed: topics,
+      savedPosts: saved,
+      shownAnimalIds: shownAnimals.map((s) => s.animalId),
+      // Mes messages envoyés, tous ; ceux que j'ai reçus, tant que je n'ai pas supprimé la
+      // conversation de mon côté.
+      conversations: conversations.map(({ clearedAt, conversation: c }) => ({
+        with: c.members[0]?.user.communityProfile?.handle ?? null,
+        openedByMe: c.requesterId === userId,
+        acceptedAt: c.acceptedAt,
+        createdAt: c.createdAt,
+        messages: c.messages
+          .filter(
+            (m) =>
+              m.senderId === userId || !clearedAt || m.createdAt > clearedAt,
+          )
+          .map((m) => ({
+            sentByMe: m.senderId === userId,
+            body: m.body,
+            createdAt: m.createdAt,
+          })),
+      })),
+      messageReportsFiled: messageReports.map(({ sender, ...r }) => ({
+        ...r,
+        handle: sender?.communityProfile?.handle ?? null,
+      })),
       suspendedUntil: suspension?.communitySuspendedUntil ?? null,
       blocks: blocks.map((b) => ({
         handle: b.blocked.communityProfile?.handle ?? null,

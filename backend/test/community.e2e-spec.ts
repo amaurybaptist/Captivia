@@ -471,8 +471,15 @@ describe('Communauté (E2E)', () => {
       expect(res.body).toEqual({
         handle: handle('Alice'),
         avatarUrl: null,
+        bio: null,
         memberSince: expect.any(String),
         postCount: 0,
+        followerCount: 0,
+        followingCount: 0,
+        followedByMe: false,
+        followsMe: false,
+        canMessage: true,
+        animals: [],
         isMe: false,
       });
       expect(JSON.stringify(res.body)).not.toContain(alice.email);
@@ -1516,7 +1523,7 @@ describe('Communauté (E2E)', () => {
         .expect(403);
       expect(bodyOf<ErrorBody>(res).code).toBe('COMMUNITY_SUSPENDED');
       expect(mailsTo(bob.email, /modération/)[0].text).toContain(
-        'Vous ne pouvez plus publier ni répondre',
+        'Vous ne pouvez plus publier, répondre ni envoyer de message privé',
       );
       const me = await http()
         .get('/community/profile')

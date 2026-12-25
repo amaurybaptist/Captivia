@@ -30,6 +30,34 @@ export const animalSelect = {
   },
 } satisfies Prisma.AnimalSelect;
 
+/** Thème d'une publication : une espèce du catalogue. */
+export const topicSelect = {
+  speciesId: true,
+  commonNameFr: true,
+  scientificName: true,
+  category: true,
+  names: { select: { locale: true, name: true } },
+} satisfies Prisma.SpeciesProfileSelect;
+
+type TopicRow = Prisma.SpeciesProfileGetPayload<{ select: typeof topicSelect }>;
+
+export interface TopicView {
+  speciesId: number;
+  /** Nom français, et noms dans les autres langues (`{ de: 'Haushund' }`). */
+  species: string;
+  names: Record<string, string>;
+  scientificName: string;
+}
+
+export function topicView(row: TopicRow): TopicView {
+  return {
+    speciesId: row.speciesId,
+    species: row.commonNameFr,
+    names: Object.fromEntries(row.names.map((n) => [n.locale, n.name])),
+    scientificName: row.scientificName,
+  };
+}
+
 /** `countedComments` : réponses que `viewerId` peut lire, pour que le compteur dise vrai. */
 export function postSelect(
   viewerId: string,
@@ -47,6 +75,7 @@ export function postSelect(
     helpfulCommentId: true,
     author: { select: authorSelect },
     animal: { select: animalSelect },
+    species: { select: topicSelect },
     media: {
       orderBy: { position: 'asc' },
       select: { id: true, key: true, width: true, height: true, alt: true },
@@ -58,6 +87,7 @@ export function postSelect(
       },
     },
     reactions: { where: { userId: viewerId }, select: { userId: true } },
+    savedBy: { where: { userId: viewerId }, select: { userId: true } },
   } satisfies Prisma.CommunityPostSelect;
 }
 
@@ -104,12 +134,16 @@ export interface PostView {
     names: Record<string, string>;
     scientificName: string;
   } | null;
+  topic: TopicView | null;
   media: MediaView[];
   likeCount: number;
   commentCount: number;
   likedByMe: boolean;
+  savedByMe: boolean;
   isMine: boolean;
   helpfulCommentId: string | null;
+  /** Pseudos cités dans le texte (minuscules) dont le profil s'ouvre pour ce lecteur. */
+  mentions: string[];
 }
 
 export interface CommentView {
@@ -124,6 +158,7 @@ export interface CommentView {
   author: AuthorView;
   isMine: boolean;
   isHelpful: boolean;
+  mentions: string[];
   replies?: CommentView[];
 }
 
@@ -160,12 +195,15 @@ export class CommunityPresenter {
             scientificName: row.animal.speciesProfile.scientificName,
           }
         : null,
+      topic: row.species ? topicView(row.species) : null,
       media: row.media.map((m) => this.media.view(m)),
       likeCount: row._count.reactions,
       commentCount: row._count.comments,
       likedByMe: row.reactions.length > 0,
+      savedByMe: row.savedBy.length > 0,
       isMine: row.authorId === viewerId,
       helpfulCommentId: row.helpfulCommentId,
+      mentions: [],
     };
   }
 
@@ -185,6 +223,7 @@ export class CommunityPresenter {
       author: this.author(row.author),
       isMine: row.authorId === viewerId,
       isHelpful: helpfulCommentId === row.id,
+      mentions: [],
     };
   }
 }
