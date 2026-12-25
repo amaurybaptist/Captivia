@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import fr from '../../../../messages/fr.json';
 import CommunityModerationPage from '@/app/[locale]/(app)/communaute/moderation/page';
 import { ApiError, api } from '@/lib/api';
-import { moderationApi, communityApi, type AppealItem, type LogItem, type QueueItem, type ReportedMember } from '@/lib/community';
+import { moderationApi, communityApi, type AppealItem, type LogItem, type QueueItem, type ReportedMember, type ReportedMessage } from '@/lib/community';
 import { resetCommunityStatusForTests } from '../communityStatus';
 import { NOW, Social } from '../__fixtures__/social';
 
@@ -58,6 +58,20 @@ const member = (overrides: Partial<ReportedMember> = {}): ReportedMember => ({
   decisions: [],
   ...overrides,
 });
+const reported = (overrides: Partial<ReportedMessage> = {}): ReportedMessage => ({
+  id: 'r1',
+  reason: 'HARASSMENT',
+  details: 'Il insiste malgré mon refus.',
+  reportedAt: NOW,
+  senderHandle: 'tom',
+  suspendedUntil: null,
+  isMe: false,
+  decisions: [],
+  body: 'Donnez-moi votre adresse.',
+  sentAt: NOW,
+  context: [{ fromReporter: true, body: 'Non merci.', at: NOW }],
+  ...overrides,
+});
 const decision = {
   id: 'd1',
   action: 'HIDE' as const,
@@ -84,6 +98,7 @@ beforeEach(() => {
   resetCommunityStatusForTests();
   jest.spyOn(api, 'getProfile').mockResolvedValue({ role: 'OPERATOR' } as never);
   jest.spyOn(communityApi, 'unreadActivity').mockResolvedValue({ count: 0 });
+  jest.spyOn(communityApi, 'unreadMessages').mockResolvedValue({ unread: 0, requests: 0 });
   jest.spyOn(moderationApi, 'counts').mockResolvedValue({ reports: 1, members: 2, appeals: 0, hidden: 0 });
   jest.spyOn(moderationApi, 'queue').mockResolvedValue(page([queued('p1')]));
   jest.spyOn(moderationApi, 'members').mockResolvedValue(page([member()]));
@@ -191,6 +206,63 @@ it('membre sans photo : rien à retirer ; classer sans suite reste une note inte
   const dialog = await screen.findByRole('dialog');
   expect(within(dialog).getByText('Gardée au journal, jamais envoyée au membre.')).toBeInTheDocument();
   expect(within(dialog).queryByRole('combobox')).not.toBeInTheDocument();
+});
+
+it('message signalé : lui, ce qui le précède, et rien d’autre ; le supprimer exige un motif', async () => {
+  address = 'onglet=messages';
+  (moderationApi.counts as jest.Mock).mockResolvedValue({ reports: 0, members: 0, messages: 1, appeals: 0, hidden: 0 });
+  jest.spyOn(moderationApi, 'messages').mockResolvedValue(page([reported()]));
+  const remove = jest.spyOn(moderationApi, 'removeMessage').mockResolvedValue(undefined as never);
+  show();
+  expect(await screen.findByText('Donnez-moi votre adresse.')).toBeInTheDocument();
+  expect(screen.getByRole('tab', { name: /Messages.*1/ })).toHaveAttribute('aria-selected', 'true');
+  expect(screen.getByText('Non merci.')).toBeInTheDocument();
+  expect(screen.getByText('Il insiste malgré mon refus.')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Supprimer le message' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Supprimer ce message' });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Supprimer le message' }));
+  expect(remove).not.toHaveBeenCalled();
+  fireEvent.change(within(dialog).getByRole('combobox'), { target: { value: 'HARASSMENT' } });
+  fireEvent.change(within(dialog).getByRole('textbox'), { target: { value: 'Demandes répétées après un refus.' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Supprimer le message' }));
+  await waitFor(() => expect(remove).toHaveBeenCalledWith('t', 'r1', { reason: 'HARASSMENT', statement: 'Demandes répétées après un refus.' }));
+  expect(await screen.findByText('Message supprimé, auteur prévenu')).toBeInTheDocument();
+});
+
+it('message signalé : classer sans suite ; jamais de décision sur le sien', async () => {
+  address = 'onglet=messages';
+  jest.spyOn(moderationApi, 'messages').mockResolvedValue(page([reported(), reported({ id: 'r2', isMe: true, senderHandle: 'nina' })]));
+  const dismiss = jest.spyOn(moderationApi, 'dismissMessage').mockResolvedValue(undefined as never);
+  show();
+  expect(await screen.findByText(/C'est votre message/)).toBeInTheDocument();
+  expect(screen.getAllByRole('button', { name: 'Supprimer le message' })).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Classer sans suite' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Classer ce signalement sans suite' });
+  fireEvent.change(within(dialog).getByRole('textbox'), { target: { value: 'Échange tendu, sans menace.' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Classer sans suite' }));
+  await waitFor(() => expect(dismiss).toHaveBeenCalledWith('t', 'r1', { statement: 'Échange tendu, sans menace.' }));
+});
+
+it('présentation d’un membre signalé : lue et retirable', async () => {
+  (moderationApi.members as jest.Mock).mockResolvedValue(page([member({ bio: 'Vente de tortues' })]));
+  const remove = jest.spyOn(moderationApi, 'removeBio').mockResolvedValue(undefined as never);
+  show();
+  await openTab(/Membres/);
+  expect(await screen.findByText('Vente de tortues')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Retirer la présentation' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Retirer la présentation de @tom' });
+  fireEvent.change(within(dialog).getByRole('combobox'), { target: { value: 'SPAM' } });
+  fireEvent.change(within(dialog).getByRole('textbox'), { target: { value: 'La vente d’animaux est exclue.' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Retirer la présentation' }));
+  await waitFor(() => expect(remove).toHaveBeenCalledWith('t', 'tom', { reason: 'SPAM', statement: 'La vente d’animaux est exclue.' }));
+});
+
+it('recours sur un message supprimé : l’extrait est là, et l’équipe sait qu’il ne reviendra pas', async () => {
+  (moderationApi.appeals as jest.Mock).mockResolvedValue(page([appeal({ action: 'DELETE', targetType: 'MESSAGE', message: { body: 'Le message en cause', sentAt: NOW, context: [] } })]));
+  show();
+  await openTab(/Recours/);
+  expect(await screen.findByText('Le message en cause')).toBeInTheDocument();
+  expect(screen.getByText(/ne le rétablira pas dans la conversation/)).toBeInTheDocument();
 });
 
 it('recours contre une suppression : l’équipe sait que rien ne reviendra', async () => {

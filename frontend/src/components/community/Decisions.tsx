@@ -36,6 +36,8 @@ const TITLE_KEYS = new Set([
   'RESTORE_USER',
   'SUSPEND_USER',
   'UNSUSPEND_USER',
+  'DELETE_BIO',
+  'DELETE_MESSAGE',
 ]);
 
 /** Titre lisible d'une décision (« Publication masquée », « Publication suspendue »…). */
@@ -164,7 +166,11 @@ export function MyReports() {
                 <li key={r.id} className="grid gap-1 py-3 first:pt-0">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="text-ui font-medium text-ink">
-                      {r.targetType === 'USER' && r.targetHandle ? `@${r.targetHandle}` : t(`moderation.target.${r.targetType}`)} · {reasonOf(r.reason)}
+                      {r.targetType === 'USER' && r.targetHandle
+                        ? `@${r.targetHandle}`
+                        : r.targetType === 'MESSAGE' && r.targetHandle
+                          ? t('reports.messageFrom', { handle: r.targetHandle })
+                          : t(`moderation.target.${r.targetType}`)} · {reasonOf(r.reason)}
                     </span>
                     <Badge tone={REPORT_TONE[status]} dot>
                       {t(`reports.status.${status}`)}
@@ -256,9 +262,10 @@ export function DecisionDetail({ id }: { id: string }) {
   if (state.error || !state.data) return <CommunityNotice errorKey={state.error ?? 'generic'} severity="urgent" onRetry={() => setAttempt((n) => n + 1)} />;
   const d = state.data;
   // Nature du contenu visé, même supprimé (API antérieure : on déduit de `targetType`).
-  const target = d.target ?? { type: d.targetType, exists: d.targetType === 'USER' || d.targetId !== null };
+  const target = d.target ?? { type: d.targetType, exists: d.targetType === 'USER' || d.targetType === 'BIO' || d.targetId !== null };
   // Une suppression est définitive : le recours peut donner raison, pas faire revenir le contenu.
-  const deletedContent = d.action === 'DELETE' && d.targetType !== 'USER';
+  const deletedContent = d.action === 'DELETE' && d.targetType !== 'USER' && d.targetType !== 'BIO';
+  const isMessage = d.targetType === 'MESSAGE';
   const tooShort = text.trim().length < COMMUNITY_LIMITS.appealMin;
 
   const submit = async (event: FormEvent) => {
@@ -315,6 +322,11 @@ export function DecisionDetail({ id }: { id: string }) {
                 {t('decisions.seeContent')}
               </Link>
             ) : null}
+            {d.targetType === 'BIO' ? (
+              <Link href="/communaute/profil" className="mt-2 inline-flex min-h-11 items-center text-ui text-accent-text underline underline-offset-2">
+                {t('decisions.writeBio')}
+              </Link>
+            ) : null}
             {d.targetType === 'USER' && (d.action === 'HIDE' || d.action === 'DELETE') ? (
               <Link href="/communaute/profil" className="mt-2 inline-flex min-h-11 items-center text-ui text-accent-text underline underline-offset-2">
                 {t(d.action === 'HIDE' ? 'decisions.chooseHandle' : 'decisions.chooseAvatar')}
@@ -326,9 +338,9 @@ export function DecisionDetail({ id }: { id: string }) {
             <Card as="section" title={t('decisions.appealTitle')} titleId="recours">
               <div className="grid justify-items-start gap-3">
                 <AppealBadge status={d.appealStatus} />
-                {d.appealStatus === 'REVERSED' && deletedContent ? <p className="m-0 text-body text-ink">{t('decisions.reversedDeleted')}</p> : null}
+                {d.appealStatus === 'REVERSED' && deletedContent ? <p className="m-0 text-body text-ink">{t(isMessage ? 'decisions.reversedMessage' : 'decisions.reversedDeleted')}</p> : null}
                 {d.appealStatement ? <PlainText text={d.appealStatement} className="text-body text-ink" /> : <p className="m-0 text-body text-ink-2">{t('decisions.appealPendingBody')}</p>}
-                {d.appealStatus === 'PENDING' && deletedContent ? <p className="m-0 text-body text-ink-2">{t('decisions.appealDeleted')}</p> : null}
+                {d.appealStatus === 'PENDING' && deletedContent ? <p className="m-0 text-body text-ink-2">{t(isMessage ? 'decisions.appealDeletedMessage' : 'decisions.appealDeleted')}</p> : null}
                 {d.appealResolvedAt ? <p className="m-0 font-mono text-meta text-ink-2">{formatLongDate(d.appealResolvedAt, locale)}</p> : null}
               </div>
             </Card>
@@ -336,7 +348,7 @@ export function DecisionDetail({ id }: { id: string }) {
             <Card as="section" title={t('decisions.appealFormTitle')} titleId="faire-appel">
               <form onSubmit={submit} className="grid gap-4" noValidate>
                 <p className="m-0 text-body text-ink-2">{t('decisions.appealIntro')}</p>
-                {deletedContent ? <p className="m-0 text-body text-ink-2">{t('decisions.appealDeleted')}</p> : null}
+                {deletedContent ? <p className="m-0 text-body text-ink-2">{t(isMessage ? 'decisions.appealDeletedMessage' : 'decisions.appealDeleted')}</p> : null}
                 <Field
                   id={`${formId}-text`}
                   label={t('decisions.appealLabel')}

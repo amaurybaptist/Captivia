@@ -12,17 +12,18 @@ import {
 } from '@/lib/community';
 import { CharCount } from './primitives';
 
-export type ReportTarget = { kind: 'post' | 'comment'; id: string } | { kind: 'user'; handle: string };
+export type ReportTarget = { kind: 'post' | 'comment' | 'message'; id: string } | { kind: 'user'; handle: string };
 
-const TITLES = { post: 'report.titlePost', comment: 'report.titleComment' } as const;
+const TITLES = { post: 'report.titlePost', comment: 'report.titleComment', message: 'report.titleMessage' } as const;
 
 function send(token: string, target: ReportTarget, body: { reason: CommunityReason; details?: string }) {
   if (target.kind === 'user') return communityApi.reportUser(token, target.handle, body);
+  if (target.kind === 'message') return communityApi.reportMessage(token, target.id, body);
   return target.kind === 'post' ? communityApi.reportPost(token, target.id, body) : communityApi.reportComment(token, target.id, body);
 }
 
 /**
- * Signalement d'une publication, d'une réponse ou d'un membre (DSA art. 16) : motif dans la liste fermée de
+ * Signalement d'une publication, d'une réponse, d'un message privé ou d'un membre (DSA art. 16) : motif dans la liste fermée de
  * l'API, précisions facultatives (500 caractères). L'auteur ne sait pas qui l'a signalé.
  */
 export default function ReportModal({
@@ -73,14 +74,14 @@ export default function ReportModal({
   };
 
   const title = !target ? '' : target.kind === 'user' ? t('report.titleUser', { handle: target.handle }) : t(TITLES[target.kind]);
-  const intro = target?.kind === 'user' ? t('report.introUser') : t('report.intro');
+  const intro = t(target?.kind === 'user' ? 'report.introUser' : target?.kind === 'message' ? 'report.introMessage' : 'report.intro');
 
   return (
     <Modal open={target !== null} onClose={close} title={title} description={state === 'idle' || state === 'sending' ? intro : undefined} size="lg" dismissible={state !== 'sending'}>
       {state === 'sent' || state === 'already' ? (
         <div className="grid gap-4" role="status">
           <p className="m-0 text-body text-ink">{state === 'sent' ? t('report.sent') : t(target?.kind === 'user' ? 'report.alreadyUser' : 'report.already')}</p>
-          <p className="m-0 text-ui text-ink-2">{t(target?.kind === 'user' ? 'report.nextUser' : 'report.next')}</p>
+          <p className="m-0 text-ui text-ink-2">{t(target?.kind === 'user' ? 'report.nextUser' : target?.kind === 'message' ? 'report.nextMessage' : 'report.next')}</p>
           <div>
             <Button variant="secondary" onClick={close}>
               {tc('close')}
