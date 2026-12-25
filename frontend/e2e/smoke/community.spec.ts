@@ -21,6 +21,8 @@ const QUESTION_ID = '30000000-0000-4000-8000-000000000001';
 const PHOTO_ID = '30000000-0000-4000-8000-000000000002';
 const HOSTILE = 'Mue difficile ? <script>alert(1)</script> voir https://promo.example/gecko';
 
+const GECKO = { speciesId: 2445, species: 'Gecko léopard', scientificName: 'Eublepharis macularius', category: 'REPTILE' };
+
 function seed(api: MockApi) {
   api.community.enabled = true;
   api.community.posts = [
@@ -30,6 +32,8 @@ function seed(api: MockApi) {
       body: `${HOSTILE}\nMon gecko léopard garde des lambeaux de peau aux doigts depuis 3 jours.`,
       speciesCategory: 'REPTILE',
       author: { handle: 'gecko.lea', avatarUrl: null },
+      topic: GECKO,
+      mentions: ['moka_le_chat'],
       animal: { name: 'Pixel', species: 'Gecko léopard', scientificName: 'Eublepharis macularius' },
       likeCount: 4,
       commentCount: 0,
@@ -422,6 +426,106 @@ test.describe('Communauté', () => {
     await page.goto('/communaute/regles');
     await expect(page.getByRole('heading', { level: 1, name: 'Règles de la communauté' })).toBeVisible();
     await expectNoSeriousA11y(page);
+  });
+
+  test('premier passage : trois repères, refermés pour de bon', async ({ page, api }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await signIn(page);
+    seed(api);
+    await page.goto('/communaute');
+    const welcome = page.getByRole('region', { name: 'Bienvenue dans la communauté' });
+    await expect(welcome).toBeVisible();
+    await expectNoSeriousA11y(page);
+    await welcome.getByRole('button', { name: "C'est compris" }).click();
+    await expect(welcome).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole('list', { name: 'Publications récentes' }).getByRole('article')).toHaveCount(2);
+    await expect(welcome).toHaveCount(0);
+  });
+
+  test('abonnements : vide utile, suivre une espèce, fil, thème, enregistrer', async ({ page, api }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await signIn(page);
+    seed(api);
+    api.community.topics = [GECKO];
+    api.community.members = [{ handle: 'moka_le_chat', bio: 'Trois chats et un canapé' }];
+    await page.goto('/communaute');
+    await page.getByRole('group', { name: 'Choisir le fil' }).getByRole('button', { name: 'Abonnements' }).click();
+    await expect(page.getByRole('heading', { name: 'Votre fil se compose ici' })).toBeVisible();
+    await expect(page.getByText('Trois chats et un canapé')).toBeVisible();
+    await expectNoSeriousA11y(page);
+    await page.getByRole('button', { name: 'Suivre Gecko léopard' }).click();
+    await page.getByRole('button', { name: 'Voir mon fil' }).click();
+    const feed = page.getByRole('list', { name: 'Publications récentes' });
+    await expect(feed.getByRole('article')).toHaveCount(1);
+    expect(api.callsTo('PUT', '/community/topics/2445/follow')).toHaveLength(1);
+
+    const save = feed.getByRole('button', { name: 'Enregistrer cette publication' });
+    await save.click();
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/communaute/enregistrements');
+    await expect(page.getByRole('list', { name: 'Enregistrements' }).getByRole('article')).toHaveCount(1);
+    await expectNoSeriousA11y(page);
+
+    await page.goto('/communaute/theme/2445');
+    await expect(page.getByRole('heading', { level: 1, name: /Gecko léopard/ })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Publications sur Gecko léopard' }).getByRole('article')).toHaveCount(1);
+    await expectNoSeriousA11y(page);
+    await page.goto('/communaute/abonnements?vue=themes');
+    await expect(page.getByRole('button', { name: 'Suivi : ne plus suivre Gecko léopard' })).toBeVisible();
+    await expectNoSeriousA11y(page);
+  });
+
+  test('messages : demande envoyée une fois, demande reçue acceptée, signalement', async ({ page, api }) => {
+    // Couleurs mesurées une fois posées, pas au milieu d'une transition.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await signIn(page);
+    seed(api);
+    api.community.members = [
+      { handle: 'gecko.lea', bio: null },
+      { handle: 'moka_le_chat', bio: null },
+    ];
+    api.community.conversations = [
+      {
+        handle: 'moka_le_chat',
+        state: 'received',
+        unread: 1,
+        items: [{ id: '50000000-0000-4000-8000-000000000001', body: 'Bonjour, votre serpent est superbe. <b>Quelle espèce ?</b>', sentByMe: false, createdAt: new Date(Date.now() - 3600_000).toISOString() }],
+      },
+    ];
+    // Du profil à la première demande.
+    await page.goto('/communaute/u/gecko.lea');
+    await page.getByRole('link', { name: 'Écrire', exact: true }).click();
+    await expect(page).toHaveURL(/\/communaute\/messages\/gecko\.lea$/);
+    await expect(page.getByText(/votre premier message part en demande/)).toBeVisible();
+    await page.getByLabel('Votre message à @gecko.lea').fill('Bonjour, comment va Pixel ?');
+    await page.getByRole('button', { name: 'Envoyer', exact: true }).click();
+    await expect(page.getByText('Demande envoyée')).toBeVisible();
+    await expect(page.getByLabel('Votre message à @gecko.lea')).toHaveCount(0);
+    expect(api.callsTo('POST', '/community/messages/with/gecko.lea')[0].body).toMatchObject({ body: 'Bonjour, comment va Pixel ?' });
+
+    // Demande reçue.
+    await page.goto('/communaute/messages');
+    await expect(page.getByRole('link', { name: /@gecko\.lea/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Demandes 1 demande à voir' }).click();
+    await expectNoSeriousA11y(page);
+    await page.getByRole('link', { name: /@moka_le_chat/ }).click();
+    const thread = page.getByRole('log');
+    await expect(thread).toContainText('<b>Quelle espèce ?</b>');
+    await expectNoSeriousA11y(page);
+    await page.getByRole('button', { name: 'Accepter', exact: true }).click();
+    await page.getByLabel('Votre message à @moka_le_chat').fill('Un python royal.');
+    await page.getByRole('button', { name: 'Envoyer', exact: true }).click();
+    await expect(thread).toContainText('Un python royal.');
+
+    await thread.getByRole('button', { name: 'Signaler ce message' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Signaler ce message' });
+    await expect(dialog).toContainText('les trois qui le précèdent au plus');
+    await dialog.getByRole('radio').first().check();
+    await expectNoSeriousA11y(page);
+    await dialog.getByRole('button', { name: 'Envoyer le signalement' }).click();
+    await expect(dialog.getByRole('status')).toContainText('Signalement envoyé');
+    expect(api.callsTo('POST', '/community/messages/50000000-0000-4000-8000-000000000001/report')).toHaveLength(1);
   });
 
   test.describe('sombre', () => {

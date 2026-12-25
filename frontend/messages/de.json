@@ -3653,7 +3653,9 @@
       "deleteBody": "Sie verschwindet bei Ihnen. @{handle} behält die eigene Kopie.",
       "report": "Diese Nachricht melden",
       "privacy": "Diese Unterhaltung bleibt unter Ihnen beiden. Das Team sieht eine Nachricht nur, wenn eine Seite sie meldet.",
-      "settings": "Festlegen, wer mir schreiben darf"
+      "settings": "Festlegen, wer mir schreiben darf",
+      "privacyAll": "Ihre Unterhaltungen sehen nur Sie und die Person, der Sie schreiben. Das Team sieht eine Nachricht nur, wenn sie gemeldet wird.",
+      "requestsWaiting": "{count, plural, one {# offene Anfrage} other {# offene Anfragen}}"
     }
   },
   "apiErrors": {

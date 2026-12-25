@@ -38,7 +38,7 @@ export default function TopicField({ value, onChange, disabled = false }: { valu
 
   if (value) {
     return (
-      <div className="grid gap-1.5">
+      <div className="grid content-start gap-1.5">
         <p className="m-0 text-ui font-medium text-ink">{t('compose.topicLabel')}</p>
         <div className="flex min-h-11 items-center justify-between gap-3 rounded-control border border-line-field bg-surface py-1 pr-1 pl-3">
           <span className="min-w-0 text-ui text-ink [overflow-wrap:anywhere]">

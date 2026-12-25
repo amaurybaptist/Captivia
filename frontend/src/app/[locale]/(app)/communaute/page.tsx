@@ -188,7 +188,8 @@ function Feed() {
                 iconStart={<Search size={18} aria-hidden="true" />}
                 onClick={() => setPanelOpen((open) => !open)}
               >
-                {t('feed.more')}
+                {/* Très petit écran : la loupe seule, pour garder les filtres sur une ligne. */}
+                <span className="max-[359px]:sr-only">{t('feed.more')}</span>
               </Button>
             </div>
             <div id={panelId} className={cx('gap-4 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)] sm:items-start', panelOpen ? 'grid' : 'hidden')}>

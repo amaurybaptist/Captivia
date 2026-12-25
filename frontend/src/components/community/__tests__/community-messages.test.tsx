@@ -86,7 +86,7 @@ describe('liste des messages', () => {
     expect(row).toHaveTextContent('Et la mue ?');
     expect(row).toHaveTextContent('2 messages non lus');
     expect(await screen.findByText('2 messages ou demandes à lire')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Demandes' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Demandes 1 demande à voir' }));
     expect(await screen.findByRole('heading', { name: 'Aucune demande' })).toBeInTheDocument();
     expect(list).toHaveBeenLastCalledWith('t', 'requests', null);
     expect(window.location.search).toBe('?boite=demandes');

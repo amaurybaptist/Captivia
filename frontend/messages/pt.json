@@ -3653,7 +3653,9 @@
       "deleteBody": "Desaparece do seu lado. @{handle} fica com a cópia dele.",
       "report": "Denunciar esta mensagem",
       "privacy": "Esta conversa fica entre os dois. A equipa só vê uma mensagem se um de vós a denunciar.",
-      "settings": "Escolher quem me pode escrever"
+      "settings": "Escolher quem me pode escrever",
+      "privacyAll": "As suas conversas só são vistas por si e pela pessoa a quem escreve. A equipa só vê uma mensagem se for denunciada.",
+      "requestsWaiting": "{count, plural, one {# pedido por ver} other {# pedidos por ver}}"
     }
   },
   "apiErrors": {

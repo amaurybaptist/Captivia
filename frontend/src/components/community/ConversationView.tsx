@@ -40,7 +40,7 @@ function Bubble({ message, handle, onReport }: { message: PrivateMessage; handle
   const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(message.createdAt));
   return (
     <div className={cx('flex max-w-full items-end gap-1', message.sentByMe ? 'justify-end pl-10' : 'pr-2')}>
-      <div className={cx('grid min-w-0 gap-0.5 rounded-card px-3.5 py-2', message.sentByMe ? 'bg-accent-soft' : 'bg-sunken')}>
+      <div className={cx('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-0.5 rounded-card px-3.5 py-2', message.sentByMe ? 'bg-accent-soft' : 'bg-sunken')}>
         <span className="sr-only">{message.sentByMe ? t('messages.you') : `@${handle}`}</span>
         <PlainText text={message.body} className="text-body text-ink" />
         <time dateTime={message.createdAt} className="justify-self-end font-mono text-meta text-ink-2" suppressHydrationWarning>
@@ -345,13 +345,13 @@ export default function ConversationView({ handle }: { handle: string }) {
             role="log"
             tabIndex={0}
             aria-label={t('messages.thread', { handle: other })}
-            className="grid max-h-[56dvh] content-start gap-2 overflow-y-auto overscroll-contain rounded-card border border-line bg-surface p-3 sm:p-4"
+            className="grid max-h-[56dvh] grid-cols-[minmax(0,1fr)] content-start gap-2 overflow-y-auto overscroll-contain rounded-card border border-line bg-surface p-3 sm:p-4"
           >
             {thread.map((message, index) => {
               const day = formatLongDate(message.createdAt, locale);
               const newDay = index === 0 || formatLongDate(thread[index - 1].createdAt, locale) !== day;
               return (
-                <div key={message.id} className="grid min-w-0 gap-2">
+                <div key={message.id} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2">
                   {newDay ? <p className="m-0 py-1 text-center font-mono text-meta text-ink-2">{day}</p> : null}
                   <Bubble message={message} handle={other} onReport={() => setReport({ kind: 'message', id: message.id })} />
                 </div>

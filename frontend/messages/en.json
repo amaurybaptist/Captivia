@@ -3653,7 +3653,9 @@
       "deleteBody": "It disappears on your side. @{handle} keeps their copy.",
       "report": "Report this message",
       "privacy": "This conversation stays between the two of you. The team only sees a message if one of you reports it.",
-      "settings": "Choose who can write to me"
+      "settings": "Choose who can write to me",
+      "privacyAll": "Only you and the person you write to can see your conversations. The team only sees a message if it is reported.",
+      "requestsWaiting": "{count, plural, one {# request to review} other {# requests to review}}"
     }
   },
   "apiErrors": {

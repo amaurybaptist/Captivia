@@ -3653,7 +3653,9 @@
       "deleteBody": "Elle disparaît de votre côté. @{handle} garde sa copie.",
       "report": "Signaler ce message",
       "privacy": "Cette conversation reste entre vous deux. L'équipe ne voit un message que si l'un de vous le signale.",
-      "settings": "Choisir qui peut m'écrire"
+      "settings": "Choisir qui peut m'écrire",
+      "privacyAll": "Vos conversations ne sont visibles que de vous et de la personne à qui vous écrivez. L'équipe ne voit un message que s'il est signalé.",
+      "requestsWaiting": "{count, plural, one {# demande à voir} other {# demandes à voir}}"
     }
   },
   "apiErrors": {

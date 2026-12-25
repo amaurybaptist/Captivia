@@ -10,12 +10,14 @@ export interface CommunityStatus {
   unread: number;
   /** Messages non lus et demandes de contact. */
   messages: number;
+  /** Dont les demandes de contact. */
+  requests: number;
   isOperator: boolean;
   /** Signalements, membres et messages signalés, recours ouverts. */
   pending: number;
 }
 
-const EMPTY: CommunityStatus = { unread: 0, messages: 0, isOperator: false, pending: 0 };
+const EMPTY: CommunityStatus = { unread: 0, messages: 0, requests: 0, isOperator: false, pending: 0 };
 /** Un retour sur l'onglet relit les compteurs, au plus une fois par demi-minute. */
 const STALE_MS = 30_000;
 
@@ -51,7 +53,7 @@ export async function refreshCommunityStatus(token: string): Promise<void> {
       .catch(() => undefined),
     communityApi
       .unreadMessages(token)
-      .then(({ unread, requests }) => update(token, { messages: unread + requests }))
+      .then(({ unread, requests }) => update(token, { messages: unread + requests, requests }))
       .catch(() => undefined),
     api
       .getProfile(token)
@@ -75,7 +77,7 @@ export function setUnreadActivity(token: string, unread: number): void {
 export function refreshUnreadMessages(token: string): void {
   communityApi
     .unreadMessages(token)
-    .then(({ unread, requests }) => update(token, { messages: unread + requests }))
+    .then(({ unread, requests }) => update(token, { messages: unread + requests, requests }))
     .catch(() => undefined);
 }
 
