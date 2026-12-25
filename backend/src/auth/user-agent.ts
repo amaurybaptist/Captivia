@@ -1,17 +1,7 @@
 export type DeviceOs =
-  | 'ios'
-  | 'android'
-  | 'windows'
-  | 'macos'
-  | 'linux'
-  | 'chromeos';
+  'ios' | 'android' | 'windows' | 'macos' | 'linux' | 'chromeos';
 export type DeviceBrowser =
-  | 'chrome'
-  | 'safari'
-  | 'firefox'
-  | 'edge'
-  | 'opera'
-  | 'samsung';
+  'chrome' | 'safari' | 'firefox' | 'edge' | 'opera' | 'samsung';
 
 export interface DeviceDescription {
   os: DeviceOs | null;

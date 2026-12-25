@@ -359,8 +359,7 @@ export class SpeciesService {
     if (!q) return { results: [], total: 0, source: 'gbif' };
     const cacheKey = `search:gbif:v3:${q.toLowerCase()}:${limit}:${offset}:${gbifClass ?? ''}`;
     const cached = this.cacheService.get(cacheKey) as
-      | SpeciesSearchResponse
-      | undefined;
+      SpeciesSearchResponse | undefined;
     if (cached) return cached;
     try {
       const response = await this.gbifService.searchSpecies(
@@ -391,8 +390,7 @@ export class SpeciesService {
       // Panne GBIF : dernière réponse connue, sinon liste vide signalée `degraded`, non mise en cache.
       this.logger.warn(`GBIF search failed: ${(err as Error).message}`);
       const stale = this.cacheService.getStale(cacheKey) as
-        | SpeciesSearchResponse
-        | undefined;
+        SpeciesSearchResponse | undefined;
       return stale
         ? { ...stale, stale: true }
         : { results: [], total: 0, source: 'gbif', degraded: true };
@@ -602,8 +600,7 @@ export class SpeciesService {
   ): Promise<ResolvedTaxon | null> {
     const cacheKey = `gbif-taxon:${speciesId}`;
     const cached = this.cacheService.get(cacheKey) as
-      | { taxon: ResolvedTaxon | null }
-      | undefined;
+      { taxon: ResolvedTaxon | null } | undefined;
     if (cached) return cached.taxon;
 
     let taxon: ResolvedTaxon | null = null;
