@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { cx } from '@/components/ui';
@@ -46,6 +46,13 @@ export default function CommunityNav({ current }: { current: CommunitySection })
   useEffect(() => {
     if (current !== 'feed') forgetFeed();
   }, [current]);
+  // Petit écran : les onglets défilent dans leur ligne ; celui de la page est toujours visible.
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const row = list.current;
+    const item = row?.querySelector('[aria-current]')?.parentElement;
+    if (row && item) row.scrollLeft = Math.max(0, item.offsetLeft + item.offsetWidth - row.clientWidth);
+  }, [current, isOperator, messages, unread, pending]);
   if (isGuest) return null;
 
   const items: { key: CommunitySection; href: string; count?: number; label?: string }[] = [
@@ -57,8 +64,9 @@ export default function CommunityNav({ current }: { current: CommunitySection })
   ];
 
   return (
-    <nav aria-label={t('label')} className="-mt-2 border-b border-line">
-      <ul className="m-0 flex list-none gap-x-1 overflow-x-auto p-0">
+    <nav aria-label={t('label')} className="-mt-2 min-w-0 border-b border-line">
+      {/* `relative` : les textes pour lecteurs d'écran restent dans la ligne qui défile. */}
+      <ul ref={list} className="relative m-0 flex list-none gap-x-1 overflow-x-auto p-0">
         {items.map((item) => (
           <li key={item.key} className="shrink-0">
             <Link

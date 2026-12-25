@@ -476,6 +476,23 @@ test.describe('Communauté', () => {
     await expectNoSeriousA11y(page);
   });
 
+  test('320 px et libellés longs : les onglets défilent, la page ne déborde pas', async ({ page, api }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await signIn(page);
+    api.community.enabled = true;
+    api.community.members = [{ handle: 'gecko.lea', bio: null }];
+    api.community.conversations = [
+      { handle: 'gecko.lea', state: 'open', unread: 2, items: [{ id: '50000000-0000-4000-8000-000000000009', body: 'Hallo', sentByMe: false, createdAt: new Date(Date.now() - 3600_000).toISOString() }] },
+    ];
+    for (const path of ['/de/communaute', '/de/communaute/messages', '/de/communaute/profil']) {
+      await page.goto(path);
+      const tabs = page.getByRole('navigation', { name: 'Seiten der Community' });
+      await expect(tabs.getByRole('link', { name: /Nachrichten.*2/ })).toBeAttached();
+      await expect(tabs.locator('[aria-current="page"]')).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
+  });
+
   test('messages : demande envoyée une fois, demande reçue acceptée, signalement', async ({ page, api }) => {
     // Couleurs mesurées une fois posées, pas au milieu d'une transition.
     await page.emulateMedia({ reducedMotion: 'reduce' });
