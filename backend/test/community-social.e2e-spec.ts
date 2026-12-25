@@ -356,7 +356,7 @@ describe('Communauté : réseau social (E2E)', () => {
   describe('mentions', () => {
     it('prévient les membres cités, une fois, et ne lie que des profils visibles', async () => {
       const [ann, ben, cleo] = await members('ann', 'ben', 'cleo');
-      await w.call('patch', ben, '/profile', 200, { notifyPush: true });
+      await w.enablePush(ben);
       const p = await w.question(
         ann,
         `Un avis, @${ben.handle.toUpperCase()} ? Et @${cleo.handle}, @inconnu_total.`,

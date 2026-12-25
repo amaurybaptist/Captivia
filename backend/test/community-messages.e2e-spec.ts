@@ -341,7 +341,7 @@ describe('Communauté : messages privés (E2E)', () => {
   describe('notification', () => {
     it('annonce l’auteur, jamais le texte ; une fois par lecture ; jamais une demande', async () => {
       const [ann, ben] = await pair();
-      await w.call('patch', ben, '/profile', 200, { notifyPush: true });
+      await w.enablePush(ben);
       await say(ann, ben, 'Secret un');
       expect(await w.pushesTo(ben)).toHaveLength(0);
       await w.call('post', ben, `${route(ann)}/accept`, 200);
