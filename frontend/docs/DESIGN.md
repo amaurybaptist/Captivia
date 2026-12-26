@@ -420,16 +420,19 @@ cadre d'après le segment.
   « Connexion / S'inscrire », qui doubleraient le formulaire. Pied : trois liens légaux (mentions,
   confidentialité, conditions) et le copyright, sur une ligne. Le formulaire et sa planche
   (`AuthFrame`, § 6.6) occupent la page.
-- **App** (`AppShell`, groupe `(app)`) : six destinations : **Aujourd'hui, Agenda, Espèces,
-  Magasin, Communauté, Compte**. Le rail les montre toutes ; la barre d'onglets en garde cinq : le Magasin y tient
-  la place de la Communauté tant que celle-ci est fermée, puis la lui rend (il reste dans le sommaire d'« Espèces »). < 1024 px : barre haute de 56 px sur une ligne + **onglets en bas**, 60 px
-  + `safe-area-inset-bottom` ; sous 480 px de haut, la barre haute défile avec la page. ≥ 1024 px :
-  **rail** 240 px, collant ; sa liste défile si elle ne tient pas, son pied (profil, déconnexion) reste
-  visible. Le sélecteur de thème est accompagné du menu et de la recherche globale, sur la barre haute comme au pied du rail. **« Espèces » a un sommaire** (`LearnNav`) : Fiches, Atelier, Guides, Quiz, sur une ligne qui
-  défile latéralement (elle part avec la page, pour laisser la place au contenu) ; une entrée `ready: false` y attend sa page sans lien mort. « Communauté » ne devient un lien que si l'API répond (§ 6.9), sinon « Bientôt »
-  sans lien. Pied du rail : profil ou « Invité · Créer un compte » (lien discret, jamais
-  de modale). `AppShell` rend `<main id="main-content">` et le lien d'évitement ; le layout `(app)`
-  place le bandeau de vérification d'e-mail en tête du contenu.
+- **App** (`AppShell`, groupe `(app)`) : sept destinations dans le rail : **Aujourd'hui, Agenda, Espèces,
+  Vétérinaires, Magasin, Communauté, Compte**. < 1024 px : barre haute de 56 px sur une ligne,
+  raccourci Compte près du thème, du menu et de la loupe ; les cinq **onglets en bas** gardent une
+  place fixe : Aujourd'hui, Agenda, Espèces, Magasin, Communauté (64 px + `safe-area-inset-bottom`).
+  Communauté reste annoncée « Bientôt » sans lien lorsque l'API confirme que le volet est fermé ;
+  sans session, si sa disponibilité est inconnue, la page d'introduction l'explique. Aucune
+  ouverture anticipée du service. Le libellé de création de compte est dans le menu et l'écran invité
+  sur téléphone compact, visible aussi dans la barre haute dès 600 px ; les quatre commandes gardent
+  44 px. Sous 480 px de haut, la barre haute défile avec la page. ≥ 1024 px : **rail** 240 px,
+  collant ; sa liste défile si elle ne tient pas, son pied (profil, déconnexion, thème, menu, recherche)
+  reste visible. **« Espèces » a un sommaire** (`LearnNav`) : Fiches, Atelier, Guides, Quiz, sur une ligne
+  qui défile latéralement. `AppShell` rend `<main id="main-content">` et le lien d'évitement ;
+  le layout `(app)` place le bandeau de vérification d'e-mail en tête du contenu.
 - **Bandeaux** : une ligne de texte et ses actions, 44 px au doigt ; sur téléphone, les actions passent
   sous le texte. Un seul à la fois quand c'est possible : l'invitation à installer attend que l'adresse
   soit vérifiée et se place en fin de page. La **mention hors ligne** (`ConnectionBoundary`,
@@ -949,7 +952,7 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
 
 - Le menu est toujours accessible, même après connexion ; ses raccourcis ouvrent les rubriques et leurs principaux écrans. La communauté et ses messages privés sont annoncés avec « Bientôt », sans lien actif tant que le volet est fermé. À son ouverture, les membres disposent d’un accès direct aux messages privés ; les invités n’ont accès qu’au fil.
 - La loupe cherche les fonctionnalités par libellés et mots-clés localisés, ainsi que les espèces de la base via la recherche publique existante. Les résultats mènent directement aux fiches ; la recherche complète garde la requête.
-- À petite largeur, les cibles de 44 px restent prioritaires ; le menu garde la création de compte accessible et les onglets restent inchangés.
+- À petite largeur, les cibles de 44 px restent prioritaires ; le menu garde la création de compte accessible. Voir § 10.24 pour la nouvelle répartition des onglets.
 
 ### 10.22 — Logo retenu par le propriétaire (décembre 2026)
 
@@ -971,3 +974,13 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   scène mousse et légende lisible dans les deux thèmes. Les mouvements d'entrée cessent en
   moins de cinq secondes et sont désactivés sous `prefers-reduced-motion`. Le dessin est décoratif
   pour les lecteurs d'écran ; l'accès invité et la connexion ne changent pas.
+
+### 10.24 — Navigation mobile : Compte en haut, Communauté en bas (décembre 2026)
+
+- À la demande du propriétaire : cinq onglets stables Aujourd'hui, Agenda, Espèces, Magasin et
+  Communauté. Le raccourci Compte (icône de profil, nom accessible et état actif) rejoint les
+  commandes thème, hamburger et loupe. Le rail sur ordinateur et les routes existantes sont conservés.
+- Si la communauté n'est pas ouverte ou confirmée pour la session, son emplacement annonce
+  « Bientôt » sans lien actif ; aucun drapeau de disponibilité n'est modifié. Le magasin reste
+  accessible dès que la communauté ouvre. Sur téléphone compact, créer un compte reste possible
+  depuis le menu et l'accueil invité ; quatre cibles tactiles de 44 px, sans débordement à 320 px.
