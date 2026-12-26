@@ -29,7 +29,7 @@ export const ANIMAL_PUBLIC_MESSAGES = ['animalPublic', 'animals.female', 'animal
 export const ACCOUNT_DELETION_MESSAGES = ['account', 'apiErrors', 'auth'];
 
 /** Page de la personne qui garde les animaux. */
-export const GARDE_MESSAGES = ['animalPublic.kinds', 'careGuest', 'vaccinationVisit', 'animals.vaccinations'];
+export const GARDE_MESSAGES = ['animalPublic.kinds', 'careGuest', 'vaccinationVisit', 'healthSpace', 'animals.vaccinations', 'animals.vetAppointments', 'animals.measurements', 'animals.healthRecordType', 'animals.healthRecordTypes', 'animals.healthRecordTitle', 'animals.healthRecordNotes', 'animals.medications', 'carnetPrint.type'];
 
 /** Connexion, inscription, mot de passe, vérification d'e-mail, sauvegarde. */
 export const AUTH_MESSAGES = ['account', 'apiErrors', 'auth', 'authFrame', 'emailChange', 'guest', 'landing.photos', 'sessions'];
@@ -47,7 +47,7 @@ export const APP_SECTION_MESSAGES: Record<string, string[]> = {
   habitat: ['habitatStudio', 'store.buy'],
   jeu: ['dangerGame', 'dangers', 'habitatGame', 'habitatStudio', 'whoAmI'],
   magasin: ['store'],
-  'mes-animaux/[id]': ['vaccinationVisit', 'dangers.link', 'guides.open', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
+  'mes-animaux/[id]': ['healthSpace', 'vaccinationVisit', 'dangers.link', 'guides.open', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
   parametres: ['vaccinationVisit', 'auth', 'emailChange', 'grade', 'subscription'],
   species: ['dangers', 'guides', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
 };

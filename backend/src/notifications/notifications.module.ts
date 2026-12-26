@@ -41,6 +41,7 @@ import { MailModule } from '../mail/mail.module';
     NotificationsService,
     NotificationsSchedulerService,
     PushDispatcher,
+    CareChanges,
   ],
 })
 export class NotificationsModule {}

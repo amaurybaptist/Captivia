@@ -4,14 +4,14 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactN
 import { useLocale, useTranslations } from 'next-intl';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useRouter } from '@/i18n/navigation';
-import { api, type Medication } from '@/lib/api';
+import { api, type Medication, type ClinicalProvenance } from '@/lib/api';
 import { collectContacts, currentBoosters, currentMedications, sortByDateDesc, type CarnetExport } from '@/lib/carnet';
 import { buildCarnetHtml, canShareCarnetOnWeb, carnetFileName, shareCarnetOnWeb } from '@/lib/carnet-share';
-import { addMonths, dayKey, formatDay, localDayKey } from '@/lib/dates';
+import { dayKey, formatDay, localDayKey } from '@/lib/dates';
 import { breedingCounted, breedingEventKey } from '@/lib/breeding';
 import { frequencyText, nextIntakeText, treatmentState } from '@/lib/medications';
 import { animalClassOf } from '@/lib/animal-class';
-import { latinName, sheetDisplayName, type SpeciesSheet } from '@/lib/today';
+import { ageOf, formatAge, latinName, sheetDisplayName, type SpeciesSheet } from '@/lib/today';
 import { SpeciesName } from '@/components/species/SpeciesName';
 import { animalDetailPath, isNative } from '@/lib/platform';
 import { loginHref } from '@/lib/return-path';
@@ -27,10 +27,6 @@ type Status = 'loading' | 'ready' | 'premium' | 'notFound' | 'error';
 type SpeciesInfo = SpeciesSheet;
 
 const EMPTY = '—';
-/** Lignes de pesées imprimées : au-delà, la courbe porte l'historique et le total est dit. */
-const MAX_WEIGHINGS = 30;
-/** Traitements passés repris au carnet : ceux des douze derniers mois. */
-const PAST_TREATMENT_MONTHS = 12;
 
 const noopSubscribe = () => () => {};
 /** `isNative()` lu après l'hydratation (le HTML exporté est celui du web). */
@@ -171,7 +167,6 @@ export default function CarnetPrintView({ id }: { id: string }) {
     // Animal archivé : plus rien n'est « en cours » ; tous les traitements forment l'historique.
     const archived = !!carnet.animal.archivedAt;
     const running = new Set((archived ? medications : currentMedications(medications)).map((m) => m.id));
-    const since = addMonths(localDayKey(new Date()), -PAST_TREATMENT_MONTHS);
     return {
       healthRecords: sortByDateDesc(s.healthRecords ?? [], (r) => r.date),
       measurements: sortByDateDesc(s.measurements ?? [], (m) => m.measuredAt),
@@ -180,14 +175,14 @@ export default function CarnetPrintView({ id }: { id: string }) {
       archived,
       treatments: medications.filter((m) => running.has(m.id)),
       pastTreatments: sortByDateDesc(
-        medications.filter((m) => !running.has(m.id) && (dayKey(m.startDate) ?? '') <= lastDay && (dayKey(m.endDate) ?? dayKey(m.startDate) ?? '') >= since),
+        medications.filter((m) => !running.has(m.id)),
         (m) => m.startDate,
       ),
       appointments: sortByDateDesc(appointments, (a) => a.date),
       breeding: sortByDateDesc(s.breedingRecords ?? [], (r) => r.date),
       contacts: collectContacts(vaccinations, appointments),
     };
-  }, [carnet, lastDay]);
+  }, [carnet]);
 
   const fmtDate = (value?: string | null) => formatDay(value, locale);
   const fmtDateTime = (value: string) => {
@@ -198,6 +193,11 @@ export default function CarnetPrintView({ id }: { id: string }) {
   const mono = (value?: string | null) => (value ? <span className="carnet-mono">{value}</span> : null);
   const notes = (value?: string | null) => (value ? <span className="carnet-notes">{value}</span> : null);
 
+  const source = (r: ClinicalProvenance) => r.visitSubmittedAt ? [
+    t(r.professionalVerifiedAt ? 'vaccinationVisit.verified' : 'vaccinationVisit.fromVisit'),
+    r.professionalName,
+    r.professionalVerifiedAt ? [r.professionalCountry, r.professionalNumber].filter(Boolean).join(' ') : null,
+  ].filter(Boolean).join(' · ') : null;
   const treatmentColumns: Column<Medication>[] = [
     { header: t('animals.medications.name'), cell: (m) => m.name },
     { header: t('carnetPrint.type'), cell: (m) => (m.kind && m.kind !== 'treatment' ? t(`animals.medications.kinds.${m.kind}`) : null) },
@@ -219,9 +219,10 @@ export default function CarnetPrintView({ id }: { id: string }) {
     },
     { header: t('animals.medications.endDate'), cell: (m) => mono(happened(m.endDate) ? fmtDate(m.endDate) : null) },
     { header: t('animals.medications.notes'), cell: (m) => notes(m.notes) },
+    { header: t('healthSpace.source'), cell: source },
   ];
   const healthTypeLabel = (type: string) =>
-    ['vaccine', 'surgery', 'specific_food', 'medical_history'].includes(type)
+    ['vaccine', 'surgery', 'specific_food', 'medical_history', 'analysis', 'document'].includes(type)
       ? t(`animals.healthRecordTypes.${type}`)
       : type;
   const appointmentStatusLabel = (value: string, date: string) =>
@@ -277,6 +278,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
     const lastKg = view.measurements.find((m) => m.weightKg != null)?.weightKg;
     const unit = weightUnitOf(animal.id, lastKg, kind);
     const height = new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 });
+    const age = ageOf(animal.birthDate, animal.archivedAt ? new Date(animal.archivedAt) : new Date());
     const known = animal.sex === 'male' || animal.sex === 'female';
 
     body = (
@@ -358,6 +360,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
                 <dt>{t('carnetPrint.birthDate')}</dt>
                 <dd>{mono(fmtDate(animal.birthDate)) ?? t('carnetPrint.notSpecified')}</dd>
               </div>
+              {age ? <div><dt>{t('today.factAge')}</dt><dd>{formatAge(age, locale)}</dd></div> : null}
               {animal.identificationNumber ? (
                 <div>
                   <dt>{t(`animals.identity.types.${animal.identificationType ?? 'other'}`)}</dt>
@@ -454,6 +457,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
                   { header: t('carnetPrint.type'), cell: (r) => healthTypeLabel(r.type) },
                   { header: t('carnetPrint.healthTitle'), cell: (r) => r.title },
                   { header: t('animals.vaccinations.notes'), cell: (r) => notes(r.notes) },
+                  { header: t('healthSpace.source'), cell: source },
                 ]}
               />
             )}
@@ -467,17 +471,16 @@ export default function CarnetPrintView({ id }: { id: string }) {
                 <PrintCurve measurements={view.measurements} unit={unit} locale={locale} label={t('animals.weightChartLabel')} />
                 <Table
                   compact
-                  rows={view.measurements.slice(0, MAX_WEIGHINGS)}
+                  rows={view.measurements}
                   columns={[
                     { header: t('animals.measurements.date'), cell: (m) => mono(fmtDate(m.measuredAt)) },
                     { header: t('animals.measurements.weight'), cell: (m) => (m.weightKg == null ? null : mono(formatWeight(m.weightKg, locale, false, unit))) },
                     { header: t('animals.measurements.height'), cell: (m) => (m.heightCm == null ? null : mono(height.format(m.heightCm))) },
                     { header: t('animals.measurements.notes'), cell: (m) => notes(m.notes) },
+                    { header: t('healthSpace.source'), cell: source },
                   ]}
                 />
-                {view.measurements.length > MAX_WEIGHINGS ? (
-                  <p className="carnet-more">{t('carnetPrint.latestOnly', { shown: MAX_WEIGHINGS, total: view.measurements.length })}</p>
-                ) : null}
+
               </>
             )}
           </Section>
@@ -489,12 +492,13 @@ export default function CarnetPrintView({ id }: { id: string }) {
               <Table
                 rows={view.appointments}
                 columns={[
-                  { header: t('animals.vetAppointments.date'), cell: (a) => mono(fmtDateTime(a.date)) },
+                  { header: t('animals.vetAppointments.date'), cell: (a) => mono(a.visitSubmittedAt && a.status === 'done' ? fmtDate(a.date) : fmtDateTime(a.date)) },
                   { header: t('animals.vetAppointments.vetName'), cell: (a) => a.vetName },
                   { header: t('animals.vetAppointments.reason'), cell: (a) => a.reason },
                   { header: t('animals.vetAppointments.location'), cell: (a) => a.location },
                   { header: t('carnetPrint.status'), cell: (a) => <span className="carnet-nowrap">{appointmentStatusLabel(a.status, a.date)}</span> },
                   { header: t('animals.vetAppointments.report'), cell: (a) => notes(a.notes) },
+                  { header: t('healthSpace.source'), cell: source },
                 ]}
               />
             )}

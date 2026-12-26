@@ -308,13 +308,19 @@ model Animal {
 model AnimalHealthRecord {
   id        String   @id @default(uuid())
   animalId  String
-  type      String   // vaccine | surgery | specific_food | medical_history — CHECK SQL "AnimalHealthRecord_type_check" (W1-09)
+  type      String   // vaccine | surgery | specific_food | medical_history | analysis | document — CHECK SQL "AnimalHealthRecord_type_check" (W1-09)
   title     String   // ex. "Vaccin rage", "Stérilisation"
   date      DateTime @db.Timestamptz(3) // date de l'événement
   notes     String?  // description libre
   details   Json?    // infos complémentaires (vétérinaire, prochain rappel, etc.)
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
+  professionalName String?
 
   animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
 
@@ -362,6 +368,12 @@ model Medication {
   updatedAt     DateTime  @updatedAt @db.Timestamptz(3)
 
   // Relations
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
+  professionalName String?
+
   animal             Animal               @relation(fields: [animalId], references: [id], onDelete: Cascade)
   notificationEvents NotificationEvent[]
 
@@ -385,6 +397,12 @@ model VetAppointment {
   updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
 
   // Relations
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
+  professionalName String?
+
   animal             Animal               @relation(fields: [animalId], references: [id], onDelete: Cascade)
   notificationEvents NotificationEvent[]
 
@@ -404,6 +422,12 @@ model AnimalMeasurement {
   updatedAt  DateTime @updatedAt @db.Timestamptz(3)
 
   // Relations
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
+  professionalName String?
+
   animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
 
   @@index([animalId])

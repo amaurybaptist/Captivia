@@ -282,7 +282,9 @@
       "medical_history": "Medical history",
       "specific_food": "Specific food",
       "surgery": "Surgery / Surgical procedure",
-      "vaccine": "Vaccine"
+      "vaccine": "Vaccine",
+      "analysis": "Test / Examination",
+      "document": "Medical document"
     },
     "history": "History",
     "male": "Male",
@@ -6314,9 +6316,9 @@
   },
   "vaccinationVisit": {
     "clinic": "Veterinary visit",
-    "ownerHint": "Show the practice a temporary link to record a vaccination without an account.",
+    "ownerHint": "Present temporary access to the practice to record a vaccination or consultation without an account.",
     "generate": "Create QR code",
-    "qrHint": "Valid for 30 minutes and one vaccination only. Share it only with the practice. Additional professional identity verification is required.",
+    "qrHint": "Link valid for 30 minutes for one visit submission. Share it only with the practice. Additional professional verification is required.",
     "error": "Could not complete the action. Check the details or generate a new link.",
     "openLink": "Open form",
     "revoke": "Revoke link",
@@ -6368,5 +6370,25 @@
     "registryActive": "Active identity",
     "registryInactive": "Expired or revoked identity",
     "registryRevoke": "Revoke identity"
+  },
+  "healthSpace": {
+    "title": "Health centre",
+    "health": "Health record",
+    "vaccines": "Vaccinations",
+    "medical": "Medical follow-up",
+    "history": "Medical history",
+    "vaccineSummary": "Latest vaccinations",
+    "clinicalVisit": "Record a full consultation",
+    "visitDate": "Consultation date",
+    "weightKg": "Weight (kg)",
+    "additionalAct": "Additional procedure or examination",
+    "dailyMedication": "Daily treatment or single dose",
+    "singleDose": "Without an end date, only one day of treatment is recorded.",
+    "followUp": "Next follow-up appointment",
+    "verifyVisit": "Authenticate this consultation",
+    "unverifiedVisit": "This consultation will be recorded without a verified professional identity.",
+    "saveVisit": "Save consultation",
+    "clinicalSaved": "Consultation added to the record",
+    "source": "Source"
   }
 }

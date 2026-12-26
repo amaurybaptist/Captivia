@@ -185,6 +185,7 @@ test.describe('Mes animaux', () => {
   test('détail : ajout d’une entrée au carnet de santé', async ({ page, api }) => {
     api.animals = [fixture<MockAnimal>('animal')];
     await page.goto('/mes-animaux/animal-e2e-1');
+    await page.getByRole('button', { name: 'Suivi médical', exact: true }).click();
     await page.getByRole('region', { name: 'Antécédents' }).getByRole('button', { name: 'Ajouter une entrée' }).first().click();
 
     const dialog = page.getByRole('dialog', { name: 'Ajouter une entrée' });

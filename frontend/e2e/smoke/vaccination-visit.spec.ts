@@ -38,3 +38,20 @@ test('le carnet distingue les actes vérifiés de la déclaration personnelle', 
   await expect(verified.getByText('BE 12345')).toBeVisible();
   await expect(page.locator('.carnet-vaccine').filter({ hasText: 'Vaccin test B' }).getByText('Déclaration du propriétaire')).toBeVisible();
 });
+
+test('les trois onglets présentent les mêmes actes et le carnet imprimable reste complet', async ({ page, api }) => {
+  await signIn(page);
+  api.animals = [fixture<MockAnimal>('animal')];
+  api.collections.vaccinations = [{ id: 'vaccin-clinique', name: 'Vaccin de consultation', date: '2026-01-01', vetName: 'Dr Exemple' }];
+  await page.goto('/mes-animaux/animal-e2e-1');
+  await expect(page.getByRole('region', { name: 'Dernières vaccinations' })).toContainText('Vaccin de consultation');
+  await page.getByRole('button', { name: 'Vaccinations', exact: true }).first().click();
+  await expect(page.locator('#vaccins')).toContainText('Vaccin de consultation');
+  await expect(page.locator('#vaccins')).toBeVisible();
+  await expect(page.locator('#sante')).toBeHidden();
+  await page.getByRole('button', { name: 'Suivi médical', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Historique médical' })).toContainText('Vaccin de consultation');
+  await expect(page.locator('#vaccins')).toBeHidden();
+  await page.goto('/mes-animaux/animal-e2e-1/carnet');
+  await expect(page.locator('.carnet-vaccine')).toContainText('Vaccin de consultation');
+});

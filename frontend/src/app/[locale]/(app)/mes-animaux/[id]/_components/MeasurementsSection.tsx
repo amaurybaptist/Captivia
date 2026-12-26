@@ -10,6 +10,7 @@ import { formatWeight, fromKilograms, toKilograms, type WeightUnit } from '@/lib
 import { Field, cx } from '@/components/ui';
 import type { AnimalClass } from '@/lib/animal-class';
 import WeightChart from '@/components/WeightChart';
+import ClinicalSource from './ClinicalSource';
 import RecordSection from './RecordSection';
 import { ConfirmDelete, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
 import { DATE_ERROR_KEYS, checkDate, isSuspiciousChange, isUnlikelyFirstWeight, optionalText, parseDecimal } from './formValues';
@@ -145,7 +146,7 @@ export default function MeasurementsSection({ animal, token, records, now, notif
             <RecordItem
               key={m.id}
               title={<Mono>{figures.join(' · ')}</Mono>}
-              meta={<Mono>{formatDate(m.measuredAt)}</Mono>}
+              meta={<><Mono>{formatDate(m.measuredAt)}</Mono><ClinicalSource record={m} /></>}
               notes={m.notes}
               actions={
                 readOnly ? null : (
@@ -178,6 +179,7 @@ export default function MeasurementsSection({ animal, token, records, now, notif
         initialFocusRef={weightRef}
         ownErrors
       >
+        {records.items.some((r) => r.id === form.id && r.professionalVerifiedAt) ? <p role="status" className="m-0 text-ui text-ink-2">{t('vaccinationVisit.editLosesVerification')}</p> : null}
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
           <Field label={t('animals.measurements.weight')} error={form.errors.weight} id="measurement-weight">
             <input

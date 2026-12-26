@@ -282,7 +282,9 @@
       "medical_history": "Anamnesi medica",
       "specific_food": "Alimentazione specifica",
       "surgery": "Operazione / Intervento chirurgico",
-      "vaccine": "Vaccino"
+      "vaccine": "Vaccino",
+      "analysis": "Analisi / Esame",
+      "document": "Documento medico"
     },
     "history": "Cronologia",
     "male": "Maschio",
@@ -6314,9 +6316,9 @@
   },
   "vaccinationVisit": {
     "clinic": "Visita veterinaria",
-    "ownerHint": "Mostri alla clinica un link temporaneo per registrare una vaccinazione senza account.",
+    "ownerHint": "Mostri un accesso temporaneo all’ambulatorio per registrare una vaccinazione o una visita senza account.",
     "generate": "Crea codice QR",
-    "qrHint": "Valido 30 minuti per una vaccinazione. Condivida solo con la clinica. È necessaria un’ulteriore verifica professionale.",
+    "qrHint": "Link valido 30 minuti per una sola registrazione. Lo mostri solo in ambulatorio. È necessaria un’ulteriore verifica professionale.",
     "error": "Impossibile completare l’azione. Controlli i dati o generi un nuovo link.",
     "openLink": "Apri modulo",
     "revoke": "Revoca link",
@@ -6368,5 +6370,25 @@
     "registryActive": "Identità attiva",
     "registryInactive": "Identità scaduta o revocata",
     "registryRevoke": "Revoca identità"
+  },
+  "healthSpace": {
+    "title": "Area salute",
+    "health": "Libretto sanitario",
+    "vaccines": "Vaccinazioni",
+    "medical": "Monitoraggio medico",
+    "history": "Anamnesi",
+    "vaccineSummary": "Ultime vaccinazioni",
+    "clinicalVisit": "Registrare una visita completa",
+    "visitDate": "Data della visita",
+    "weightKg": "Peso (kg)",
+    "additionalAct": "Intervento o esame aggiuntivo",
+    "dailyMedication": "Trattamento giornaliero o dose singola",
+    "singleDose": "Senza data di fine viene registrato un solo giorno di trattamento.",
+    "followUp": "Prossima visita di controllo",
+    "verifyVisit": "Autenticare questa visita",
+    "unverifiedVisit": "La visita sarà registrata senza un’identità professionale verificata.",
+    "saveVisit": "Salva visita",
+    "clinicalSaved": "Visita aggiunta al libretto",
+    "source": "Provenienza"
   }
 }

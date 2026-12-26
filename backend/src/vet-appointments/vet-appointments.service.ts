@@ -68,7 +68,12 @@ export class VetAppointmentsService {
   ) {
     await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, appointmentId, userId);
-    const data: Record<string, unknown> = {};
+    const data: Record<string, unknown> = {
+      professionalVerifiedAt: null,
+      professionalNumber: null,
+      professionalCountry: null,
+      professionalName: null,
+    };
     if (dto.vetName !== undefined) data.vetName = dto.vetName;
     if (dto.reason !== undefined) data.reason = dto.reason;
     if (dto.date !== undefined) data.date = new Date(dto.date);

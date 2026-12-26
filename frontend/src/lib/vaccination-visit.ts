@@ -1,4 +1,4 @@
-import { request, type Vaccination } from './api';
+import { request, type Vaccination, type Medication, type AnimalMeasurement } from './api';
 import { API_URL } from './config';
 
 const owner = (animalId: string) => `${API_URL}/users/me/animals/${encodeURIComponent(animalId)}/vaccination-visit`;
@@ -23,6 +23,22 @@ export function viewVaccinationVisit(token: string) {
 
 export function submitVaccinationVisit(token: string, values: Omit<Vaccination, 'id'> & { professionalCode?: string }) {
   return request<{ saved: boolean; verified: boolean }>(`${publicUrl}/submit`, json({ ...values, token }), { quiet: true });
+}
+
+export interface ClinicalVisitInput {
+  date: string;
+  reason: string;
+  notes?: string;
+  vetName?: string;
+  professionalCode?: string;
+  vaccination?: Omit<Vaccination, 'id'>;
+  measurement?: Omit<AnimalMeasurement, 'id'>;
+  medications?: Omit<Medication, 'id' | 'active'>[];
+  records?: { type: string; title: string; date: string; notes?: string }[];
+  followUp?: string;
+}
+export function submitClinicalVisit(token: string, values: ClinicalVisitInput) {
+  return request<{ saved: boolean; verified: boolean }>(`${publicUrl}/submit-care`, json({ ...values, token }), { quiet: true });
 }
 
 export function requestProfessionalCode(token: string, email: string, locale: string) {

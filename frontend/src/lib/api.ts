@@ -485,7 +485,15 @@ export interface SpeciesSearchPage {
 export type MedicationKind = 'treatment' | 'dewormer' | 'antiparasitic' | 'supplement';
 export type MedicationFrequency = 'daily' | 'every_x_hours' | 'weekly' | 'every_x_days' | 'every_x_months';
 
-export interface Medication {
+export interface ClinicalProvenance {
+  visitSubmittedAt?: string | null;
+  professionalVerifiedAt?: string | null;
+  professionalNumber?: string | null;
+  professionalCountry?: string | null;
+  professionalName?: string | null;
+}
+
+export interface Medication extends ClinicalProvenance {
   id: string;
   /** Absent d'une réponse antérieure à ce champ : un traitement. */
   kind?: MedicationKind;
@@ -505,7 +513,7 @@ export interface Medication {
   active: boolean;
 }
 
-export interface VetAppointment {
+export interface VetAppointment extends ClinicalProvenance {
   id: string;
   vetName: string;
   reason?: string | null;
@@ -518,7 +526,7 @@ export interface VetAppointment {
   reminderHours?: number | null;
 }
 
-export interface AnimalMeasurement {
+export interface AnimalMeasurement extends ClinicalProvenance {
   id: string;
   weightKg?: number | null;
   heightCm?: number | null;

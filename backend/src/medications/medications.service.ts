@@ -152,7 +152,12 @@ export class MedicationsService {
       if (dto.startDate !== undefined || dto.endDate !== undefined) {
         assertEndDateValid(startDate, endDate);
       }
-      const data: Record<string, unknown> = {};
+      const data: Record<string, unknown> = {
+        professionalVerifiedAt: null,
+        professionalNumber: null,
+        professionalCountry: null,
+        professionalName: null,
+      };
       if (dto.kind !== undefined) data.kind = dto.kind;
       if (dto.name !== undefined) data.name = dto.name;
       if (dto.dose !== undefined) data.dose = dto.dose;

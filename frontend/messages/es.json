@@ -282,7 +282,9 @@
       "medical_history": "Antecedente médico",
       "specific_food": "Alimentación específica",
       "surgery": "Operación / Intervención quirúrgica",
-      "vaccine": "Vacuna"
+      "vaccine": "Vacuna",
+      "analysis": "Análisis / Prueba",
+      "document": "Documento médico"
     },
     "history": "Historial",
     "male": "Macho",
@@ -6314,9 +6316,9 @@
   },
   "vaccinationVisit": {
     "clinic": "Visita veterinaria",
-    "ownerHint": "Muestre a la clínica un enlace temporal para registrar una vacuna sin cuenta.",
+    "ownerHint": "Presente un acceso temporal a la clínica para registrar una vacuna o consulta sin cuenta.",
     "generate": "Crear código QR",
-    "qrHint": "Válido durante 30 minutos y para una vacuna. Compártalo solo con la clínica. Se requiere una verificación profesional adicional.",
+    "qrHint": "Enlace válido durante 30 minutos para un único registro de visita. Compártalo solo con la clínica. Se requiere una verificación profesional adicional.",
     "error": "No se pudo completar la acción. Revise los datos o genere otro enlace.",
     "openLink": "Abrir formulario",
     "revoke": "Revocar enlace",
@@ -6368,5 +6370,25 @@
     "registryActive": "Identidad activa",
     "registryInactive": "Identidad caducada o revocada",
     "registryRevoke": "Revocar identidad"
+  },
+  "healthSpace": {
+    "title": "Área de salud",
+    "health": "Cartilla de salud",
+    "vaccines": "Vacunas",
+    "medical": "Seguimiento médico",
+    "history": "Historial médico",
+    "vaccineSummary": "Últimas vacunas",
+    "clinicalVisit": "Registrar una consulta completa",
+    "visitDate": "Fecha de consulta",
+    "weightKg": "Peso (kg)",
+    "additionalAct": "Procedimiento o examen adicional",
+    "dailyMedication": "Tratamiento diario o dosis única",
+    "singleDose": "Sin fecha de fin, solo se registra un día de tratamiento.",
+    "followUp": "Próxima cita de seguimiento",
+    "verifyVisit": "Autenticar esta consulta",
+    "unverifiedVisit": "Esta consulta se registrará sin una identidad profesional verificada.",
+    "saveVisit": "Guardar consulta",
+    "clinicalSaved": "Consulta añadida a la cartilla",
+    "source": "Origen"
   }
 }

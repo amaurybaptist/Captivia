@@ -92,7 +92,12 @@ export class AnimalMeasurementsService {
           'At least one of weightKg or heightCm is required for a measurement.',
         );
       }
-      const data: Record<string, unknown> = {};
+      const data: Record<string, unknown> = {
+        professionalVerifiedAt: null,
+        professionalNumber: null,
+        professionalCountry: null,
+        professionalName: null,
+      };
       if (dto.weightKg !== undefined) data.weightKg = dto.weightKg;
       if (dto.heightCm !== undefined) data.heightCm = dto.heightCm;
       if (dto.measuredAt !== undefined)

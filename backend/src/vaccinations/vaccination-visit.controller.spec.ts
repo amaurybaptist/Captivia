@@ -17,6 +17,10 @@ describe('vaccination visit link', () => {
   };
   const make = (count: number) => {
     const create = jest.fn().mockResolvedValue({});
+    const measurement = jest.fn().mockResolvedValue({});
+    const appointment = jest.fn().mockResolvedValue({});
+    const medication = jest.fn().mockResolvedValue({});
+    const record = jest.fn().mockResolvedValue({});
     const deleteMany = jest.fn().mockResolvedValue({ count });
     const approved = jest.fn().mockResolvedValue({ count: 1 });
     const vet = jest.fn().mockResolvedValue({
@@ -28,6 +32,10 @@ describe('vaccination visit link', () => {
     const tx = {
       vaccinationVisit: { deleteMany },
       vaccination: { create },
+      animalMeasurement: { create: measurement },
+      vetAppointment: { create: appointment },
+      medication: { create: medication },
+      animalHealthRecord: { create: record },
       verifiedVeterinarian: { updateMany: approved, findUnique: vet },
     };
     const findUnique = jest.fn().mockResolvedValue({
@@ -57,6 +65,10 @@ describe('vaccination visit link', () => {
         {} as VaccineLabelService,
       ),
       attempt,
+      measurement,
+      appointment,
+      medication,
+      record,
       approved,
       create,
       deleteMany,
@@ -147,6 +159,81 @@ describe('vaccination visit link', () => {
     ).rejects.toBeInstanceOf(ForbiddenException);
     expect(create).not.toHaveBeenCalled();
   });
+  it('writes a consultation and its acts to canonical tables once, under the same verified QR', async () => {
+    const {
+      controller,
+      create,
+      measurement,
+      appointment,
+      medication,
+      record,
+      deleteMany,
+    } = make(1);
+    await expect(
+      controller.submitCare({
+        token,
+        professionalCode: '12345678',
+        date: '2020-01-01',
+        reason: 'Control',
+        vaccination: {
+          name: 'Vaccine',
+          date: '2020-01-01',
+          batchNumber: 'LOT',
+          nextDueDate: '2099-01-01',
+        },
+        measurement: { measuredAt: '2020-01-01', weightKg: 28.4 },
+        medications: [
+          {
+            name: 'Treatment',
+            dose: '1',
+            frequency: 'daily',
+            startDate: '2020-01-01',
+            endDate: '2020-01-01',
+          },
+        ],
+        records: [{ type: 'analysis', title: 'Test', date: '2020-01-01' }],
+        followUp: '2099-01-01T10:00:00Z',
+      }),
+    ).resolves.toEqual({ saved: true, verified: true });
+    expect(deleteMany).toHaveBeenCalledTimes(1);
+    expect(appointment).toHaveBeenCalledTimes(2);
+    expect(appointment).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        animalId: 'animal',
+        status: 'done',
+        vetName: 'Verified Vet',
+      }),
+    });
+    expect(appointment).toHaveBeenCalledWith({
+      data: expect.objectContaining({ status: 'scheduled' }),
+    });
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(measurement).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        weightKg: 28.4,
+        professionalName: 'Verified Vet',
+        professionalVerifiedAt: expect.any(Date),
+      }),
+    });
+    expect(medication).toHaveBeenCalledTimes(1);
+    expect(record).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not create any clinical act after a link has been consumed', async () => {
+    const { controller, appointment, measurement } = make(0);
+    await expect(
+      controller.submitCare({
+        token,
+        vetName: 'Practice',
+        date: '2020-01-01',
+        reason: 'Control',
+        measurement: { measuredAt: '2020-01-01', weightKg: 2 },
+      }),
+    ).rejects.toBeInstanceOf(NotFoundException);
+    expect(appointment).not.toHaveBeenCalled();
+    expect(measurement).not.toHaveBeenCalled();
+  });
+
   it('sends a code exclusively to the registered address and stores only its hash', async () => {
     const email = 'vet@example.invalid';
     const findUnique = jest.fn().mockResolvedValue({ id: 'vet', email });

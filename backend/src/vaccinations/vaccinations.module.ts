@@ -5,13 +5,14 @@ import {
   VaccinationVisitController,
   VaccinationVisitGuestController,
 } from './vaccination-visit.controller';
+import { NotificationsModule } from '../notifications/notifications.module';
 import { MailModule } from '../mail/mail.module';
 import { VeterinarianAdminController } from './veterinarian-admin.controller';
 import { VaccineLabelService } from './vaccine-label.service';
 import { VaccinationsService } from './vaccinations.service';
 
 @Module({
-  imports: [AnimalsModule, MailModule],
+  imports: [AnimalsModule, MailModule, NotificationsModule],
   controllers: [
     VaccinationsController,
     VaccinationVisitController,

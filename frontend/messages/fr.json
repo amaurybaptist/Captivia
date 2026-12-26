@@ -282,7 +282,9 @@
       "medical_history": "Antécédent médical",
       "specific_food": "Nourriture spécifique",
       "surgery": "Opération / Intervention chirurgicale",
-      "vaccine": "Vaccin"
+      "vaccine": "Vaccin",
+      "analysis": "Analyse / Examen",
+      "document": "Document médical"
     },
     "history": "Historique",
     "male": "Mâle",
@@ -6314,9 +6316,9 @@
   },
   "vaccinationVisit": {
     "clinic": "Visite vétérinaire",
-    "ownerHint": "Présentez un accès temporaire au cabinet pour ajouter une vaccination sans compte.",
+    "ownerHint": "Présentez un accès temporaire au cabinet pour enregistrer une vaccination ou une consultation sans compte.",
     "generate": "Créer le QR code",
-    "qrHint": "Lien valable 30 minutes pour une seule vaccination. Présentez-le uniquement au cabinet. Une vérification professionnelle supplémentaire est nécessaire.",
+    "qrHint": "Lien valable 30 minutes pour un seul enregistrement de visite. Présentez-le uniquement au cabinet. Une vérification professionnelle supplémentaire est nécessaire.",
     "error": "Impossible de terminer l’action. Vérifiez les informations ou générez un nouveau lien.",
     "openLink": "Ouvrir le formulaire",
     "revoke": "Révoquer le lien",
@@ -6368,5 +6370,25 @@
     "registryActive": "Identité active",
     "registryInactive": "Identité expirée ou révoquée",
     "registryRevoke": "Révoquer l’identité"
+  },
+  "healthSpace": {
+    "title": "Espace santé",
+    "health": "Carnet de santé",
+    "vaccines": "Vaccinations",
+    "medical": "Suivi médical",
+    "history": "Historique médical",
+    "vaccineSummary": "Dernières vaccinations",
+    "clinicalVisit": "Consigner une consultation complète",
+    "visitDate": "Date de consultation",
+    "weightKg": "Poids (kg)",
+    "additionalAct": "Acte ou examen complémentaire",
+    "dailyMedication": "Traitement quotidien ou prise unique",
+    "singleDose": "Sans date de fin, une seule journée de traitement est enregistrée.",
+    "followUp": "Prochain rendez-vous de contrôle",
+    "verifyVisit": "Authentifier cette consultation",
+    "unverifiedVisit": "Cette consultation sera enregistrée sans identité professionnelle vérifiée.",
+    "saveVisit": "Enregistrer la consultation",
+    "clinicalSaved": "Consultation ajoutée au carnet",
+    "source": "Origine"
   }
 }

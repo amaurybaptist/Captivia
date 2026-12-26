@@ -282,7 +282,9 @@
       "medical_history": "Medizinische Vorgeschichte",
       "specific_food": "Spezielles Futter",
       "surgery": "Operation / Chirurgischer Eingriff",
-      "vaccine": "Impfung"
+      "vaccine": "Impfung",
+      "analysis": "Analyse / Untersuchung",
+      "document": "Medizinisches Dokument"
     },
     "history": "Verlauf",
     "male": "Männlich",
@@ -6314,9 +6316,9 @@
   },
   "vaccinationVisit": {
     "clinic": "Tierarztbesuch",
-    "ownerHint": "Zeigen Sie der Praxis einen temporären Link, um eine Impfung ohne Konto einzutragen.",
+    "ownerHint": "Zeigen Sie der Praxis einen temporären Zugang, um eine Impfung oder Konsultation ohne Konto zu erfassen.",
     "generate": "QR-Code erstellen",
-    "qrHint": "30 Minuten und für eine Impfung gültig. Nur mit der Praxis teilen. Eine zusätzliche Berufsidentitätsprüfung ist erforderlich.",
+    "qrHint": "Link 30 Minuten lang für eine Erfassung gültig. Nur in der Praxis vorzeigen. Eine weitere berufliche Überprüfung ist erforderlich.",
     "error": "Aktion fehlgeschlagen. Prüfen Sie die Angaben oder erstellen Sie einen neuen Link.",
     "openLink": "Formular öffnen",
     "revoke": "Link widerrufen",
@@ -6368,5 +6370,25 @@
     "registryActive": "Aktive Identität",
     "registryInactive": "Abgelaufene oder widerrufene Identität",
     "registryRevoke": "Identität widerrufen"
+  },
+  "healthSpace": {
+    "title": "Gesundheitsbereich",
+    "health": "Gesundheitsheft",
+    "vaccines": "Impfungen",
+    "medical": "Medizinischer Verlauf",
+    "history": "Krankengeschichte",
+    "vaccineSummary": "Letzte Impfungen",
+    "clinicalVisit": "Vollständige Konsultation erfassen",
+    "visitDate": "Konsultationsdatum",
+    "weightKg": "Gewicht (kg)",
+    "additionalAct": "Weiterer Eingriff oder Untersuchung",
+    "dailyMedication": "Tägliche Behandlung oder Einzeldosis",
+    "singleDose": "Ohne Enddatum wird nur ein Behandlungstag erfasst.",
+    "followUp": "Nächster Kontrolltermin",
+    "verifyVisit": "Diese Konsultation bestätigen",
+    "unverifiedVisit": "Diese Konsultation wird ohne verifizierte berufliche Identität erfasst.",
+    "saveVisit": "Konsultation speichern",
+    "clinicalSaved": "Konsultation zum Heft hinzugefügt",
+    "source": "Herkunft"
   }
 }

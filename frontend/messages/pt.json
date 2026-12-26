@@ -282,7 +282,9 @@
       "medical_history": "Histórico médico",
       "specific_food": "Alimentação específica",
       "surgery": "Operação / Intervenção cirúrgica",
-      "vaccine": "Vacina"
+      "vaccine": "Vacina",
+      "analysis": "Análise / Exame",
+      "document": "Documento clínico"
     },
     "history": "Histórico",
     "male": "Macho",
@@ -6314,9 +6316,9 @@
   },
   "vaccinationVisit": {
     "clinic": "Consulta veterinária",
-    "ownerHint": "Apresente à clínica uma ligação temporária para registar uma vacina sem conta.",
+    "ownerHint": "Apresente um acesso temporário à clínica para registar uma vacina ou consulta sem conta.",
     "generate": "Criar código QR",
-    "qrHint": "Válida durante 30 minutos para uma vacinação. Partilhe apenas com a clínica. É necessária uma verificação profissional adicional.",
+    "qrHint": "Ligação válida durante 30 minutos para um único registo de visita. Partilhe-a apenas com a clínica. É necessária uma verificação profissional adicional.",
     "error": "Não foi possível concluir a ação. Confirme os dados ou gere outra ligação.",
     "openLink": "Abrir formulário",
     "revoke": "Revogar ligação",
@@ -6368,5 +6370,25 @@
     "registryActive": "Identidade ativa",
     "registryInactive": "Identidade expirada ou revogada",
     "registryRevoke": "Revogar identidade"
+  },
+  "healthSpace": {
+    "title": "Área de saúde",
+    "health": "Boletim de saúde",
+    "vaccines": "Vacinas",
+    "medical": "Acompanhamento médico",
+    "history": "Historial clínico",
+    "vaccineSummary": "Últimas vacinas",
+    "clinicalVisit": "Registar uma consulta completa",
+    "visitDate": "Data da consulta",
+    "weightKg": "Peso (kg)",
+    "additionalAct": "Procedimento ou exame adicional",
+    "dailyMedication": "Tratamento diário ou dose única",
+    "singleDose": "Sem data de fim, é registado apenas um dia de tratamento.",
+    "followUp": "Próxima consulta de acompanhamento",
+    "verifyVisit": "Autenticar esta consulta",
+    "unverifiedVisit": "Esta consulta será registada sem uma identidade profissional verificada.",
+    "saveVisit": "Guardar consulta",
+    "clinicalSaved": "Consulta adicionada ao boletim",
+    "source": "Origem"
   }
 }
