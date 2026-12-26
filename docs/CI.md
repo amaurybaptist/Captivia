@@ -44,6 +44,10 @@ libellés traduits au socle : le HTML des CGU est mesuré vers 21,1 Ko gzip. Son
 21 à 21,5 Ko ; les plafonds JavaScript restent inchangés, le contenu de recherche étant chargé
 seulement à l’ouverture.
 
+Le symbole de marque est désormais un SVG local, partagé par les pages et conservé dans le cache
+hors ligne. Les textes propres au formulaire vétérinaire ne sont envoyés qu’à `/vaccination`, et
+les réglages autres que le thème uniquement au groupe Compte. Les plafonds restent inchangés.
+
 Le budget ne mesure ni les images ni les scripts chargés après l'affichage : une régression de ce
 côté ne se voit qu'au navigateur.
 

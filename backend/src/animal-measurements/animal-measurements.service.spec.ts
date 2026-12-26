@@ -83,7 +83,13 @@ describe('Mesures (poids / taille)', () => {
       });
       expect(prisma.animalMeasurement.update).toHaveBeenCalledWith({
         where: { id: 'm1' },
-        data: { heightCm: null },
+        data: {
+          heightCm: null,
+          professionalVerifiedAt: null,
+          professionalNumber: null,
+          professionalCountry: null,
+          professionalName: null,
+        },
       });
     });
   });

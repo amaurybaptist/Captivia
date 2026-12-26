@@ -25,6 +25,8 @@ export const HEALTH_RECORD_TYPES = [
   'surgery',
   'specific_food',
   'medical_history',
+  'analysis',
+  'document',
 ] as const;
 export type HealthRecordType = (typeof HEALTH_RECORD_TYPES)[number];
 

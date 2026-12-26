@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, Store, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, Stethoscope, Store, type LucideIcon } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { BrandMark } from '@/components/ui/BrandMark';
@@ -27,14 +27,16 @@ export interface AppDestination {
    * Sans session, rien n'est sondé : le lien mène à la page, qui dit elle-même si le volet est ouvert.
    */
   feature?: 'community';
-  /** Reprend dans la barre d'onglets la place d'un volet qui n'est pas ouvert ; toujours dans le rail. */
-  spare?: boolean;
+  /** Destination du rail et de la barre haute mobile, hors des cinq onglets du bas. */
+  topbar?: boolean;
+  /** Destination du rail et du menu permanent, hors de la barre mobile limitée à cinq onglets. */
+  railOnly?: boolean;
 }
 
 /**
- * Destinations de l'app. Le rail les montre toutes ; la barre d'onglets en a 5 au maximum : tant que
- * la communauté est fermée, le Magasin y prend sa place au lieu d'un « Bientôt » qui ne mène à rien.
- * Une fois ouverte, le Magasin reste dans le rail et dans le sommaire d'« Espèces ».
+ * Destinations de l'app. Le rail les montre toutes ; sur mobile, cinq onglets gardent leur place :
+ * Aujourd'hui, Agenda, Espèces, Magasin et Communauté (annoncée « Bientôt » tant qu'elle est fermée).
+ * Compte reste accessible par la barre haute, près du thème, du menu et de la recherche.
  * « Aujourd'hui » est la page d'arrivée ; l'abonnement et les notifications vivent sous « Compte »,
  * et tout ce qui se consulte sans animal (fiches, atelier, guides, quiz) sous « Espèces », dont le
  * sommaire est `LearnNav`.
@@ -48,9 +50,10 @@ export const APP_DESTINATIONS: AppDestination[] = [
     icon: BookOpen,
     match: ['/especes', '/species', '/habitat', '/dangers', '/guides', '/jeu'],
   },
-  { href: '/magasin', labelKey: 'common.shop', icon: Store, match: ['/magasin'], spare: true },
+  { href: '/veterinaires', labelKey: 'nav.vets', icon: Stethoscope, match: ['/veterinaires'], railOnly: true },
+  { href: '/magasin', labelKey: 'common.shop', icon: Store, match: ['/magasin'] },
   { href: '/communaute', labelKey: 'nav.community', icon: MessagesSquare, match: ['/communaute'], feature: 'community' },
-  { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres', '/depenses'] },
+  { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres', '/depenses'], topbar: true },
 ];
 
 const isActive = (path: string, prefixes: string[]) =>
@@ -77,7 +80,8 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
   const { user, isLoading, logout } = useAuth();
   const community = useCommunityAvailability(Boolean(user));
   const communityOpen = community === 'available' || (!isLoading && !user && community === 'unknown');
-  const tabs = destinations.filter((item) => (community === 'available' ? !item.spare : item.feature !== 'community')).slice(0, 5);
+  const tabs = destinations.filter((item) => !item.railOnly && !item.topbar).slice(0, 5);
+  const topbarDestinations = destinations.filter((item) => item.topbar);
   // Invité (sans e-mail) : pictogramme de profil au trait plutôt que des initiales factices.
   const initials = user?.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-4" strokeWidth={1.5} />;
   // Session invité (sans e-mail) : même emplacement que sans session, mais l'invitation mène à la
@@ -114,7 +118,7 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
     const content = (
       <>
         <Icon size={size} strokeWidth={1.75} aria-hidden="true" />
-        <span>{t(labelKey)}</span>
+        <span className="app-shell__destination-label">{t(labelKey)}</span>
         {soon ? <span className="app-shell__soon">{t('nav.soon')}</span> : null}
       </>
     );
@@ -172,6 +176,18 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
           </Link>
         ) : null}
         <div className="app-shell__controls">
+          {topbarDestinations.map(({ href, labelKey, icon: Icon, match }) => (
+            <Link
+              key={href}
+              href={href}
+              className="theme-toggle app-shell__topbar-destination"
+              aria-label={t(labelKey)}
+              title={t(labelKey)}
+              aria-current={isActive(pathname, match) ? 'page' : undefined}
+            >
+              <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+          ))}
           <ThemeToggle />
           <QuickNavigation communityOpen={community === 'available'} communityMember={Boolean(user && !guestSession)} createAccountHref={!isLoading && (!user || guestSession) ? createAccountHref : undefined} onLogout={user && !guestSession ? logout : undefined} />
         </div>

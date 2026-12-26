@@ -40,6 +40,7 @@ import { AgendaModule } from './agenda/agenda.module';
 import { CarnetImportModule } from './carnet-import/carnet-import.module';
 import { CareShareModule } from './care-share/care-share.module';
 import { MaintenanceModule } from './maintenance/maintenance.module';
+import { AutomationModule } from './automation/automation.module';
 import { CommunityModule } from './community/community.module';
 import { RejectNullBytesMiddleware } from './common/http/reject-null-bytes.middleware';
 import { ExternalHttpModule } from './external/http/external-http.module';
@@ -87,6 +88,7 @@ import { ExternalHttpModule } from './external/http/external-http.module';
     CommunityModule,
     CareShareModule,
     MaintenanceModule,
+    AutomationModule,
     CacheModule.registerAsync(),
     TransformerModule,
     SpeciesModule,

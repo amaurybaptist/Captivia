@@ -7,6 +7,7 @@ import { api, type Animal, type Medication, type MedicationFrequency, type Medic
 import { dayKey, localDayKey } from '@/lib/dates';
 import { FREQUENCY_KEYS, frequencyText, nextIntakeText, treatmentState, type TreatmentState } from '@/lib/medications';
 import { Badge, Button, Field } from '@/components/ui';
+import ClinicalSource from './ClinicalSource';
 import RecordSection from './RecordSection';
 import { ConfirmDelete, FieldRow, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
 import { DATE_ERROR_KEYS, MAX_INTERVAL, checkDate, optionalText, parseCount, parseIntervalHours } from './formValues';
@@ -213,6 +214,7 @@ export default function MedicationsSection({ animal, token, records, now, notify
               t(state === 'upcoming' ? 'animals.medications.from' : 'animals.medications.since', { date: formatDate(m.startDate) })
             )}
             {next ? <span className="block font-medium text-ink">{next}</span> : null}
+            <ClinicalSource record={m} />
           </>
         }
         notes={m.notes}
@@ -259,6 +261,7 @@ export default function MedicationsSection({ animal, token, records, now, notify
         error={form.error}
         ownErrors
       >
+        {records.items.some((r) => r.id === form.id && r.professionalVerifiedAt) ? <p role="status" className="m-0 text-ui text-ink-2">{t('vaccinationVisit.editLosesVerification')}</p> : null}
         <FieldRow>
           <Field label={t('animals.medications.kind')} id="medication-kind">
             <select value={values.kind} onChange={(e) => chooseKind(e.target.value as MedicationKind)}>

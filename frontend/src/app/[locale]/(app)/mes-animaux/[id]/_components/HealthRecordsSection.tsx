@@ -6,6 +6,7 @@ import { api, type Animal } from '@/lib/api';
 import { sortByDateDesc } from '@/lib/carnet';
 import { dayKey, localDayKey } from '@/lib/dates';
 import { Field, cx } from '@/components/ui';
+import ClinicalSource from './ClinicalSource';
 import RecordSection from './RecordSection';
 import { ConfirmDelete, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
 import { DATE_ERROR_KEYS, checkDate, optionalText } from './formValues';
@@ -18,7 +19,7 @@ import type { Records } from './useRecords';
  * Types proposés à la saisie. « Vaccin » n'en fait plus partie : une injection se note dans
  * Vaccinations, où son rappel est suivi. Les anciennes entrées de ce type restent lisibles.
  */
-const RECORD_TYPES = ['medical_history', 'surgery', 'specific_food'] as const;
+const RECORD_TYPES = ['medical_history', 'surgery', 'specific_food', 'analysis', 'document'] as const;
 const LEGACY_VACCINE = 'vaccine';
 
 interface Values {
@@ -85,7 +86,7 @@ export default function HealthRecordsSection({ animal, token, records, now, noti
             key={record.id}
             eyebrow={typeName(record.type)}
             title={record.title}
-            meta={<Mono>{formatDate(record.date)}</Mono>}
+            meta={<><Mono>{formatDate(record.date)}</Mono><ClinicalSource record={record} /></>}
             notes={record.notes}
             actions={
               readOnly ? null : (
@@ -116,6 +117,7 @@ export default function HealthRecordsSection({ animal, token, records, now, noti
         error={form.error}
         ownErrors
       >
+        {records.items.some((r) => r.id === form.id && r.professionalVerifiedAt) ? <p role="status" className="m-0 text-ui text-ink-2">{t('vaccinationVisit.editLosesVerification')}</p> : null}
         <fieldset className="m-0 grid min-w-0 gap-2 border-0 p-0">
           <legend className="mb-1 p-0 text-ui font-medium text-ink">{t('animals.healthRecordType')}</legend>
           {types.map((type) => (

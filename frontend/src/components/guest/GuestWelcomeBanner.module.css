@@ -1,0 +1,108 @@
+/*
+ * Palette illustrative du bandeau (cf. DESIGN § 10.23) : les animaux partagent leurs
+ * couleurs de dessin dans les deux thèmes ; seule la scène et sa légende changent.
+ */
+.banner {
+  --guest-scene: var(--accent-soft);
+  --guest-disc: color-mix(in srgb, var(--accent-soft), var(--accent) 15%);
+  --guest-arc: color-mix(in srgb, var(--accent-soft), var(--accent) 45%);
+  --guest-ground: color-mix(in srgb, var(--guest-disc), var(--accent) 14%);
+  --guest-caption: var(--accent-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(12px, 3vw, 22px);
+  background: var(--guest-scene);
+  text-align: center;
+  min-width: 0;
+}
+
+:global(:root[data-theme='dark']) .banner {
+  --guest-scene: #254439;
+  --guest-disc: #3b5547;
+  --guest-arc: #547368;
+  --guest-ground: #32493d;
+  --guest-caption: #e4f0e9;
+}
+
+.animals {
+  width: 100%;
+  max-width: 36rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(4px, 1.6vw, 12px);
+}
+
+.medallion {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+}
+
+.disc { fill: var(--guest-disc); }
+.arc { stroke: var(--guest-arc); }
+.ground { fill: var(--guest-ground); }
+
+.caption {
+  margin: 0;
+  color: var(--guest-caption);
+  font-size: clamp(0.875rem, 3.8vw, 1.125rem);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* Deux ou trois mouvements doux à l'entrée, puis le bandeau devient fixe en moins de 5 s. */
+.dogBody, .geckoBody, .birdBody, .fishSwim, .dogTail, .geckoTail, .birdWing, .fishTail, .blink, .bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dogBody { animation: breathe 2s ease-in-out 2; }
+.geckoBody { animation: breathe 2.2s ease-in-out 2; }
+.birdBody { animation: breathe 2.4s ease-in-out 2; }
+.dogTail { transform-origin: left bottom; animation: wag 0.8s ease-in-out 5; }
+.geckoTail { transform-origin: left center; animation: sway 1.4s ease-in-out 3; }
+.birdWing { transform-origin: right center; animation: flutter 1.2s ease-in-out 4; }
+.fishSwim { animation: swim 2.4s ease-in-out 2; }
+.fishTail { transform-origin: left center; animation: sway 0.8s ease-in-out 5; }
+.blink { animation: blink 2.4s ease-in-out 2; }
+.bubble { animation: bubble 1.6s ease-out 3; }
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes wag {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(16deg); }
+  75% { transform: rotate(-12deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes flutter {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(18deg); }
+  65% { transform: rotate(-9deg); }
+}
+@keyframes swim {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(5px, -4px); }
+}
+@keyframes blink {
+  0%, 38%, 50%, 100% { transform: scaleY(1); }
+  44% { transform: scaleY(0.12); }
+}
+@keyframes bubble {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  55% { transform: translateY(-9px); opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dogBody, .geckoBody, .birdBody, .fishSwim, .dogTail, .geckoTail, .birdWing, .fishTail, .blink, .bubble {
+    animation: none !important;
+  }
+}

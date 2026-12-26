@@ -33,6 +33,8 @@ export function vaccinationData(dto: CreateVaccinationDto) {
     date,
     nextDueDate,
     batchNumber: dto.batchNumber ?? null,
+    barcode: dto.barcode ?? null,
+    labelPhoto: dto.labelPhoto ?? null,
     vetName: dto.vetName ?? null,
     notes: dto.notes ?? null,
   };
@@ -107,6 +109,15 @@ export class VaccinationsService {
       if (dto.batchNumber !== undefined) data.batchNumber = dto.batchNumber;
       if (dto.vetName !== undefined) data.vetName = dto.vetName;
       if (dto.notes !== undefined) data.notes = dto.notes;
+      if (dto.barcode !== undefined) data.barcode = dto.barcode;
+      if (dto.labelPhoto !== undefined) data.labelPhoto = dto.labelPhoto;
+      // Une entrée modifiée par son propriétaire devient une déclaration personnelle.
+      if (Object.keys(data).length > 0) {
+        data.visitSubmittedAt = null;
+        data.professionalVerifiedAt = null;
+        data.professionalNumber = null;
+        data.professionalCountry = null;
+      }
       return tx.vaccination
         .update({
           where: { id: vaccinationId },

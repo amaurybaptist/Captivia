@@ -47,6 +47,7 @@ export const EXPORTED_USER_RELATIONS: Record<string, string | null> = {
   deviceTokens: 'appInstallations',
   notificationPreferences: 'notificationPreferences',
   notificationEvents: 'notificationEvents',
+  clinicalVisitNotices: 'clinicalVisitNotices',
   refreshTokens: 'sessions',
   subscriptions: 'subscriptions',
   paymentEvents: 'paymentEvents',
@@ -102,12 +103,14 @@ export const EXPORTED_ANIMAL_RELATIONS: Record<string, string | null> = {
   environmentReadings: 'environmentReadings',
   // Déjà exportés au niveau du compte, avec l'identifiant de l'animal.
   notificationEvents: null,
+  clinicalVisitNotices: null, // exportées au niveau du compte
   communityPosts: null,
   communityShown: null,
   habitatProjects: null,
   expenses: null,
   careShares: null,
   careShareEntries: null,
+  vaccinationVisit: null, // jeton éphémère, non exporté
   // Liens vers des lignes déjà présentes (père, mère, petits) ou vers le catalogue.
   user: null,
   speciesProfile: null,
@@ -342,6 +345,17 @@ export class AccountService {
         },
         notificationPreferences: true,
         notificationEvents: { orderBy: { scheduledAt: 'asc' } },
+        clinicalVisitNotices: {
+          orderBy: { createdAt: 'asc' },
+          select: {
+            id: true,
+            animalId: true,
+            createdAt: true,
+            attempts: true,
+            nextAttemptAt: true,
+            deliveries: { select: { channel: true, sentAt: true } },
+          },
+        },
         pushSubscriptions: {
           // `keys` (p256dh/auth) sont des secrets techniques, non exportés.
           select: { id: true, endpoint: true, createdAt: true },
@@ -410,6 +424,7 @@ export class AccountService {
       emailChangeTokens,
       notificationPreferences,
       notificationEvents,
+      clinicalVisitNotices,
       pushSubscriptions,
       deviceTokens,
       refreshTokens,
@@ -445,6 +460,7 @@ export class AccountService {
       emailChanges: emailChangeTokens,
       notificationPreferences,
       notificationEvents,
+      clinicalVisitNotices,
       pushSubscriptions,
       appInstallations: deviceTokens,
       community,

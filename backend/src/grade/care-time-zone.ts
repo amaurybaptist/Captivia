@@ -129,6 +129,7 @@ export async function moveCareEvents(
     },
     data: {
       notifiedAt: null,
+      dispatchLeaseUntil: null,
       snoozedUntil: null,
       deliveryVersion: { increment: 1 },
     },

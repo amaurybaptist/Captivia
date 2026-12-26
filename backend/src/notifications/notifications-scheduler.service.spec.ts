@@ -15,6 +15,7 @@ import {
   NotificationDeliveryService,
 } from './notification-delivery.service';
 import {
+  catchUpDays,
   DISPATCH_CONCURRENCY,
   FULL_PASS_EVERY_MS,
   MAX_ROUTINE_EMAILS_PER_DAY,
@@ -29,6 +30,32 @@ import {
 import { NATIVE_PUSH_RUN_BUDGET_MS } from './native-push-sender';
 
 describe('reminder helpers', () => {
+  it('couvre tous les jours locaux qui recouvrent les 26h de rattrapage', () => {
+    expect(
+      catchUpDays(
+        new Date('2031-03-10T01:00:00Z'),
+        'UTC',
+        new Date('2031-03-07T01:00:00Z'),
+      ),
+    ).toEqual(['2031-03-08', '2031-03-09', '2031-03-10']);
+    expect(
+      catchUpDays(
+        new Date('2031-03-10T12:00:00Z'),
+        'Europe/Paris',
+        new Date('2031-03-08T12:00:00Z'),
+      ),
+    ).toEqual(['2031-03-09', '2031-03-10']);
+  });
+  it('aucun checkpoint : jamais de génération rétroactive ; même jour ou checkpoint futur également', () => {
+    const now = new Date('2031-03-10T12:00:00Z');
+    expect(catchUpDays(now, 'UTC', null)).toEqual(['2031-03-10']);
+    expect(catchUpDays(now, 'UTC', new Date('2031-03-10T01:00:00Z'))).toEqual([
+      '2031-03-10',
+    ]);
+    expect(catchUpDays(now, 'UTC', new Date('2031-03-11T00:00:00Z'))).toEqual([
+      '2031-03-10',
+    ]);
+  });
   it('computes the local day in the user timezone', () => {
     const now = new Date('2026-03-10T23:30:00Z');
     expect(localDay(now, 'Europe/Paris')).toBe('2026-03-11');
@@ -650,8 +677,138 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
   });
 
   describe('aucun rappel perdu', () => {
+    it('reprise après un arrêt brutal : une réservation expirée est envoyée une seule fois', async () => {
+      const user = await createUser('push');
+      const event = await createDueEvent(user.id);
+      const lease = new Date(NOW.getTime() + 60_000);
+      await prisma.notificationEvent.update({
+        where: { id: event.id },
+        data: {
+          notifiedAt: new Date(NOW.getTime() - 30_000),
+          dispatchLeaseUntil: lease,
+        },
+      });
+      await scheduler.runOnce(NOW);
+      expect(pushesTo(user.id)).toHaveLength(0);
+      await scheduler.runOnce(lease);
+      expect(pushesTo(user.id)).toHaveLength(1);
+      const row = await prisma.notificationEvent.findUniqueOrThrow({
+        where: { id: event.id },
+      });
+      expect(row.dispatchLeaseUntil).toBeNull();
+      expect(row.notifiedAt).toEqual(lease);
+      await scheduler.runOnce(new Date(lease.getTime() + 60_000));
+      expect(pushesTo(user.id)).toHaveLength(1);
+    });
+    it('un démarrage à froid récupère un rappel non généré la veille', async () => {
+      const user = await createUser('push', { timezone: 'UTC' });
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, { name: 'Repas', time: '22:00' });
+      const fresh = new NotificationsSchedulerService(
+        prisma,
+        moduleRef.get(GradeService),
+        mail,
+        push,
+        moduleRef.get(NotificationDeliveryService),
+        moduleRef.get(CareChanges),
+      );
+      const checkpoint = await prisma.automationJobState.findUnique({
+        where: { name: 'reminders' },
+      });
+      const earlier = new Date('2031-03-09T20:00:00Z');
+      await prisma.automationJobState.upsert({
+        where: { name: 'reminders' },
+        create: { name: 'reminders', lastCompletedAt: earlier },
+        update: { lastCompletedAt: earlier },
+      });
+      try {
+        await fresh.runOnce(NOW);
+        expect(pushesTo(user.id)).toHaveLength(1);
+        expect(pushesTo(user.id)[0][1].body).toContain('Moka');
+        const yesterday = await prisma.notificationEvent.findFirstOrThrow({
+          where: {
+            userId: user.id,
+            scheduledAt: new Date('2031-03-09T22:00:00Z'),
+          },
+        });
+        expect(yesterday.notifiedAt).not.toBeNull();
+        await fresh.runOnce(new Date(NOW.getTime() + 60_000));
+        expect(pushesTo(user.id)).toHaveLength(1);
+        expect(
+          (
+            await prisma.automationJobState.findUniqueOrThrow({
+              where: { name: 'reminders' },
+            })
+          ).lastCompletedAt,
+        ).toEqual(new Date(NOW.getTime() + 60_000));
+      } finally {
+        if (checkpoint)
+          await prisma.automationJobState.update({
+            where: { name: 'reminders' },
+            data: { lastCompletedAt: checkpoint.lastCompletedAt },
+          });
+        else
+          await prisma.automationJobState.deleteMany({
+            where: { name: 'reminders' },
+          });
+      }
+    });
+
     const minutes = (n: number) => new Date(NOW.getTime() + n * 60_000);
 
+    it('ne renvoie pas une ancienne occurrence si le soin suivant est déjà effectué', async () => {
+      const user = await createUser('push', { timezone: 'UTC' });
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, { name: 'Repas', time: '08:00' });
+      await moduleRef
+        .get(GradeService)
+        .getOrCreateTodayEvents(user.id, '2031-03-10');
+      await prisma.notificationEvent.updateMany({
+        where: {
+          userId: user.id,
+          scheduledAt: new Date('2031-03-10T08:00:00Z'),
+        },
+        data: { status: 'done' },
+      });
+      const checkpoint = await prisma.automationJobState.findUnique({
+        where: { name: 'reminders' },
+      });
+      const earlier = new Date('2031-03-09T06:00:00Z');
+      await prisma.automationJobState.upsert({
+        where: { name: 'reminders' },
+        create: { name: 'reminders', lastCompletedAt: earlier },
+        update: { lastCompletedAt: earlier },
+      });
+      try {
+        const fresh = new NotificationsSchedulerService(
+          prisma,
+          moduleRef.get(GradeService),
+          mail,
+          push,
+          moduleRef.get(NotificationDeliveryService),
+          moduleRef.get(CareChanges),
+        );
+        await fresh.runOnce(NOW);
+        expect(pushesTo(user.id)).toHaveLength(0);
+        const yesterday = await prisma.notificationEvent.findFirstOrThrow({
+          where: {
+            userId: user.id,
+            scheduledAt: new Date('2031-03-09T08:00:00Z'),
+          },
+        });
+        expect(yesterday.notifiedAt).not.toBeNull();
+      } finally {
+        if (checkpoint)
+          await prisma.automationJobState.update({
+            where: { name: 'reminders' },
+            data: { lastCompletedAt: checkpoint.lastCompletedAt },
+          });
+        else
+          await prisma.automationJobState.deleteMany({
+            where: { name: 'reminders' },
+          });
+      }
+    });
     it('serveur arrêté 45 minutes : un seul message, avec la dernière occurrence de chaque soin', async () => {
       const user = await createUser('push', { timezone: 'UTC' });
       const animal = await createAnimal(user.id, 'Moka');

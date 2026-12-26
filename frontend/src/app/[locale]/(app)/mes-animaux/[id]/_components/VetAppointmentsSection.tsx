@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { CalendarClock, Check, Pencil, Trash2, X } from 'lucide-react';
 import { api, type Animal, type VetAppointment } from '@/lib/api';
 import { Badge, Field } from '@/components/ui';
+import ClinicalSource from './ClinicalSource';
 import RecordSection from './RecordSection';
 import type { MenuAction } from './ActionMenu';
 import { ConfirmDelete, FieldRow, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
@@ -70,7 +71,7 @@ interface Props {
 
 export default function VetAppointmentsSection({ animal, token, records, now, notify, readOnly = false, createRequest = 0 }: Props) {
   const t = useTranslations();
-  const { formatDateTime } = useFormatters();
+  const { formatDate, formatDateTime } = useFormatters();
   const { reload } = records;
   const form = useRecordForm<Values>({ blank, reload, notify });
   const report = useRecordForm<{ notes: string }>({ blank: () => ({ notes: '' }), reload, notify });
@@ -181,8 +182,9 @@ export default function VetAppointmentsSection({ animal, token, records, now, no
             badges={statusBadge(a)}
             meta={
               <>
-                <Mono>{formatDateTime(a.date)}</Mono>
+                <Mono>{a.visitSubmittedAt && a.status === 'done' ? formatDate(a.date) : formatDateTime(a.date)}</Mono>
                 {a.reason ? ` · ${a.reason}` : null}
+            <ClinicalSource record={a} />
                 {a.location ? (
                   <>
                     <br />
@@ -210,6 +212,7 @@ export default function VetAppointmentsSection({ animal, token, records, now, no
         error={form.error}
         ownErrors
       >
+        {records.items.some((r) => r.id === form.id && r.professionalVerifiedAt) ? <p role="status" className="m-0 text-ui text-ink-2">{t('vaccinationVisit.editLosesVerification')}</p> : null}
         <Field label={t('animals.vetAppointments.vetName')} required error={form.errors.vetName} id="vet-name">
           <input type="text" value={values.vetName} onChange={(e) => set({ vetName: e.target.value })} autoComplete="off" maxLength={100} />
         </Field>

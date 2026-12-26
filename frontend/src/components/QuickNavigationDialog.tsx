@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import Modal from '@/components/ui/Modal';
 import { api } from '@/lib/api';
+import { vetDirectoryPath, vetSearchQuery } from '@/lib/vets/search-query';
 import { speciesPath } from '@/lib/platform';
 import { normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
 
@@ -12,6 +13,7 @@ type Destination = { href: string; labelKey: string; keywordsKey?: string; acces
 const DESTINATIONS: Destination[] = [
   { href: '/mes-animaux', labelKey: 'nav.today', keywordsKey: 'today' },
   { href: '/mes-animaux/liste', labelKey: 'nav.quick.animals', keywordsKey: 'animals' },
+  { href: '/veterinaires', labelKey: 'nav.vets', keywordsKey: 'vets' },
   { href: '/agenda', labelKey: 'nav.agenda', keywordsKey: 'agenda' },
   { href: '/especes', labelKey: 'learnNav.sheets', keywordsKey: 'species' },
   { href: '/habitat', labelKey: 'learnNav.habitat', keywordsKey: 'habitat' },
@@ -50,12 +52,13 @@ export default function QuickNavigationDialog({ communityOpen, communityMember =
   const [text, setText] = useState('');
   const [response, setResponse] = useState<SearchResponse | null>(null);
   const query = text.trim();
-  const searchable = query.length >= 2;
+  const vetQuery = vetSearchQuery(query);
+  const searchable = query.length >= 2 && vetQuery === null;
   // Le volet fermé reste annoncé dans le menu et la recherche, sans aucun lien actif.
   // Une fois ouvert, les invités peuvent lire le fil mais seuls les membres ont des messages.
   const entries = DESTINATIONS.filter((entry) => entry.access !== 'member' || !communityOpen || communityMember);
   const normalized = normalizeSearchText(query);
-  const features = entries.filter((entry) => {
+  const features = vetQuery !== null ? [] : entries.filter((entry) => {
     if (!normalized) return true;
     const haystack = normalizeSearchText(`${t(entry.labelKey)} ${entry.keywordsKey ? t(`nav.quick.keywords.${entry.keywordsKey}`) : ''}`);
     return normalized.split(/\s+/).every((word) => haystack.includes(word));
@@ -110,6 +113,7 @@ export default function QuickNavigationDialog({ communityOpen, communityMember =
         <label htmlFor={id} className="sr-only">{t('nav.quick.hint')}</label>
         <input ref={inputRef} id={id} type="search" value={text} onChange={(event) => { setText(event.target.value); setResponse(null); }}
           maxLength={100} placeholder={t('nav.quick.placeholder')} className="w-full min-h-11 mb-4" />
+        {vetQuery !== null && <Link className={linkClass} href={vetDirectoryPath(vetQuery)} onClick={close}>{vetQuery ? t('nav.quick.vetsNear', { city: vetQuery }) : t('nav.vets')}</Link>}
         {features.length > 0 && <section>
           <h3 className="m-0 text-meta text-ink-2">{t('nav.quick.features')}</h3>
           <ul className={listClass}>

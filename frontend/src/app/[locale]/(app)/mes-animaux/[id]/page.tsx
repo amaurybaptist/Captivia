@@ -8,6 +8,8 @@ import {
   ArchiveRestore,
   ArrowLeft,
   BookOpen,
+  Stethoscope,
+  RefreshCw,
   Heart,
   HeartHandshake,
   Camera,
@@ -47,6 +49,7 @@ import {
   cx,
   silhouetteKindOf,
 } from '@/components/ui';
+import { OwnerVisit } from '@/components/vaccination-visit/OwnerVisit';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -78,6 +81,7 @@ import { ConfirmDelete, SectionError } from './_components/parts';
 import { sectionErrorKey } from './_components/sectionErrors';
 import { useAnimalSheet } from './_components/useAnimalSheet';
 import type { Notify } from './_components/useRecordForm';
+import { currentBoosters } from '@/lib/carnet';
 import { knownItems } from './_components/useRecords';
 
 // W4-07 — chaque section (et sa/ses modale(s)) est un chunk séparé, chargé à la demande.
@@ -99,6 +103,8 @@ const DeleteAnimalDialog = dynamic(() => import('./_components/DeleteAnimalDialo
 
 /** Rubriques dont le formulaire s'ouvre depuis le menu « Ajouter ». */
 type Creatable = 'treatment' | 'vaccine' | 'weighing' | 'appointment' | 'note' | 'breeding';
+type HealthTab = 'health' | 'vaccines' | 'medical';
+const tabForSection = (id: string): HealthTab => id === 'vaccins' ? 'vaccines' : ['traitements', 'rendez-vous', 'sante', 'historique-medical'].includes(id) ? 'medical' : 'health';
 type Dialog = { kind: 'edit'; start: EditStart } | { kind: 'archive' } | { kind: 'delete' } | { kind: 'photo' };
 
 /** Au-delà, le nom se compose plus petit sur téléphone : les allergies restent visibles sans défiler. */
@@ -121,8 +127,22 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
 
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const closeDialog = () => setDialog(null);
+  const [healthTab, setHealthTab] = useState<HealthTab>('health');
+  const [refreshingHealth, setRefreshingHealth] = useState(false);
+  useEffect(() => {
+    const readHash = () => {
+      const id = window.location.hash.slice(1);
+      if (id) setHealthTab(tabForSection(id));
+    };
+    readHash();
+    window.addEventListener('hashchange', readHash);
+    return () => window.removeEventListener('hashchange', readHash);
+  }, [route?.id]);
   const [requests, setRequests] = useState<Partial<Record<Creatable, number>>>({});
-  const request = (kind: Creatable) => setRequests((previous) => ({ ...previous, [kind]: (previous[kind] ?? 0) + 1 }));
+  const request = (kind: Creatable) => {
+    setHealthTab(kind === 'vaccine' ? 'vaccines' : ['treatment', 'appointment', 'note'].includes(kind) ? 'medical' : 'health');
+    setRequests((previous) => ({ ...previous, [kind]: (previous[kind] ?? 0) + 1 }));
+  };
   const [renewName, setRenewName] = useState<string | null>(null);
   const requestVaccine = (name: string | null) => {
     setRenewName(name);
@@ -143,6 +163,25 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   }, [user, authLoading, router]);
 
   const { animal, reloadAnimal } = sheet;
+  const refreshHealth = async () => {
+    setRefreshingHealth(true);
+    try {
+      await Promise.all([sheet.vaccinations.reload(), sheet.measurements.reload(), sheet.medications.reload(), sheet.appointments.reload(), sheet.healthRecords.reload(), reloadAnimal()]);
+    } finally { setRefreshingHealth(false); }
+  };
+  const reloadVaccinations = sheet.vaccinations.reload;
+  const reloadMeasurements = sheet.measurements.reload;
+  const reloadMedications = sheet.medications.reload;
+  const reloadAppointments = sheet.appointments.reload;
+  const reloadHealthRecords = sheet.healthRecords.reload;
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === 'visible') void Promise.all([reloadVaccinations(), reloadMeasurements(), reloadMedications(), reloadAppointments(), reloadHealthRecords()]);
+    };
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('focus', refresh);
+    return () => { document.removeEventListener('visibilitychange', refresh); window.removeEventListener('focus', refresh); };
+  }, [reloadVaccinations, reloadMeasurements, reloadMedications, reloadAppointments, reloadHealthRecords]);
   const failure = sheet.status === 'missing' ? 'animals.notFound' : sheet.status === 'error' ? 'animals.errorLoadingAnimal' : null;
   useDocumentTitle(animal?.name ?? (failure ? t(failure) : null));
 
@@ -257,6 +296,8 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     animal.archivedAt ? new Date(animal.archivedAt) : now,
     (kg) => formatWeight(kg, locale, false, unit),
     (type) => t(breedingEventKey(type, kind)),
+    healthTab === 'medical',
+    (cm) => new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 }).format(cm),
   ).filter((entry) => !archived || entry.status === 'done');
   const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications, breeding];
   const timelineLoading = timeline.length === 0 && timelineSources.some((records) => records.status === 'loading');
@@ -294,9 +335,12 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   };
 
   const showRoutines = () => {
-    const section = document.getElementById('soins');
-    section?.scrollIntoView({ block: 'start' });
-    section?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+    setHealthTab('health');
+    requestAnimationFrame(() => {
+      const section = document.getElementById('soins');
+      section?.scrollIntoView({ block: 'start' });
+      section?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+    });
   };
 
   const addActions: MenuAction[] = [
@@ -482,8 +526,24 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
         </ul>
       ) : null}
 
+      <section id="espace-sante" className="grid gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="m-0 text-h3">{t('healthSpace.title')}</h2>
+          <Button variant="secondary" size="sm" loading={refreshingHealth} onClick={() => void refreshHealth()} iconStart={<RefreshCw size={16} aria-hidden="true" />}>{t('vaccinationVisit.refresh')}</Button>
+        </div>
+        <div role="group" aria-label={t('healthSpace.title')} className="grid grid-cols-3 gap-2">
+          {([{ key: 'health', icon: BookOpen }, { key: 'vaccines', icon: Syringe }, { key: 'medical', icon: Stethoscope }] as const).map(({ key, icon: Icon }) => (
+            <button type="button" key={key} aria-pressed={healthTab === key} onClick={() => setHealthTab(key)}
+              className={cx('flex min-h-16 flex-col items-center justify-center gap-1 rounded-card border px-2 py-3 text-center text-ui font-medium', healthTab === key ? 'border-accent bg-accent-soft text-ink' : 'border-line bg-surface text-ink-2 hover:bg-sunken')}>
+              <Icon size={22} aria-hidden="true" />
+              {t(`healthSpace.${key}`)}
+            </button>
+          ))}
+        </div>
+        {!archived && !guest && token ? <OwnerVisit animalId={animal.id} token={token} /> : null}
+      </section>
       <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
-        <Card as="section" title={t(archived ? 'animals.sheet.lastEvents' : 'animals.sheet.timelineTitle')} titleId="sheet-timeline-title" className="lg:col-span-7">
+        <Card as="section" id="historique-medical" title={t(healthTab === 'medical' ? 'healthSpace.history' : archived ? 'animals.sheet.lastEvents' : 'animals.sheet.timelineTitle')} titleId="sheet-timeline-title" className={cx('lg:col-span-7', healthTab === 'vaccines' && 'hidden')}>
           {timelineLoading ? (
             <SkeletonGroup label={t('common.loading')}>
               <SkeletonText lines={3} />
@@ -517,7 +577,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
         {/* Sommaire : ce que l'on vient lire ou noter ; le carnet imprimable a son bouton en haut et en bas d'écran. */}
         <nav aria-label={t('animals.sheet.sectionsNav')} className="noprint lg:order-first lg:col-span-12">
           <ul className="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line p-0 sm:grid-cols-3 lg:-mx-3 lg:flex lg:flex-wrap lg:gap-1 lg:border-0 lg:bg-transparent">
-            {sections.map(({ id, label, count }) => (
+            {sections.filter(({ id }) => tabForSection(id) === healthTab).map(({ id, label, count }) => (
               <li key={id} className="bg-surface last:odd:col-span-2 sm:last:odd:col-span-1 lg:bg-transparent">
                 <a
                   href={`#${id}`}
@@ -532,25 +592,45 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
         </nav>
 
         <div className="grid min-w-0 content-start gap-5 sm:gap-6 lg:col-span-7">
-          {archived ? null : (
-            <>
-              {routines.status === 'error' ? <SectionError message={t('animals.sheet.routinesFailed')} onRetry={routines.reload} /> : null}
-              <RoutinesSection animal={animal} token={token} routines={routines.items} onRefresh={routines.reload} onToast={notifyInfo} />
-            </>
-          )}
-          <MedicationsSection {...shared} records={medications} createRequest={requests.treatment} />
-          <MeasurementsSection {...shared} records={measurements} kind={kind} unit={unit} onUnitChange={changeUnit} createRequest={requests.weighing} />
-          <HabitatReadingsCard animalId={animal.id} species={species} readOnly={archived} />
-          <VaccinationsSection {...shared} records={vaccinations} createRequest={requests.vaccine} renewName={renewName} />
-          <VetAppointmentsSection {...shared} records={appointments} createRequest={requests.appointment} />
-          <HealthRecordsSection {...shared} records={healthRecords} createRequest={requests.note} />
-          <BreedingSection {...shared} records={breeding} kind={kind} premium={premium} createRequest={requests.breeding} />
+          <div className={cx('gap-5 sm:gap-6', healthTab === 'health' ? 'grid' : 'hidden')}>
+            <Card as="section" title={t('healthSpace.vaccineSummary')} titleId="sheet-vaccine-summary-title">
+              {vaccinations.status !== 'ready' ? <p className="m-0 text-ui text-ink-2">{t(vaccinations.status === 'loading' ? 'common.loading' : 'animals.sheet.notLoaded')}</p> : currentBoosters(vaccinations.items).length === 0 ? <p className="m-0 text-ui text-ink-2">{t('animals.vaccinations.noData')}</p> :
+                <ul className="m-0 grid list-none gap-3 p-0">{currentBoosters(vaccinations.items).map((v) => (
+                  <li key={v.id} className="border-b border-line pb-2">
+                    <p className="m-0 font-medium">{v.name}</p>
+                    <p className="m-0 text-ui text-ink-2">{[formatDay(v.date, locale), v.vetName].filter(Boolean).join(' · ')}</p>
+                    <p className="m-0 text-meta text-ink-2">{t(v.professionalVerifiedAt ? 'vaccinationVisit.verified' : v.visitSubmittedAt ? 'vaccinationVisit.fromVisit' : 'vaccinationVisit.personal')}</p>
+                  </li>
+                ))}</ul>}
+              <Button variant="secondary" size="sm" onClick={() => setHealthTab('vaccines')}>{t('healthSpace.vaccines')}</Button>
+            </Card>
+            <MeasurementsSection {...shared} records={measurements} kind={kind} unit={unit} onUnitChange={changeUnit} createRequest={requests.weighing} />
+            {archived ? null : (
+              <>
+                {routines.status === 'error' ? <SectionError message={t('animals.sheet.routinesFailed')} onRetry={routines.reload} /> : null}
+                <RoutinesSection animal={animal} token={token} routines={routines.items} onRefresh={routines.reload} onToast={notifyInfo} />
+              </>
+            )}
+            <HabitatReadingsCard animalId={animal.id} species={species} readOnly={archived} />
+            <BreedingSection {...shared} records={breeding} kind={kind} premium={premium} createRequest={requests.breeding} />
+          </div>
+          <div className={cx('gap-5 sm:gap-6', healthTab === 'vaccines' ? 'grid' : 'hidden')}>
+            <VaccinationsSection {...shared} records={vaccinations} createRequest={requests.vaccine} renewName={renewName} />
+          </div>
+          <div className={cx('gap-5 sm:gap-6', healthTab === 'medical' ? 'grid' : 'hidden')}>
+            <VetAppointmentsSection {...shared} records={appointments} createRequest={requests.appointment} />
+            <MedicationsSection {...shared} records={medications} createRequest={requests.treatment} />
+            <HealthRecordsSection {...shared} records={healthRecords} createRequest={requests.note} />
+          </div>
         </div>
 
         <div className="grid min-w-0 content-start gap-5 sm:gap-6 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-2">
+          <div className={cx('gap-5 sm:gap-6', healthTab === 'health' ? 'grid' : 'hidden')}>
           <IdentitySection animal={animal} onEdit={() => editFrom('health')} />
           {family ? <FamilySection animal={animal} offspring={offspring} onEdit={() => editFrom('family')} /> : null}
+          </div>
           <CarnetExportSection animal={animal} token={token} notify={notify} />
+          <div className={cx('gap-5 sm:gap-6', healthTab === 'health' ? 'grid' : 'hidden')}>
           <AnimalExpensesLink animalId={animal.id} name={animal.name} />
           {/* Invité : la page publique (QR) demande un compte — action retirée, raison expliquée. */}
           {archived ? null : guest ? (
@@ -598,6 +678,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
               <SpeciesInfoTabs species={species} speciesHealth={info.health} speciesLegislation={info.legislation} speciesEquipment={info.equipment} speciesFood={info.food} />
             </>
           )}
+          </div>
         </div>
       </div>
 

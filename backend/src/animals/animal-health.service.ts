@@ -65,7 +65,12 @@ export class AnimalHealthService {
   ) {
     await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, recordId, userId);
-    const data: Record<string, unknown> = {};
+    const data: Record<string, unknown> = {
+      professionalVerifiedAt: null,
+      professionalNumber: null,
+      professionalCountry: null,
+      professionalName: null,
+    };
     if (dto.type !== undefined) data.type = dto.type;
     if (dto.title !== undefined) data.title = dto.title;
     if (dto.date !== undefined) data.date = calendarDate(dto.date);

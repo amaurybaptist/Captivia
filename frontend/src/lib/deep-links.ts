@@ -21,6 +21,7 @@ const STATIC_ROUTES = new Set([
   '/mes-animaux/liste',
   '/mes-animaux/garde',
   '/garde',
+  '/vaccination',
   '/agenda',
   '/depenses',
   '/agenda/calendrier',
@@ -34,8 +35,10 @@ const STATIC_ROUTES = new Set([
   '/jeu/dangers',
   '/jeu/qui-suis-je',
   '/magasin',
+  '/veterinaires',
   '/parametres',
   '/parametres/compte',
+  '/parametres/veterinaires',
   '/parametres/notifications',
   '/parametres/notifications/avance',
   '/parametres/abonnement',
@@ -62,6 +65,7 @@ const STATIC_ROUTES = new Set([
 const KEPT_QUERY: Record<string, readonly string[]> = {
   // Sans `action` : un lien ouvert depuis l'extérieur montre un soin, il ne le coche pas.
   '/agenda': ['vue', 'jour', 'animal', 'type', 'periode', 'soin', 'soinType', 'source', 'heure'],
+  '/veterinaires': ['q'],
   '/especes': ['q', 'groupe'],
   '/habitat': ['espece', 'l', 'p', 'h', 'v', 'animal'],
   '/depenses': ['animal'],

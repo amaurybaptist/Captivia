@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -8,12 +8,14 @@ import { CareReminder, latestVaccinations } from '../common/care-engine';
 import { LocalTimeResolver } from '../common/care-occurrences';
 import { DeliveryWindow, deliveryWindowOf } from '../common/delivery-window';
 import {
+  addDays,
   localDay,
   localDayBounds,
   makeLocalTimeResolver,
   resolveTimeZone,
 } from '../common/timezone';
 import { CareChanges } from './care-changes';
+import { ClinicalVisitNoticeService } from './clinical-visit-notice.service';
 import {
   MAX_DELIVERY_ATTEMPTS,
   NotificationDeliveryService,
@@ -58,6 +60,23 @@ export const DISPATCH_CONCURRENCY = 10;
  * rappel à donner ou un changement signalé : elle peut se mettre en veille.
  */
 export const FULL_PASS_EVERY_MS = 30 * 60_000;
+export const REMINDER_LEASE_MS = 15 * 60_000;
+/** Jours locaux recouvrant les 26h rattrapables, changement d'heure compris. */
+export function catchUpDays(
+  now: Date,
+  timeZone: string,
+  checkpoint: Date | null,
+): string[] {
+  const today = localDay(now, timeZone);
+  if (!checkpoint || checkpoint >= now) return [today];
+  const checkpointDay = localDay(checkpoint, timeZone);
+  if (checkpointDay >= today) return [today];
+  const cutoff = localDay(new Date(now.getTime() - MAX_LATE_MS), timeZone);
+  const first = checkpointDay > cutoff ? checkpointDay : cutoff;
+  const days: string[] = [];
+  for (let day = first; day <= today; day = addDays(day, 1)) days.push(day);
+  return days;
+}
 /**
  * E-mails de routines par compte et par 24 h : au-delà, les routines n'en envoient plus. Les
  * traitements, vaccins et rendez-vous partent toujours.
@@ -107,13 +126,12 @@ const errorText = (error: unknown): string =>
  *  1. verrou consultatif Postgres (une seule instance travaille) ;
  *  2. génère les NotificationEvent du jour (fuseau `User.timezone`) des comptes nouveaux ou
  *     modifiés, via `GradeService.getOrCreateTodayEvents` (idempotent) ;
- *  3. décide de chaque rappel dû (`planReminder`) et RÉSERVE ceux qui partent : `notifiedAt` passe
- *     de NULL à `now` (UPDATE … RETURNING, atomique), jamais de doublon ;
+ *  3. réserve ceux qui partent avec `notifiedAt` et une réservation expirante, récupérable après un arrêt ;
  *  4. APRÈS la transaction (verrou et connexion libérés), envoie par lots : un service push ou SMTP
  *     lent ne bloque ni le verrou ni la transaction. Un envoi en échec est libéré et retenté après
  *     un délai croissant.
  *
- * Aucun rappel n'est perdu : pendant les heures calmes il attend leur fin ; après un arrêt du
+ * Rattrapage borné : pendant les heures calmes il attend leur fin ; après un arrêt du
  * serveur, le premier passage rattrape les 26 dernières heures, en un seul message par personne,
  * avec la dernière occurrence de chaque soin. Un compte qu'aucun canal n'atteint voit ses soins à
  * faire dans l'agenda.
@@ -128,6 +146,7 @@ export class NotificationsSchedulerService {
   /** Prochain rappel connu, et prochain passage complet (0 : dès que possible). */
   private wakeAt = 0;
   private fullPassAt = 0;
+  private nextMidnight = 0;
   /** Heure de la dernière lecture complète des sources. */
   private scannedAt: Date | null = null;
   private lastPassAt: Date | null = null;
@@ -139,7 +158,16 @@ export class NotificationsSchedulerService {
     @Inject(PUSH_SENDER) private readonly pushSender: PushSender,
     private readonly deliveries: NotificationDeliveryService,
     private readonly changes: CareChanges,
+    @Optional() private readonly visitNotices?: ClinicalVisitNoticeService,
   ) {}
+  get nextWakeAt(): Date | null {
+    if (this.changes.pending) return new Date();
+    const at = Math.min(this.wakeAt, this.nextMidnight);
+    return Number.isFinite(at) ? new Date(at) : null;
+  }
+  get busy(): boolean {
+    return this.running;
+  }
 
   get enabled(): boolean {
     return (
@@ -220,9 +248,26 @@ export class NotificationsSchedulerService {
             );
             return null;
           }
+          await tx.notificationEvent.updateMany({
+            where: { status: 'pending', dispatchLeaseUntil: { lte: now } },
+            data: { notifiedAt: null, dispatchLeaseUntil: null },
+          });
+          const checkpoint = full
+            ? await tx.automationJobState.findUnique({
+                where: { name: 'reminders' },
+                select: { lastCompletedAt: true },
+              })
+            : null;
           const generation = full
-            ? await this.generateAll(now, changed)
+            ? await this.generateAll(
+                now,
+                changed,
+                checkpoint?.lastCompletedAt ?? null,
+              )
             : await this.generateFor(now, changed);
+          if (full && generation.complete) {
+            await tx.$executeRaw`INSERT INTO "AutomationJobState" ("name","lastCompletedAt") VALUES ('reminders',${now}) ON CONFLICT ("name") DO UPDATE SET "lastCompletedAt"=GREATEST("AutomationJobState"."lastCompletedAt",EXCLUDED."lastCompletedAt")`;
+          }
           return { generation, ...(await this.claimDue(tx, now)) };
         },
         { maxWait: 10_000, timeout: 4 * 60 * 1000 },
@@ -234,7 +279,16 @@ export class NotificationsSchedulerService {
 
       const { generation, ready, waitUntil } = collected;
       const sent = await this.dispatch(ready, now);
+      const visitWake = await this.visitNotices
+        ?.drain(now)
+        .catch((error: unknown) => {
+          this.logger.warn(
+            `Boîte de sortie de visites en échec : ${errorText(error)}`,
+          );
+          return new Date(now.getTime() + 60_000);
+        });
       const next = [
+        visitWake,
         await this.nextDueAt(now),
         waitUntil,
         sent.retryAt,
@@ -242,12 +296,14 @@ export class NotificationsSchedulerService {
       ].flatMap((d) => (d ? [d.getTime()] : []));
       this.wakeAt = next.length > 0 ? Math.min(...next) : Infinity;
       if (full && generation.complete) {
+        this.nextMidnight = generation.nextMidnight;
         this.fullPassAt = Math.min(
           now.getTime() + FULL_PASS_EVERY_MS,
           generation.nextMidnight,
         );
       }
       this.lastPassAt = new Date();
+      this.changes.reconciled();
       return {
         locked: true,
         generated: generation.generated,
@@ -270,7 +326,11 @@ export class NotificationsSchedulerService {
   // ---------------------------------------------------------------------------
 
   /** Tous les comptes qui ont des soins : le jour a changé, ou une source a été modifiée. */
-  private async generateAll(now: Date, changed: string[]) {
+  private async generateAll(
+    now: Date,
+    changed: string[],
+    checkpoint: Date | null,
+  ) {
     const scanStart = new Date();
     const stale = new Set([...changed, ...(await this.changedSinceLastScan())]);
     let generated = 0;
@@ -320,7 +380,9 @@ export class NotificationsSchedulerService {
           if (stale.has(user.id)) this.changes.mark(user.id);
           continue;
         }
-        if (await this.generate(user.id, day)) generated++;
+        if (await this.generate(user.id, now, timeZone, checkpoint))
+          generated++;
+        else complete = false;
       }
       if (users.length < USER_PAGE_SIZE) break;
       cursor = users[users.length - 1].id;
@@ -343,22 +405,29 @@ export class NotificationsSchedulerService {
             select: { id: true, timezone: true },
           });
     let generated = 0;
+    let complete = batch.length === changed.length;
     for (const user of users) {
-      if (await this.generate(user.id, localDay(now, user.timezone))) {
+      if (await this.generate(user.id, now, resolveTimeZone(user.timezone)))
         generated++;
+      else {
+        this.changes.mark(user.id);
+        complete = false;
       }
     }
-    return {
-      generated,
-      complete: batch.length === changed.length,
-      nextMidnight: Infinity,
-    };
+    return { generated, complete, nextMidnight: Infinity };
   }
 
-  private async generate(userId: string, day: string): Promise<boolean> {
+  private async generate(
+    userId: string,
+    now: Date,
+    timeZone: string,
+    checkpoint: Date | null = null,
+  ): Promise<boolean> {
     try {
-      await this.gradeService.getOrCreateTodayEvents(userId, day);
-      this.generatedDay.set(userId, day);
+      const days = catchUpDays(now, timeZone, checkpoint);
+      for (const day of days)
+        await this.gradeService.getOrCreateTodayEvents(userId, day);
+      this.generatedDay.set(userId, localDay(now, timeZone));
       return true;
     } catch (error) {
       this.logger.warn(
@@ -403,7 +472,7 @@ export class NotificationsSchedulerService {
   /** Prochain rappel à donner déjà connu. */
   private async nextDueAt(now: Date): Promise<Date | null> {
     const open = { status: 'pending', notifiedAt: null };
-    const [scheduled, snoozed] = await Promise.all([
+    const [scheduled, snoozed, leased] = await Promise.all([
       this.prisma.notificationEvent.findFirst({
         where: { ...open, snoozedUntil: null, scheduledAt: { gt: now } },
         orderBy: { scheduledAt: 'asc' },
@@ -414,10 +483,17 @@ export class NotificationsSchedulerService {
         orderBy: { snoozedUntil: 'asc' },
         select: { snoozedUntil: true },
       }),
+      this.prisma.notificationEvent.findFirst({
+        where: { status: 'pending', dispatchLeaseUntil: { gt: now } },
+        orderBy: { dispatchLeaseUntil: 'asc' },
+        select: { dispatchLeaseUntil: true },
+      }),
     ]);
-    const instants = [scheduled?.scheduledAt, snoozed?.snoozedUntil].flatMap(
-      (d) => (d ? [d.getTime()] : []),
-    );
+    const instants = [
+      scheduled?.scheduledAt,
+      snoozed?.snoozedUntil,
+      leased?.dispatchLeaseUntil,
+    ].flatMap((d) => (d ? [d.getTime()] : []));
     return instants.length > 0 ? new Date(Math.min(...instants)) : null;
   }
 
@@ -526,6 +602,24 @@ export class NotificationsSchedulerService {
         Math.max(last.get(key(r)) ?? 0, r.event.scheduledAt.getTime()),
       );
     }
+    const lateKeys = toSend.filter((r) => r.late && r.event.sourceKey);
+    if (lateKeys.length) {
+      const settled = await tx.notificationEvent.findMany({
+        where: {
+          userId: { in: [...new Set(lateKeys.map((r) => r.event.userId))] },
+          sourceKey: {
+            in: [...new Set(lateKeys.flatMap((r) => r.event.sourceKey ?? []))],
+          },
+          status: { in: ['done', 'skipped', 'dismissed'] },
+          scheduledAt: { gt: since, lte: now },
+        },
+        select: { userId: true, sourceKey: true, scheduledAt: true },
+      });
+      for (const row of settled) {
+        const k = `${row.userId}|${row.sourceKey}`;
+        last.set(k, Math.max(last.get(k) ?? 0, row.scheduledAt.getTime()));
+      }
+    }
     const due = toSend.filter((r) => {
       const superseded =
         r.late && r.event.scheduledAt.getTime() < (last.get(key(r)) ?? 0);
@@ -547,16 +641,18 @@ export class NotificationsSchedulerService {
       });
     }
     if (due.length === 0) return { ready: [], waitUntil };
+    if (due.length > MAX_DISPATCH_PER_RUN) wait(now);
+    const batch = due.slice(0, MAX_DISPATCH_PER_RUN);
 
     const rows = await tx.$queryRaw<{ id: string }[]>(
       Prisma.sql`UPDATE "NotificationEvent"
-                 SET "notifiedAt" = ${now.toISOString()}::timestamptz, "updatedAt" = CURRENT_TIMESTAMP
-                 WHERE "id" IN (${Prisma.join(due.map((r) => r.event.id))})
+                 SET "notifiedAt" = ${now.toISOString()}::timestamptz, "dispatchLeaseUntil" = ${new Date(now.getTime() + REMINDER_LEASE_MS).toISOString()}::timestamptz, "updatedAt" = CURRENT_TIMESTAMP
+                 WHERE "id" IN (${Prisma.join(batch.map((r) => r.event.id))})
                    AND "notifiedAt" IS NULL AND "status" = 'pending'
                  RETURNING "id"`,
     );
     const claimed = new Set(rows.map((r) => r.id));
-    return { ready: due.filter((r) => claimed.has(r.event.id)), waitUntil };
+    return { ready: batch.filter((r) => claimed.has(r.event.id)), waitUntil };
   }
 
   /** Vaccins d'une page : dernières injections, et échéances déjà cochées. */
@@ -625,7 +721,9 @@ export class NotificationsSchedulerService {
     await this.inBatches(
       this.pushMessages(ready.filter((r) => channelOf(r) !== 'email')),
       async (message) => {
-        const outcome = await this.push(message, nativeDeadline, now);
+        const outcome = await this.push(message, nativeDeadline, now).catch(
+          () => 'failed' as const,
+        );
         if (outcome === 'reached' || outcome === 'partial') result.pushed++;
         message.reminders.forEach((r) => outcomes.set(r.event.id, outcome));
       },
@@ -652,7 +750,9 @@ export class NotificationsSchedulerService {
     await this.inBatches(
       [...byUser].map(([userId, reminders]) => ({ userId, reminders })),
       async (message) => {
-        const outcome = await this.email(message, now);
+        const outcome = await this.email(message, now).catch(
+          () => 'failed' as const,
+        );
         if (outcome === 'sent') result.emailed++;
         if (outcome === 'failed') {
           message.reminders.forEach((r) => emailFailed.add(r.event.id));
@@ -663,31 +763,43 @@ export class NotificationsSchedulerService {
     for (const r of ready) {
       const { id, deliveryVersion } = r.event;
       const push = outcomes.get(id);
-      if (push !== 'failed' && push !== 'partial' && !emailFailed.has(id)) {
-        continue;
-      }
-      result.failed++;
-      const { attempts } = attemptsOf(r.event);
-      if (lastTry(r)) {
-        this.logger.warn(
-          `Rappel ${id} abandonné après ${attempts + 1} essais.`,
-        );
-        continue;
-      }
-      // On libère la réservation (si elle est toujours la nôtre) pour un nouvel essai.
+      const failed =
+        (channelOf(r) !== 'email' && push === undefined) ||
+        push === 'failed' ||
+        push === 'partial' ||
+        emailFailed.has(id);
+      const where = {
+        id,
+        notifiedAt: now,
+        deliveryVersion,
+        dispatchLeaseUntil: new Date(now.getTime() + REMINDER_LEASE_MS),
+      };
       try {
+        if (!failed || lastTry(r)) {
+          if (failed) {
+            result.failed++;
+            this.logger.warn(
+              `Rappel ${id} abandonné après ${attemptsOf(r.event).attempts + 1} essais.`,
+            );
+          }
+          await this.prisma.notificationEvent.updateMany({
+            where,
+            data: { dispatchLeaseUntil: null },
+          });
+          continue;
+        }
+        result.failed++;
         const retryAt = await this.deliveries.recordFailure(
           { eventId: id, version: deliveryVersion },
-          attempts,
+          attemptsOf(r.event).attempts,
           now,
         );
         await this.prisma.notificationEvent.updateMany({
-          where: { id, notifiedAt: now },
-          data: { notifiedAt: null },
+          where,
+          data: { notifiedAt: null, dispatchLeaseUntil: null },
         });
-        if (!result.retryAt || retryAt < result.retryAt) {
+        if (!result.retryAt || retryAt < result.retryAt)
           result.retryAt = retryAt;
-        }
       } catch (error) {
         this.logger.warn(
           `Libération du rappel ${id} impossible : ${errorText(error)}`,

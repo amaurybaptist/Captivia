@@ -2,6 +2,8 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { readAutomationConfig } from '../automation/automation.config';
+import { dailyMaintenanceWindow } from './maintenance-schedule';
 import { CommunityAlertsService } from '../community/community-alerts.service';
 import { NOTIFICATION_RETRY_DAYS } from '../community/community.constants';
 import { CommunityMediaService } from '../community/media/community-media.service';
@@ -49,6 +51,7 @@ export interface MaintenanceCounts {
   communityUploadAttempts: number;
   /** Quiz : parties classées abandonnées ou qui ne comptent plus au classement. */
   careShares: number;
+  vaccinationVisits: number;
   quizRuns: number;
 }
 
@@ -86,6 +89,7 @@ const EMPTY_COUNTS: MaintenanceCounts = {
   communityHandleHolds: 0,
   communityUploadAttempts: 0,
   careShares: 0,
+  vaccinationVisits: 0,
   quizRuns: 0,
 };
 
@@ -126,6 +130,7 @@ const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
 @Injectable()
 export class MaintenanceService {
   private readonly logger = new Logger(MaintenanceService.name);
+  private static readonly DAILY_LEASE_MS = 15 * 60_000;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -147,7 +152,10 @@ export class MaintenanceService {
   async handleCron(): Promise<void> {
     if (!this.enabled) return;
     try {
-      const res = await this.runOnce();
+      const res = readAutomationConfig()
+        ? (await this.runDailyOnce()).result
+        : await this.runOnce();
+      if (!res) return;
       if (!res.locked) {
         this.logger.log(
           'Maintenance : verrou détenu par une autre instance, exécution ignorée.',
@@ -166,7 +174,7 @@ export class MaintenanceService {
           `${d.communityMessageReports} signalement(s) de message, ${d.communityConversations} conversation(s), ${d.communityNotifications} ligne(s) d'activité, ` +
           `${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
           `${d.communityUploadAttempts} tentative(s) de téléversement, ` +
-          `${d.careShares} lien(s) de garde, ` +
+          `${d.careShares} lien(s) de garde, ${d.vaccinationVisits} lien(s) de visite, ` +
           `${d.quizRuns} partie(s) de quiz supprimé(s) ; ` +
           `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s), ` +
           `${res.operatorReminders} rappel(s) aux opérateurs en ${res.durationMs} ms ; ` +
@@ -176,6 +184,78 @@ export class MaintenanceService {
       this.logger.error(
         `Maintenance en échec : ${error instanceof Error ? error.message : 'erreur inconnue'}`,
       );
+    }
+  }
+
+  /**
+   * Rattrape la dernière maintenance prévue après une veille, au plus une fois par
+   * échéance UTC. Réservation durable, même si Render redémarre entre deux appels.
+   * Le cron local et le réveil externe partagent la même réservation ; les
+   * opérations métier existantes conservent leurs vérifications idempotentes.
+   */
+  async runDailyOnce(now: Date = new Date()): Promise<{
+    nextWakeAt: Date;
+    result?: MaintenanceResult;
+  }> {
+    const { due, next } = dailyMaintenanceWindow(now);
+    const lease = new Date(now.getTime() + MaintenanceService.DAILY_LEASE_MS);
+    const name = 'maintenance';
+    const rows = await this.prisma.$queryRaw<{ name: string }[]>`
+      INSERT INTO "AutomationJobState" ("name", "lastCompletedAt", "leaseUntil")
+      VALUES (${name}, NULL, ${lease})
+      ON CONFLICT ("name") DO UPDATE SET "leaseUntil" = EXCLUDED."leaseUntil"
+      WHERE
+        ("AutomationJobState"."lastCompletedAt" IS NULL
+          OR "AutomationJobState"."lastCompletedAt" < ${due})
+        AND ("AutomationJobState"."leaseUntil" IS NULL
+          OR "AutomationJobState"."leaseUntil" <= ${now})
+      RETURNING "name"
+    `;
+    if (!rows.length) {
+      const current = await this.prisma.$queryRaw<
+        { lastCompletedAt: Date | null; leaseUntil: Date | null }[]
+      >`
+        SELECT "lastCompletedAt", "leaseUntil" FROM "AutomationJobState"
+        WHERE "name" = ${name}
+      `;
+      if (current[0]?.lastCompletedAt && current[0].lastCompletedAt >= due) {
+        return { nextWakeAt: next };
+      }
+      return {
+        nextWakeAt: new Date(
+          Math.max(
+            now.getTime() + 60_000,
+            current[0]?.leaseUntil?.getTime() ?? 0,
+          ),
+        ),
+      };
+    }
+    try {
+      const result = await this.runOnce(now);
+      if (!result.locked) {
+        await this.prisma.$executeRaw`
+          UPDATE "AutomationJobState" SET "leaseUntil" = NULL
+          WHERE "name" = ${name} AND "leaseUntil" = ${lease}
+        `;
+        return { nextWakeAt: new Date(now.getTime() + 60_000) };
+      }
+      // Inscrit l'échéance réellement exécutée (et non l'heure de fin). Si
+      // l'exécution chevauche 03:41, elle ne valide pas le nouveau jour.
+      await this.prisma.$executeRaw`
+        UPDATE "AutomationJobState"
+        SET "lastCompletedAt" = ${due}, "leaseUntil" = NULL
+        WHERE "name" = ${name} AND "leaseUntil" = ${lease}
+      `;
+      this.logger.log(
+        'Maintenance quotidienne confirmée pour son échéance UTC.',
+      );
+      return { nextWakeAt: next, result };
+    } catch (error) {
+      await this.prisma.$executeRaw`
+        UPDATE "AutomationJobState" SET "leaseUntil" = NULL
+        WHERE "name" = ${name} AND "leaseUntil" = ${lease}
+      `;
+      throw error;
     }
   }
 
@@ -271,6 +351,12 @@ export class MaintenanceService {
             Prisma.sql`"CareShare"`,
             Prisma.sql`"endsAt" < ${cutoffs.careSharesBefore}`,
           ),
+          vaccinationVisits: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"VaccinationVisit"`,
+            Prisma.sql`"expiresAt" < ${now}`,
+            Prisma.sql`"animalId"`,
+          ),
           quizRuns: await this.deleteInBatches(
             tx,
             Prisma.sql`"QuizRun"`,
@@ -336,14 +422,16 @@ export class MaintenanceService {
   }
 
   /**
-   * `DELETE … WHERE id IN (SELECT id … LIMIT n)` répété jusqu'à épuisement ou jusqu'à la borne
-   * par exécution. `table` et `where` sont des fragments construits dans ce fichier uniquement
+   * `DELETE … WHERE key IN (SELECT key … LIMIT n)` répété jusqu'à épuisement ou jusqu'à la borne
+   * par exécution. La clé primaire vaut id sauf VaccinationVisit (animalId).
+   * `table`, `where` et `key` sont des fragments construits dans ce fichier uniquement
    * (aucune entrée utilisateur) ; les dates sont passées en paramètres liés.
    */
   private async deleteInBatches(
     tx: Tx,
     table: Prisma.Sql,
     where: Prisma.Sql,
+    key: Prisma.Sql = Prisma.sql`"id"`,
   ): Promise<number> {
     let total = 0;
     while (total < MAINTENANCE_MAX_PER_TABLE) {
@@ -352,7 +440,7 @@ export class MaintenanceService {
         MAINTENANCE_MAX_PER_TABLE - total,
       );
       const count = await tx.$executeRaw(
-        Prisma.sql`DELETE FROM ${table} WHERE "id" IN (SELECT "id" FROM ${table} WHERE ${where} LIMIT ${limit})`,
+        Prisma.sql`DELETE FROM ${table} WHERE ${key} IN (SELECT ${key} FROM ${table} WHERE ${where} LIMIT ${limit})`,
       );
       total += count;
       if (count < limit) break;

@@ -80,6 +80,20 @@ it('une page de l’app déjà ouverte se relit sans réseau, avec ses scripts e
   expect(await (await sw.get(`${ORIGIN}/_next/static/chunks/app.js`))!.text()).toBe('js');
 });
 
+it('le symbole de marque reste disponible hors ligne dans les deux tailles', async () => {
+  const sw = load();
+  online(sw);
+  await sw.navigate('/agenda');
+  await sw.settle();
+  offline(sw);
+  for (const logo of ['captivia-mark.svg', 'captivia-mark-small.svg']) {
+    const response = await sw.get(`${ORIGIN}/brand/${logo}`);
+    expect(response).toBeDefined();
+    expect((await response!)?.ok).toBe(true);
+  }
+  await sw.settle();
+});
+
 it('les trois jeux, dont le jeu des habitats, qui ne demande rien au serveur, est gardé ; l’accueil du quiz non', async () => {
   const sw = load();
   online(sw);

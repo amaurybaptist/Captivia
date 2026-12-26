@@ -201,12 +201,32 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 - **Base légale** : exécution du contrat, si la personne choisit d'y jouer (compte requis).
 - **Conservation** : §4 ; tout part avec le compte ; inclus dans l'export.
 
+### Visite vétérinaire — extension du carnet de santé
+
+- Finalité : autoriser explicitement un tiers en consultation à ajouter une vaccination sans compte professionnel.
+- Données : empreinte SHA-256 du lien temporaire, animal concerné, expiration (30 min) ; nom déclaré du praticien, code-barres, photo d'étiquette JPEG réencodée localement sans métadonnées, date de saisie par lien, lot et dates. Le lien ne vérifie pas l'identité professionnelle.
+- Accès : propriétaire authentifié ; le lien ne révèle que le prénom de l'animal et permet une seule saisie. Révocation par le propriétaire, expiration ou consommation atomique ; purge quotidienne des liens expirés. Les informations du vaccin restent privées et suivent la conservation du carnet (suppression avec la vaccination, l'animal ou le compte).
+- OCR Tesseract et lecteur ZBar auto-hébergés sur l'API : image réencodée, fichier temporaire supprimé après lecture ; aucun service OCR externe. Le lot proposé est à confirmer.
+- Registre professionnel : nom, adresse individuelle, pays, numéro d'inscription, référence du contrôle manuel, opérateur, dates de vérification/expiration/révocation et dernier usage. Base légale à valider avant ouverture et informer les professionnels. Le code e-mail est haché, valable 10 minutes, stocké dans le lien de visite, purgé avec celui-ci. Le prestataire SMTP existant transmet le code sans données sur l'animal. La vaccination conserve nom, numéro, pays et date de validation, sans e-mail du professionnel ; toute modification propriétaire retire le statut. Registre réexaminé annuellement ; suppression d'une fiche retirée sur demande selon les obligations de conservation à valider juridiquement. Le passeport officiel demeure distinct.
+
+### Reprise des notifications après un arrêt
+
+Confirmations génériques de visite, sans diagnostic ni acte dans le message.
+`ClinicalVisitNotice` : identifiants compte/animal/notification, date et état des tentatives ;
+`ClinicalVisitDelivery` : canal technique par appareil et heure d'acceptation. Suppression à la
+confirmation ou à l'épuisement des essais, expiration après 26 h au prochain passage ; cascade
+animal/compte. Données encore en attente exportées dans `clinicalVisitNotices` ; aucune adresse
+stockée dans la file. Réservation récupérée à expiration, livraison au moins une fois ; doublon
+possible si le fournisseur accepte juste avant un arrêt. Planificateur extérieur facultatif
+Cloudflare : uniquement une échéance UTC et état technique de l'alarme, sans compte, e-mail,
+identifiant de soin ni accès à la base ; traitement à activer après revue du sous-traitant.
+
 ### T18 — Données gardées sur l'appareil
 
 - **Finalité** : rester connecté, lire son carnet sans réseau, retrouver ses choix et ses brouillons.
-- **Données** : jetons de session et copie du profil ; base IndexedDB `captivia-offline` (carnets et soins, 30 jours au plus) ; pages publiques déjà ouvertes (Cache Storage) ; clés `captivia.*` et `captivia:*` (réglages, brouillons, jeux, liste de contrôle, adresse du flux d'agenda) ; app mobile : rappels programmés et photo en attente d'enregistrement.
+- **Données** : jetons de session et copie du profil ; base IndexedDB `captivia-offline` (carnets et soins, 30 jours au plus) ; pages publiques déjà ouvertes (Cache Storage) ; clés `captivia.*` et `captivia:*` (réglages, brouillons, jeux, liste de contrôle, adresse du flux d'agenda, identifiant du cabinet vétérinaire choisi ; la recherche de localité se fait dans les données locales) ; app mobile : rappels programmés et photo en attente d'enregistrement.
 - **Conservation** : tout ce qui est personnel est effacé à la déconnexion et au changement de compte (`frontend/src/lib/device-data.ts`) ; restent le thème, la langue de l'app et l'invitation à installer. La liste est dans la politique de confidentialité, § « Cookies et stockage local ».
-- **Destinataires** : aucun. Une personne qui utilise le même appareil sans que la session soit fermée voit ces données, comme le reste du compte.
+- **Destinataires** : aucun pour le choix du vétérinaire et les recherches dans sa page ; si l’utilisateur clique sur un lien cartographique externe, la localité recherchée est transmise au fournisseur de la carte. La loupe globale ouvre la page avec une localité dans l’URL, donc les journaux techniques habituels peuvent la contenir. Une personne qui utilise le même appareil sans que la session soit fermée voit ces données, comme le reste du compte.
 
 ## 3. Sous-traitants et destinataires
 

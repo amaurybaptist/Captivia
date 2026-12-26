@@ -141,13 +141,13 @@ describe('carnet imprimable', () => {
     expect(within(vaccines).getByText('28 mars 2027')).toBeInTheDocument();
     expect(within(vaccines).queryByText('1 avr. 2026')).not.toBeInTheDocument();
 
-    // Traitements : ceux en cours, puis ceux des douze derniers mois ; les plus anciens restent sur la fiche.
+    // Traitements : ceux en cours, puis tout l’historique des traitements commencés.
     const treatments = screen.getByRole('heading', { name: 'carnetPrint.currentTreatments' }).closest('section')!;
     expect(within(treatments).getByText('Metacam')).toBeInTheDocument();
     expect(within(treatments).getByText('Vitamines')).toBeInTheDocument();
     expect(within(treatments).getByText('0.2 ml')).toBeInTheDocument();
-    expect(within(treatments).queryByText('Antibiotique ancien')).not.toBeInTheDocument();
     expect(within(treatments).getByRole('heading', { name: 'carnetPrint.pastTreatments' })).toBeInTheDocument();
+    expect(within(within(treatments).getAllByRole('table')[1]).getByText('Antibiotique ancien')).toBeInTheDocument();
     expect(within(within(treatments).getAllByRole('table')[1]).getByText('Traitement arrêté')).toBeInTheDocument();
 
     // Historique de santé
@@ -209,11 +209,12 @@ describe('carnet imprimable', () => {
     getCarnetExport.mockResolvedValue({
       ...carnet,
       animal: { ...carnet.animal, archivedAt: '2026-10-01T09:00:00.000Z', archiveReason: 'deceased' },
-      sections: { ...carnet.sections, medications: [planned] },
+      sections: { ...carnet.sections, medications: [planned, never] },
     });
     render(<CarnetPrintPage />);
     const row = (await screen.findByText('Metacam')).closest('tr')!;
     expect(row).not.toHaveTextContent(/31/);
+    expect(screen.queryByText('Jamais commencé')).not.toBeInTheDocument();
     cleanup();
 
     getCarnetExport.mockResolvedValue({

@@ -41,6 +41,11 @@ const routine = {
 };
 const medication = {
   ...base,
+  visitSubmittedAt: null,
+  professionalVerifiedAt: null,
+  professionalNumber: null,
+  professionalCountry: null,
+  professionalName: null,
   id: 'm1',
   name: 'M',
   dose: '1',
@@ -56,6 +61,11 @@ const medication = {
 };
 const appointment = {
   ...base,
+  visitSubmittedAt: null,
+  professionalVerifiedAt: null,
+  professionalNumber: null,
+  professionalCountry: null,
+  professionalName: null,
   id: 'p1',
   vetName: 'Dr M',
   reason: null,
@@ -71,6 +81,12 @@ const vaccination = {
   name: 'Rage',
   vetName: null,
   batchNumber: null,
+  barcode: null,
+  labelPhoto: null,
+  visitSubmittedAt: null,
+  professionalVerifiedAt: null,
+  professionalNumber: null,
+  professionalCountry: null,
   date: CREATED,
   nextDueDate: new Date('2031-03-17T00:00:00Z'),
 };

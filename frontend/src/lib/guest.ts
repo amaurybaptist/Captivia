@@ -30,7 +30,7 @@ export interface SessionUser {
   timezone?: string | null;
   termsOutdated?: boolean;
   guestRetentionDays?: number;
-  role?: string;
+  role?: 'USER' | 'OPERATOR';
   createdAt?: string;
 }
 

@@ -36,17 +36,19 @@ describe('AppShell', () => {
   });
   const hrefs = (nav: HTMLElement) => within(nav).getAllByRole('link').map((link) => link.getAttribute('href'));
 
-  it('connecté : menu et loupe restent dans la barre haute et le rail', () => {
+  it('connecté : compte, menu, thème et loupe restent accessibles dans la barre haute', () => {
     mockedAuth.mockReturnValue({ user: { email: 'smoke@captivia.test' }, isLoading: false, logout });
     render(<AppShell>…</AppShell>);
     const banner = screen.getByRole('banner');
+    expect(within(banner).getByRole('link', { name: 'nav.account' })).toHaveAttribute('href', '/parametres');
+    expect(within(banner).getByRole('button', { name: 'settings.themeTitle' })).toBeInTheDocument();
     expect(within(banner).getByRole('button', { name: 'home.openMenu' })).toBeInTheDocument();
     expect(within(banner).getByRole('button', { name: 'nav.quick.search' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'home.openMenu' })).toHaveLength(2);
     expect(screen.getAllByRole('button', { name: 'nav.quick.search' })).toHaveLength(2);
   });
 
-  it('communauté fermée : le Magasin prend sa place parmi les 5 onglets ; le rail montre tout', () => {
+  it('communauté fermée : cinq emplacements stables, Compte en haut et Communauté annoncée', () => {
     mockedAuth.mockReturnValue({ user: { email: 'smoke@captivia.test' }, isLoading: false, logout });
     render(
       <AppShell>
@@ -54,22 +56,34 @@ describe('AppShell', () => {
       </AppShell>,
     );
     const { rail, tabbar } = railAndTabs();
-    expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/parametres']);
-    // Communauté : « bientôt » dans le rail tant que l'API n'a pas confirmé le volet (src/lib/community.ts).
+    expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin']);
+    expect(within(tabbar).getAllByRole('listitem')).toHaveLength(5);
+    expect(within(tabbar).getByText('nav.community').parentElement).toHaveAttribute('aria-disabled', 'true');
+    expect(within(tabbar).getByText('nav.soon')).toBeInTheDocument();
+    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'nav.account' })).toHaveAttribute('href', '/parametres');
+    // Communauté : « bientôt » dans le rail tant que l'API n'a pas confirmé le volet.
     expect(within(rail).getAllByRole('listitem')).toHaveLength(APP_DESTINATIONS.length);
-    expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/parametres']);
+    expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/veterinaires', '/magasin', '/parametres']);
     expect(within(rail).getByRole('link', { name: 'nav.today' })).toHaveAttribute('href', '/mes-animaux');
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
     expect(within(screen.getByRole('main')).getByRole('heading', { name: 'Agenda' })).toBeInTheDocument();
   });
 
-  it('communauté ouverte : elle reprend son onglet, toujours 5, et le Magasin reste dans le rail', () => {
+  it('communauté ouverte : accès en bas sans déplacer le Magasin', () => {
     mockAvailability = 'available';
     mockedAuth.mockReturnValue({ user: { email: 'smoke@captivia.test' }, isLoading: false, logout });
     render(<AppShell>…</AppShell>);
     const { rail, tabbar } = railAndTabs();
-    expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/communaute', '/parametres']);
-    expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/communaute', '/parametres']);
+    expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/communaute']);
+    expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/veterinaires', '/magasin', '/communaute', '/parametres']);
+  });
+
+  it('/veterinaires : destination active du rail, sans retirer les cinq onglets mobiles', () => {
+    mockedAuth.mockReturnValue({ user: { email: 'a@b.c' }, isLoading: false, logout });
+    (usePathname as jest.Mock).mockReturnValue('/veterinaires');
+    render(<AppShell>…</AppShell>);
+    expect(screen.getByRole('link', { name: 'nav.vets', current: 'page' })).toHaveAttribute('href', '/veterinaires');
+    expect(within(railAndTabs().tabbar).getAllByRole('listitem')).toHaveLength(5);
   });
 
   it('/magasin : son onglet est actif', () => {
@@ -93,6 +107,8 @@ describe('AppShell', () => {
     render(<AppShell>…</AppShell>);
     const hrefs = screen.getAllByRole('link', { current: 'page' }).map((link) => link.getAttribute('href'));
     expect(new Set(hrefs)).toEqual(new Set(['/parametres']));
+    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'nav.account', current: 'page' })).toHaveAttribute('href', '/parametres');
+    expect(within(railAndTabs().tabbar).queryByRole('link', { name: 'nav.account' })).not.toBeInTheDocument();
   });
 
   it('le logo ouvre « Aujourd’hui », pas la page d’accueil commerciale', () => {
@@ -103,13 +119,14 @@ describe('AppShell', () => {
     brands.forEach((brand) => expect(brand).toHaveAttribute('href', '/mes-animaux'));
   });
 
-  it('visiteur sans session : la communauté n’est pas sondée, le rail mène à la page qui l’explique, l’onglet revient au Magasin', () => {
+  it('visiteur sans session : aucun sondage, accès à la page de présentation depuis le rail et l’onglet', () => {
     mockedAuth.mockReturnValue({ user: null, isLoading: false, logout });
     render(<AppShell>…</AppShell>);
     expect(mockCommunity).toHaveBeenCalledWith(false);
     const { rail, tabbar } = railAndTabs();
     expect(hrefs(rail)).toContain('/communaute');
-    expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/parametres']);
+    expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/communaute']);
+    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'nav.account' })).toHaveAttribute('href', '/parametres');
   });
 
   it('Communauté fermée : « bientôt », désactivée, sans lien mort', () => {
@@ -122,6 +139,7 @@ describe('AppShell', () => {
     expect(community).toHaveAttribute('aria-disabled', 'true');
     expect(community).toHaveTextContent('nav.soon');
     expect(screen.queryByRole('link', { name: /nav\.community/ })).not.toBeInTheDocument();
+    expect(within(railAndTabs().tabbar).getByText('nav.community').parentElement).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('destination active marquée aria-current (onglet et rail)', () => {

@@ -689,6 +689,7 @@ export class GradeService {
       where: { id: ev.id },
       data: {
         status,
+        dispatchLeaseUntil: null,
         pointsAwarded: points,
         // Un geste annulé après l'heure ne fait pas resonner un rappel déjà passé.
         ...(status === 'pending' &&
@@ -847,6 +848,7 @@ export class GradeService {
       data: {
         snoozedUntil: new Date(base + delay * 60_000),
         deliveryVersion: { increment: 1 },
+        dispatchLeaseUntil: null,
         notifiedAt: null,
       },
     });
@@ -867,6 +869,7 @@ export class GradeService {
       data: {
         snoozedUntil: null,
         deliveryVersion: { increment: 1 },
+        dispatchLeaseUntil: null,
         notifiedAt: ev.scheduledAt.getTime() <= now.getTime() ? now : null,
       },
     });

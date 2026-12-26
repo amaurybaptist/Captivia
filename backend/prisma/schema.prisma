@@ -64,6 +64,7 @@ model User {
   deviceTokens            DeviceToken[]
   notificationPreferences NotificationPreference[]
   notificationEvents      NotificationEvent[]
+  clinicalVisitNotices ClinicalVisitNotice[]
   passwordResetTokens     PasswordResetToken[]
   refreshTokens           RefreshToken[]
   emailVerificationTokens EmailVerificationToken[]
@@ -278,9 +279,11 @@ model Animal {
   medications        Medication[]
   vetAppointments    VetAppointment[]
   measurements       AnimalMeasurement[]
+  vaccinationVisit   VaccinationVisit?
   vaccinations       Vaccination[]
   breedingRecords    BreedingRecord[]
   notificationEvents NotificationEvent[]
+  clinicalVisitNotices ClinicalVisitNotice[]
   /// Publications communautaires qui montrent cet animal (choix explicite de l'auteur ; seuls le
   /// nom et l'espèce sont exposés, jamais le carnet de santé).
   communityPosts     CommunityPost[]
@@ -307,13 +310,19 @@ model Animal {
 model AnimalHealthRecord {
   id        String   @id @default(uuid())
   animalId  String
-  type      String   // vaccine | surgery | specific_food | medical_history — CHECK SQL "AnimalHealthRecord_type_check" (W1-09)
+  type      String   // vaccine | surgery | specific_food | medical_history | analysis | document — CHECK SQL "AnimalHealthRecord_type_check" (W1-09)
   title     String   // ex. "Vaccin rage", "Stérilisation"
   date      DateTime @db.Timestamptz(3) // date de l'événement
   notes     String?  // description libre
   details   Json?    // infos complémentaires (vétérinaire, prochain rappel, etc.)
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
+  professionalName String?
 
   animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
 
@@ -361,6 +370,12 @@ model Medication {
   updatedAt     DateTime  @updatedAt @db.Timestamptz(3)
 
   // Relations
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
+  professionalName String?
+
   animal             Animal               @relation(fields: [animalId], references: [id], onDelete: Cascade)
   notificationEvents NotificationEvent[]
 
@@ -384,6 +399,12 @@ model VetAppointment {
   updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
 
   // Relations
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
+  professionalName String?
+
   animal             Animal               @relation(fields: [animalId], references: [id], onDelete: Cascade)
   notificationEvents NotificationEvent[]
 
@@ -403,6 +424,12 @@ model AnimalMeasurement {
   updatedAt  DateTime @updatedAt @db.Timestamptz(3)
 
   // Relations
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
+  professionalName String?
+
   animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
 
   @@index([animalId])
@@ -417,6 +444,12 @@ model Vaccination {
   date        DateTime  @db.Timestamptz(3) // date du vaccin
   nextDueDate DateTime? @db.Timestamptz(3) // date du prochain rappel (génère un événement de rappel)
   batchNumber String?   // n° de lot
+  barcode     String?
+  labelPhoto  String?
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
   vetName     String?   // vétérinaire ayant administré
   notes       String?
   createdAt   DateTime  @default(now()) @db.Timestamptz(3)
@@ -427,6 +460,39 @@ model Vaccination {
   notificationEvents NotificationEvent[]
 
   @@index([animalId])
+}
+
+/// Lien temporaire à usage unique, une consultation ouverte par animal.
+model VaccinationVisit {
+  animalId  String @id
+  tokenHash String @unique
+  expiresAt DateTime @db.Timestamptz(3)
+  professionalId String?
+  challengeHash String?
+  challengeExpiresAt DateTime? @db.Timestamptz(3)
+  challengeSentAt DateTime? @db.Timestamptz(3)
+  challengeAttempts Int @default(0)
+  professional VerifiedVeterinarian? @relation(fields: [professionalId], references: [id], onDelete: SetNull)
+  animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+/// Inscription et adresse individuelle contrôlées par un opérateur avant activation.
+model VerifiedVeterinarian {
+  id String @id @default(uuid())
+  email String @unique
+  fullName String
+  country String
+  registrationNumber String
+  registryReference String
+  verifiedBy String
+  verifiedAt DateTime @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  lastCodeSentAt DateTime? @db.Timestamptz(3)
+  lastUsedAt DateTime? @db.Timestamptz(3)
+  visits VaccinationVisit[]
+  @@unique([country, registrationNumber])
 }
 
 // Module D — Modèles de routines par défaut par espèce (proposés à la création d'un animal)
@@ -563,6 +629,7 @@ model NotificationEvent {
   sourceKey      String?
   /// W3-02 — posé atomiquement par le scheduler quand le rappel a été envoyé (anti-doublon).
   notifiedAt     DateTime? @db.Timestamptz(3)
+  dispatchLeaseUntil DateTime? @db.Timestamptz(3)
   createdAt      DateTime @default(now()) @db.Timestamptz(3)
   updatedAt      DateTime @updatedAt @db.Timestamptz(3)
 
@@ -583,6 +650,7 @@ model NotificationEvent {
   @@index([vaccinationId])
   @@index([animalId])
   @@index([userId, status, scheduledAt])
+  @@index([dispatchLeaseUntil])
   @@unique([userId, sourceKey, scheduledAt])
   occurrenceKey  String?  @unique
   /// Index partiel SQL "NotificationEvent_snoozedUntil_partial_idx" (Prisma ne sait pas le décrire).
@@ -1553,4 +1621,39 @@ model CommunityMessageReport {
   @@index([senderId])
   @@index([messageId])
   @@index([decisionId])
+}
+
+model ClinicalVisitNotice {
+  id            String                  @id @default(uuid())
+  userId        String
+  animalId      String
+  createdAt     DateTime                @default(now()) @db.Timestamptz(3)
+  attempts      Int                     @default(0)
+  nextAttemptAt DateTime                @default(now()) @db.Timestamptz(3)
+  leaseUntil    DateTime?               @db.Timestamptz(3)
+  user          User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animal        Animal                  @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  deliveries    ClinicalVisitDelivery[]
+
+  @@index([nextAttemptAt])
+  @@index([leaseUntil])
+  @@index([createdAt])
+  @@index([userId])
+  @@index([animalId])
+}
+
+model ClinicalVisitDelivery {
+  id       String              @id @default(uuid())
+  noticeId String
+  channel  String
+  sentAt   DateTime?           @db.Timestamptz(3)
+  notice   ClinicalVisitNotice @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+
+  @@unique([noticeId, channel])
+}
+
+model AutomationJobState {
+  name            String    @id
+  lastCompletedAt DateTime? @db.Timestamptz(3)
+  leaseUntil      DateTime? @db.Timestamptz(3)
 }

@@ -291,6 +291,8 @@ export function sheetTimeline(
   now: Date = new Date(),
   weight: (kg: number) => string = (kg) => `${kg} kg`,
   breedingLabel: (type: BreedingEventType) => string = (type) => type,
+  full = false,
+  height: (cm: number) => string = (cm) => `${cm} cm`,
 ): SheetEvent[] {
   const events: SheetEvent[] = [];
   const statusOf = (date: string, allDay: boolean): CareStatus => {
@@ -304,8 +306,9 @@ export function sheetTimeline(
     if (Number.isNaN(time(a.date))) continue;
     const status: CareStatus = a.status === 'done' ? 'done' : a.status === 'cancelled' ? 'skipped' : statusOf(a.date, false);
     // Un rendez-vous passé resté « prévu » n'est signalé que la semaine qui suit.
-    if (status === 'overdue' && daysFrom(a.date, now) < -7) continue;
-    events.push({ id: `visit-${a.id}`, date: a.date, allDay: false, title: a.vetName, detail: a.reason ?? a.location ?? undefined, status, kind: 'visit' });
+    if (!full && status === 'overdue' && daysFrom(a.date, now) < -7) continue;
+    const dateOnly = a.status === 'done' && !!a.visitSubmittedAt;
+    events.push({ id: `visit-${a.id}`, date: dateOnly ? calendarNoon(a.date) : a.date, allDay: dateOnly, title: a.vetName, detail: a.reason ?? a.location ?? undefined, status, kind: 'visit' });
   }
   const boosters = new Set(currentBoosters(vaccinations).map((v) => v.id));
   for (const v of vaccinations) {
@@ -318,8 +321,10 @@ export function sheetTimeline(
     }
   }
   for (const m of measurements) {
-    if (typeof m.weightKg !== 'number' || Number.isNaN(time(m.measuredAt))) continue;
-    events.push({ id: `weighing-${m.id}`, date: calendarNoon(m.measuredAt), allDay: true, title: weight(m.weightKg), detail: m.notes ?? undefined, status: 'done', kind: 'weighing' });
+    if (Number.isNaN(time(m.measuredAt))) continue;
+    const figures = [typeof m.weightKg === 'number' ? weight(m.weightKg) : null, full && typeof m.heightCm === 'number' ? height(m.heightCm) : null].filter(Boolean);
+    if (!figures.length) continue;
+    events.push({ id: `weighing-${m.id}`, date: calendarNoon(m.measuredAt), allDay: true, title: figures.join(' · '), detail: m.notes ?? undefined, status: 'done', kind: 'weighing' });
   }
   for (const r of healthRecords) {
     if (Number.isNaN(time(r.date))) continue;
@@ -330,7 +335,7 @@ export function sheetTimeline(
     events.push({ id: `breeding-${b.id}`, date: calendarNoon(b.date), allDay: true, title: breedingLabel(b.eventType), detail: b.partnerName ?? undefined, status: 'done', kind: 'breeding' });
   }
   for (const m of medications) {
-    if (!m.active) continue;
+    if (!m.active && !full) continue;
     if (!Number.isNaN(time(m.startDate))) {
       const date = calendarNoon(m.startDate);
       const started = daysFrom(new Date(date), now) <= 0;
@@ -347,5 +352,5 @@ export function sheetTimeline(
   const byDate = (a: SheetEvent, b: SheetEvent) => time(a.date) - time(b.date) || a.id.localeCompare(b.id);
   const ahead = events.filter((e) => e.status === 'planned' || e.status === 'due' || e.status === 'overdue').sort(byDate);
   const behind = events.filter((e) => e.status === 'done' || e.status === 'skipped').sort(byDate);
-  return [...behind.slice(-3), ...ahead.slice(0, 5)].sort(byDate);
+  return full ? events.sort((a, b) => byDate(b, a)) : [...behind.slice(-3), ...ahead.slice(0, 5)].sort(byDate);
 }

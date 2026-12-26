@@ -1,11 +1,13 @@
-# Logo Captivia — PROVISOIRE
+# Logo Captivia — D-15
 
-`captivia-mark.svg` est un logo provisoire : feuille papier sur mousse (`#2F5D46`), pastille ambre, aux couleurs de `docs/DESIGN.md` § 3.1.
-Il doit être remplacé par le logo maître 1024×1024 fourni par le designer (décision D-15, voir `docs/PLAN-PRODUCTION.md`).
+Le propriétaire a retenu la proposition n°14, le 26 décembre 2026 : patte corail, œil de reptile
+turquoise et feuille vert vif, reliés en un signe circulaire. Le motif a été redessiné en SVG
+vectoriel dans `src/components/ui/brand-mark.json` (source de la marque affichée et des icônes).
+Aucun bitmap de la planche de propositions n'est ajouté au dépôt.
 
-Sa géométrie est dans `scripts/brand-mark.mjs`. Après un changement, depuis `frontend/` :
+Depuis `frontend/` :
 
-- `npm run assets:web` régénère ce fichier, le favicon, les icônes du site (`src/app/icon.png`, `src/app/apple-icon.png`, `public/icons/*`) et les manifestes par langue ;
-- `npm run assets:mobile:sources` régénère les sources de l'app (`mobile/assets/`).
+- `npm run assets:web` régénère `captivia-mark.svg` et `captivia-mark-small.svg`, les icônes web, le favicon, le badge et les manifestes ;
+- `npm run assets:mobile:sources` régénère les sources Android/iOS, les ressources Android versionnées et l'icône Play.
 
-`public/badge.png` (silhouette blanche des notifications) ne dépend pas de la couleur.
+Les icônes natives iOS seront générées dans le projet natif au prochain build mobile.

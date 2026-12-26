@@ -13,6 +13,10 @@ export type PushUrgency = 'very-low' | 'low' | 'normal' | 'high';
 export interface PushReminderPayload {
   /** Rappels portés par ce message : suivi des envois par appareil (absent : envoi d'essai). */
   delivery?: { events: DeliveredEvent[]; now: Date };
+  sendChannel?: (
+    channel: string,
+    send: () => Promise<void>,
+  ) => Promise<boolean>;
   title: string;
   body: string;
   icon?: string;
@@ -208,8 +212,9 @@ export class WebPushSender implements PushSender {
             );
           };
           const context = payload.delivery;
-          const sent =
-            context && this.deliveries
+          const sent = payload.sendChannel
+            ? await payload.sendChannel(`push:${sub.id}`, send)
+            : context && this.deliveries
               ? await this.deliveries.send(
                   context.events,
                   `push:${sub.id}`,

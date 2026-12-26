@@ -1,3 +1,4 @@
+import { ClinicalVisitNoticeService } from './clinical-visit-notice.service';
 import { NotificationDeliveryService } from './notification-delivery.service';
 import { Module } from '@nestjs/common';
 import { APP_INTERCEPTOR } from '@nestjs/core';
@@ -27,6 +28,7 @@ import { MailModule } from '../mail/mail.module';
     CareChanges,
     { provide: APP_INTERCEPTOR, useClass: CareChangesInterceptor },
     NotificationDeliveryService,
+    ClinicalVisitNoticeService,
     NotificationsService,
     NotificationsSchedulerService,
     WebPushSender,
@@ -41,6 +43,8 @@ import { MailModule } from '../mail/mail.module';
     NotificationsService,
     NotificationsSchedulerService,
     PushDispatcher,
+    CareChanges,
+    ClinicalVisitNoticeService,
   ],
 })
 export class NotificationsModule {}

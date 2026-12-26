@@ -38,6 +38,7 @@ export interface User {
   isGuest?: boolean;
   locale: string;
   isPremium: boolean;
+  role?: 'USER' | 'OPERATOR';
   /** W2-04 : adresse e-mail vérifiée (absent dans les anciens caches = inconnu). */
   emailVerified?: boolean;
   /** Fuseau IANA enregistré (heure des rappels et des e-mails). */

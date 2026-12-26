@@ -25,7 +25,7 @@ describe('theme preference', () => {
     render(<ThemePreference />);
 
     await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'dark'));
-    expect(screen.getByRole('button', { name: 'themeSystem' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'settings.themeSystem' })).toHaveAttribute('aria-pressed', 'true');
     expect(localStorage.getItem('captivia.theme')).toBeNull();
   });
 
@@ -34,10 +34,10 @@ describe('theme preference', () => {
     render(<ThemePreference />);
     await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'light'));
 
-    fireEvent.click(screen.getByRole('button', { name: 'themeDark' }));
+    fireEvent.click(screen.getByRole('button', { name: 'settings.themeDark' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
     expect(localStorage.getItem('captivia.theme')).toBe('dark');
-    fireEvent.click(screen.getByRole('button', { name: 'themeLight' }));
+    fireEvent.click(screen.getByRole('button', { name: 'settings.themeLight' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'light');
     expect(localStorage.getItem('captivia.theme')).toBe('light');
   });
@@ -45,7 +45,7 @@ describe('theme preference', () => {
   it('the compact header toggle switches and persists the effective theme', async () => {
     mockColorScheme(false);
     render(<ThemeToggle />);
-    const toggle = screen.getByRole('button', { name: 'themeTitle' });
+    const toggle = screen.getByRole('button', { name: 'settings.themeTitle' });
     await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'light'));
     fireEvent.click(toggle);
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
@@ -60,7 +60,7 @@ describe('theme preference', () => {
     localStorage.setItem('captivia.theme', 'dark');
     fireEvent(window, new StorageEvent('storage', { key: 'captivia.theme', newValue: 'dark' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
-    expect(screen.getByRole('button', { name: 'themeDark' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'settings.themeDark' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('the external prepaint bootstrap honors storage or the system before hydration', () => {

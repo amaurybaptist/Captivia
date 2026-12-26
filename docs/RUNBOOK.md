@@ -48,9 +48,41 @@ GitHub coupe les workflows planifiés d'un dépôt public après **60 jours sans
 
 ### 1.5 Offres gratuites : veille et quotas
 
-- **Render Free** : le service s'endort après 15 min sans trafic ; la première requête suivante est lente (30 à 60 s). 750 h d'instance gratuites par mois et par workspace : un ping toutes les 5 min garde l'instance éveillée en permanence, soit environ 744 h/mois (`docs/DEPLOY.md` §8). Suivre la consommation dans le Dashboard Render.
+- **Render Free** : le service s'endort après 15 min sans trafic ; la première requête suivante est lente (30 à 60 s). 750 h d'instance gratuites par mois et par workspace : un ping toutes les 5 min garde l'instance éveillée en permanence, soit environ 744 h/mois (`docs/DEPLOY.md` §8). Suivre la consommation dans le Dashboard Render. Éviter le maintien permanent en activité : il peut épuiser le calcul gratuit Neon ; préférer le réveil externe à l’échéance ci-dessous.
 - **Neon Free** : le calcul se met en veille (scale-to-zero) après 5 min sans connexion ; le réveil prend environ 1 s. Stockage et heures de calcul plafonnés : voir les limites actuelles dans la documentation Neon. Les rappels ne lisent la base que lorsqu'un soin est dû, plus un passage complet toutes les 30 minutes : suivre les heures de calcul dans la console.
 - **GitHub Actions** : minutes gratuites tant que le dépôt est public (`docs/DEPLOY.md` §8).
+
+#### Réveil externe des soins (optionnel)
+
+Le cron Nest ne tourne pas quand Render Free est en veille. Le réveil externe peut être installé
+séparément : une alarme durable (Cloudflare) reçoit uniquement la prochaine échéance UTC en
+millisecondes, puis appelle `POST /internal/automation/tick` avec un Bearer dédié. Le traitement
+des rappels, des préférences et de la maintenance reste dans Captivia ; aucune donnée de compte,
+de soin ni clé de base n'est transmise au planificateur. Le Worker peut relancer un appel en échec.
+
+- Laisser `AUTOMATION_ENABLED=false` tant que le Worker et les secrets n'ont pas été configurés
+  et vérifiés. `AUTOMATION_SECRET` (appel vers Captivia), `SCHEDULER_SECRET` (inscription auprès du
+  Worker) sont deux secrets aléatoires base64url distincts d'au moins 32 caractères ;
+  `SCHEDULER_URL` est l'URL HTTPS exacte terminée par `/schedule`. N'inscrire aucune valeur
+  dans le dépôt, ni dans une query string.
+- À chaque modification de soin et après recalcul des prochaines échéances, l'API transmet le
+  prochain réveil utile. Les inscriptions sont regroupées ; aucun nouveau contrôle de la base
+  à chaque ping. Le contrôle périodique externe reste nécessaire pour rattraper un changement
+  non signalé à cause d'un arrêt. La maintenance manquée à 03:41 UTC est rattrapée grâce à une
+  réservation persistante, partagée avec le cron local.
+- Un passage complet réussi mémorise son heure. Après un redémarrage, ne régénérer les jours
+  manquants que si un checkpoint antérieur est connu, dans la fenêtre des 26 h ; au premier
+  démarrage, ne pas inventer d'historique. Un soin plus récent déjà fait, ignoré ou supprimé
+  rend l'ancien rappel silencieux ; les règles de retard médical restent inchangées.
+  Les réservations expirent après 15 minutes. Un arrêt exactement après l'acceptation du fournisseur
+  mais avant la confirmation en base peut toutefois provoquer une nouvelle livraison.
+- Tester avec un compte d'essai : rappel programmé après le délai de veille, appareil verrouillé,
+  réception et absence de doublon après relance. Vérifier la consommation Render, Neon et
+  Cloudflare avant de conserver l'automatisation. Les services tiers ou le système du téléphone
+  peuvent retarder une notification : le carnet/agenda demeure la source de vérité.
+- En cas d'incident, désactiver `AUTOMATION_ENABLED` ; l'endpoint retourne 404 et les tâches internes
+  continuent selon leurs réglages. Arrêter aussi l'alarme externe pour ne pas réveiller inutilement
+  Render. Ne jamais modifier les secrets de session de l'application pour ce pont.
 
 ### 1.6 Tests manuels
 
@@ -618,6 +650,7 @@ Aucune valeur secrète n'est notée ici. Sources : `render.yaml`, `netlify.toml`
 | `GOOGLE_PLAY_PACKAGE_NAME` | Dashboard (`sync: false`) | Lien « Gérer mon abonnement » Google Play |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE`, `MAIL_REQUIRE_TLS`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM` | Dashboard (`sync: false`) | SMTP ; sans `MAIL_HOST`, aucun e-mail n'est envoyé |
 | `REMINDERS_ENABLED` | Dashboard (`sync: false`) | `false` désactive le scheduler de rappels |
+| `AUTOMATION_ENABLED`, `AUTOMATION_SECRET`, `SCHEDULER_SECRET`, `SCHEDULER_URL` | Dashboard (`sync: false`) | Réveil externe optionnel (§1.5) ; deux secrets dédiés et distincts, jamais publics |
 | `GUEST_RETENTION_DAYS` | Dashboard (`sync: false`) | Jours d'inactivité avant purge d'un invité (défaut 90) ; `GUEST_PURGE_ENABLED=false` (schéma Joi) suspend cette purge |
 | `MAINTENANCE_ENABLED` | Dashboard (`sync: false`) | `false` suspend le job de maintenance quotidien (§6.5) |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Dashboard (`sync: false`) | Web Push ; sans elles, l'envoi push est désactivé (journalisé) |
@@ -658,3 +691,12 @@ Variables du schéma Joi absentes de `render.yaml` : `PORT` (défaut 3001), `RED
 ---
 
 *Mis à jour : 2026-12-22*
+
+### Visites vétérinaires : contrôle professionnel et lecture d'étiquette
+
+- Un opérateur avec e-mail vérifié ouvre Paramètres → Registre des vétérinaires. Belgique uniquement à cette étape. Il contrôle l'inscription et le droit actuel d'exercer à partir de l'Ordre compétent (https://www.ordre-veterinaires.be/espace-client ; si non publié, contacter l'Ordre par un canal officiel). Il confirme l'adresse individuelle professionnelle auprès du vétérinaire via des coordonnées indépendantes ; une boîte partagée ne suffit pas. Ne jamais approuver une demande reposant seulement sur une adresse ou un numéro autodéclaré.
+- L'opérateur conserve une référence minimale du contrôle (pas de copie de pièce d'identité dans Captivia), enregistre la fiche et recontrôle au plus tard dans un an. Révoquer dès qu'un retrait du droit d'exercer ou une compromission est connu. Les actes historiques gardent le statut au jour de la saisie.
+- En consultation, un QR à usage unique ouvre le formulaire. L'adresse enregistrée reçoit un code à 8 chiffres, valable 10 minutes, 5 essais, 1 renvoi/minute. Sans SMTP réel ou sans professionnel approuvé, le carnet reste utilisable mais une entrée non authentifiée est explicitement distinguée. Ne pas activer un faux compte de démonstration en production. Ce mécanisme n'est ni un agrément de l'Ordre, ni une signature électronique qualifiée.
+- L'OCR Tesseract et le lecteur ZBar sont installés dans l'image Docker de l'API ; la photo compressée est traitée uniquement sur le serveur Captivia, par deux traitements simultanés au maximum, sans envoi externe. Sur erreur, conserver la photo et proposer la saisie manuelle. Le numéro de lot proposé doit être relu ; ne pas assimiler le GTIN au lot ni déduire une échéance médicale.
+- Avant production : vérifier l'envoi SMTP réel sur une boîte de test autorisée, vérifier un vétérinaire pilote, tester sur téléphone des images d'étiquettes réelles autorisées, et vérifier la suppression des liens expirés.
+

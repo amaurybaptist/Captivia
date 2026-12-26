@@ -13,7 +13,7 @@ import type { AbstractIntlMessages } from 'next-intl';
 /** Cadre du site (en-tête, session, pied), erreurs et page 404 : présents partout. */
 export const FRAME_MESSAGES = [
   // `attribution.publicDomain` : crédit des photos.
-  'attribution.publicDomain', 'common', 'emailVerification', 'errors', 'footer', 'home', 'learnNav', 'nav', 'offline.pageText', 'offline.pageTitle', 'settings',
+  'attribution.publicDomain', 'common', 'emailVerification', 'errors', 'footer', 'home', 'learnNav', 'nav', 'offline.pageText', 'offline.pageTitle', 'settings.themeTitle', 'settings.themeDescription', 'settings.themeSystem', 'settings.themeLight', 'settings.themeDark',
   // Bandeau du compte : conditions mises à jour et mots laissés par l'écran précédent (`lib/flash.ts`).
   'terms', 'account.deletedNotice', 'account.deletedNoticeGuest', 'account.languageNotSaved', 'account.languageSaved', 'account.switchedElsewhere',
   'animals.remove.done', 'guest.claimed', 'guest.parkedNotice', 'guest.parkedNoticeNamed',
@@ -31,6 +31,9 @@ export const ACCOUNT_DELETION_MESSAGES = ['account', 'apiErrors', 'auth'];
 /** Page de la personne qui garde les animaux. */
 export const GARDE_MESSAGES = ['animalPublic.kinds', 'careGuest'];
 
+/** Formulaire vétérinaire : ses textes ne sont pas nécessaires sur le lien de garde. */
+export const VACCINATION_MESSAGES = ['vaccinationVisit', 'healthSpace', 'animals.vaccinations', 'animals.vetAppointments', 'animals.measurements', 'animals.healthRecordType', 'animals.healthRecordTypes', 'animals.healthRecordTitle', 'animals.healthRecordNotes', 'animals.medications', 'carnetPrint.type'];
+
 /** Connexion, inscription, mot de passe, vérification d'e-mail, sauvegarde. */
 export const AUTH_MESSAGES = ['account', 'apiErrors', 'auth', 'authFrame', 'emailChange', 'guest', 'landing.photos', 'sessions'];
 
@@ -47,8 +50,9 @@ export const APP_SECTION_MESSAGES: Record<string, string[]> = {
   habitat: ['habitatStudio', 'store.buy'],
   jeu: ['dangerGame', 'dangers', 'habitatGame', 'habitatStudio', 'whoAmI'],
   magasin: ['store'],
-  'mes-animaux/[id]': ['dangers.link', 'guides.open', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
-  parametres: ['auth', 'emailChange', 'grade', 'subscription'],
+  veterinaires: ['vetDirectory'],
+  'mes-animaux/[id]': ['healthSpace', 'vaccinationVisit', 'dangers.link', 'guides.open', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
+  parametres: ['vaccinationVisit', 'auth', 'emailChange', 'grade', 'subscription', 'settings'],
   species: ['dangers', 'guides', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
 };
 

@@ -186,6 +186,15 @@ describe('frise de la fiche', () => {
     expect(events[3].date).toBe('2026-10-06T12:00:00');
   });
 
+  it('l’historique complet garde toutes les vaccinations anciennes et traitements arrêtés sans les dupliquer', () => {
+    const vaccinations = Array.from({ length: 5 }, (_, i) => ({ id: String(i), name: 'Vaccin', date: `2026-01-0${i + 1}` }));
+    const events = sheetTimeline({ vetAppointments: [], vaccinations, measurements: [], healthRecords: [],
+      medications: [{ id: 'm', name: 'Traitement', dose: '1', frequency: 'daily', startDate: '2026-01-01', endDate: '2026-01-02', active: false }] }, NOW, undefined, undefined, true);
+    expect(events.filter((e) => e.kind === 'vaccine')).toHaveLength(5);
+    expect(events.some((e) => e.id === 'treatment-start-m')).toBe(true);
+    expect(new Set(events.map((e) => e.id)).size).toBe(events.length);
+  });
+
   it('une ponte figure dans la frise, nommée par la fiche', () => {
     const laying = { id: 'b1', eventType: 'laying' as const, date: '2026-01-05T00:00:00.000Z', partnerName: 'Mangue' };
     const events = sheetTimeline(

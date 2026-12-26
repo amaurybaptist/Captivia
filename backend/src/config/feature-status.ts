@@ -1,3 +1,4 @@
+import { readAutomationConfig } from '../automation/automation.config';
 import { readFcmConfig } from '../notifications/fcm.config';
 import { readVapidConfig, vapidProblem } from '../notifications/vapid.config';
 
@@ -53,6 +54,21 @@ export function readFeatureStatus(
         env.REMINDERS_ENABLED !== 'false' &&
         env.NOTIFICATIONS_SCHEDULER_ENABLED !== 'false',
       variables: ['REMINDERS_ENABLED', 'NOTIFICATIONS_SCHEDULER_ENABLED'],
+    },
+    {
+      id: 'external-automation',
+      label: 'réveil externe des rappels et de la maintenance',
+      enabled: readAutomationConfig(env) !== null,
+      variables: [
+        'AUTOMATION_ENABLED',
+        'AUTOMATION_SECRET',
+        'SCHEDULER_SECRET',
+        'SCHEDULER_URL',
+      ],
+      problem:
+        env.AUTOMATION_ENABLED === 'true' && !readAutomationConfig(env)
+          ? 'Configuration du réveil externe incomplète ou invalide'
+          : null,
     },
     {
       id: 'web-push',

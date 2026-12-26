@@ -119,6 +119,15 @@ describe('mapWebUrlToAppRoute — fiches et pages dynamiques', () => {
 });
 
 describe('mapWebUrlToAppRoute — jetons', () => {
+  it('QR vétérinaire : garde uniquement le fragment de visite et la route de registre', () => {
+    const visit = 'a'.repeat(64);
+    expect(map('/vaccination#' + visit)).toBe('/fr/vaccination/#' + visit);
+    expect(map('/de/vaccination?token=abcdef#' + visit)).toBe('/de/vaccination/#' + visit);
+    expect(map('/parametres/veterinaires')).toBe('/fr/parametres/veterinaires/');
+    expect(map('/vaccination#' + 'a'.repeat(65))).toBe('/fr/vaccination/');
+  });
+
+
   it('réinitialisation du mot de passe', () => {
     expect(map('/reset-password?token=abc.DEF_123-x')).toBe('/fr/reset-password/?token=abc.DEF_123-x');
     expect(map('/en/reset-password?token=t0k')).toBe('/en/reset-password/?token=t0k');
@@ -149,6 +158,11 @@ describe('mapWebUrlToAppRoute — pages statiques', () => {
   it('catalogue des espèces, avec sa recherche', () => {
     expect(map('/especes')).toBe('/fr/especes/');
     expect(map('/en/especes?q=boa&groupe=reptiles&x=1')).toBe('/en/especes/?q=boa&groupe=reptiles');
+  });
+
+  it('annuaire vétérinaire, en conservant la localité cherchée', () => {
+    expect(map('/veterinaires?q=Andenne&other=x')).toBe('/fr/veterinaires/?q=Andenne');
+    expect(map('/en/veterinaires?q=5300')).toBe('/en/veterinaires/?q=5300');
   });
 
   it("pages de l'app", () => {

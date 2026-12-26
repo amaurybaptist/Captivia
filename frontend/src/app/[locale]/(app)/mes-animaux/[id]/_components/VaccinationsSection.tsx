@@ -6,6 +6,8 @@ import { api, type Animal, type Vaccination } from '@/lib/api';
 import { currentBoosters, sortByDateDesc } from '@/lib/carnet';
 import { dayKey, localDayKey } from '@/lib/dates';
 import { VACCINE_SOON_DAYS, daysFrom, formatRelativeDays } from '@/lib/today';
+import { readOwnerLabel } from '@/lib/vaccination-visit';
+import { VaccineLabel } from '@/components/vaccination-visit/VaccineLabel';
 import { Badge, Field } from '@/components/ui';
 import RecordSection from './RecordSection';
 import { ConfirmDelete, FieldRow, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
@@ -21,9 +23,11 @@ interface Values {
   batchNumber: string;
   vetName: string;
   notes: string;
+  barcode: string;
+  labelPhoto: string;
 }
 
-const blank = (): Values => ({ name: '', date: localDayKey(new Date()), nextDueDate: '', batchNumber: '', vetName: '', notes: '' });
+const blank = (): Values => ({ name: '', date: localDayKey(new Date()), nextDueDate: '', batchNumber: '', vetName: '', notes: '', barcode: '', labelPhoto: '' });
 
 const valuesOf = (v: Vaccination): Values => ({
   name: v.name,
@@ -32,6 +36,8 @@ const valuesOf = (v: Vaccination): Values => ({
   batchNumber: v.batchNumber ?? '',
   vetName: v.vetName ?? '',
   notes: v.notes ?? '',
+  barcode: v.barcode ?? '',
+  labelPhoto: v.labelPhoto ?? '',
 });
 
 interface Props {
@@ -87,6 +93,8 @@ export default function VaccinationsSection({ animal, token, records, now, notif
       batchNumber: optionalText(values.batchNumber, editing),
       vetName: optionalText(values.vetName, editing),
       notes: optionalText(values.notes, editing),
+      barcode: optionalText(values.barcode, editing),
+      labelPhoto: optionalText(values.labelPhoto, editing),
     };
     await form.save(() => (id ? api.updateVaccination(animal.id, id, payload, token) : api.createVaccination(animal.id, payload, token)));
   };
@@ -124,17 +132,20 @@ export default function VaccinationsSection({ animal, token, records, now, notif
             key={v.id}
             muted={!boosters.has(v.id)}
             title={v.name}
-            badges={boosterBadge(v)}
+            badges={<>{boosterBadge(v)}<Badge tone={v.professionalVerifiedAt ? 'ok' : 'neutral'}>{t(v.professionalVerifiedAt ? 'vaccinationVisit.verified' : v.visitSubmittedAt ? 'vaccinationVisit.fromVisit' : 'vaccinationVisit.personal')}</Badge></>}
             meta={
               <>
                 <Mono>{formatDate(v.date)}</Mono>
                 {v.vetName ? ` · ${v.vetName}` : null}
+                {v.professionalVerifiedAt && v.professionalNumber ? <><br />{t('vaccinationVisit.registration')} <Mono>{v.professionalCountry} {v.professionalNumber}</Mono></> : null}
                 {v.batchNumber ? (
                   <>
                     {' · '}
                     {t('animals.vaccinations.batchNumber')} <Mono>{v.batchNumber}</Mono>
                   </>
                 ) : null}
+                {v.barcode ? <><br />{t('vaccinationVisit.barcode')} : <Mono>{v.barcode}</Mono></> : null}
+                {v.labelPhoto ? <><br /><a className="underline" href={v.labelPhoto} download="vaccin.jpg">{t('vaccinationVisit.label')}</a></> : null}
                 {v.nextDueDate && boosters.has(v.id) && !readOnly ? (
                   <>
                     <br />
@@ -199,6 +210,9 @@ export default function VaccinationsSection({ animal, token, records, now, notif
             <input type="text" value={values.vetName} onChange={(e) => set({ vetName: e.target.value })} autoComplete="off" maxLength={100} />
           </Field>
         </FieldRow>
+        <VaccineLabel barcode={values.barcode} photo={values.labelPhoto} batchNumber={values.batchNumber} onChange={set} readText={token ? (photo) => readOwnerLabel(animal.id, token, photo) : undefined} />
+        {form.id && records.items.find((v) => v.id === form.id)?.professionalVerifiedAt ? <p className="m-0 text-meta text-warn">{t('vaccinationVisit.editLosesVerification')}</p> : null}
+        <p className="m-0 text-meta text-ink-2">{t('vaccinationVisit.reminder')}</p>
         <Field label={t('animals.vaccinations.notes')} id="vaccination-notes">
           <textarea value={values.notes} onChange={(e) => set({ notes: e.target.value })} rows={3} maxLength={500} />
         </Field>

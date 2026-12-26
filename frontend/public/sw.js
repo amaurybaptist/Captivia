@@ -17,9 +17,9 @@ const PAGE_CACHE = 'captivia-pages-' + CACHE_VERSION;
 const ASSET_CACHE = 'captivia-assets-' + CACHE_VERSION;
 
 const KEPT_PAGES = /^\/(mes-animaux|agenda|especes|species|habitat|jeu\/(habitat|dangers|qui-suis-je)|dangers|guides|depenses|parametres|hors-ligne|garde)(\/|$)/;
-const KEPT_FILES = /^\/(theme-init\.js|app-launch\.js|icons\/[^/]+\.png|manifest-[a-z]{2}\.webmanifest)$/;
-// Scripts qui bloquent l'affichage : gardés avec chaque page, comme les fichiers qu'elle cite.
-const BOOT_FILES = ['/theme-init.js', '/app-launch.js'];
+const KEPT_FILES = /^\/(theme-init\.js|app-launch\.js|icons\/[^/]+\.png|brand\/captivia-mark(?:-small)?\.svg|manifest-[a-z]{2}\.webmanifest)$/;
+// Scripts de démarrage et symbole de marque : gardés avec chaque page, comme les fichiers qu’elle cite.
+const BOOT_FILES = ['/theme-init.js', '/app-launch.js', '/brand/captivia-mark.svg', '/brand/captivia-mark-small.svg'];
 const OFFLINE_PAGE = '/hors-ligne';
 const MAX_PAGES = 40;
 const MAX_ASSETS = 400;
@@ -295,6 +295,7 @@ function careUrl(data, action) {
   if (typeof data.communityMessageFrom === 'string' && data.communityMessageFrom) {
     return prefix + '/communaute/messages/' + encodeURIComponent(data.communityMessageFrom);
   }
+  if (typeof data.clinicalAnimalId === 'string' && data.clinicalAnimalId) return prefix + '/mes-animaux/' + encodeURIComponent(data.clinicalAnimalId) + '#historique-medical';
   if (typeof data.careShareId === 'string' && data.careShareId) return prefix + '/mes-animaux/garde';
   const params = new URLSearchParams();
   if (data.eventId) params.set('soin', data.eventId);
@@ -337,6 +338,7 @@ self.addEventListener('push', function (event) {
   };
   // Un même rappel reçu deux fois remplace la notification précédente au lieu de s'empiler.
   if (data.eventId) options.tag = String(data.eventId);
+  else if (typeof data.visitNoticeId === 'string') options.tag = 'visit-' + data.visitNoticeId;
 
   event.waitUntil(self.registration.showNotification(title, options));
 });

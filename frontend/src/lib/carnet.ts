@@ -2,10 +2,10 @@
  * Carnet de santé imprimable : types de l'export backend (`GET /users/me/animals/:id/carnet/export`)
  * et petites fonctions pures utilisées par la page `mes-animaux/[id]/carnet`.
  */
-import type { Animal, AnimalMeasurement, BreedingRecord, Medication, VetAppointment, Vaccination } from './api';
+import type { ClinicalProvenance, Animal, AnimalMeasurement, BreedingRecord, Medication, VetAppointment, Vaccination } from './api';
 import { dayKey, localDayKey } from './dates';
 
-export interface CarnetHealthRecord {
+export interface CarnetHealthRecord extends ClinicalProvenance {
   id: string;
   type: string;
   title: string;

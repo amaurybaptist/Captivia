@@ -140,6 +140,11 @@ const variables = Joi.object({
    * dans le journal du démarrage et `GET /health/diagnostics` (feature-status.ts) ; il n'empêche
    * pas l'API de démarrer, sinon le nouveau site tournerait face à l'ancienne API.
    */
+  // Réveil externe Cloudflare, optionnel : rester désactivé si la configuration est incomplète.
+  AUTOMATION_ENABLED: Joi.string().valid('true', 'false').default('false'),
+  AUTOMATION_SECRET: Joi.string().allow('').optional(),
+  SCHEDULER_SECRET: Joi.string().allow('').optional(),
+  SCHEDULER_URL: Joi.string().trim().allow('').optional(),
   MAIL_HOST: Joi.string().trim().allow('').optional(),
   MAIL_PORT: Joi.number().port().allow('').optional(),
   MAIL_SECURE: Joi.string().valid('true', 'false').allow('').optional(),
