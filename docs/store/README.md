@@ -9,7 +9,7 @@ Contexte : projet Android versionné, projet iOS à créer sur un Mac, comptes d
 | `declarations-confidentialite.md` | App Privacy (Apple), Sécurité des données (Google), suppression de compte, points de vigilance |
 | `classification-age.md` | Questionnaire d'âge Apple, IARC, public cible, effet du volet social |
 | `../../frontend/mobile/ios-template/` | Manifeste de confidentialité iOS, textes d'autorisation en six langues, liens, `AppDelegate` |
-| `../../frontend/mobile/assets/` | Icônes et écran de lancement (logo provisoire, D-15) |
+| `../../frontend/mobile/assets/` | Icônes et écran de lancement (logo n°14 retenu, D-15) |
 
 ## Contrôles et générations (depuis `frontend/`)
 
@@ -44,7 +44,7 @@ espèce vient de l'API et reste en français : elle n'est produite qu'en `fr`.
 - **URL d'assistance** : les fiches pointent sur `/mentions-legales` (coordonnées de l'éditeur). Une page d'assistance dédiée
   (FAQ + contact) serait préférable ; non créée ici (périmètre : pas de modification du frontend).
 - **Domaine** : `captivia.net` dans les fiches et déclarations (l'ancienne adresse Netlify y renvoie).
-- **Logo définitif** (D-15) : icônes et splash sont provisoires ; le **graphique de présentation Play** (1 024 × 500) n'est
+- **Logo définitif** (D-15) : icônes et splash sont régénérés ; le **graphique de présentation Play** (1 024 × 500) n'est
   pas produit.
 - **Prix** : à saisir dans les consoles (aucun prix dans les textes) ; produits, essai, paywall conforme et sandbox : W6-08, W6-13.
 - **Crédits photo des captures** : elles montrent des photos sous licence libre (CC BY, CC BY-SA ; `frontend/public/images/CREDITS.md`).
