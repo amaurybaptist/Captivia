@@ -4,9 +4,9 @@ import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Camera, ScanBarcode } from 'lucide-react';
 import { Button, Field } from '@/components/ui';
-import { readVaccineLabel } from '@/lib/vaccination-visit';
+import { barcodeBatch, readVaccineLabel, type LabelReading } from '@/lib/vaccination-visit';
 
-export function VaccineLabel({ barcode, photo, onChange }: { barcode: string; photo: string; onChange: (value: { barcode?: string; labelPhoto?: string; batchNumber?: string }) => void }) {
+export function VaccineLabel({ barcode, photo, batchNumber, onChange, readText, onBusyChange }: { barcode: string; photo: string; batchNumber: string; onChange: (value: { barcode?: string; labelPhoto?: string; batchNumber?: string }) => void; readText?: (photo: string) => Promise<LabelReading>; onBusyChange?: (busy: boolean) => void }) {
   const t = useTranslations('vaccinationVisit');
   const id = useId();
   const [busy, setBusy] = useState(false);
@@ -18,14 +18,24 @@ export function VaccineLabel({ barcode, photo, onChange }: { barcode: string; ph
         const file = event.target.files?.[0];
         event.target.value = '';
         if (!file) return;
-        setBusy(true);
+        setBusy(true); onBusyChange?.(true);
         setMessage('');
         try {
           const result = await readVaccineLabel(file);
-          onChange({ labelPhoto: result.labelPhoto, ...(result.barcode ? { barcode: result.barcode } : {}), ...(result.batch ? { batchNumber: result.batch } : {}) });
-          setMessage(result.barcode ? t('scanFound') : t('scanManual'));
+          let scanned: LabelReading | null = null;
+          if (readText) {
+            try { scanned = await readText(result.labelPhoto); } catch { /* La saisie manuelle reste disponible. */ }
+          }
+          const foundBarcode = result.barcode || scanned?.barcode || '';
+          const proposed = result.batch || barcodeBatch(foundBarcode) || scanned?.batch || '';
+          onChange({
+            labelPhoto: result.labelPhoto,
+            ...(!barcode && foundBarcode ? { barcode: foundBarcode } : {}),
+            ...(!batchNumber && proposed ? { batchNumber: proposed } : {}),
+          });
+          setMessage(proposed ? t('ocrFound', { batch: proposed }) : foundBarcode ? t('scanFound') : t('scanManual'));
         } catch { setMessage(t('photoError')); }
-        finally { setBusy(false); }
+        finally { setBusy(false); onBusyChange?.(false); }
       }} />
     </Field>
     {photo ? <div className="grid justify-items-start gap-2">

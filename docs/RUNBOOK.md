@@ -658,3 +658,12 @@ Variables du schéma Joi absentes de `render.yaml` : `PORT` (défaut 3001), `RED
 ---
 
 *Mis à jour : 2026-12-22*
+
+### Visites vétérinaires : contrôle professionnel et lecture d'étiquette
+
+- Un opérateur avec e-mail vérifié ouvre Paramètres → Registre des vétérinaires. Belgique uniquement à cette étape. Il contrôle l'inscription et le droit actuel d'exercer à partir de l'Ordre compétent (https://www.ordre-veterinaires.be/espace-client ; si non publié, contacter l'Ordre par un canal officiel). Il confirme l'adresse individuelle professionnelle auprès du vétérinaire via des coordonnées indépendantes ; une boîte partagée ne suffit pas. Ne jamais approuver une demande reposant seulement sur une adresse ou un numéro autodéclaré.
+- L'opérateur conserve une référence minimale du contrôle (pas de copie de pièce d'identité dans Captivia), enregistre la fiche et recontrôle au plus tard dans un an. Révoquer dès qu'un retrait du droit d'exercer ou une compromission est connu. Les actes historiques gardent le statut au jour de la saisie.
+- En consultation, un QR à usage unique ouvre le formulaire. L'adresse enregistrée reçoit un code à 8 chiffres, valable 10 minutes, 5 essais, 1 renvoi/minute. Sans SMTP réel ou sans professionnel approuvé, le carnet reste utilisable mais une entrée non authentifiée est explicitement distinguée. Ne pas activer un faux compte de démonstration en production. Ce mécanisme n'est ni un agrément de l'Ordre, ni une signature électronique qualifiée.
+- L'OCR Tesseract et le lecteur ZBar sont installés dans l'image Docker de l'API ; la photo compressée est traitée uniquement sur le serveur Captivia, par deux traitements simultanés au maximum, sans envoi externe. Sur erreur, conserver la photo et proposer la saisie manuelle. Le numéro de lot proposé doit être relu ; ne pas assimiler le GTIN au lot ni déduire une échéance médicale.
+- Avant production : vérifier l'envoi SMTP réel sur une boîte de test autorisée, vérifier un vétérinaire pilote, tester sur téléphone des images d'étiquettes réelles autorisées, et vérifier la suppression des liens expirés.
+

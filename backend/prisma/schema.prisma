@@ -421,6 +421,9 @@ model Vaccination {
   barcode     String?
   labelPhoto  String?
   visitSubmittedAt DateTime? @db.Timestamptz(3)
+  professionalVerifiedAt DateTime? @db.Timestamptz(3)
+  professionalNumber String?
+  professionalCountry String?
   vetName     String?   // vétérinaire ayant administré
   notes       String?
   createdAt   DateTime  @default(now()) @db.Timestamptz(3)
@@ -438,8 +441,32 @@ model VaccinationVisit {
   animalId  String @id
   tokenHash String @unique
   expiresAt DateTime @db.Timestamptz(3)
+  professionalId String?
+  challengeHash String?
+  challengeExpiresAt DateTime? @db.Timestamptz(3)
+  challengeSentAt DateTime? @db.Timestamptz(3)
+  challengeAttempts Int @default(0)
+  professional VerifiedVeterinarian? @relation(fields: [professionalId], references: [id], onDelete: SetNull)
   animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
   @@index([expiresAt])
+}
+
+/// Inscription et adresse individuelle contrôlées par un opérateur avant activation.
+model VerifiedVeterinarian {
+  id String @id @default(uuid())
+  email String @unique
+  fullName String
+  country String
+  registrationNumber String
+  registryReference String
+  verifiedBy String
+  verifiedAt DateTime @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  lastCodeSentAt DateTime? @db.Timestamptz(3)
+  lastUsedAt DateTime? @db.Timestamptz(3)
+  visits VaccinationVisit[]
+  @@unique([country, registrationNumber])
 }
 
 // Module D — Modèles de routines par défaut par espèce (proposés à la création d'un animal)

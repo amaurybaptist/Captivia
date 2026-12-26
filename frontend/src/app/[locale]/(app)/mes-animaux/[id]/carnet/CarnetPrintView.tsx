@@ -39,22 +39,16 @@ const useCanShareFile = () => useSyncExternalStore(noopSubscribe, canShareCarnet
 
 function Section({
   title,
-  number,
   keepTogether,
   children,
 }: {
   title: string;
-  /** Numéro de planche (« 01 »), en mono dans le titre ; décoratif. */
-  number: number;
   keepTogether?: boolean;
   children: ReactNode;
 }) {
   return (
     <section className={`carnet-section${keepTogether ? ' carnet-keep' : ''}`}>
       <h2 className="carnet-h2">
-        <span className="carnet-num" aria-hidden="true">
-          {String(number).padStart(2, '0')}
-        </span>
         {title}
       </h2>
       {children}
@@ -284,14 +278,13 @@ export default function CarnetPrintView({ id }: { id: string }) {
     const unit = weightUnitOf(animal.id, lastKg, kind);
     const height = new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 });
     const known = animal.sex === 'male' || animal.sex === 'female';
-    // Numéros de planche continus : la reproduction, seule rubrique facultative, n'en prend un que si elle est là.
-    const contactsPlate = view.breeding.length > 0 ? 8 : 7;
 
     body = (
       <>
         <div className="carnet-noprint mb-6 grid gap-3">
           <div className="flex flex-wrap items-center gap-3">
             {backButton}
+            <Button variant="secondary" onClick={() => setAttempt((n) => n + 1)}>{t('vaccinationVisit.refresh')}</Button>
             {native ? null : <Button onClick={() => window.print()}>{t('carnetPrint.print')}</Button>}
             {native || canShareFile ? (
               <Button variant={native ? 'primary' : 'secondary'} onClick={handleShare} loading={sharing}>
@@ -314,7 +307,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             <p className="carnet-edited">{t('carnetPrint.editedOn', { date: edited })}</p>
             <h1 className="carnet-title">{t('carnetPrint.title')}</h1>
           </header>
-          <div className="carnet-rule" aria-hidden="true" />
+
           <div className="carnet-subject">
             {animal.photos?.[0] ? (
               // eslint-disable-next-line @next/next/no-img-element -- document autonome : la balise part telle quelle dans le fichier partagé
@@ -322,6 +315,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             ) : null}
             <div>
               <p className="carnet-name">{animal.name}</p>
+              <p className="carnet-status">{t('vaccinationVisit.digitalRecord')}</p>
               {animal.archivedAt ? (
                 <p className="carnet-status">
                   {animal.archiveReason === 'deceased' || animal.archiveReason === 'rehomed' ? <>{t(`animals.archive.status.${animal.archiveReason}`)} · </> : null}
@@ -339,7 +333,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             </dl>
           ) : null}
 
-          <Section title={t('carnetPrint.identity')} number={1} keepTogether>
+          <Section title={t('carnetPrint.identity')} keepTogether>
             <dl className="carnet-identity">
               <div>
                 <dt>{t('animals.species')}</dt>
@@ -403,31 +397,43 @@ export default function CarnetPrintView({ id }: { id: string }) {
             </dl>
           </Section>
 
-          <Section title={t('animals.vaccinations.title')} number={2}>
+          <Section title={t('animals.vaccinations.title')}>
             {view.vaccinations.length === 0 ? (
               <p className="carnet-empty">{t('animals.vaccinations.noData')}</p>
             ) : (
-              <Table
-                rows={view.vaccinations}
-                columns={[
-                  { header: t('animals.vaccinations.name'), cell: (v) => v.name },
-                  { header: t('animals.vaccinations.date'), cell: (v) => mono(fmtDate(v.date)) },
-                  // Une injection refaite remplace l'ancienne échéance : seule la dernière est annoncée.
-                  { header: t('animals.vaccinations.nextDue'), cell: (v) => (view.boosters.has(v.id) && !view.archived ? mono(fmtDate(v.nextDueDate)) : null) },
-                  { header: t('animals.vaccinations.batchNumber'), cell: (v) => mono(v.batchNumber) },
-                  { header: t('animals.vaccinations.vetName'), cell: (v) => <>{v.vetName}<br />{t(v.visitSubmittedAt ? 'vaccinationVisit.fromVisit' : 'vaccinationVisit.personal')}</> },
-                  { header: t('vaccinationVisit.barcode'), cell: (v) => mono(v.barcode) },
-                  { header: t('vaccinationVisit.label'), cell: (v) => v.labelPhoto ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- image privée incluse dans le carnet autonome
-                    <img src={v.labelPhoto} alt={t('vaccinationVisit.label')} className="carnet-label-photo" />
-                  ) : null },
-                  { header: t('animals.vaccinations.notes'), cell: (v) => notes(v.notes) },
-                ]}
-              />
+              <div className="carnet-vaccines">
+                {view.vaccinations.map((v) => (
+                  <article key={v.id} className="carnet-vaccine">
+                    <div className="carnet-vaccine-head">
+                      <h3>{v.name}</h3>
+                      <span className={v.professionalVerifiedAt ? 'carnet-vaccine-status carnet-vaccine-verified' : 'carnet-vaccine-status'}>
+                        {t(v.professionalVerifiedAt ? 'vaccinationVisit.verified' : v.visitSubmittedAt ? 'vaccinationVisit.fromVisit' : 'vaccinationVisit.personal')}
+                      </span>
+                    </div>
+                    <div className="carnet-vaccine-main">
+                      <dl className="carnet-vaccine-facts">
+                        <div><dt>{t('animals.vaccinations.date')}</dt><dd>{mono(fmtDate(v.date))}</dd></div>
+                        {v.nextDueDate && view.boosters.has(v.id) && !view.archived ? <div className="carnet-vaccine-due"><dt>{t('animals.vaccinations.nextDue')}</dt><dd>{mono(fmtDate(v.nextDueDate))}</dd></div> : null}
+                        {v.batchNumber ? <div><dt>{t('animals.vaccinations.batchNumber')}</dt><dd>{mono(v.batchNumber)}</dd></div> : null}
+                        {v.barcode ? <div><dt>{t('vaccinationVisit.barcode')}</dt><dd>{mono(v.barcode)}</dd></div> : null}
+                        {v.vetName ? <div><dt>{t('animals.vaccinations.vetName')}</dt><dd>{v.vetName}</dd></div> : null}
+                        {v.professionalVerifiedAt && v.professionalNumber ? <div><dt>{t('vaccinationVisit.registration')}</dt><dd>{v.professionalCountry} {v.professionalNumber}</dd></div> : null}
+                        {v.professionalVerifiedAt ? <div><dt>{t('vaccinationVisit.verifiedOn')}</dt><dd>{fmtDate(v.professionalVerifiedAt)}</dd></div> : null}
+                        {v.notes ? <div className="carnet-wide"><dt>{t('animals.vaccinations.notes')}</dt><dd>{notes(v.notes)}</dd></div> : null}
+                      </dl>
+                      {v.labelPhoto ? <figure className="carnet-vaccine-label">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- image privée incluse dans le carnet autonome */}
+                        <img src={v.labelPhoto} alt={t('vaccinationVisit.label')} />
+                        <figcaption>{t('vaccinationVisit.label')}</figcaption>
+                      </figure> : null}
+                    </div>
+                  </article>
+                ))}
+              </div>
             )}
           </Section>
 
-          <Section title={t(view.archived ? 'animals.medications.title' : 'carnetPrint.currentTreatments')} number={3}>
+          <Section title={t(view.archived ? 'animals.medications.title' : 'carnetPrint.currentTreatments')}>
             {view.treatments.length === 0 ? <p className="carnet-empty">{view.archived ? EMPTY : t('carnetPrint.noTreatments')}</p> : <Table rows={view.treatments} columns={treatmentColumns} />}
             {view.pastTreatments.length > 0 ? (
               <>
@@ -437,7 +443,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             ) : null}
           </Section>
 
-          <Section title={t('carnetPrint.healthHistory')} number={4}>
+          <Section title={t('carnetPrint.healthHistory')}>
             {view.healthRecords.length === 0 ? (
               <p className="carnet-empty">{t('animals.healthRecordEmpty')}</p>
             ) : (
@@ -453,7 +459,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             )}
           </Section>
 
-          <Section title={t('animals.measurements.title')} number={5}>
+          <Section title={t('animals.measurements.title')}>
             {view.measurements.length === 0 ? (
               <p className="carnet-empty">{t('animals.measurements.noData')}</p>
             ) : (
@@ -476,7 +482,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             )}
           </Section>
 
-          <Section title={t('animals.vetAppointments.title')} number={6}>
+          <Section title={t('animals.vetAppointments.title')}>
             {view.appointments.length === 0 ? (
               <p className="carnet-empty">{t('animals.vetAppointments.noData')}</p>
             ) : (
@@ -495,7 +501,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
           </Section>
 
           {view.breeding.length > 0 ? (
-            <Section title={t('animals.breeding.title')} number={7}>
+            <Section title={t('animals.breeding.title')}>
               <Table
                 rows={view.breeding}
                 columns={[
@@ -512,7 +518,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
             </Section>
           ) : null}
 
-          <Section title={t('carnetPrint.contacts')} number={contactsPlate} keepTogether>
+          <Section title={t('carnetPrint.contacts')} keepTogether>
             {view.contacts.length === 0 ? (
               <p className="carnet-empty">{t('carnetPrint.noContacts')}</p>
             ) : (

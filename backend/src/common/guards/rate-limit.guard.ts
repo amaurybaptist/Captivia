@@ -268,3 +268,11 @@ export class CareShareRateLimitGuard extends BaseRateLimitGuard {
     super('care-share', 60, 60);
   }
 }
+
+/** OCR borné par IP en plus de la limite de traitements simultanés du service. */
+@Injectable()
+export class VaccineLabelRateLimitGuard extends BaseRateLimitGuard {
+  constructor() {
+    super('vaccine-label', 8, 60);
+  }
+}

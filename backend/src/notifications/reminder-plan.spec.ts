@@ -74,6 +74,9 @@ const vaccination = {
   barcode: null,
   labelPhoto: null,
   visitSubmittedAt: null,
+  professionalVerifiedAt: null,
+  professionalNumber: null,
+  professionalCountry: null,
   date: CREATED,
   nextDueDate: new Date('2031-03-17T00:00:00Z'),
 };

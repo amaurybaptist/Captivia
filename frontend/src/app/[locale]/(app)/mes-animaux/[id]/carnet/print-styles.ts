@@ -17,13 +17,29 @@ export const CARNET_CSS = `
   border:1px solid var(--c-line-strong);border-radius:10px;padding:1.25rem}
 @media (min-width:640px){.carnet-sheet{padding:2.25rem 2.5rem}}
 .carnet-sheet *{box-sizing:border-box}
-.carnet-header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:.25rem 1rem;padding-bottom:.6rem}
+.carnet-header{border-top:5px solid var(--c-accent);padding-top:1rem;display:grid;grid-template-columns:1fr auto;align-items:end;gap:.25rem 1rem;padding-bottom:.6rem}
 .carnet-brand{margin:0;font-family:var(--c-serif);font-size:1rem;font-weight:600;color:var(--c-accent)}
 .carnet-title{margin:0;font-family:var(--c-serif);font-size:1.9rem;font-weight:500;line-height:1.15;letter-spacing:-.01em}
 .carnet-edited{margin:0;font-family:var(--c-mono);font-size:.75rem;color:var(--c-ink-2);text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:479px){.carnet-header{grid-template-columns:1fr}.carnet-edited{text-align:left}}
 .carnet-rule{height:5px;border-top:2px solid var(--c-ink);border-bottom:1px solid var(--c-ink);margin:0 0 1.25rem}
-.carnet-subject{display:flex;align-items:center;gap:1rem;margin:0 0 1rem}
+.carnet-subject{display:flex;align-items:center;gap:1rem;margin:1rem 0;padding:1rem;border:1px solid var(--c-line);border-radius:8px}
+/* Fiches de vaccination structurées : lisibles sur écran et document A4. */
+.carnet-vaccines{display:grid;gap:.8rem}
+.carnet-vaccine{border:1px solid var(--c-line-strong);border-radius:8px;padding:.9rem;break-inside:avoid}
+.carnet-vaccine-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1rem;border-bottom:1px solid var(--c-line);padding-bottom:.55rem;margin-bottom:.6rem}
+.carnet-vaccine-head h3{margin:0;color:var(--c-accent);font-family:var(--c-serif);font-size:1.2rem}
+.carnet-vaccine-status{font-size:.75rem;color:var(--c-ink-2);font-weight:600}
+.carnet-vaccine-verified{color:var(--c-accent);border:1px solid var(--c-accent);padding:.15rem .4rem;border-radius:4px}
+.carnet-vaccine-main{display:flex;flex-wrap:wrap;gap:.8rem;align-items:start}
+.carnet-vaccine-facts{flex:1 1 17rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.5rem 1rem;margin:0;min-width:0}
+.carnet-vaccine-facts>div{min-width:0}
+.carnet-vaccine-facts dt{color:var(--c-ink-2);font-size:.75rem}
+.carnet-vaccine-facts dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.carnet-vaccine-due dd{color:var(--c-accent);font-weight:700}
+.carnet-vaccine-label{margin:0;max-width:100%;font-size:.75rem;color:var(--c-ink-2)}
+.carnet-vaccine-label img{display:block;width:9rem;max-width:100%;max-height:6rem;object-fit:contain;border:1px solid var(--c-line);border-radius:4px}
+.carnet-vaccine-facts .carnet-wide{grid-column:1/-1}
 .carnet-label-photo { max-width: 100px; max-height: 65px; object-fit: contain; }
 .carnet-photo{flex:none;width:5.5rem;height:5.5rem;object-fit:cover;border:1px solid var(--c-line-strong);border-radius:6px}
 .carnet-status{margin:.15rem 0 0;font-size:.8125rem;color:var(--c-ink-2)}

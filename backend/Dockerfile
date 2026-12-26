@@ -33,7 +33,8 @@ ENV NODE_ENV=production \
     NPM_CONFIG_FUND=false
 WORKDIR /app
 
-RUN addgroup --system --gid 1001 nodejs \
+RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-eng zbar \
+  && addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nestjs
 
 COPY --from=runtime-deps --chown=nestjs:nodejs /app/package.json ./

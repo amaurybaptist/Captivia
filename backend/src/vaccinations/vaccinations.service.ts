@@ -112,7 +112,12 @@ export class VaccinationsService {
       if (dto.barcode !== undefined) data.barcode = dto.barcode;
       if (dto.labelPhoto !== undefined) data.labelPhoto = dto.labelPhoto;
       // Une entrée modifiée par son propriétaire devient une déclaration personnelle.
-      if (Object.keys(data).length > 0) data.visitSubmittedAt = null;
+      if (Object.keys(data).length > 0) {
+        data.visitSubmittedAt = null;
+        data.professionalVerifiedAt = null;
+        data.professionalNumber = null;
+        data.professionalCountry = null;
+      }
       return tx.vaccination
         .update({
           where: { id: vaccinationId },

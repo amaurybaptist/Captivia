@@ -537,6 +537,9 @@ export interface Vaccination {
   barcode?: string | null;
   labelPhoto?: string | null;
   visitSubmittedAt?: string | null;
+  professionalVerifiedAt?: string | null;
+  professionalNumber?: string | null;
+  professionalCountry?: string | null;
 }
 
 export type BreedingEventType = 'heat' | 'mating' | 'pregnancy' | 'birth' | 'weaning' | 'laying' | 'incubation' | 'hatching';

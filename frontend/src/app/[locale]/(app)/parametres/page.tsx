@@ -70,6 +70,7 @@ export default function ParametresPage() {
     { href: '/mes-animaux/garde', title: t('careShare.entry'), description: t('careShare.entryHint') },
     { href: '/depenses', title: t('settings.expensesTitle'), description: t('settings.expensesDescription') },
     { href: '/parametres/grade', title: t('settings.gradeTitle'), description: t('settings.gradeDescription') },
+    ...(user.role === 'OPERATOR' && user.emailVerified ? [{ href: '/parametres/veterinaires', title: t('vaccinationVisit.registryTitle'), description: t('vaccinationVisit.registryHint') }] : []),
   ];
 
   return (

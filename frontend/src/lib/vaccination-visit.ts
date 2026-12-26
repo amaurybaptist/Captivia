@@ -21,8 +21,34 @@ export function viewVaccinationVisit(token: string) {
   return request<{ name: string; expiresAt: string }>(`${publicUrl}/view`, json({ token }), { quiet: true });
 }
 
-export function submitVaccinationVisit(token: string, values: Omit<Vaccination, 'id'>) {
-  return request<{ saved: boolean }>(`${publicUrl}/submit`, json({ ...values, token }), { quiet: true });
+export function submitVaccinationVisit(token: string, values: Omit<Vaccination, 'id'> & { professionalCode?: string }) {
+  return request<{ saved: boolean; verified: boolean }>(`${publicUrl}/submit`, json({ ...values, token }), { quiet: true });
+}
+
+export function requestProfessionalCode(token: string, email: string, locale: string) {
+  return request<{ requested: boolean }>(`${publicUrl}/professional-code`, json({ token, email, locale }), { quiet: true });
+}
+
+export type LabelReading = { batch: string | null; barcode: string | null };
+export function readVisitLabel(token: string, photo: string) {
+  return request<LabelReading>(`${publicUrl}/label`, json({ token, photo }), { quiet: true });
+}
+export function readOwnerLabel(animalId: string, token: string, photo: string) {
+  return request<LabelReading>(`${owner(animalId)}/label`, json({ photo }, token), { quiet: true });
+}
+
+export interface VerifiedVeterinarian {
+  id: string; email: string; fullName: string; country: string; registrationNumber: string;
+  registryReference: string; verifiedAt: string; expiresAt: string; revokedAt: string | null;
+}
+export function listVerifiedVeterinarians(token: string) {
+  return request<VerifiedVeterinarian[]>(`${API_URL}/admin/veterinarians`, { headers: { Authorization: `Bearer ${token}` } });
+}
+export function approveVeterinarian(token: string, values: { email: string; fullName: string; registrationNumber: string; registryReference: string; personallyChecked: boolean }) {
+  return request<VerifiedVeterinarian>(`${API_URL}/admin/veterinarians`, json({ ...values, country: 'BE' }, token));
+}
+export function revokeVeterinarian(token: string, id: string) {
+  return request(`${API_URL}/admin/veterinarians/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
 }
 
 export function visitToken(hash: string): string | null {
