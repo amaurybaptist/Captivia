@@ -41,7 +41,7 @@ describe('AppShell', () => {
     render(<AppShell>…</AppShell>);
     const banner = screen.getByRole('banner');
     expect(within(banner).getByRole('link', { name: 'nav.account' })).toHaveAttribute('href', '/parametres');
-    expect(within(banner).getByRole('button', { name: 'themeTitle' })).toBeInTheDocument();
+    expect(within(banner).getByRole('button', { name: 'settings.themeTitle' })).toBeInTheDocument();
     expect(within(banner).getByRole('button', { name: 'home.openMenu' })).toBeInTheDocument();
     expect(within(banner).getByRole('button', { name: 'nav.quick.search' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'home.openMenu' })).toHaveLength(2);

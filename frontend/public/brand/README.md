@@ -7,7 +7,7 @@ Aucun bitmap de la planche de propositions n'est ajouté au dépôt.
 
 Depuis `frontend/` :
 
-- `npm run assets:web` régénère `captivia-mark.svg`, les icônes web, le favicon, le badge et les manifestes ;
+- `npm run assets:web` régénère `captivia-mark.svg` et `captivia-mark-small.svg`, les icônes web, le favicon, le badge et les manifestes ;
 - `npm run assets:mobile:sources` régénère les sources Android/iOS, les ressources Android versionnées et l'icône Play.
 
 Les icônes natives iOS seront générées dans le projet natif au prochain build mobile.

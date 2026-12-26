@@ -1,20 +1,16 @@
-import type { SVGProps } from 'react';
-import design from './brand-mark.json';
+import type { ImgHTMLAttributes } from 'react';
 
-/** Symbole choisi par le propriétaire : patte, œil de reptile et feuille. */
-export function BrandMark({ size = 28, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+/** Le symbole vectoriel est un petit fichier local partagé et mis en cache, sans recopier ses tracés dans chaque page. */
+export function BrandMark({ size = 28, ...props }: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'> & { size?: number }) {
   return (
-    <svg
+    // eslint-disable-next-line @next/next/no-img-element -- SVG local, déjà optimisé, également embarqué par l'app native
+    <img
       width={size}
       height={size}
-      viewBox={design.viewBox}
+      src={size > 32 ? '/brand/captivia-mark.svg' : '/brand/captivia-mark-small.svg'}
+      alt=""
       aria-hidden="true"
-      focusable="false"
       {...props}
-    >
-      {design.shapes.filter((shape) => size > 32 || !shape.detail).map((shape, index) => (
-        <path key={index} d={shape.d} fill={shape.fill} />
-      ))}
-    </svg>
+    />
   );
 }

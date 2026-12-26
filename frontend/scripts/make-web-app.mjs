@@ -161,7 +161,11 @@ async function writeIcons() {
   ${brandBody()}
 </svg>\n`,
   );
-  console.log('[app web] public/brand/captivia-mark.svg');
+  writeFileSync(
+    path.join(publicDir, 'brand', 'captivia-mark-small.svg'),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Captivia">\n  ${brandBody({ simple: true })}\n</svg>\n`,
+  );
+  console.log('[app web] public/brand/captivia-mark.svg et captivia-mark-small.svg');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
