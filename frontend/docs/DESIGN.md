@@ -960,3 +960,14 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   au dessin de marque. L'accent mousse, les couleurs des états et les règles sur les photos restent inchangés.
 - Nom de marque en IBM Plex Sans gras ; symbole seul dans les icônes de petite taille, détail des
   écailles écarté à 32 px et moins. Fond ivoire pour les icônes, silhouette évidée pour notifications.
+
+### 10.23 — Bandeau d’accueil invité (décembre 2026)
+
+- À la demande du propriétaire : remplacer uniquement le décor de l'écran d'entrée sans session
+  (`GuestEntry`) par un bandeau compact réunissant chien, gecko, oiseau et poisson, avec une
+  légende traduite dans les six langues. Les décors des autres rubriques et les photos des animaux
+  restent intacts.
+- Dessin SVG original, palette propre à l'illustration, sans image externe ni appel API ;
+  scène mousse et légende lisible dans les deux thèmes. Les mouvements d'entrée cessent en
+  moins de cinq secondes et sont désactivés sous `prefers-reduced-motion`. Le dessin est décoratif
+  pour les lecteurs d'écran ; l'accès invité et la connexion ne changent pas.

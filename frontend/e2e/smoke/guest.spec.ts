@@ -24,6 +24,23 @@ test.describe('Mode invité', () => {
     await expect(page.getByRole('button', { name: 'Essayer sans compte' })).toBeVisible();
   });
 
+  test('bandeau d’accueil : quatre animaux, mouvement réduit et boutons intacts', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/parametres');
+    const banner = page.getByTestId('guest-welcome-banner');
+    await expect(banner).toBeVisible();
+    await expect(banner.getByText('Pour tous vos compagnons')).toBeVisible();
+    await expect(banner.locator('svg[data-animal-illustration]')).toHaveCount(4);
+    for (const animal of ['dog', 'gecko', 'bird', 'fish']) {
+      await expect(banner.locator(`[data-animal-illustration="${animal}"]`)).toBeVisible();
+    }
+    expect(await banner.locator('g, path, ellipse, circle').evaluateAll((nodes) =>
+      nodes.every((node) => getComputedStyle(node).animationName === 'none')
+    )).toBe(true);
+    await expect(page.getByRole('button', { name: 'Essayer sans compte' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'J’ai déjà un compte' })).toBeVisible();
+  });
+
   test('essai sans compte → ajout d’un animal → 2e animal verrouillé', async ({ page, api }) => {
     await page.goto('/mes-animaux');
 

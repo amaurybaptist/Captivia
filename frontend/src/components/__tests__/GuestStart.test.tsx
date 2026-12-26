@@ -95,6 +95,16 @@ describe('écran d’entrée', () => {
   it('nouveau venu : l’essai passe devant', () => {
     renderFr(<GuestEntry />);
     expect(screen.getByRole('heading', { name: 'Commencez le carnet de votre animal' })).toBeInTheDocument();
+    expect(screen.getByText('Pour tous vos compagnons')).toBeInTheDocument();
+    const banner = screen.getByTestId('guest-welcome-banner');
+    expect([...banner.querySelectorAll('svg')].map((svg) => svg.dataset.animalIllustration)).toEqual([
+      'dog', 'gecko', 'bird', 'fish',
+    ]);
+    for (const svg of banner.querySelectorAll('svg')) {
+      expect(svg).toHaveAttribute('aria-hidden', 'true');
+      expect(svg).toHaveAttribute('focusable', 'false');
+    }
+    expect(banner.querySelector('img')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Essayer sans compte' }).className).toContain('bg-accent');
   });
 

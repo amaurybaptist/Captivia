@@ -2,10 +2,11 @@
 
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { Button, PlaceScene, buttonClasses } from '@/components/ui';
+import { Button, buttonClasses } from '@/components/ui';
 import { useAuthHref } from '@/lib/return-path';
 import { SessionEndNotice, useSessionEnd } from '@/components/account/SessionEndNotice';
 import { ParkedGuestResume } from './ParkedGuestResume';
+import { GuestWelcomeBanner } from './GuestWelcomeBanner';
 import { useStartGuest } from './useStartGuest';
 
 export interface GuestEntryProps {
@@ -22,7 +23,7 @@ export interface GuestEntryProps {
  * Une session vient de prendre fin : la personne a déjà un compte, « Se connecter » passe devant et la
  * raison est dite, au lieu de l'accueil d'un nouveau venu.
  *
- * C'est souvent le premier écran de l'app : un rebord de fenêtre qui attend son chat, pas une carte vide.
+ * C'est souvent le premier écran de l'app : une illustration compacte et accueillante.
  */
 export function GuestEntry({ onStarted, className }: GuestEntryProps) {
   const t = useTranslations('guest');
@@ -57,7 +58,7 @@ export function GuestEntry({ onStarted, className }: GuestEntryProps) {
         aria-labelledby="guest-entry-title"
         className="cv-bleed -mt-8 overflow-hidden rounded-card bg-tint sm:mx-auto sm:mt-0 sm:max-w-3xl lg:grid lg:max-w-none lg:grid-cols-2"
       >
-        <PlaceScene place="cat" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[2/1] sm:aspect-[5/2] lg:order-2 lg:aspect-auto lg:min-h-96 lg:[&_.cv-scene__day]:[--scene-x:20%] lg:[&_.cv-scene__night]:[--scene-x:90%]" />
+        <GuestWelcomeBanner className="m-4 self-center overflow-hidden rounded-card lg:order-2 lg:m-6" />
         <div className="grid gap-6 px-4 pt-6 pb-8 sm:p-8 lg:content-center lg:px-10 lg:py-12">
           {ended ? <SessionEndNotice note={ended} /> : null}
           <ParkedGuestResume onResumed={onStarted} />
