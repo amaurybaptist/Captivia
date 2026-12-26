@@ -23,7 +23,7 @@ export const BUDGETS = {
   '/[locale]/habitat': { js: 368, html: 62, fonts: 165 },
   '/[locale]/dangers': { js: 336, html: 86, fonts: 165 },
   '/[locale]/especes': { js: 319, html: 62, fonts: 165 },
-  '/[locale]/cgu': { js: 246, html: 21, fonts: 165 },
+  '/[locale]/cgu': { js: 246, html: 21.5, fonts: 165 },
   '/[locale]/garde': { js: 277, html: 12, fonts: 165 },
 };
 

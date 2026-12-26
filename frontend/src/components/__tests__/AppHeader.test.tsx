@@ -92,6 +92,14 @@ describe('AppHeader', () => {
     expect(within(nav).getByRole('link', { name: 'nav.community' })).toHaveAttribute('href', '/communaute');
   });
 
+  it('menu connecté : lien direct vers les messages quand le volet est ouvert', () => {
+    asUser();
+    mockAvailability = 'available';
+    render(<AppHeader />);
+    fireEvent.click(screen.getByRole('button', { name: 'home.openMenu' }));
+    expect(within(screen.getByRole('dialog')).getByRole('link', { name: 'nav.quick.communityMessages' })).toHaveAttribute('href', '/communaute/messages');
+  });
+
   it('session invité : Aujourd’hui, « Créer un compte » vers la conversion, pas de déconnexion', () => {
     mockedAuth.mockReturnValue({
       user: { id: 'g1', email: null, isGuest: true, locale: 'fr', isPremium: false },
@@ -137,6 +145,7 @@ describe('AppHeader', () => {
     expect(within(dialog).getAllByRole('link')[0]).toHaveFocus();
     expect(within(dialog).getByText('smoke@captivia.test')).toBeInTheDocument();
     expect(within(dialog).getByRole('link', { name: 'nav.account' })).toBeInTheDocument();
+    expect(within(dialog).getByText('nav.community', { exact: false })).toHaveAttribute('aria-disabled', 'true');
     expect(document.documentElement.style.overflow).toBe('hidden');
 
     fireEvent.keyDown(document, { key: 'Escape' });

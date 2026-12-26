@@ -410,8 +410,8 @@ sont rendus directement dans le layout `[locale]` : ils importent donc eux-même
 cadre d'après le segment.
 
 - **Marketing** (`MarketingHeader` = `AppHeader`, `MarketingFooter` = `SiteFooter`) : en-tête papier
-  plein, filet, page active soulignée ; navigation complète dès 1024 px (invité) et 1200 px
-  (connecté), menu en feuille modale en dessous. Un invité y voit un pictogramme de profil au trait,
+  plein, filet, page active soulignée ; navigation complète dès 1360 px (invité) et 1440 px
+  (connecté), menu en feuille modale toujours accessible et loupe près du thème. Un invité y voit un pictogramme de profil au trait,
   jamais d'initiales factices. Pied : marque, liens légaux en colonnes, copyright,
   **aucune mention d'affiliation** (aucun lien affilié affiché). `SiteFooter` n'est ni `async` ni
   `'use client'` (`useTranslations`) pour servir aussi `error.tsx`, composant client.
@@ -425,7 +425,7 @@ cadre d'après le segment.
   la place de la Communauté tant que celle-ci est fermée, puis la lui rend (il reste dans le sommaire d'« Espèces »). < 1024 px : barre haute de 56 px sur une ligne + **onglets en bas**, 60 px
   + `safe-area-inset-bottom` ; sous 480 px de haut, la barre haute défile avec la page. ≥ 1024 px :
   **rail** 240 px, collant ; sa liste défile si elle ne tient pas, son pied (profil, déconnexion) reste
-  visible. **« Espèces » a un sommaire** (`LearnNav`) : Fiches, Atelier, Guides, Quiz, sur une ligne qui
+  visible. Le sélecteur de thème est accompagné du menu et de la recherche globale, sur la barre haute comme au pied du rail. **« Espèces » a un sommaire** (`LearnNav`) : Fiches, Atelier, Guides, Quiz, sur une ligne qui
   défile latéralement (elle part avec la page, pour laisser la place au contenu) ; une entrée `ready: false` y attend sa page sans lien mort. « Communauté » ne devient un lien que si l'API répond (§ 6.9), sinon « Bientôt »
   sans lien. Pied du rail : profil ou « Invité · Créer un compte » (lien discret, jamais
   de modale). `AppShell` rend `<main id="main-content">` et le lien d'évitement ; le layout `(app)`
@@ -944,3 +944,9 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   décor. C'est ce que voit une personne qui vient d'installer l'app.
 - **Relire en 800 × 1280 et 1280 × 800** : une carte juste au téléphone peut laisser un grand vide sur tablette.
 - **« Qui suis-je ? » garde toujours le même décor** : une teinte liée à l'animal soufflerait la réponse.
+
+### 10.21 — Navigation rapide (décembre 2026)
+
+- Le menu est toujours accessible, même après connexion ; ses raccourcis ouvrent les rubriques et leurs principaux écrans. La communauté et ses messages privés sont annoncés avec « Bientôt », sans lien actif tant que le volet est fermé. À son ouverture, les membres disposent d’un accès direct aux messages privés ; les invités n’ont accès qu’au fil.
+- La loupe cherche les fonctionnalités par libellés et mots-clés localisés, ainsi que les espèces de la base via la recherche publique existante. Les résultats mènent directement aux fiches ; la recherche complète garde la requête.
+- À petite largeur, les cibles de 44 px restent prioritaires ; le menu garde la création de compte accessible et les onglets restent inchangés.

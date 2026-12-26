@@ -39,6 +39,11 @@ seuil plus haut recopie davantage de code commun dans chaque page. Pour un dépa
    préchargée ;
 2. ne relever un plafond que si la page y gagne quelque chose, et le dire dans la demande de fusion.
 
+Le 26 décembre 2026, le menu et la recherche accessibles depuis toutes les pages ajoutent leurs
+libellés traduits au socle : le HTML des CGU est mesuré vers 21,1 Ko gzip. Son plafond passe de
+21 à 21,5 Ko ; les plafonds JavaScript restent inchangés, le contenu de recherche étant chargé
+seulement à l’ouverture.
+
 Le budget ne mesure ni les images ni les scripts chargés après l'affichage : une régression de ce
 côté ne se voit qu'au navigateur.
 

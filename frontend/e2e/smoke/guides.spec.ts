@@ -108,10 +108,10 @@ test.describe('Guides d’aménagement', () => {
     );
     await page.goto('/guides');
     await page.getByRole('searchbox', { name: 'Rechercher une espèce' }).fill('boa');
-    await page.getByRole('button', { name: 'Rechercher' }).click();
+    await page.getByRole('button', { name: 'Rechercher', exact: true }).click();
     await expect(page.getByRole('status')).toContainText('Le guide de cette espèce n’a pas pu être chargé.');
     unavailable = false;
-    await page.getByRole('button', { name: 'Rechercher' }).click();
+    await page.getByRole('button', { name: 'Rechercher', exact: true }).click();
     await expect(page.getByRole('link', { name: /Boa constricteur/ })).toBeVisible();
     await expect(page.getByRole('status')).toHaveCount(0);
   });

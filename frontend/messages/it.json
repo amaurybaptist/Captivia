@@ -878,7 +878,38 @@
     "soon": "Presto",
     "habitat": "Progetta l’habitat",
     "today": "Oggi",
-    "pricing": "Prezzi"
+    "pricing": "Prezzi",
+    "quick": {
+      "search": "Cerca in Captivia",
+      "hint": "Trovi una specie o una funzione.",
+      "placeholder": "Specie, agenda, habitat…",
+      "features": "Funzioni",
+      "unavailable": "La ricerca delle specie non è al momento disponibile.",
+      "noSpecies": "Nessuna specie trovata.",
+      "allSpecies": "Vedi tutti i risultati delle specie",
+      "animals": "I miei animali",
+      "expenses": "Spese",
+      "notifications": "Notifiche",
+      "subscription": "Abbonamento",
+      "keywords": {
+        "today": "cura salute diario promemoria pasti vaccini",
+        "animals": "animali domestici diario profilo cane gatto",
+        "agenda": "calendario appuntamento promemoria veterinario",
+        "species": "scheda razza animale nome scientifico",
+        "habitat": "3D terrario acquario recinto allestimento",
+        "guides": "consigli cura alimentazione attrezzatura",
+        "dangers": "rischi pericoli tossico veleno",
+        "games": "quiz gioco riconoscimento domande",
+        "shop": "comprare attrezzatura accessori cibo negozio",
+        "community": "social amici foto pubblicazioni",
+        "expenses": "budget costi fatture",
+        "account": "impostazioni profilo lingua sicurezza",
+        "notifications": "promemoria avvisi push email",
+        "subscription": "premium tariffa prezzo piano",
+        "messages": "chat messaggistica conversazione messaggio privato"
+      },
+      "communityMessages": "Messaggi privati"
+    }
   },
   "grade": {
     "bronze": "Bronzo",

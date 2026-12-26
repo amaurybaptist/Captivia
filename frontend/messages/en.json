@@ -878,7 +878,38 @@
     "soon": "Soon",
     "habitat": "Habitat studio",
     "today": "Today",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "quick": {
+      "search": "Search Captivia",
+      "hint": "Find a species or an app feature.",
+      "placeholder": "Species, schedule, habitat…",
+      "features": "Features",
+      "unavailable": "Species search is temporarily unavailable.",
+      "noSpecies": "No species found.",
+      "allSpecies": "View all species results",
+      "animals": "My animals",
+      "expenses": "Expenses",
+      "notifications": "Notifications",
+      "subscription": "Subscription",
+      "keywords": {
+        "today": "care health record reminders meals vaccines",
+        "animals": "animals pets records profile dog cat",
+        "agenda": "calendar appointment reminder vet",
+        "species": "species breed animal scientific name",
+        "habitat": "3D terrarium aquarium enclosure setup",
+        "guides": "advice care food equipment",
+        "dangers": "risks hazards toxic poison",
+        "games": "quiz game recognition questions",
+        "shop": "buy equipment supplies food store",
+        "community": "social friends photos posts",
+        "expenses": "budget fees bills cost",
+        "account": "settings profile language security",
+        "notifications": "reminders alerts push email",
+        "subscription": "premium pricing price plan",
+        "messages": "chat inbox conversation direct private message"
+      },
+      "communityMessages": "Private messages"
+    }
   },
   "grade": {
     "bronze": "Bronze",

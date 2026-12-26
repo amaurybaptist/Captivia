@@ -744,6 +744,46 @@
     outline-offset: 2px;
   }
 
+  .quick-navigation,
+  .app-shell__controls {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 4px;
+  }
+  /* Les trois commandes conservent leurs cibles de 44 px même à 320 px. */
+  @media (max-width: 479.98px) {
+    .app-shell__topbar { gap: 4px; }
+    .app-shell__topbar > .app-shell__guest-cta {
+      display: block;
+      align-content: center;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-shell__topbar:has(> .app-shell__guest-cta) .site-brand__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .site-header__tools { gap: 4px; }
+    .site-header .cv-language-select { max-width: 5.25rem; padding-left: 0.375rem; padding-right: 1.5rem; }
+  }
+  @media (max-width: 399.98px) {
+    .site-header .site-brand__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .site-header .site-brand__mark { display: inline-flex; }
+    .app-shell__topbar .site-brand { overflow: hidden; }
+    .app-shell__topbar .site-brand__name { overflow: hidden; text-overflow: ellipsis; }
+  }
+
   /* Sélecteur de langue (LanguageSelector.tsx, logique inchangée). C'est un champ : sa bordure
      garde le plancher 3:1 de la couche `fields`. */
   .cv-language-select {
@@ -764,22 +804,19 @@
   }
 
   /* Visibilité par largeur. Seuils mesurés (6 langues, 320 → 1920 px, cf. DESIGN.md) :
-     invité ≥ 1024 px, connecté ≥ 1200 px pour la navigation complète. */
+     invité ≥ 1360 px, connecté ≥ 1440 px pour la navigation complète. */
   .site-header__auth,
   .site-header__nav-only {
     display: none;
   }
-  @media (min-width: 640px) {
+  @media (min-width: 900px) {
     .site-header__auth {
       display: inline-flex;
     }
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 1360px) {
     .site-header[data-auth='guest'] .site-nav {
       display: block;
-    }
-    .site-header[data-auth='guest'] .site-menu-button {
-      display: none;
     }
     .site-header[data-auth='guest'] .site-brand {
       margin-right: 16px;
@@ -789,7 +826,7 @@
     }
   }
   /* Six rubriques et deux boutons : les libellés longs (allemand) se resserrent avant 1200 px. */
-  @media (min-width: 1024px) and (max-width: 1199.98px) {
+  @media (min-width: 1360px) and (max-width: 1439.98px) {
     .site-header[data-auth='guest'] .site-brand {
       margin-right: 4px;
     }
@@ -801,12 +838,9 @@
       font-size: 0.875rem;
     }
   }
-  @media (min-width: 1200px) {
+  @media (min-width: 1440px) {
     .site-header[data-auth='user'] .site-nav {
       display: block;
-    }
-    .site-header[data-auth='user'] .site-menu-button {
-      display: none;
     }
     .site-header[data-auth='user'] .site-brand {
       margin-right: 16px;
@@ -844,15 +878,15 @@
       font-size: 1.2rem;
     }
     .cv-language-select {
-      max-width: 6.75rem;
-      padding-right: 1.75rem;
+      max-width: 5.25rem;
+      padding-right: 1.5rem;
       background-position: right 0.5rem center;
     }
   }
   /* Très petit écran : le nom suffit. Sans ce retrait, le bouton du menu touche le bord. */
   @media (max-width: 359.98px) {
     .site-header .site-brand__mark {
-      display: none;
+      display: inline-flex;
     }
   }
 

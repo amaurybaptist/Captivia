@@ -36,6 +36,16 @@ describe('AppShell', () => {
   });
   const hrefs = (nav: HTMLElement) => within(nav).getAllByRole('link').map((link) => link.getAttribute('href'));
 
+  it('connecté : menu et loupe restent dans la barre haute et le rail', () => {
+    mockedAuth.mockReturnValue({ user: { email: 'smoke@captivia.test' }, isLoading: false, logout });
+    render(<AppShell>…</AppShell>);
+    const banner = screen.getByRole('banner');
+    expect(within(banner).getByRole('button', { name: 'home.openMenu' })).toBeInTheDocument();
+    expect(within(banner).getByRole('button', { name: 'nav.quick.search' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'home.openMenu' })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'nav.quick.search' })).toHaveLength(2);
+  });
+
   it('communauté fermée : le Magasin prend sa place parmi les 5 onglets ; le rail montre tout', () => {
     mockedAuth.mockReturnValue({ user: { email: 'smoke@captivia.test' }, isLoading: false, logout });
     render(

@@ -8,6 +8,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { ThemeToggle } from '@/components/ThemePreference';
+import { QuickNavigation } from '@/components/QuickNavigation';
 import { useCommunityAvailability } from '@/components/community/useCommunityAvailability';
 import { APP_HOME_PATH } from '@/lib/config';
 import { GUEST_UPGRADE_PATH } from '@/lib/guest';
@@ -26,9 +27,9 @@ const startsWithSegment = (path: string, segment: string) =>
 /**
  * En-tête du site (« carnet de terrain ») : papier plein, filet fin, page active soulignée
  * sur le filet. Trois états selon la largeur — mesurés de 320 à 1920 px dans les 6 langues :
- *  - < 640 px : marque · langue · menu ;
- *  - 640 px → seuil : + actions de compte (initiales, ou Connexion / S'inscrire) ;
- *  - ≥ seuil (invité 1024 px, connecté 1200 px) : navigation complète, sans menu.
+ *  - < 900 px : marque · langue · thème · menu · recherche ;
+ *  - 900 px → seuil : + actions de compte (initiales, ou Connexion / S'inscrire) ;
+ *  - ≥ seuil : navigation complète, menu et recherche toujours disponibles.
  * Un seul sélecteur de langue est rendu, quelle que soit la largeur.
  */
 export function AppHeader() {
@@ -145,6 +146,18 @@ export function AppHeader() {
           <div className="site-header__tools">
             <LanguageSelector />
             <ThemeToggle />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              className="site-menu-button"
+              aria-label={menuOpen ? t('home.closeMenu') : t('home.openMenu')}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+            >
+              {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+            <QuickNavigation communityOpen={communityOpen} communityMember={Boolean(user && !guestSession)} showMenu={false} onOpen={closeMenu} />
             {!authLoading &&
               (user ? (
                 <>
@@ -179,17 +192,6 @@ export function AppHeader() {
                   </Link>
                 </>
               ))}
-            <button
-              ref={menuButtonRef}
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              className="site-menu-button"
-              aria-label={menuOpen ? t('home.closeMenu') : t('home.openMenu')}
-              aria-expanded={menuOpen}
-              aria-controls="site-menu"
-            >
-              {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-            </button>
           </div>
         </div>
 
@@ -219,6 +221,20 @@ export function AppHeader() {
                     </li>
                   );
                 })}
+                {!communityOpen && (
+                  <li>
+                    <span className="site-menu__link text-ink-2" aria-disabled="true">
+                      {t('nav.community')} <span className="text-meta">{t('nav.soon')}</span>
+                    </span>
+                  </li>
+                )}
+                {user && !guestSession && communityOpen && (
+                  <li>
+                    <Link href="/communaute/messages" className="site-menu__link" onClick={closeMenu}>
+                      {t('nav.quick.communityMessages')}
+                    </Link>
+                  </li>
+                )}
                 {user && (
                   <li>
                     <Link
