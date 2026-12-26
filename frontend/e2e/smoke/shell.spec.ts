@@ -57,9 +57,22 @@ test.describe('Coquille de l’app', () => {
     const bar = page.locator(isMobile ? '.app-shell__topbar' : '.app-shell__rail');
     const mark = bar.locator('.site-brand__mark');
     await expect(mark).toBeVisible();
-    await expect(mark.locator('path[fill="#F85B50"]')).toHaveCount(1);
-    await expect(mark.locator('path[fill="#00666C"]')).toHaveCount(1);
-    await expect(mark.locator('path[fill="#70B722"]')).toHaveCount(1);
+    await expect(mark).toHaveAttribute('src', '/brand/captivia-mark-small.svg');
+    await expect(mark).toHaveAttribute('aria-hidden', 'true');
+    // Le logo est un SVG local mis en cache et non plus un SVG inline. Vérifier son chargement
+    // réel dans le navigateur, puis les trois couleurs du fichier effectivement affiché.
+    await expect.poll(() => mark.evaluate((node) => {
+      const image = node as HTMLImageElement;
+      return image.complete && image.naturalWidth > 0 && image.naturalHeight > 0;
+    })).toBe(true);
+    const counts = await mark.evaluate(async (node) => {
+      const response = await fetch((node as HTMLImageElement).currentSrc);
+      if (!response.ok) throw new Error(`Logo indisponible : ${response.status}`);
+      const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+      if (svg.querySelector('parsererror')) throw new Error('Logo SVG invalide');
+      return ['#F85B50', '#00666C', '#70B722'].map((fill) => svg.querySelectorAll(`path[fill="${fill}"]`).length);
+    });
+    expect(counts).toEqual([1, 1, 1]);
     expect(await overflowing(page)).toEqual([]);
   });
 
