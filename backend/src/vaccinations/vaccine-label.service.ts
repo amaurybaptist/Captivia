@@ -39,7 +39,7 @@ function run(binary: string, args: string[]): Promise<string> {
       {
         timeout: 5000,
         maxBuffer: 32 * 1024,
-        env: { PATH: process.env.PATH, LANG: 'C', OMP_THREAD_LIMIT: '1' },
+        env: { PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C', OMP_THREAD_LIMIT: '1' },
       },
       (error, stdout) => {
         if (error) reject(new Error('Label decoder unavailable'));
