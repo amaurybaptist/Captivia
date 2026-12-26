@@ -150,6 +150,45 @@ describe('Maintenance — registre, rétention et purge (W2-08)', () => {
   }
 
   describe('Job de maintenance', () => {
+    it('purge les QR de vaccination expirés par la clé animalId, conserve le QR valide', async () => {
+      const user = await createUser('vaccination-visit');
+      const [old, live] = await Promise.all(
+        ['Ancien QR', 'QR valide'].map((name) =>
+          prisma.animal.create({
+            data: { userId: user.id, speciesId: 5221172, name, photos: [] },
+          }),
+        ),
+      );
+      const now = new Date();
+      await prisma.vaccinationVisit.createMany({
+        data: [
+          {
+            animalId: old.id,
+            tokenHash: randomUUID(),
+            expiresAt: new Date(now.getTime() - HOUR_MS),
+          },
+          {
+            animalId: live.id,
+            tokenHash: randomUUID(),
+            expiresAt: new Date(now.getTime() + HOUR_MS),
+          },
+        ],
+      });
+      const result = await maintenance.runOnce(now);
+      expect(result.locked).toBe(true);
+      expect(result.deleted.vaccinationVisits).toBeGreaterThanOrEqual(1);
+      expect(
+        await prisma.vaccinationVisit.findUnique({
+          where: { animalId: old.id },
+        }),
+      ).toBeNull();
+      expect(
+        await prisma.vaccinationVisit.findUnique({
+          where: { animalId: live.id },
+        }),
+      ).not.toBeNull();
+    });
+
     it('supprime les lignes arrivées en fin de conservation et conserve les récentes et PaymentEvent', async () => {
       const data = await seed();
 

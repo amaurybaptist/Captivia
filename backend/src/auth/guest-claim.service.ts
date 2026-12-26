@@ -48,6 +48,7 @@ export const GUEST_RELATIONS: Record<string, 'move' | 'merge' | 'drop'> = {
   subscriptions: 'move',
   paymentEvents: 'move',
   notificationEvents: 'merge',
+  clinicalVisitNotices: 'move',
   notificationPreferences: 'merge',
   refreshTokens: 'drop',
   passwordResetTokens: 'drop',
@@ -217,6 +218,13 @@ export class GuestClaimService {
     await tx.deviceToken.updateMany({ where, data });
     await tx.subscription.updateMany({ where, data });
     await tx.paymentEvent.updateMany({ where, data });
+
+    // Le carnet transféré conserve ses confirmations de consultation. Annuler une ancienne
+    // réservation empêche une livraison en cours pour la session supprimée d'effacer la notice.
+    await tx.clinicalVisitNotice.updateMany({
+      where,
+      data: { ...data, leaseUntil: null },
+    });
 
     // Rappels nés des préférences (« pref:… », sans animal) : le compte a les siens, et la clé
     // d'unicité (compte + source + heure) les ferait se heurter.

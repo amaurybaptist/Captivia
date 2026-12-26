@@ -113,6 +113,10 @@ describe('MedicationsService — dates', () => {
         intervalHours: null,
         intervalCount: null,
         times: ['07:00'],
+        professionalVerifiedAt: null,
+        professionalNumber: null,
+        professionalCountry: null,
+        professionalName: null,
       },
     });
   });

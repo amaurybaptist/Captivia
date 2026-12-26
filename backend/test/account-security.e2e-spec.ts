@@ -643,6 +643,14 @@ describe('Sécurité du compte (e2e)', () => {
         data: { points: 499 },
       });
 
+      const notice = await prisma.clinicalVisitNotice.create({
+        data: {
+          userId: guestId,
+          animalId,
+          leaseUntil: new Date(Date.now() + 60_000),
+        },
+      });
+
       const account = await register('claimer');
       await prisma.user.update({
         where: { id: account.user.id },
@@ -657,6 +665,11 @@ describe('Sécurité du compte (e2e)', () => {
       expect(await prisma.expense.count({ where })).toBe(1);
       expect(await prisma.habitatProject.count({ where })).toBe(1);
       expect(await prisma.notificationPreference.count({ where })).toBe(1);
+      expect(
+        await prisma.clinicalVisitNotice.findUnique({
+          where: { id: notice.id },
+        }),
+      ).toMatchObject({ userId: account.user.id, animalId, leaseUntil: null });
       expect(
         await prisma.notificationEvent.findMany({
           where,

@@ -355,6 +355,7 @@ export class MaintenanceService {
             tx,
             Prisma.sql`"VaccinationVisit"`,
             Prisma.sql`"expiresAt" < ${now}`,
+            Prisma.sql`"animalId"`,
           ),
           quizRuns: await this.deleteInBatches(
             tx,
@@ -421,14 +422,16 @@ export class MaintenanceService {
   }
 
   /**
-   * `DELETE … WHERE id IN (SELECT id … LIMIT n)` répété jusqu'à épuisement ou jusqu'à la borne
-   * par exécution. `table` et `where` sont des fragments construits dans ce fichier uniquement
+   * `DELETE … WHERE key IN (SELECT key … LIMIT n)` répété jusqu'à épuisement ou jusqu'à la borne
+   * par exécution. La clé primaire vaut id sauf VaccinationVisit (animalId).
+   * `table`, `where` et `key` sont des fragments construits dans ce fichier uniquement
    * (aucune entrée utilisateur) ; les dates sont passées en paramètres liés.
    */
   private async deleteInBatches(
     tx: Tx,
     table: Prisma.Sql,
     where: Prisma.Sql,
+    key: Prisma.Sql = Prisma.sql`"id"`,
   ): Promise<number> {
     let total = 0;
     while (total < MAINTENANCE_MAX_PER_TABLE) {
@@ -437,7 +440,7 @@ export class MaintenanceService {
         MAINTENANCE_MAX_PER_TABLE - total,
       );
       const count = await tx.$executeRaw(
-        Prisma.sql`DELETE FROM ${table} WHERE "id" IN (SELECT "id" FROM ${table} WHERE ${where} LIMIT ${limit})`,
+        Prisma.sql`DELETE FROM ${table} WHERE ${key} IN (SELECT ${key} FROM ${table} WHERE ${where} LIMIT ${limit})`,
       );
       total += count;
       if (count < limit) break;

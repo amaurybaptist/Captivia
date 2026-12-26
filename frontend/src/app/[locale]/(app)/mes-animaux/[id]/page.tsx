@@ -593,7 +593,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
 
         <div className="grid min-w-0 content-start gap-5 sm:gap-6 lg:col-span-7">
           <div className={cx('gap-5 sm:gap-6', healthTab === 'health' ? 'grid' : 'hidden')}>
-            <Card as="section" title={t('healthSpace.vaccineSummary')}>
+            <Card as="section" title={t('healthSpace.vaccineSummary')} titleId="sheet-vaccine-summary-title">
               {vaccinations.status !== 'ready' ? <p className="m-0 text-ui text-ink-2">{t(vaccinations.status === 'loading' ? 'common.loading' : 'animals.sheet.notLoaded')}</p> : currentBoosters(vaccinations.items).length === 0 ? <p className="m-0 text-ui text-ink-2">{t('animals.vaccinations.noData')}</p> :
                 <ul className="m-0 grid list-none gap-3 p-0">{currentBoosters(vaccinations.items).map((v) => (
                   <li key={v.id} className="border-b border-line pb-2">

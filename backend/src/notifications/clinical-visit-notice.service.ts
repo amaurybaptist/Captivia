@@ -77,6 +77,7 @@ export class ClinicalVisitNoticeService {
     const claimed = await this.prisma.clinicalVisitNotice.updateMany({
       where: {
         id: notice.id,
+        userId: notice.userId,
         nextAttemptAt: { lte: now },
         OR: [{ leaseUntil: null }, { leaseUntil: { lte: now } }],
       },
