@@ -126,6 +126,16 @@ services:
         sync: false
       - key: REMINDERS_ENABLED
         sync: false
+      # Réveil externe optionnel (Cloudflare Durable Object). Laisser désactivé tant que le Worker
+      # et les deux secrets dédiés n'ont pas été configurés et validés.
+      - key: AUTOMATION_ENABLED
+        sync: false
+      - key: AUTOMATION_SECRET
+        sync: false
+      - key: SCHEDULER_SECRET
+        sync: false
+      - key: SCHEDULER_URL
+        sync: false
       # Communauté (volet social) — désactivée par défaut : toutes les routes /community/*
       # répondent 404. COMMUNITY_ENABLED=true en production EXIGE COMMUNITY_CONTACT_EMAIL et le pilote s3 (le disque du
       # service gratuit est éphémère) : MEDIA_DRIVER=s3, MEDIA_BUCKET, MEDIA_PUBLIC_BASE_URL,

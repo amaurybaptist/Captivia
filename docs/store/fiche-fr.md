@@ -128,5 +128,5 @@ Première version de Captivia.
 
 - iPhone 6,9" : 1 320 × 2 868 ; iPhone 6,5" : 1 284 × 2 778 ; Play : 1 080 × 1 920 (téléphone).
 - Produites par `npm run screenshots:store` (voir `docs/store/README.md`).
-- Icône 1 024 × 1 024 (App Store) : `frontend/mobile/assets/icon-only.png` ; icône Play 512 × 512 : `frontend/mobile/assets/store/play-icon-512.png`. Logo provisoire (D-15).
+- Icône 1 024 × 1 024 (App Store) : `frontend/mobile/assets/icon-only.png` ; icône Play 512 × 512 : `frontend/mobile/assets/store/play-icon-512.png`. Logo n°14 retenu (D-15).
 - Graphique de présentation Play (1 024 × 500) : **à produire avec le logo définitif** (D-15), non généré ici.

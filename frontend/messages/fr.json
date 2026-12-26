@@ -908,10 +908,13 @@
         "account": "paramètres réglages profil langue sécurité",
         "notifications": "rappels alertes push e-mail",
         "subscription": "premium tarif prix offre",
-        "messages": "chat messagerie conversation discuter message privé"
+        "messages": "chat messagerie conversation discuter message privé",
+        "vets": "vétérinaire vétérinaires cabinet clinique NAC animaux région proximité soins contact"
       },
-      "communityMessages": "Messages privés"
-    }
+      "communityMessages": "Messages privés",
+      "vetsNear": "Vétérinaires à proximité : {city}"
+    },
+    "vets": "Vétérinaires"
   },
   "grade": {
     "bronze": "Bronze",
@@ -2043,7 +2046,9 @@
     "communityTopicTitle": "Thème de la communauté",
     "communitySavedTitle": "Publications enregistrées",
     "communityFollowingTitle": "Abonnements",
-    "communityMessagesTitle": "Messages privés"
+    "communityMessagesTitle": "Messages privés",
+    "vetTitle": "Vétérinaires près de chez vous",
+    "vetDescription": "Recherchez des cabinets vétérinaires par ville ou code postal en Belgique."
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -6313,6 +6318,45 @@
       "notesLimit": "Vous avez envoyé beaucoup de mots aujourd’hui. Appelez, ou réessayez demain."
     },
     "privacy": "Politique de confidentialité"
+  },
+  "vetDirectory": {
+    "title": "Vétérinaires dans ma région",
+    "lead": "Trouvez les cabinets proches de votre commune et choisissez celui qui vous convient.",
+    "city": "Ville ou code postal",
+    "hint": "Saisissez par exemple Andenne ou 5300.",
+    "placeholder": "Andenne, 5300…",
+    "radius": "Rayon de recherche",
+    "radiusValue": "{km} km autour du centre",
+    "search": "Rechercher les vétérinaires",
+    "searchLabel": "Recherche de vétérinaires",
+    "results": "Résultats de la recherche",
+    "coverage": "Annuaire intégré : Belgique. Pour les autres pays, consultez la recherche sur la carte.",
+    "count": "{count, plural, one {# cabinet trouvé} other {# cabinets trouvés}}",
+    "unknown": "Localité non reconnue dans l’annuaire belge.",
+    "empty": "Aucun cabinet répertorié dans ce rayon. Essayez un rayon plus large.",
+    "unnamed": "Cabinet vétérinaire (nom non renseigné)",
+    "distance": "À environ {km} km du centre recherché",
+    "exotic": "NAC indiqué dans la source",
+    "callOffice": "Appeler {name} au {phone}",
+    "websiteOffice": "Site internet : {name}",
+    "website": "Site internet",
+    "emailOffice": "Envoyer un e-mail : {name}",
+    "email": "Envoyer un e-mail",
+    "mapOffice": "Voir sur la carte : {name}",
+    "map": "Voir sur la carte",
+    "noContact": "Coordonnées non renseignées : consultez la fiche cartographique.",
+    "choose": "Choisir ce vétérinaire",
+    "selected": "Vétérinaire choisi · Retirer",
+    "preferred": "Mon vétérinaire",
+    "savedLocally": "Ce choix est conservé sur cet appareil uniquement.",
+    "moreOnMap": "Voir d’autres résultats sur la carte (Google Maps)",
+    "mapQueryWord": "vétérinaire",
+    "disclaimer": "Les coordonnées proviennent de données ouvertes et peuvent être incomplètes ou obsolètes. Contactez le cabinet pour confirmer ses horaires, ses spécialités et ses disponibilités.",
+    "sourceDate": "Données importées le {date}",
+    "loading": "Chargement de l’annuaire…",
+    "approximate": "Position estimée à partir de la localité.",
+    "checkedSource": "Coordonnées consultées le {date}",
+    "municipalDirectory": "Annuaire de la Ville d’Andenne"
   },
   "vaccinationVisit": {
     "clinic": "Visite vétérinaire",

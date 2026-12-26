@@ -607,7 +607,7 @@ la barre finale de l'export statique (`trailingSlash`).
 
 - [ ] Comptes organisation Apple / Google actifs, contrats et fiscalité (W6-01).
 - [ ] `NEXT_PUBLIC_API_URL` de production au build ; `CORS_ORIGIN` mis à jour.
-- [ ] Icônes et splash (`npm run assets:mobile`, § 11), captures 6,9" / 6,5" et Play (`npm run screenshots:store`), fiches en six langues (`docs/store/`, `npm run store:check`, puis `node scripts/check-store-texts.mjs --release` avant la saisie) (W6-10) : sources prêtes ; logo définitif (D-15) à substituer.
+- [ ] Icônes et splash (`npm run assets:mobile`, § 11), captures 6,9" / 6,5" et Play (`npm run screenshots:store`), fiches en six langues (`docs/store/`, `npm run store:check`, puis `node scripts/check-store-texts.mjs --release` avant la saisie) (W6-10) : sources du logo n°14 prêtes ; publication et captures à finaliser.
 - [ ] `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSPhotoLibraryAddUsageDescription`
       (`npm run ios:prepare`) ; permissions Android minimales (§ 7.2).
 - [ ] `PrivacyInfo.xcprivacy` (§ 12), App Privacy, Data Safety, questionnaire d'âge Apple, IARC (`docs/store/`) (W6-11) : réponses rédigées, saisie dans les consoles à faire.
@@ -687,15 +687,14 @@ artefacts du run (7 jours) et s'installe par `adb install`.
 
 ### 11.1 Sources et génération
 
-Les sources sont versionnées dans `frontend/mobile/assets/` ; elles viennent du **logo provisoire** (D-15,
-`public/brand/captivia-mark.svg`) recoloré avec les jetons de la direction artistique (mousse `#2F5D46`, papier
-`#F6F3EC`, encre sombre `#121714`).
+Les sources sont versionnées dans `frontend/mobile/assets/` ; elles viennent du logo n°14 retenu (D-15,
+`public/brand/captivia-mark.svg`). Le symbole conserve ses couleurs sur les fonds papier clair et encre sombre.
 
 | Fichier | Taille | Usage |
 | --- | --- | --- |
 | `icon-only.png` | 1024², opaque, plein cadre | iOS, icône « classique » Android |
 | `icon-foreground.png` / `icon-background.png` | 1024² | icône adaptative Android (motif réduit dans la zone sûre de 66 %) |
-| `splash.png` / `splash-dark.png` | 2732² | écran de lancement iOS clair / sombre (Android affiche l'icône sur la mousse `#2F5D46`, sans image) |
+| `splash.png` / `splash-dark.png` | 2732² | écran de lancement iOS clair / sombre (Android affiche l'icône sur fond ivoire `#FFFDF8`, sans image) |
 | `store/play-icon-512.png` | 512² | icône haute résolution de la Play Console |
 
 ```bash
@@ -710,15 +709,14 @@ l'outil). Il télécharge `@capacitor/assets` à la volée ; rien n'est ajouté 
 changement du logo, puis relire le diff avant de le commiter : l'outil ajoute aux icônes adaptatives une marge de 16,7 %
 (`<inset>`) qui rétrécit le motif, à retirer, et des images `drawable*/splash.png` inutiles, ignorées par git.
 
-**Logo maître (D-15)** : quand le designer livre le logo définitif, remplacer le motif dans
-`scripts/brand-mark.mjs` (constantes `LEAF_*`) **ou** déposer ses PNG dans `mobile/assets/` sans relancer
-le script ; régénérer ensuite les icônes et les manifestes du site avec `npm run assets:web`
+**Logo maître (D-15)** : le dessin vectoriel unique se trouve dans `src/components/ui/brand-mark.json`.
+Relancer `npm run assets:mobile:sources` et `npm run assets:web` après toute modification
 (voir `public/brand/README.md`).
 
 ### 11.2 Icône de notification Android
 
 `mobile/android/app/src/main/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_stat_captivia.png` (24, 36, 48, 72 et
-96 px) : silhouette blanche, nervures évidées, fond transparent (Android ne retient que le canal alpha et la teinte
+96 px) : silhouette blanche, séparations évidées, fond transparent (Android ne retient que le canal alpha et la teinte
 avec `iconColor`, `capacitor.config.ts`).
 
 Le nom `ic_stat_captivia` correspond à `plugins.LocalNotifications.smallIcon`. `@capacitor/assets` ne le touche pas

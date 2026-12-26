@@ -2,6 +2,8 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { readAutomationConfig } from '../automation/automation.config';
+import { dailyMaintenanceWindow } from './maintenance-schedule';
 import { CommunityAlertsService } from '../community/community-alerts.service';
 import { NOTIFICATION_RETRY_DAYS } from '../community/community.constants';
 import { CommunityMediaService } from '../community/media/community-media.service';
@@ -128,6 +130,7 @@ const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
 @Injectable()
 export class MaintenanceService {
   private readonly logger = new Logger(MaintenanceService.name);
+  private static readonly DAILY_LEASE_MS = 15 * 60_000;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -149,7 +152,10 @@ export class MaintenanceService {
   async handleCron(): Promise<void> {
     if (!this.enabled) return;
     try {
-      const res = await this.runOnce();
+      const res = readAutomationConfig()
+        ? (await this.runDailyOnce()).result
+        : await this.runOnce();
+      if (!res) return;
       if (!res.locked) {
         this.logger.log(
           'Maintenance : verrou détenu par une autre instance, exécution ignorée.',
@@ -178,6 +184,78 @@ export class MaintenanceService {
       this.logger.error(
         `Maintenance en échec : ${error instanceof Error ? error.message : 'erreur inconnue'}`,
       );
+    }
+  }
+
+  /**
+   * Rattrape la dernière maintenance prévue après une veille, au plus une fois par
+   * échéance UTC. Réservation durable, même si Render redémarre entre deux appels.
+   * Le cron local et le réveil externe partagent la même réservation ; les
+   * opérations métier existantes conservent leurs vérifications idempotentes.
+   */
+  async runDailyOnce(now: Date = new Date()): Promise<{
+    nextWakeAt: Date;
+    result?: MaintenanceResult;
+  }> {
+    const { due, next } = dailyMaintenanceWindow(now);
+    const lease = new Date(now.getTime() + MaintenanceService.DAILY_LEASE_MS);
+    const name = 'maintenance';
+    const rows = await this.prisma.$queryRaw<{ name: string }[]>`
+      INSERT INTO "AutomationJobState" ("name", "lastCompletedAt", "leaseUntil")
+      VALUES (${name}, NULL, ${lease})
+      ON CONFLICT ("name") DO UPDATE SET "leaseUntil" = EXCLUDED."leaseUntil"
+      WHERE
+        ("AutomationJobState"."lastCompletedAt" IS NULL
+          OR "AutomationJobState"."lastCompletedAt" < ${due})
+        AND ("AutomationJobState"."leaseUntil" IS NULL
+          OR "AutomationJobState"."leaseUntil" <= ${now})
+      RETURNING "name"
+    `;
+    if (!rows.length) {
+      const current = await this.prisma.$queryRaw<
+        { lastCompletedAt: Date | null; leaseUntil: Date | null }[]
+      >`
+        SELECT "lastCompletedAt", "leaseUntil" FROM "AutomationJobState"
+        WHERE "name" = ${name}
+      `;
+      if (current[0]?.lastCompletedAt && current[0].lastCompletedAt >= due) {
+        return { nextWakeAt: next };
+      }
+      return {
+        nextWakeAt: new Date(
+          Math.max(
+            now.getTime() + 60_000,
+            current[0]?.leaseUntil?.getTime() ?? 0,
+          ),
+        ),
+      };
+    }
+    try {
+      const result = await this.runOnce(now);
+      if (!result.locked) {
+        await this.prisma.$executeRaw`
+          UPDATE "AutomationJobState" SET "leaseUntil" = NULL
+          WHERE "name" = ${name} AND "leaseUntil" = ${lease}
+        `;
+        return { nextWakeAt: new Date(now.getTime() + 60_000) };
+      }
+      // Inscrit l'échéance réellement exécutée (et non l'heure de fin). Si
+      // l'exécution chevauche 03:41, elle ne valide pas le nouveau jour.
+      await this.prisma.$executeRaw`
+        UPDATE "AutomationJobState"
+        SET "lastCompletedAt" = ${due}, "leaseUntil" = NULL
+        WHERE "name" = ${name} AND "leaseUntil" = ${lease}
+      `;
+      this.logger.log(
+        'Maintenance quotidienne confirmée pour son échéance UTC.',
+      );
+      return { nextWakeAt: next, result };
+    } catch (error) {
+      await this.prisma.$executeRaw`
+        UPDATE "AutomationJobState" SET "leaseUntil" = NULL
+        WHERE "name" = ${name} AND "leaseUntil" = ${lease}
+      `;
+      throw error;
     }
   }
 

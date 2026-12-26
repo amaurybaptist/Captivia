@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, Store, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, Stethoscope, Store, type LucideIcon } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { BrandMark } from '@/components/ui/BrandMark';
@@ -29,6 +29,8 @@ export interface AppDestination {
   feature?: 'community';
   /** Reprend dans la barre d'onglets la place d'un volet qui n'est pas ouvert ; toujours dans le rail. */
   spare?: boolean;
+  /** Destination du rail et du menu permanent, hors de la barre mobile limitée à cinq onglets. */
+  railOnly?: boolean;
 }
 
 /**
@@ -48,6 +50,7 @@ export const APP_DESTINATIONS: AppDestination[] = [
     icon: BookOpen,
     match: ['/especes', '/species', '/habitat', '/dangers', '/guides', '/jeu'],
   },
+  { href: '/veterinaires', labelKey: 'nav.vets', icon: Stethoscope, match: ['/veterinaires'], railOnly: true },
   { href: '/magasin', labelKey: 'common.shop', icon: Store, match: ['/magasin'], spare: true },
   { href: '/communaute', labelKey: 'nav.community', icon: MessagesSquare, match: ['/communaute'], feature: 'community' },
   { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres', '/depenses'] },
@@ -77,7 +80,7 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
   const { user, isLoading, logout } = useAuth();
   const community = useCommunityAvailability(Boolean(user));
   const communityOpen = community === 'available' || (!isLoading && !user && community === 'unknown');
-  const tabs = destinations.filter((item) => (community === 'available' ? !item.spare : item.feature !== 'community')).slice(0, 5);
+  const tabs = destinations.filter((item) => !item.railOnly && (community === 'available' ? !item.spare : item.feature !== 'community')).slice(0, 5);
   // Invité (sans e-mail) : pictogramme de profil au trait plutôt que des initiales factices.
   const initials = user?.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-4" strokeWidth={1.5} />;
   // Session invité (sans e-mail) : même emplacement que sans session, mais l'invitation mène à la

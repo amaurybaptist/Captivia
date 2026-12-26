@@ -1,0 +1,21 @@
+# Aucune activation automatique avec Netlify ou GitHub Actions.
+name = "captivia-reminder-scheduler"
+main = "src/index.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[vars]
+SCHEDULER_ENABLED = "false"
+# Avant activation, remplacer via le Dashboard par l'origine HTTPS exacte de l'API.
+BACKEND_URL = "https://example.invalid"
+
+[[durable_objects.bindings]]
+name = "SCHEDULER"
+class_name = "ReminderScheduler"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ReminderScheduler"]
+
+[triggers]
+crons = ["17 * * * *"]

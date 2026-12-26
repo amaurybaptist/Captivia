@@ -161,7 +161,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
   const view = useMemo(() => {
     if (!carnet) return null;
     const s = carnet.sections ?? {};
-    const medications = s.medications ?? [];
+    const medications = (s.medications ?? []).filter((m) => m.active || (dayKey(m.startDate) ?? '') <= lastDay);
     const vaccinations = s.vaccinations ?? [];
     const appointments = s.vetAppointments ?? [];
     // Animal archivé : plus rien n'est « en cours » ; tous les traitements forment l'historique.
@@ -175,14 +175,14 @@ export default function CarnetPrintView({ id }: { id: string }) {
       archived,
       treatments: medications.filter((m) => running.has(m.id)),
       pastTreatments: sortByDateDesc(
-        medications.filter((m) => !running.has(m.id)),
+        medications.filter((m) => !running.has(m.id) && (dayKey(m.startDate) ?? '') <= lastDay),
         (m) => m.startDate,
       ),
       appointments: sortByDateDesc(appointments, (a) => a.date),
       breeding: sortByDateDesc(s.breedingRecords ?? [], (r) => r.date),
       contacts: collectContacts(vaccinations, appointments),
     };
-  }, [carnet]);
+  }, [carnet, lastDay]);
 
   const fmtDate = (value?: string | null) => formatDay(value, locale);
   const fmtDateTime = (value: string) => {

@@ -52,6 +52,17 @@ test.describe('Coquille de l’app', () => {
     api.animals = [{ ...fixture<MockAnimal>('animal'), speciesName: 'Boa constrictor' }];
   });
 
+  test('le logo couleur choisi est visible dans la navigation connectée', async ({ page, isMobile }) => {
+    await page.goto('/mes-animaux');
+    const bar = page.locator(isMobile ? '.app-shell__topbar' : '.app-shell__rail');
+    const mark = bar.locator('.site-brand__mark');
+    await expect(mark).toBeVisible();
+    await expect(mark.locator('path[fill="#F85B50"]')).toHaveCount(1);
+    await expect(mark.locator('path[fill="#00666C"]')).toHaveCount(1);
+    await expect(mark.locator('path[fill="#70B722"]')).toHaveCount(1);
+    expect(await overflowing(page)).toEqual([]);
+  });
+
   test('la navigation reste à l’écran quand la page défile', async ({ page, isMobile }) => {
     await page.goto('/parametres');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -127,7 +138,7 @@ test.describe('Coquille de l’app', () => {
     test(`rien ne dépasse du bord droit (${locale})`, async ({ page, isMobile }) => {
       test.skip(!isMobile, 'largeurs de téléphone');
       const prefix = locale === 'fr' ? '' : `/${locale}`;
-      for (const path of ['/mes-animaux', '/agenda', '/especes', '/parametres', `/species/${fixture<MockAnimal>('animal').speciesId}`]) {
+      for (const path of ['/veterinaires?q=Andenne', '/mes-animaux', '/agenda', '/especes', '/parametres', `/species/${fixture<MockAnimal>('animal').speciesId}`]) {
         await page.goto(prefix + path);
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         for (const width of [320, 360, 390]) {

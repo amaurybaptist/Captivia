@@ -142,6 +142,7 @@ Ensuite, chaque fusion qui touche l'API la met en ligne. Une adresse perdue ou d
 | `SPECIESPLUS_API_TOKEN` | Render (`sync: false`) | jeton Species+ (api.speciesplus.net) | Non : sans jeton, `speciesPlus.status = "disabled"` sur la fiche législation |
 | `QUIZ_ALIAS_SECRET` | Render (`sync: false`) | `openssl rand -hex 24` : clé des noms de joueur du classement (≥ 16 caractères) | Non : `JWT_SECRET` par défaut, et le changer renomme alors tous les joueurs |
 | `GUEST_PURGE_ENABLED`, `GUEST_RETENTION_DAYS`, `MAINTENANCE_ENABLED`, `REMINDERS_ENABLED` | Render (`sync: false`) | vides (purges et rappels actifs, invités gardés 90 jours) | Non : `false` suspend la tâche (`docs/RUNBOOK.md`) |
+| `AUTOMATION_ENABLED`, `AUTOMATION_SECRET`, `SCHEDULER_SECRET`, `SCHEDULER_URL` | Render (`sync: false`) | Réveil externe des rappels et de la maintenance : activation explicite, deux secrets distincts aléatoires base64url (au moins 32 caractères) et URL HTTPS exacte du Worker terminant par `/schedule` | Non : désactivé par défaut ; voir le runbook |
 | `NCBI_API_KEY`, `NCBI_EMAIL` | Render (`sync: false`) | clé NCBI et e-mail de contact | Non : PubMed est public (3 req/s), la clé porte le quota à 10 req/s |
 | `COMMUNITY_ENABLED` | Render (`sync: false`) | `false` tant que la communauté n'est pas ouverte | Non (défaut `false` : routes `/community/*` en 404) |
 | `COMMUNITY_CONTACT_EMAIL` | Render (`sync: false`) | adresse du point de contact DSA (modération) | Obligatoire dès `COMMUNITY_ENABLED=true` |

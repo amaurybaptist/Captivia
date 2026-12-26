@@ -908,10 +908,13 @@
         "account": "definições perfil idioma segurança",
         "notifications": "lembretes alertas push correio",
         "subscription": "premium tarifa preço plano",
-        "messages": "chat conversas caixa de entrada mensagem privada"
+        "messages": "chat conversas caixa de entrada mensagem privada",
+        "vets": "veterinario veterinarios clínica consultório animais exóticos perto região contacto"
       },
-      "communityMessages": "Mensagens privadas"
-    }
+      "communityMessages": "Mensagens privadas",
+      "vetsNear": "Veterinários perto de {city}"
+    },
+    "vets": "Veterinários"
   },
   "grade": {
     "bronze": "Bronze",
@@ -2043,7 +2046,9 @@
     "communityTopicTitle": "Tema da comunidade",
     "communitySavedTitle": "Publicações guardadas",
     "communityFollowingTitle": "A seguir",
-    "communityMessagesTitle": "Mensagens privadas"
+    "communityMessagesTitle": "Mensagens privadas",
+    "vetTitle": "Veterinários perto de si",
+    "vetDescription": "Pesquise clínicas veterinárias por localidade ou código postal na Bélgica."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -6313,6 +6318,45 @@
       "notesLimit": "Enviou muitas mensagens hoje. Telefone ou tente amanhã."
     },
     "privacy": "Política de privacidade"
+  },
+  "vetDirectory": {
+    "title": "Veterinários na minha região",
+    "lead": "Encontre clínicas perto da sua localidade e escolha a mais adequada.",
+    "city": "Localidade ou código postal",
+    "hint": "Por exemplo, escreva Andenne ou 5300.",
+    "placeholder": "ex.: Andenne, 5300",
+    "radius": "Raio de pesquisa",
+    "radiusValue": "{km} km a partir do centro",
+    "search": "Pesquisar veterinários",
+    "searchLabel": "Pesquisa de veterinários",
+    "results": "Resultados da pesquisa",
+    "coverage": "Diretório integrado: Bélgica. Para outros países, utilize a pesquisa no mapa.",
+    "count": "{count, plural, one {# clínica encontrada} other {# clínicas encontradas}}",
+    "unknown": "Localidade não reconhecida no diretório belga.",
+    "empty": "Não existem clínicas registadas neste raio. Experimente uma área mais ampla.",
+    "unnamed": "Clínica veterinária (nome não indicado)",
+    "distance": "A cerca de {km} km do centro pesquisado",
+    "exotic": "Animais exóticos indicados na fonte",
+    "callOffice": "Ligar para {name} através do {phone}",
+    "websiteOffice": "Visitar o site: {name}",
+    "website": "Visitar o site",
+    "emailOffice": "Enviar um email: {name}",
+    "email": "Enviar um email",
+    "mapOffice": "Ver no mapa: {name}",
+    "map": "Ver no mapa",
+    "noContact": "Contactos não indicados: consulte a ficha no mapa.",
+    "choose": "Escolher este veterinário",
+    "selected": "Veterinário escolhido · Remover",
+    "preferred": "O meu veterinário",
+    "savedLocally": "A escolha fica guardada apenas neste dispositivo.",
+    "moreOnMap": "Ver mais resultados no mapa (Google Maps)",
+    "mapQueryWord": "veterinário",
+    "disclaimer": "Os contactos provêm de dados abertos e podem estar incompletos ou desatualizados. Contacte a clínica para confirmar horários, especialidades e disponibilidade.",
+    "sourceDate": "Dados importados em {date}",
+    "loading": "A carregar o diretório…",
+    "approximate": "Localização estimada a partir da localidade.",
+    "checkedSource": "Contactos consultados em {date}",
+    "municipalDirectory": "Diretório da cidade de Andenne"
   },
   "vaccinationVisit": {
     "clinic": "Consulta veterinária",

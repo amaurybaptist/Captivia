@@ -338,6 +338,7 @@ self.addEventListener('push', function (event) {
   };
   // Un même rappel reçu deux fois remplace la notification précédente au lieu de s'empiler.
   if (data.eventId) options.tag = String(data.eventId);
+  else if (typeof data.visitNoticeId === 'string') options.tag = 'visit-' + data.visitNoticeId;
 
   event.waitUntil(self.registration.showNotification(title, options));
 });

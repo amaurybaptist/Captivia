@@ -193,10 +193,16 @@ describe('fiche animal', () => {
 
   it('CARNET-10 : le sommaire mène à des rubriques présentes sur la page', async () => {
     await show();
-    const links = within(screen.getByRole('navigation', { name: 'animals.sheet.sectionsNav' })).getAllByRole('link');
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      ['soins', 'traitements', 'mesures', 'vaccins', 'rendez-vous', 'sante', 'reproduction', 'identite', 'famille', 'partage'].map((id) => `#${id}`),
-    );
+    const tabs = within(screen.getByRole('group', { name: 'healthSpace.title' }));
+    const links = () => within(screen.getByRole('navigation', { name: 'animals.sheet.sectionsNav' })).getAllByRole('link').map((link) => link.getAttribute('href'));
+    expect(links()).toEqual(['#soins', '#mesures', '#reproduction', '#identite', '#famille', '#partage']);
+    fireEvent.click(tabs.getByRole('button', { name: 'healthSpace.vaccines' }));
+    expect(tabs.getByRole('button', { name: 'healthSpace.vaccines' })).toHaveAttribute('aria-pressed', 'true');
+    expect(links()).toEqual(['#vaccins']);
+    fireEvent.click(tabs.getByRole('button', { name: 'healthSpace.medical' }));
+    expect(links()).toEqual(['#traitements', '#rendez-vous', '#sante']);
+    fireEvent.click(tabs.getByRole('button', { name: 'healthSpace.health' }));
+    expect(links()).toEqual(['#soins', '#mesures', '#reproduction', '#identite', '#famille', '#partage']);
   });
 
   it('sans Premium, un carnet vide accueille au lieu de charger sans fin, et le sommaire tait la reproduction', async () => {
@@ -244,7 +250,13 @@ describe('fiche animal', () => {
       apiMock.getVaccinations = jest.fn(() => Promise.resolve([{ id: 'v1', name: 'Rage', date: '2024-01-01T00:00:00.000Z', nextDueDate: '2025-01-01T00:00:00.000Z' }]));
       await show(archived);
       expect(screen.getByRole('heading', { name: 'animals.archive.banner.deceased.title' })).toBeInTheDocument();
+      const tabs = within(screen.getByRole('group', { name: 'healthSpace.title' }));
+      expect(screen.queryByRole('button', { name: 'animals.sheet.addLabel' })).not.toBeInTheDocument();
+      fireEvent.click(tabs.getByRole('button', { name: 'healthSpace.vaccines' }));
       expect(await screen.findByRole('link', { name: /animals\.vaccinations\.title/ })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'vaccinationVisit.generate' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'animals.sheet.addLabel' })).not.toBeInTheDocument();
+      fireEvent.click(tabs.getByRole('button', { name: 'healthSpace.medical' }));
       expect(screen.queryByRole('button', { name: 'animals.sheet.addLabel' })).not.toBeInTheDocument();
       expect(screen.queryByText('species.careAdvice')).not.toBeInTheDocument();
       // Un rappel dépassé ne réclame plus rien pour un animal qui n'est plus là.

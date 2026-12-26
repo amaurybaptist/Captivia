@@ -950,3 +950,13 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
 - Le menu est toujours accessible, même après connexion ; ses raccourcis ouvrent les rubriques et leurs principaux écrans. La communauté et ses messages privés sont annoncés avec « Bientôt », sans lien actif tant que le volet est fermé. À son ouverture, les membres disposent d’un accès direct aux messages privés ; les invités n’ont accès qu’au fil.
 - La loupe cherche les fonctionnalités par libellés et mots-clés localisés, ainsi que les espèces de la base via la recherche publique existante. Les résultats mènent directement aux fiches ; la recherche complète garde la requête.
 - À petite largeur, les cibles de 44 px restent prioritaires ; le menu garde la création de compte accessible et les onglets restent inchangés.
+
+### 10.22 — Logo retenu par le propriétaire (décembre 2026)
+
+- Proposition n°14 : symbole circulaire à trois éléments (patte corail, œil de reptile turquoise, feuille
+  vert vif). Redessin vectoriel dans `src/components/ui/brand-mark.json`, même motif dans les deux thèmes,
+  et dérivés pour favicon, app installée, Android et sources iOS.
+- Les teintes propres à ce logo ne sont pas de nouveaux jetons d'interface ; elles sont limitées
+  au dessin de marque. L'accent mousse, les couleurs des états et les règles sur les photos restent inchangés.
+- Nom de marque en IBM Plex Sans gras ; symbole seul dans les icônes de petite taille, détail des
+  écailles écarté à 32 px et moins. Fond ivoire pour les icônes, silhouette évidée pour notifications.

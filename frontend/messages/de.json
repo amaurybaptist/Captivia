@@ -908,10 +908,13 @@
         "account": "einstellungen profil sprache sicherheit",
         "notifications": "erinnerungen warnungen push e-mail",
         "subscription": "premium tarif preis angebot",
-        "messages": "chat postfach unterhaltung nachricht privat"
+        "messages": "chat postfach unterhaltung nachricht privat",
+        "vets": "tierarzt tierarzte tierärztin tierklinik praxis exotische tiere nähe region kontakt"
       },
-      "communityMessages": "Private Nachrichten"
-    }
+      "communityMessages": "Private Nachrichten",
+      "vetsNear": "Tierärzte in der Nähe von {city}"
+    },
+    "vets": "Tierärzte"
   },
   "grade": {
     "bronze": "Bronze",
@@ -2043,7 +2046,9 @@
     "communityTopicTitle": "Thema der Community",
     "communitySavedTitle": "Gespeicherte Beiträge",
     "communityFollowingTitle": "Abonnements",
-    "communityMessagesTitle": "Private Nachrichten"
+    "communityMessagesTitle": "Private Nachrichten",
+    "vetTitle": "Tierärzte in Ihrer Nähe",
+    "vetDescription": "Suchen Sie Tierarztpraxen nach Ort oder Postleitzahl in Belgien."
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -6313,6 +6318,45 @@
       "notesLimit": "Sie haben heute viele Nachrichten gesendet. Rufen Sie an oder versuchen Sie es morgen."
     },
     "privacy": "Datenschutzerklärung"
+  },
+  "vetDirectory": {
+    "title": "Tierärzte in meiner Region",
+    "lead": "Finden Sie Praxen in Ihrer Nähe und wählen Sie die passende aus.",
+    "city": "Ort oder Postleitzahl",
+    "hint": "Geben Sie beispielsweise Andenne oder 5300 ein.",
+    "placeholder": "z. B. Andenne, 5300",
+    "radius": "Suchradius",
+    "radiusValue": "{km} km vom Ortszentrum",
+    "search": "Tierärzte suchen",
+    "searchLabel": "Tierarztsuche",
+    "results": "Suchergebnisse",
+    "coverage": "Integriertes Verzeichnis: Belgien. Für andere Länder nutzen Sie die Kartensuche.",
+    "count": "{count, plural, one {# Praxis gefunden} other {# Praxen gefunden}}",
+    "unknown": "Ort im belgischen Verzeichnis nicht gefunden.",
+    "empty": "Keine Praxen in diesem Radius verzeichnet. Versuchen Sie einen größeren Umkreis.",
+    "unnamed": "Tierarztpraxis (Name nicht angegeben)",
+    "distance": "Etwa {km} km vom gesuchten Ortszentrum",
+    "exotic": "Exotische Tiere laut Quelle",
+    "callOffice": "{name} unter {phone} anrufen",
+    "websiteOffice": "Website besuchen: {name}",
+    "website": "Website besuchen",
+    "emailOffice": "E-Mail senden: {name}",
+    "email": "E-Mail senden",
+    "mapOffice": "Auf der Karte anzeigen: {name}",
+    "map": "Auf der Karte anzeigen",
+    "noContact": "Keine Kontaktdaten angegeben: prüfen Sie den Karteneintrag.",
+    "choose": "Diesen Tierarzt wählen",
+    "selected": "Gewählter Tierarzt · Entfernen",
+    "preferred": "Mein Tierarzt",
+    "savedLocally": "Ihre Auswahl wird nur auf diesem Gerät gespeichert.",
+    "moreOnMap": "Weitere Ergebnisse auf der Karte ansehen (Google Maps)",
+    "mapQueryWord": "Tierarzt",
+    "disclaimer": "Die Kontaktdaten stammen aus offenen Daten und können unvollständig oder veraltet sein. Fragen Sie die Praxis nach Öffnungszeiten, Fachgebieten und Verfügbarkeit.",
+    "sourceDate": "Datenimport am {date}",
+    "loading": "Verzeichnis wird geladen…",
+    "approximate": "Position anhand des Ortes geschätzt.",
+    "checkedSource": "Kontaktdaten geprüft am {date}",
+    "municipalDirectory": "Verzeichnis der Stadt Andenne"
   },
   "vaccinationVisit": {
     "clinic": "Tierarztbesuch",

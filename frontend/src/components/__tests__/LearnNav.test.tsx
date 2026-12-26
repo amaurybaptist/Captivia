@@ -19,7 +19,7 @@ describe('LearnNav', () => {
     at('/habitat');
     render(<LearnNav />);
     const nav = screen.getByRole('navigation', { name: 'learnNav.label' });
-    expect(within(nav).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/especes', '/habitat', '/dangers', '/guides', '/jeu', '/magasin']);
+    expect(within(nav).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/especes', '/habitat', '/dangers', '/guides', '/jeu', '/veterinaires', '/magasin']);
     expect(within(nav).getByRole('link', { current: 'page' })).toHaveTextContent('learnNav.habitat');
   });
 

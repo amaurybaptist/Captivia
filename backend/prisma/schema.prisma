@@ -64,6 +64,7 @@ model User {
   deviceTokens            DeviceToken[]
   notificationPreferences NotificationPreference[]
   notificationEvents      NotificationEvent[]
+  clinicalVisitNotices ClinicalVisitNotice[]
   passwordResetTokens     PasswordResetToken[]
   refreshTokens           RefreshToken[]
   emailVerificationTokens EmailVerificationToken[]
@@ -282,6 +283,7 @@ model Animal {
   vaccinations       Vaccination[]
   breedingRecords    BreedingRecord[]
   notificationEvents NotificationEvent[]
+  clinicalVisitNotices ClinicalVisitNotice[]
   /// Publications communautaires qui montrent cet animal (choix explicite de l'auteur ; seuls le
   /// nom et l'espèce sont exposés, jamais le carnet de santé).
   communityPosts     CommunityPost[]
@@ -627,6 +629,7 @@ model NotificationEvent {
   sourceKey      String?
   /// W3-02 — posé atomiquement par le scheduler quand le rappel a été envoyé (anti-doublon).
   notifiedAt     DateTime? @db.Timestamptz(3)
+  dispatchLeaseUntil DateTime? @db.Timestamptz(3)
   createdAt      DateTime @default(now()) @db.Timestamptz(3)
   updatedAt      DateTime @updatedAt @db.Timestamptz(3)
 
@@ -647,6 +650,7 @@ model NotificationEvent {
   @@index([vaccinationId])
   @@index([animalId])
   @@index([userId, status, scheduledAt])
+  @@index([dispatchLeaseUntil])
   @@unique([userId, sourceKey, scheduledAt])
   occurrenceKey  String?  @unique
   /// Index partiel SQL "NotificationEvent_snoozedUntil_partial_idx" (Prisma ne sait pas le décrire).
@@ -1617,4 +1621,39 @@ model CommunityMessageReport {
   @@index([senderId])
   @@index([messageId])
   @@index([decisionId])
+}
+
+model ClinicalVisitNotice {
+  id            String                  @id @default(uuid())
+  userId        String
+  animalId      String
+  createdAt     DateTime                @default(now()) @db.Timestamptz(3)
+  attempts      Int                     @default(0)
+  nextAttemptAt DateTime                @default(now()) @db.Timestamptz(3)
+  leaseUntil    DateTime?               @db.Timestamptz(3)
+  user          User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animal        Animal                  @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  deliveries    ClinicalVisitDelivery[]
+
+  @@index([nextAttemptAt])
+  @@index([leaseUntil])
+  @@index([createdAt])
+  @@index([userId])
+  @@index([animalId])
+}
+
+model ClinicalVisitDelivery {
+  id       String              @id @default(uuid())
+  noticeId String
+  channel  String
+  sentAt   DateTime?           @db.Timestamptz(3)
+  notice   ClinicalVisitNotice @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+
+  @@unique([noticeId, channel])
+}
+
+model AutomationJobState {
+  name            String    @id
+  lastCompletedAt DateTime? @db.Timestamptz(3)
+  leaseUntil      DateTime? @db.Timestamptz(3)
 }

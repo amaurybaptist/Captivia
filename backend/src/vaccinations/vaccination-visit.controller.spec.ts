@@ -21,6 +21,7 @@ describe('vaccination visit link', () => {
     const appointment = jest.fn().mockResolvedValue({});
     const medication = jest.fn().mockResolvedValue({});
     const record = jest.fn().mockResolvedValue({});
+    const notice = jest.fn().mockResolvedValue({ id: 'notice' });
     const deleteMany = jest.fn().mockResolvedValue({ count });
     const approved = jest.fn().mockResolvedValue({ count: 1 });
     const vet = jest.fn().mockResolvedValue({
@@ -36,6 +37,7 @@ describe('vaccination visit link', () => {
       vetAppointment: { create: appointment },
       medication: { create: medication },
       animalHealthRecord: { create: record },
+      clinicalVisitNotice: { create: notice },
       verifiedVeterinarian: { updateMany: approved, findUnique: vet },
     };
     const findUnique = jest.fn().mockResolvedValue({
@@ -69,6 +71,7 @@ describe('vaccination visit link', () => {
       appointment,
       medication,
       record,
+      notice,
       approved,
       create,
       deleteMany,
@@ -77,10 +80,14 @@ describe('vaccination visit link', () => {
   };
 
   it('uses the hash and consumes the link before creating the same-owner vaccination with its reminder date', async () => {
-    const { controller, create, deleteMany, findUnique } = make(1);
+    const { controller, create, deleteMany, findUnique, notice } = make(1);
     await expect(controller.submit(dto)).resolves.toEqual({
       saved: true,
       verified: false,
+    });
+    expect(notice).toHaveBeenCalledWith({
+      data: { userId: 'owner', animalId: 'animal' },
+      select: { id: true },
     });
     expect(findUnique).toHaveBeenCalledWith({
       where: { tokenHash: expect.stringMatching(/^[a-f0-9]{64}$/) },

@@ -50,7 +50,7 @@ import { AnimalsService } from '../animals/animals.service';
 import { CreateVaccinationDto } from './dto/vaccination.dto';
 import { vaccinationData } from './vaccinations.service';
 import { CareChanges } from '../notifications/care-changes';
-import { PushDispatcher } from '../notifications/push-dispatcher';
+import { ClinicalVisitNoticeService } from '../notifications/clinical-visit-notice.service';
 import { MailService } from '../mail/mail.service';
 import { LabelPhotoDto, VaccineLabelService } from './vaccine-label.service';
 
@@ -224,7 +224,7 @@ export class VaccinationVisitGuestController {
     private readonly mail: MailService,
     private readonly labels: VaccineLabelService,
     @Optional() private readonly changes?: CareChanges,
-    @Optional() private readonly push?: PushDispatcher,
+    @Optional() private readonly notices?: ClinicalVisitNoticeService,
   ) {}
 
   @Post('view')
@@ -478,6 +478,7 @@ export class VaccinationVisitGuestController {
       if (!attempt.count) throw new ForbiddenException();
     }
     let verified = false;
+    let noticeId: string | null = null;
     await this.animals.editRecord(
       visit.animalId,
       visit.animal.userId,
@@ -520,60 +521,24 @@ export class VaccinationVisitGuestController {
           throw new NotFoundException();
         }
         await apply(tx, visit.animalId, professional);
+        const notice = await tx.clinicalVisitNotice.create({
+          data: { userId: visit.animal.userId, animalId: visit.animalId },
+          select: { id: true },
+        });
+        noticeId = notice.id;
         verified = Boolean(professional);
       },
     );
     this.changes?.mark(visit.animal.userId);
-    // L'écriture est déjà validée : une panne de notification ne doit jamais provoquer un rejeu.
-    if (this.push) {
+    if (noticeId && this.notices) {
       try {
-        await this.notifyOwner(visit.animal.userId, visit.animalId);
+        await this.notices.sendPending(noticeId);
       } catch {
-        this.logger.warn('Notification de visite non envoyée');
+        this.logger.warn('Confirmation de visite en attente de reprise.');
+      } finally {
+        this.changes?.mark(visit.animal.userId);
       }
     }
     return { saved: true, verified };
-  }
-
-  private async notifyOwner(userId: string, animalId: string) {
-    const owner = await this.prisma.user.findUnique({
-      where: { id: userId },
-      select: {
-        locale: true,
-        email: true,
-        emailVerifiedAt: true,
-        notificationPreferences: { select: { deliveryChannel: true } },
-      },
-    });
-    const channel = owner?.notificationPreferences[0]?.deliveryChannel;
-    // Pas de création de préférence ni d'envoi vers une adresse non vérifiée.
-    if (!owner || !channel) return;
-    const bodies: Record<string, string> = {
-      fr: 'Une visite a été enregistrée dans votre carnet de santé. Ouvrez Captivia pour la consulter.',
-      en: 'A visit was recorded in your health record. Open Captivia to review it.',
-      es: 'Se ha registrado una visita en su cartilla de salud. Abra Captivia para consultarla.',
-      de: 'Ein Besuch wurde im Gesundheitsheft erfasst. Öffnen Sie Captivia, um ihn anzusehen.',
-      it: 'Una visita è stata registrata nel libretto sanitario. Apra Captivia per consultarla.',
-      pt: 'Foi registada uma consulta no boletim de saúde. Abra o Captivia para a consultar.',
-    };
-    const body = bodies[owner.locale] ?? bodies.fr;
-    if (channel === 'push' || channel === 'both')
-      await this.push?.deliver(userId, {
-        title: 'Captivia',
-        body,
-        data: { clinicalAnimalId: animalId, locale: owner.locale },
-      });
-    if (
-      (channel === 'email' || channel === 'both') &&
-      owner.email &&
-      owner.emailVerifiedAt &&
-      !this.mail.simulated
-    )
-      await this.mail.send({
-        to: owner.email,
-        subject: 'Captivia',
-        text: body,
-        html: '<p>' + body + '</p>',
-      });
   }
 }

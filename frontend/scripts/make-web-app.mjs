@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOT, LEAF_PATH, TOKEN, VEIN_MIDRIB, VEIN_SIDES, mark, svg } from './brand-mark.mjs';
+import { brandBody, TOKEN, mark, notificationMark, svg } from './brand-mark.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
@@ -92,12 +92,8 @@ const GLYPHS = {
     '<path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
 };
 
-/** Feuille seule, sans nervures latérales ni pastille : seule lisible à 16 et 32 px. */
-const smallMark = `<rect width="1024" height="1024" rx="224" fill="${TOKEN.accent}"/>
-  <g transform="translate(512 512) scale(1.32) translate(-512 -512)">
-    <path d="${LEAF_PATH}" fill="${TOKEN.paper}"/>
-    <path d="M512 400V790" stroke="${TOKEN.accent}" stroke-width="64" stroke-linecap="round" fill="none"/>
-  </g>`;
+/** Le même symbole, simplifié pour rester lisible à 16 et 32 px. */
+const smallMark = `<rect width="1024" height="1024" rx="224" fill="${TOKEN.brandBg}"/>${mark({ simple: true, scale: 1.08 })}`;
 
 /** Conteneur ICO d'images PNG (accepté par tous les navigateurs actuels). */
 function ico(images) {
@@ -120,12 +116,11 @@ function ico(images) {
 
 async function writeIcons() {
   const { default: sharp } = await import('sharp');
-  const colors = { leaf: TOKEN.paper, vein: TOKEN.accent, dot: TOKEN.amber };
-  const plain = `<rect width="1024" height="1024" fill="${TOKEN.accent}"/>`;
-  const rounded = svg(1024, `<rect width="1024" height="1024" rx="224" fill="${TOKEN.accent}"/>${mark(colors)}`);
-  const square = svg(1024, plain + mark(colors));
+  const plain = `<rect width="1024" height="1024" fill="${TOKEN.brandBg}"/>`;
+  const rounded = svg(1024, `<rect width="1024" height="1024" rx="224" fill="${TOKEN.brandBg}"/>${mark()}`);
+  const square = svg(1024, plain + mark());
   // Zone sûre des icônes masquées : disque de 80 %.
-  const maskable = svg(1024, plain + mark({ ...colors, scale: 0.78 }));
+  const maskable = svg(1024, plain + mark({ scale: 0.78 }));
   const shortcut = (glyph) =>
     svg(
       1024,
@@ -137,7 +132,7 @@ async function writeIcons() {
     const target = path.join(root, file);
     mkdirSync(path.dirname(target), { recursive: true });
     const image = render(source, size);
-    await (opaque ? image.flatten({ background: TOKEN.accent }).removeAlpha() : image).toFile(target);
+    await (opaque ? image.flatten({ background: TOKEN.brandBg }).removeAlpha() : image).toFile(target);
     console.log(`[app web] ${file}`);
   };
 
@@ -159,16 +154,12 @@ async function writeIcons() {
   writeFileSync(path.join(root, 'src/app/favicon.ico'), ico(images));
   console.log('[app web] src/app/favicon.ico');
 
+  await write('public/badge.png', svg(1024, notificationMark), 96);
   writeFileSync(
     path.join(publicDir, 'brand', 'captivia-mark.svg'),
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Captivia">
-  <rect width="1024" height="1024" fill="${TOKEN.accent}"/>
-  <path d="${LEAF_PATH}" fill="${TOKEN.paper}"/>
-  <path d="${VEIN_MIDRIB}" stroke="${TOKEN.accent}" stroke-width="34" stroke-linecap="round" fill="none"/>
-  <path d="${VEIN_SIDES}" stroke="${TOKEN.accent}" stroke-width="26" stroke-linecap="round" fill="none"/>
-  <circle cx="${DOT.cx}" cy="${DOT.cy}" r="${DOT.r}" fill="${TOKEN.amber}"/>
-</svg>
-`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Captivia">
+  ${brandBody()}
+</svg>\n`,
   );
   console.log('[app web] public/brand/captivia-mark.svg');
 }

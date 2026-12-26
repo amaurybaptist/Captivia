@@ -76,7 +76,9 @@ export function buildFcmMessage(
   const eventId =
     typeof payload.data?.eventId === 'string' && payload.data.eventId
       ? payload.data.eventId.slice(0, 64)
-      : undefined;
+      : typeof payload.data?.visitNoticeId === 'string'
+        ? ('visit-' + payload.data.visitNoticeId).slice(0, 64)
+        : undefined;
 
   return {
     token: device.token,
@@ -243,19 +245,23 @@ export class NativePushSender {
         inFlight.add(device.id);
         try {
           const context = payload.delivery;
-          if (context && this.deliveries) {
+          if (payload.sendChannel || (context && this.deliveries)) {
             const local = emptyDelivery();
             try {
-              const sent = await this.deliveries.send(
-                context.events,
-                `native:${device.id}`,
-                async () => {
-                  await this.sendOne(client, device, payload, nowMs, local);
-                  if (local.failed)
-                    throw new Error('Native push delivery failed');
-                },
-                context.now,
-              );
+              const send = async () => {
+                await this.sendOne(client, device, payload, nowMs, local);
+                if (local.failed)
+                  throw new Error('Native push delivery failed');
+              };
+              const channel = `native:${device.id}`;
+              const sent = payload.sendChannel
+                ? await payload.sendChannel(channel, send)
+                : await this.deliveries!.send(
+                    context!.events,
+                    channel,
+                    send,
+                    context!.now,
+                  );
               if (sent && !local.removed) result.sent++;
               else if (!sent) result.failed++;
               result.removed += local.removed;

@@ -1,0 +1,30 @@
+import { expect, runAxe, signIn, test } from '../support/test';
+
+test('annuaire vétérinaire : menu, loupe, Andenne et choix local', async ({ page, isMobile }) => {
+  await signIn(page);
+  await page.goto('/mes-animaux');
+  const controls = page.locator(isMobile ? '.app-shell__topbar' : '.app-shell__rail');
+  await controls.getByRole('button', { name: 'Ouvrir le menu' }).click();
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Vétérinaires' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await controls.getByRole('button', { name: 'Rechercher dans Captivia' }).click();
+  await page.getByRole('dialog').getByRole('searchbox').fill('vétérinaire Andenne');
+  await page.getByRole('dialog').getByRole('link', { name: 'Vétérinaires à proximité : Andenne' }).click();
+  await expect(page).toHaveURL(/\/veterinaires\?q=Andenne$/);
+  await expect(page.getByRole('heading', { name: 'Vétérinaires dans ma région' })).toBeVisible();
+  const result = page.locator('li').filter({ has: page.getByRole('heading', { name: 'Vet & Compagnie', exact: true }) });
+  await expect(result.getByRole('link', { name: /Appeler Vet & Compagnie/ })).toHaveAttribute('href', 'tel:0475492329');
+  await expect(result.getByRole('link', { name: 'Site internet : Vet & Compagnie' })).toHaveAttribute('href', 'https://vet-compagnie.com/');
+  await result.getByRole('button', { name: 'Choisir ce vétérinaire' }).click();
+  await expect(page.getByRole('region', { name: 'Mon vétérinaire' }).getByRole('heading', { name: 'Vet & Compagnie' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('region', { name: 'Mon vétérinaire' })).toBeVisible();
+  await page.getByRole('region', { name: 'Mon vétérinaire' }).getByRole('button', { name: 'Vétérinaire choisi · Retirer' }).click();
+  await expect(page.getByRole('region', { name: 'Mon vétérinaire' })).toHaveCount(0);
+  await page.getByRole('searchbox', { name: 'Ville ou code postal' }).fill('5300');
+  await page.getByRole('button', { name: 'Rechercher les vétérinaires' }).click();
+  await expect(page.getByRole('heading', { name: 'Centre vétérinaire du Poilsart' })).toBeVisible();
+  const severe = (await runAxe(page)).filter((v) => v.impact === 'critical' || v.impact === 'serious');
+  expect(severe).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});

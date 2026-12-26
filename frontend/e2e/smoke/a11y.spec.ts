@@ -15,6 +15,7 @@ const PUBLIC_PAGES = [
   '/especes',
   '/habitat',
   '/dangers',
+  '/veterinaires?q=Andenne',
   '/garde',
   '/dangers?q=lily&groupe=cat',
   '/guides',
