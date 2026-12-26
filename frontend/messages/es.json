@@ -6311,5 +6311,32 @@
       "notesLimit": "Has enviado muchos mensajes hoy. Llama o vuelve a intentarlo mañana."
     },
     "privacy": "Política de privacidad"
+  },
+  "vaccinationVisit": {
+    "clinic": "Visita veterinaria",
+    "ownerHint": "Muestre a la clínica un enlace temporal para registrar una vacuna sin cuenta.",
+    "generate": "Crear código QR",
+    "qrHint": "Válido durante 30 minutos y para una sola vacuna. Compártalo solo con la clínica. El enlace no verifica la identidad del profesional.",
+    "error": "No se pudo completar la acción. Revise los datos o genere otro enlace.",
+    "openLink": "Abrir formulario",
+    "revoke": "Revocar enlace",
+    "label": "Etiqueta de la vacuna",
+    "photo": "Fotografiar o importar la etiqueta",
+    "photoHint": "Encuadre el lote y el código de barras. La foto se guarda en el historial privado.",
+    "barcode": "Código de barras",
+    "removePhoto": "Quitar foto",
+    "scanFound": "Código detectado. Compruebe el lote antes de guardar.",
+    "scanManual": "Foto añadida. Puede introducir el código manualmente.",
+    "scanHint": "La lectura automática depende del navegador. El código de producto no es el lote.",
+    "photoError": "No se pudo leer la foto.",
+    "reading": "Leyendo etiqueta…",
+    "reminder": "Si se indica la fecha de refuerzo, Captivia la añade al calendario y programa avisos según las preferencias de notificación.",
+    "fromVisit": "Introducido mediante enlace de visita · identidad no verificada",
+    "personal": "Declaración del propietario",
+    "clinicHint": "Indique el acto y los datos solicitados. Revise la etiqueta. Este historial no sustituye al pasaporte oficial ni el enlace certifica su identidad.",
+    "save": "Guardar vacunación",
+    "loading": "Abriendo historial…",
+    "unavailable": "Enlace caducado, revocado o ya utilizado. Solicite otro código QR.",
+    "saved": "Vacuna añadida al historial"
   }
 }

@@ -201,6 +201,13 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 - **Base légale** : exécution du contrat, si la personne choisit d'y jouer (compte requis).
 - **Conservation** : §4 ; tout part avec le compte ; inclus dans l'export.
 
+### Visite vétérinaire — extension du carnet de santé
+
+- Finalité : autoriser explicitement un tiers en consultation à ajouter une vaccination sans compte professionnel.
+- Données : empreinte SHA-256 du lien temporaire, animal concerné, expiration (30 min) ; nom déclaré du praticien, code-barres, photo d'étiquette JPEG réencodée localement sans métadonnées, date de saisie par lien, lot et dates. Le lien ne vérifie pas l'identité professionnelle.
+- Accès : propriétaire authentifié ; le lien ne révèle que le prénom de l'animal et permet une seule saisie. Révocation par le propriétaire, expiration ou consommation atomique ; purge quotidienne des liens expirés. Les informations du vaccin restent privées et suivent la conservation du carnet (suppression avec la vaccination, l'animal ou le compte).
+- Aucun service OCR externe. Les photos et codes ne sont pas transmis aux services de lecture externes. Le passeport officiel demeure distinct.
+
 ### T18 — Données gardées sur l'appareil
 
 - **Finalité** : rester connecté, lire son carnet sans réseau, retrouver ses choix et ses brouillons.

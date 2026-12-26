@@ -92,6 +92,7 @@ describe('MaintenanceService (Prisma simulé)', () => {
       communityHandleHolds: 0,
       communityUploadAttempts: 0,
       careShares: 0,
+      vaccinationVisits: 0,
       quizRuns: 0,
     });
     expect(res.retried).toEqual({ decisions: 0, reports: 0 });
@@ -146,6 +147,7 @@ describe('MaintenanceService (Prisma simulé)', () => {
         if (table === 'CommunityHandleHold') return 6;
         if (table === 'CommunityUploadAttempt') return 8;
         if (table === 'CareShare') return 13;
+        if (table === 'VaccinationVisit') return 2;
         if (table === 'QuizRun') return 10;
         return 0;
       },
@@ -171,6 +173,7 @@ describe('MaintenanceService (Prisma simulé)', () => {
       communityHandleHolds: 6,
       communityUploadAttempts: 8,
       careShares: 13,
+      vaccinationVisits: 2,
       quizRuns: 10,
     });
     expect(deletesFor(statements, 'RefreshToken')).toHaveLength(3);

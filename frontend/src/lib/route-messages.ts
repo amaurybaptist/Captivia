@@ -29,7 +29,7 @@ export const ANIMAL_PUBLIC_MESSAGES = ['animalPublic', 'animals.female', 'animal
 export const ACCOUNT_DELETION_MESSAGES = ['account', 'apiErrors', 'auth'];
 
 /** Page de la personne qui garde les animaux. */
-export const GARDE_MESSAGES = ['animalPublic.kinds', 'careGuest'];
+export const GARDE_MESSAGES = ['animalPublic.kinds', 'careGuest', 'vaccinationVisit', 'animals.vaccinations'];
 
 /** Connexion, inscription, mot de passe, vérification d'e-mail, sauvegarde. */
 export const AUTH_MESSAGES = ['account', 'apiErrors', 'auth', 'authFrame', 'emailChange', 'guest', 'landing.photos', 'sessions'];

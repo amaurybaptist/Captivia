@@ -6311,5 +6311,32 @@
       "notesLimit": "Oggi hai inviato molti messaggi. Chiama, o riprova domani."
     },
     "privacy": "Informativa sulla privacy"
+  },
+  "vaccinationVisit": {
+    "clinic": "Visita veterinaria",
+    "ownerHint": "Mostri alla clinica un link temporaneo per registrare una vaccinazione senza account.",
+    "generate": "Crea codice QR",
+    "qrHint": "Valido 30 minuti per una sola vaccinazione. Condivida solo con la clinica. Il link non verifica l’identità del professionista.",
+    "error": "Impossibile completare l’azione. Controlli i dati o generi un nuovo link.",
+    "openLink": "Apri modulo",
+    "revoke": "Revoca link",
+    "label": "Etichetta vaccino",
+    "photo": "Fotografa o importa etichetta",
+    "photoHint": "Inquadri lotto e codice a barre. La foto viene conservata nel libretto privato.",
+    "barcode": "Codice a barre",
+    "removePhoto": "Rimuovi foto",
+    "scanFound": "Codice rilevato. Verifichi il lotto prima di salvare.",
+    "scanManual": "Foto aggiunta. Il codice si può inserire manualmente.",
+    "scanHint": "La lettura automatica dipende dal browser. Il codice prodotto non è il lotto.",
+    "photoError": "Impossibile leggere la foto.",
+    "reading": "Lettura etichetta…",
+    "reminder": "Se viene indicata una data di richiamo, Captivia la aggiunge al calendario e programma i promemoria secondo le preferenze di notifica.",
+    "fromVisit": "Inserito tramite link visita · identità non verificata",
+    "personal": "Dichiarazione del proprietario",
+    "clinicHint": "Inserisca l’atto e i dati richiesti. Verifichi l’etichetta. Il libretto non sostituisce un passaporto ufficiale e il link non certifica l’identità.",
+    "save": "Salva vaccinazione",
+    "loading": "Apertura libretto…",
+    "unavailable": "Link scaduto, revocato o già usato. Richieda un nuovo QR.",
+    "saved": "Vaccinazione aggiunta al libretto"
   }
 }

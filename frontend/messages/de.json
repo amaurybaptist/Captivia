@@ -6311,5 +6311,32 @@
       "notesLimit": "Sie haben heute viele Nachrichten gesendet. Rufen Sie an oder versuchen Sie es morgen."
     },
     "privacy": "Datenschutzerklärung"
+  },
+  "vaccinationVisit": {
+    "clinic": "Tierarztbesuch",
+    "ownerHint": "Zeigen Sie der Praxis einen temporären Link, um eine Impfung ohne Konto einzutragen.",
+    "generate": "QR-Code erstellen",
+    "qrHint": "30 Minuten und für eine Impfung gültig. Nur mit der Praxis teilen. Der Link überprüft die Identität des Behandelnden nicht.",
+    "error": "Aktion fehlgeschlagen. Prüfen Sie die Angaben oder erstellen Sie einen neuen Link.",
+    "openLink": "Formular öffnen",
+    "revoke": "Link widerrufen",
+    "label": "Impfstoffetikett",
+    "photo": "Etikett fotografieren oder importieren",
+    "photoHint": "Chargennummer und Barcode erfassen. Das Foto bleibt im privaten Gesundheitsheft.",
+    "barcode": "Strichcode",
+    "removePhoto": "Foto entfernen",
+    "scanFound": "Code erkannt. Prüfen Sie vor dem Speichern die Chargennummer.",
+    "scanManual": "Foto hinzugefügt. Der Barcode kann manuell eingegeben werden.",
+    "scanHint": "Automatische Erkennung abhängig vom Browser. Ein Produktcode ist keine Chargennummer.",
+    "photoError": "Foto konnte nicht gelesen werden.",
+    "reading": "Etikett wird gelesen…",
+    "reminder": "Bei Angabe eines Auffrischungstermins fügt Captivia diesen dem Kalender hinzu und plant Erinnerungen gemäß den Benachrichtigungseinstellungen.",
+    "fromVisit": "Über Besuchslink erfasst · Identität nicht geprüft",
+    "personal": "Angabe des Halters",
+    "clinicHint": "Tragen Sie die Behandlung und die angeforderten Daten ein. Prüfen Sie das Etikett. Das Heft ersetzt keinen amtlichen Pass, und der Link bestätigt Ihre Identität nicht.",
+    "save": "Impfung speichern",
+    "loading": "Heft wird geöffnet…",
+    "unavailable": "Link abgelaufen, widerrufen oder bereits benutzt. Fordern Sie einen neuen QR-Code an.",
+    "saved": "Impfung zum Heft hinzugefügt"
   }
 }

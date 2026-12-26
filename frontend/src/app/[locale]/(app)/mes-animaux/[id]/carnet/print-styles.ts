@@ -24,6 +24,7 @@ export const CARNET_CSS = `
 @media (max-width:479px){.carnet-header{grid-template-columns:1fr}.carnet-edited{text-align:left}}
 .carnet-rule{height:5px;border-top:2px solid var(--c-ink);border-bottom:1px solid var(--c-ink);margin:0 0 1.25rem}
 .carnet-subject{display:flex;align-items:center;gap:1rem;margin:0 0 1rem}
+.carnet-label-photo { max-width: 100px; max-height: 65px; object-fit: contain; }
 .carnet-photo{flex:none;width:5.5rem;height:5.5rem;object-fit:cover;border:1px solid var(--c-line-strong);border-radius:6px}
 .carnet-status{margin:.15rem 0 0;font-size:.8125rem;color:var(--c-ink-2)}
 .carnet-allergies{margin:0 0 1rem;padding:.6rem .85rem;border:1.5px solid var(--c-warn);border-left-width:5px;border-radius:4px;break-inside:avoid}

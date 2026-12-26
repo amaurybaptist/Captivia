@@ -18,6 +18,7 @@ import { loginHref } from '@/lib/return-path';
 import { isShareCancelled, saveOrShareFile } from '@/lib/save-file';
 import { formatWeight, weightUnitOf } from '@/lib/weight';
 import { Button, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
+import { OwnerVisit } from '@/components/vaccination-visit/OwnerVisit';
 import PrintCurve from './PrintCurve';
 import { CARNET_CSS } from './print-styles';
 
@@ -298,6 +299,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
               </Button>
             ) : null}
           </div>
+          {token && !user?.isGuest && !animal.archivedAt ? <OwnerVisit animalId={animal.id} token={token} /> : null}
           <p className="m-0 max-w-prose text-ui text-ink-2">{t(native ? 'carnetPrint.shareHint' : 'carnetPrint.printHint')}</p>
           {shareError && (
             <p className="m-0 text-ui font-medium text-danger" role="alert">
@@ -413,7 +415,12 @@ export default function CarnetPrintView({ id }: { id: string }) {
                   // Une injection refaite remplace l'ancienne échéance : seule la dernière est annoncée.
                   { header: t('animals.vaccinations.nextDue'), cell: (v) => (view.boosters.has(v.id) && !view.archived ? mono(fmtDate(v.nextDueDate)) : null) },
                   { header: t('animals.vaccinations.batchNumber'), cell: (v) => mono(v.batchNumber) },
-                  { header: t('animals.vaccinations.vetName'), cell: (v) => v.vetName },
+                  { header: t('animals.vaccinations.vetName'), cell: (v) => <>{v.vetName}<br />{t(v.visitSubmittedAt ? 'vaccinationVisit.fromVisit' : 'vaccinationVisit.personal')}</> },
+                  { header: t('vaccinationVisit.barcode'), cell: (v) => mono(v.barcode) },
+                  { header: t('vaccinationVisit.label'), cell: (v) => v.labelPhoto ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- image privée incluse dans le carnet autonome
+                    <img src={v.labelPhoto} alt={t('vaccinationVisit.label')} className="carnet-label-photo" />
+                  ) : null },
                   { header: t('animals.vaccinations.notes'), cell: (v) => notes(v.notes) },
                 ]}
               />

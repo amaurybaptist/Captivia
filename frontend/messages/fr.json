@@ -6311,5 +6311,32 @@
       "notesLimit": "Vous avez envoyé beaucoup de mots aujourd’hui. Appelez, ou réessayez demain."
     },
     "privacy": "Politique de confidentialité"
+  },
+  "vaccinationVisit": {
+    "clinic": "Visite vétérinaire",
+    "ownerHint": "Présentez un accès temporaire au cabinet pour ajouter une vaccination sans compte.",
+    "generate": "Créer le QR code",
+    "qrHint": "Lien valable 30 minutes pour une seule vaccination. Présentez-le uniquement au cabinet. L’identité du praticien n’est pas vérifiée par ce lien.",
+    "error": "Impossible de terminer l’action. Vérifiez les informations ou générez un nouveau lien.",
+    "openLink": "Ouvrir le formulaire",
+    "revoke": "Révoquer le lien",
+    "label": "Étiquette du vaccin",
+    "photo": "Photographier ou importer l’étiquette",
+    "photoHint": "Cadrez le numéro de lot et le code-barres. La photo est conservée dans le carnet privé.",
+    "barcode": "Code-barres",
+    "removePhoto": "Retirer la photo",
+    "scanFound": "Code détecté. Vérifiez le numéro de lot avant d’enregistrer.",
+    "scanManual": "Photo ajoutée. Le code-barres peut être saisi manuellement.",
+    "scanHint": "Lecture automatique selon le navigateur. Un code produit n’est pas un numéro de lot.",
+    "photoError": "Impossible de lire la photo.",
+    "reading": "Lecture de l’étiquette…",
+    "reminder": "Si une date de rappel est renseignée, Captivia l’ajoute à l’agenda et programme les rappels selon les préférences de notification.",
+    "fromVisit": "Saisi via le lien de visite · identité non vérifiée",
+    "personal": "Déclaration du propriétaire",
+    "clinicHint": "Renseignez l’acte effectué et les coordonnées demandées. Vérifiez les données lues sur l’étiquette. Ce carnet ne remplace pas un passeport officiel et le lien ne certifie pas votre identité.",
+    "save": "Enregistrer la vaccination",
+    "loading": "Ouverture du carnet…",
+    "unavailable": "Lien expiré, révoqué ou déjà utilisé. Demandez un nouveau QR code.",
+    "saved": "Vaccination ajoutée au carnet"
   }
 }

@@ -6311,5 +6311,32 @@
       "notesLimit": "You’ve sent a lot of notes today. Call, or try again tomorrow."
     },
     "privacy": "Privacy policy"
+  },
+  "vaccinationVisit": {
+    "clinic": "Veterinary visit",
+    "ownerHint": "Show the practice a temporary link to record a vaccination without an account.",
+    "generate": "Create QR code",
+    "qrHint": "Valid for 30 minutes and one vaccination only. Share it only with the practice. This link does not verify the clinician’s identity.",
+    "error": "Could not complete the action. Check the details or generate a new link.",
+    "openLink": "Open form",
+    "revoke": "Revoke link",
+    "label": "Vaccine label",
+    "photo": "Photograph or import label",
+    "photoHint": "Frame the batch number and barcode. The photo is stored in the private record.",
+    "barcode": "Barcode",
+    "removePhoto": "Remove photo",
+    "scanFound": "Code detected. Check the batch number before saving.",
+    "scanManual": "Photo added. You can enter the barcode manually.",
+    "scanHint": "Automatic scanning depends on the browser. A product code is not a batch number.",
+    "photoError": "Could not read the photo.",
+    "reading": "Reading label…",
+    "reminder": "If a booster date is entered, Captivia adds it to the calendar and schedules reminders according to notification preferences.",
+    "fromVisit": "Entered via visit link · identity not verified",
+    "personal": "Owner declaration",
+    "clinicHint": "Enter the procedure performed and requested details. Check the label information. This record does not replace an official passport and the link does not certify your identity.",
+    "save": "Save vaccination",
+    "loading": "Opening record…",
+    "unavailable": "Link expired, revoked or already used. Request a new QR code.",
+    "saved": "Vaccination added to record"
   }
 }

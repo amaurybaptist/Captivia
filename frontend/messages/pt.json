@@ -6311,5 +6311,32 @@
       "notesLimit": "Enviou muitas mensagens hoje. Telefone ou tente amanhã."
     },
     "privacy": "Política de privacidade"
+  },
+  "vaccinationVisit": {
+    "clinic": "Consulta veterinária",
+    "ownerHint": "Apresente à clínica uma ligação temporária para registar uma vacina sem conta.",
+    "generate": "Criar código QR",
+    "qrHint": "Válida durante 30 minutos para uma vacinação. Partilhe apenas com a clínica. A ligação não verifica a identidade do profissional.",
+    "error": "Não foi possível concluir a ação. Confirme os dados ou gere outra ligação.",
+    "openLink": "Abrir formulário",
+    "revoke": "Revogar ligação",
+    "label": "Rótulo da vacina",
+    "photo": "Fotografar ou importar o rótulo",
+    "photoHint": "Enquadre o lote e o código de barras. A fotografia fica no boletim privado.",
+    "barcode": "Código de barras",
+    "removePhoto": "Remover fotografia",
+    "scanFound": "Código detetado. Confirme o lote antes de guardar.",
+    "scanManual": "Fotografia adicionada. Pode introduzir o código manualmente.",
+    "scanHint": "A leitura automática depende do navegador. O código de produto não é o número de lote.",
+    "photoError": "Não foi possível ler a fotografia.",
+    "reading": "A ler o rótulo…",
+    "reminder": "Se indicar uma data de reforço, Captivia adiciona-a à agenda e programa lembretes de acordo com as preferências de notificação.",
+    "fromVisit": "Registado através da ligação de consulta · identidade não verificada",
+    "personal": "Declaração do proprietário",
+    "clinicHint": "Registe o ato e os dados solicitados. Confirme o rótulo. O boletim não substitui o passaporte oficial e a ligação não certifica a identidade.",
+    "save": "Guardar vacinação",
+    "loading": "A abrir o boletim…",
+    "unavailable": "Ligação expirada, revogada ou já utilizada. Peça um novo código QR.",
+    "saved": "Vacinação adicionada ao boletim"
   }
 }

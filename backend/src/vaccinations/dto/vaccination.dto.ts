@@ -4,6 +4,7 @@ import {
   IsOptional,
   MaxLength,
   IsDateString,
+  Matches,
 } from 'class-validator';
 import { IsValidDate } from '../../animals/dto/is-valid-date.decorator';
 import {
@@ -31,6 +32,18 @@ class VaccinationOptionsDto {
   @IsString()
   @MaxLength(100)
   vetName?: string | null;
+
+  @IsOptional()
+  @TrimToNull()
+  @IsString()
+  @MaxLength(200)
+  barcode?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(160000)
+  @Matches(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/)
+  labelPhoto?: string | null;
 
   @IsOptional()
   @TrimToNull()

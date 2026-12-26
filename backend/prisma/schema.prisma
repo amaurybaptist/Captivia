@@ -278,6 +278,7 @@ model Animal {
   medications        Medication[]
   vetAppointments    VetAppointment[]
   measurements       AnimalMeasurement[]
+  vaccinationVisit   VaccinationVisit?
   vaccinations       Vaccination[]
   breedingRecords    BreedingRecord[]
   notificationEvents NotificationEvent[]
@@ -417,6 +418,9 @@ model Vaccination {
   date        DateTime  @db.Timestamptz(3) // date du vaccin
   nextDueDate DateTime? @db.Timestamptz(3) // date du prochain rappel (génère un événement de rappel)
   batchNumber String?   // n° de lot
+  barcode     String?
+  labelPhoto  String?
+  visitSubmittedAt DateTime? @db.Timestamptz(3)
   vetName     String?   // vétérinaire ayant administré
   notes       String?
   createdAt   DateTime  @default(now()) @db.Timestamptz(3)
@@ -427,6 +431,15 @@ model Vaccination {
   notificationEvents NotificationEvent[]
 
   @@index([animalId])
+}
+
+/// Lien temporaire à usage unique, une consultation ouverte par animal.
+model VaccinationVisit {
+  animalId  String @id
+  tokenHash String @unique
+  expiresAt DateTime @db.Timestamptz(3)
+  animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
 }
 
 // Module D — Modèles de routines par défaut par espèce (proposés à la création d'un animal)

@@ -71,6 +71,9 @@ const vaccination = {
   name: 'Rage',
   vetName: null,
   batchNumber: null,
+  barcode: null,
+  labelPhoto: null,
+  visitSubmittedAt: null,
   date: CREATED,
   nextDueDate: new Date('2031-03-17T00:00:00Z'),
 };

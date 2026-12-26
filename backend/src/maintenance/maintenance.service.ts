@@ -49,6 +49,7 @@ export interface MaintenanceCounts {
   communityUploadAttempts: number;
   /** Quiz : parties classées abandonnées ou qui ne comptent plus au classement. */
   careShares: number;
+  vaccinationVisits: number;
   quizRuns: number;
 }
 
@@ -86,6 +87,7 @@ const EMPTY_COUNTS: MaintenanceCounts = {
   communityHandleHolds: 0,
   communityUploadAttempts: 0,
   careShares: 0,
+  vaccinationVisits: 0,
   quizRuns: 0,
 };
 
@@ -166,7 +168,7 @@ export class MaintenanceService {
           `${d.communityMessageReports} signalement(s) de message, ${d.communityConversations} conversation(s), ${d.communityNotifications} ligne(s) d'activité, ` +
           `${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
           `${d.communityUploadAttempts} tentative(s) de téléversement, ` +
-          `${d.careShares} lien(s) de garde, ` +
+          `${d.careShares} lien(s) de garde, ${d.vaccinationVisits} lien(s) de visite, ` +
           `${d.quizRuns} partie(s) de quiz supprimé(s) ; ` +
           `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s), ` +
           `${res.operatorReminders} rappel(s) aux opérateurs en ${res.durationMs} ms ; ` +
@@ -270,6 +272,11 @@ export class MaintenanceService {
             tx,
             Prisma.sql`"CareShare"`,
             Prisma.sql`"endsAt" < ${cutoffs.careSharesBefore}`,
+          ),
+          vaccinationVisits: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"VaccinationVisit"`,
+            Prisma.sql`"expiresAt" < ${now}`,
           ),
           quizRuns: await this.deleteInBatches(
             tx,
