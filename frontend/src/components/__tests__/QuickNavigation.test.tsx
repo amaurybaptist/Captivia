@@ -19,6 +19,7 @@ describe('QuickNavigation', () => {
     render(<QuickNavigation communityOpen={false} />);
     fireEvent.click(screen.getByRole('button', { name: 'home.openMenu' }));
     const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('link', { name: 'nav.vets' })).toHaveAttribute('href', '/veterinaires');
     expect(within(dialog).getByRole('link', { name: 'nav.agenda' })).toHaveAttribute('href', '/agenda');
     expect(within(dialog).getByRole('link', { name: 'learnNav.habitat' })).toHaveAttribute('href', '/habitat');
     expect(within(dialog).getByRole('link', { name: 'nav.quick.notifications' })).toHaveAttribute('href', '/parametres/notifications');
@@ -71,6 +72,14 @@ describe('QuickNavigation', () => {
       expect(screen.getByRole('link', { name: /Python royal/ })).toHaveAttribute('href', '/species/123');
       expect(screen.getByRole('link', { name: 'nav.quick.allSpecies' })).toHaveAttribute('href', '/especes?q=Python');
     } finally { jest.useRealTimers(); }
+  });
+
+  it('redirige une recherche vétérinaire vers la ville, sans requête espèces', async () => {
+    render(<QuickNavigation communityOpen={false} />);
+    fireEvent.click(screen.getByRole('button', { name: 'nav.quick.search' }));
+    fireEvent.change(await screen.findByRole('searchbox'), { target: { value: 'vétérinaire Andenne' } });
+    expect(screen.getByRole('link', { name: 'nav.quick.vetsNear' })).toHaveAttribute('href', '/veterinaires?q=Andenne');
+    expect(search).not.toHaveBeenCalled();
   });
 
   it('ne confond pas une panne avec une absence de résultat', async () => {

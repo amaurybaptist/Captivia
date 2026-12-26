@@ -204,9 +204,9 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 ### T18 — Données gardées sur l'appareil
 
 - **Finalité** : rester connecté, lire son carnet sans réseau, retrouver ses choix et ses brouillons.
-- **Données** : jetons de session et copie du profil ; base IndexedDB `captivia-offline` (carnets et soins, 30 jours au plus) ; pages publiques déjà ouvertes (Cache Storage) ; clés `captivia.*` et `captivia:*` (réglages, brouillons, jeux, liste de contrôle, adresse du flux d'agenda) ; app mobile : rappels programmés et photo en attente d'enregistrement.
+- **Données** : jetons de session et copie du profil ; base IndexedDB `captivia-offline` (carnets et soins, 30 jours au plus) ; pages publiques déjà ouvertes (Cache Storage) ; clés `captivia.*` et `captivia:*` (réglages, brouillons, jeux, liste de contrôle, adresse du flux d'agenda, identifiant du cabinet vétérinaire choisi ; la recherche de localité se fait dans les données locales) ; app mobile : rappels programmés et photo en attente d'enregistrement.
 - **Conservation** : tout ce qui est personnel est effacé à la déconnexion et au changement de compte (`frontend/src/lib/device-data.ts`) ; restent le thème, la langue de l'app et l'invitation à installer. La liste est dans la politique de confidentialité, § « Cookies et stockage local ».
-- **Destinataires** : aucun. Une personne qui utilise le même appareil sans que la session soit fermée voit ces données, comme le reste du compte.
+- **Destinataires** : aucun pour le choix du vétérinaire et les recherches dans sa page ; si l’utilisateur clique sur un lien cartographique externe, la localité recherchée est transmise au fournisseur de la carte. La loupe globale ouvre la page avec une localité dans l’URL, donc les journaux techniques habituels peuvent la contenir. Une personne qui utilise le même appareil sans que la session soit fermée voit ces données, comme le reste du compte.
 
 ## 3. Sous-traitants et destinataires
 

@@ -18,6 +18,7 @@ export const LEARN_SECTIONS: LearnSection[] = [
   { href: '/guides', labelKey: 'learnNav.guides', match: ['/guides'] },
   { href: '/jeu', labelKey: 'learnNav.quiz', match: ['/jeu'] },
   // Un onglet à lui ailleurs (`AppShell`) : le sommaire y mène, sans s'afficher sur sa page.
+  { href: '/veterinaires', labelKey: 'nav.vets', match: [] },
   { href: '/magasin', labelKey: 'common.shop', match: [] },
 ];
 

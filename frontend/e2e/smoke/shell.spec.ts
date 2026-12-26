@@ -138,7 +138,7 @@ test.describe('Coquille de l’app', () => {
     test(`rien ne dépasse du bord droit (${locale})`, async ({ page, isMobile }) => {
       test.skip(!isMobile, 'largeurs de téléphone');
       const prefix = locale === 'fr' ? '' : `/${locale}`;
-      for (const path of ['/mes-animaux', '/agenda', '/especes', '/parametres', `/species/${fixture<MockAnimal>('animal').speciesId}`]) {
+      for (const path of ['/veterinaires?q=Andenne', '/mes-animaux', '/agenda', '/especes', '/parametres', `/species/${fixture<MockAnimal>('animal').speciesId}`]) {
         await page.goto(prefix + path);
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         for (const width of [320, 360, 390]) {

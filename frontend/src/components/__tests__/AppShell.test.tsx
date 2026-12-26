@@ -57,7 +57,7 @@ describe('AppShell', () => {
     expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/parametres']);
     // Communauté : « bientôt » dans le rail tant que l'API n'a pas confirmé le volet (src/lib/community.ts).
     expect(within(rail).getAllByRole('listitem')).toHaveLength(APP_DESTINATIONS.length);
-    expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/parametres']);
+    expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/veterinaires', '/magasin', '/parametres']);
     expect(within(rail).getByRole('link', { name: 'nav.today' })).toHaveAttribute('href', '/mes-animaux');
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
     expect(within(screen.getByRole('main')).getByRole('heading', { name: 'Agenda' })).toBeInTheDocument();
@@ -69,7 +69,15 @@ describe('AppShell', () => {
     render(<AppShell>…</AppShell>);
     const { rail, tabbar } = railAndTabs();
     expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/communaute', '/parametres']);
-    expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/communaute', '/parametres']);
+    expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/veterinaires', '/magasin', '/communaute', '/parametres']);
+  });
+
+  it('/veterinaires : destination active du rail, sans retirer les cinq onglets mobiles', () => {
+    mockedAuth.mockReturnValue({ user: { email: 'a@b.c' }, isLoading: false, logout });
+    (usePathname as jest.Mock).mockReturnValue('/veterinaires');
+    render(<AppShell>…</AppShell>);
+    expect(screen.getByRole('link', { name: 'nav.vets', current: 'page' })).toHaveAttribute('href', '/veterinaires');
+    expect(hrefs(railAndTabs().tabbar)).toHaveLength(5);
   });
 
   it('/magasin : son onglet est actif', () => {

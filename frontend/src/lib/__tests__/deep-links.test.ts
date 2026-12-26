@@ -151,6 +151,11 @@ describe('mapWebUrlToAppRoute — pages statiques', () => {
     expect(map('/en/especes?q=boa&groupe=reptiles&x=1')).toBe('/en/especes/?q=boa&groupe=reptiles');
   });
 
+  it('annuaire vétérinaire, en conservant la localité cherchée', () => {
+    expect(map('/veterinaires?q=Andenne&other=x')).toBe('/fr/veterinaires/?q=Andenne');
+    expect(map('/en/veterinaires?q=5300')).toBe('/en/veterinaires/?q=5300');
+  });
+
   it("pages de l'app", () => {
     expect(map('/agenda')).toBe('/fr/agenda/');
     expect(map('/mes-animaux')).toBe('/fr/mes-animaux/');

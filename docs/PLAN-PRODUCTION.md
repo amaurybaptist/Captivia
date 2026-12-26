@@ -75,7 +75,8 @@ Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (
 | W3-04 | Paiement web Stripe | ✖ | Abandonné : le premium est vendu **uniquement par achats intégrés** (RevenueCat, voir W6-08 et `docs/PAYMENTS.md`). `POST /users/me/subscription` répond 501 ; aucune CGV. Décisions D-04 et D-05 révisées. |
 | W3-05 | Stubs externes | ✅ | Amazon retiré (route `/amazon/*` en 404) ; Species+ réel mais désactivé sans `SPECIESPLUS_API_TOKEN` ; PubMed réel. |
 | **Vague 4 — Frontend** | | | |
-| W4-01 | Navigation i18n | ✅ | Navigation `next-intl`, sélecteur de langue (retour EN → FR corrigé), menu permanent et recherche globale (fonctions et espèces), communauté et messages annoncés tant que le volet est fermé, six langues. |
+| W4-01 | Navigation i18n | ✅ | Navigation `next-intl`, sélecteur de langue (retour EN → FR corrigé), menu permanent et recherche globale (fonctions, espèces et accès direct à l’annuaire vétérinaire), communauté et messages annoncés tant que le volet est fermé, six langues. |
+| W4-VET | Annuaire vétérinaire | 🟡 | Belgique : données OSM/GeoNames intégrées, recherche locale ville/code postal et rayon, liens de contact, choix local. Couverture non exhaustive ; extension internationale et actualisation périodique à prévoir. |
 | W4-02 | Erreurs, 404, rendu statique | ✅ | `error.tsx`, `global-error.tsx`, `not-found.tsx`, rendu statique par locale. |
 | W4-03 | i18n complète | ✅ | 6 langues, test de parité (`i18n-parity.test.ts`) ; **pt = portugais européen (pt-PT, AO90)**. Hors documents légaux (voir W2-02). |
 | W4-04 | SEO | 🟡 | Métadonnées traduites, hreflang, canonical, image OpenGraph par langue, JSON-LD, `sitemap.ts`, `robots.ts`. Fiches espèces au plan du site, en six langues, sans les fiches en double (`GET /species/ids`). À contrôler après déploiement : `/sitemap.xml`, puis Search Console 👤. |

@@ -906,10 +906,13 @@
         "account": "settings profile language security",
         "notifications": "reminders alerts push email",
         "subscription": "premium pricing price plan",
-        "messages": "chat inbox conversation direct private message"
+        "messages": "chat inbox conversation direct private message",
+        "vets": "vet vets veterinarian veterinary clinic practice exotic animals location nearby care contact"
       },
-      "communityMessages": "Private messages"
-    }
+      "communityMessages": "Private messages",
+      "vetsNear": "Vets near {city}"
+    },
+    "vets": "Vets"
   },
   "grade": {
     "bronze": "Bronze",
@@ -2041,7 +2044,9 @@
     "communityTopicTitle": "Community topic",
     "communitySavedTitle": "Saved posts",
     "communityFollowingTitle": "Following",
-    "communityMessagesTitle": "Private messages"
+    "communityMessagesTitle": "Private messages",
+    "vetTitle": "Vets near you",
+    "vetDescription": "Search veterinary practices by town or postcode in Belgium."
   },
   "agenda": {
     "title": "Care agenda",
@@ -6311,5 +6316,44 @@
       "notesLimit": "You’ve sent a lot of notes today. Call, or try again tomorrow."
     },
     "privacy": "Privacy policy"
+  },
+  "vetDirectory": {
+    "title": "Vets in my area",
+    "lead": "Find practices near your town and choose the one that suits you.",
+    "city": "Town or postcode",
+    "hint": "For example, enter Andenne or 5300.",
+    "placeholder": "e.g. Andenne, 5300",
+    "radius": "Search radius",
+    "radiusValue": "{km} km from the centre",
+    "search": "Find vets",
+    "searchLabel": "Veterinary search",
+    "results": "Search results",
+    "coverage": "Built-in directory: Belgium. For other countries, use the map search.",
+    "count": "{count, plural, one {# practice found} other {# practices found}}",
+    "unknown": "Location not recognised in the Belgian directory.",
+    "empty": "No listed practices within this radius. Try a wider area.",
+    "unnamed": "Veterinary practice (name not listed)",
+    "distance": "About {km} km from the search centre",
+    "exotic": "Exotic animals indicated by the source",
+    "callOffice": "Call {name} on {phone}",
+    "websiteOffice": "Visit website: {name}",
+    "website": "Visit website",
+    "emailOffice": "Send an email: {name}",
+    "email": "Send an email",
+    "mapOffice": "View on map: {name}",
+    "map": "View on map",
+    "noContact": "Contact details not listed: check the map entry.",
+    "choose": "Choose this vet",
+    "selected": "Selected vet · Remove",
+    "preferred": "My vet",
+    "savedLocally": "Your choice is saved on this device only.",
+    "moreOnMap": "See more results on the map (Google Maps)",
+    "mapQueryWord": "veterinarian",
+    "disclaimer": "Contact details come from open data and may be incomplete or out of date. Contact the practice to confirm hours, specialities and availability.",
+    "sourceDate": "Data imported on {date}",
+    "loading": "Loading the directory…",
+    "approximate": "Location estimated from the town.",
+    "checkedSource": "Contact details checked on {date}",
+    "municipalDirectory": "City of Andenne directory"
   }
 }
