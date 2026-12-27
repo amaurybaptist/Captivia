@@ -963,6 +963,9 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   au dessin de marque. L'accent mousse, les couleurs des états et les règles sur les photos restent inchangés.
 - Nom de marque en IBM Plex Sans gras ; symbole seul dans les icônes de petite taille, détail des
   écailles écarté à 32 px et moins. Fond ivoire pour les icônes, silhouette évidée pour notifications.
+- Redessin validé le 27 décembre 2026 : cercle plein, trois formes emboîtées séparées par un interstice
+  constant, patte et œil réguliers, cinq écailles. La version des petites tailles a sa propre géométrie
+  (`smallShapes`), avec des interstices plus larges.
 
 ### 10.23 — Bandeau d’accueil invité (décembre 2026)
 
