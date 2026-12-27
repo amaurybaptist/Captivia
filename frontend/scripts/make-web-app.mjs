@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brandBody, TOKEN, mark, notificationMark, svg } from './brand-mark.mjs';
+import { brandBody, brandViewBox, TOKEN, mark, notificationMark, svg } from './brand-mark.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
@@ -157,13 +157,13 @@ async function writeIcons() {
   await write('public/badge.png', svg(1024, notificationMark), 96);
   writeFileSync(
     path.join(publicDir, 'brand', 'captivia-mark.svg'),
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Captivia">
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${brandViewBox}" role="img" aria-label="Captivia">
   ${brandBody()}
 </svg>\n`,
   );
   writeFileSync(
     path.join(publicDir, 'brand', 'captivia-mark-small.svg'),
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Captivia">\n  ${brandBody({ simple: true })}\n</svg>\n`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${brandViewBox}" role="img" aria-label="Captivia">\n  ${brandBody({ simple: true })}\n</svg>\n`,
   );
   console.log('[app web] public/brand/captivia-mark.svg et captivia-mark-small.svg');
 }

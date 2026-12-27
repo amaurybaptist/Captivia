@@ -14,9 +14,7 @@ it.each([64, 28])('uses the owner-selected cached vector at %s px', (size) => {
   expect(img).toHaveAttribute('width', String(size));
   const published = readFileSync(join(process.cwd(), 'public', source), 'utf8');
   expect(published).toContain(`viewBox="${design.viewBox}"`);
-  for (const shape of design.shapes) {
-    const path = `<path d="${shape.d}" fill="${shape.fill}"/>`;
-    if (size > 32 || !shape.detail) expect(published).toContain(path);
-    else expect(published).not.toContain(path);
-  }
+  const shapes = size > 32 ? design.shapes : design.smallShapes;
+  for (const shape of shapes) expect(published).toContain(`<path d="${shape.d}" fill="${shape.fill}"/>`);
+  expect(published.match(/<path /g)).toHaveLength(shapes.length);
 });

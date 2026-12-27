@@ -316,7 +316,7 @@ Dans l'ordre. Les blocs A à C conditionnent la mise en ligne du web ; D conditi
 | D-12 | Comptes stores | Apple Developer (99 $/an) et Google Play (25 $) en **Organisation** (D-U-N-S) pour éviter la règle des 12 testeurs pendant 14 jours | W6-01 | Ouverte 👤 |
 | D-13 | Licence du code | Propriétaire (`UNLICENSED`) : ajouter un fichier `LICENSE` explicite | WH-06 | Tranchée : `LICENSE`, tous droits réservés |
 | D-14 | Staging | Oui : branche Neon `staging` + previews Netlify | DEP-05 | Ouverte : pas de staging (DEP-05) |
-| D-15 | Logo maître 1024×1024 et charte | Proposition n°14 choisie le 26/12/2026 | W4-06, W6-10 | Validée 👤 : symbole vectoriel patte / œil / feuille ; icônes sources régénérées |
+| D-15 | Logo maître 1024×1024 et charte | Proposition n°14 choisie le 26/12/2026, redessinée le 27/12/2026 | W4-06, W6-10 | Validée 👤 : symbole vectoriel patte / œil / feuille ; icônes sources régénérées |
 | D-16 | Carnet de santé complet pour l'animal unique (invité et compte gratuit) ; le Premium débloque plusieurs animaux | Validée le 2026-10-02 | Mode invité, offre | Appliquée (`docs/PRODUCT.md`) |
 
 ---
