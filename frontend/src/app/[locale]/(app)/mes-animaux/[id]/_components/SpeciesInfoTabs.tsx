@@ -6,6 +6,7 @@ import * as Tabs from '@radix-ui/react-tabs';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Card } from '@/components/ui';
+import { FerretHealthAlert } from '@/components/species/FerretHealthAlert';
 import { isWildSpecies } from '@/content/wild-species';
 import { hasEquipment } from '@/lib/equipment';
 import { speciesPath } from '@/lib/platform';
@@ -45,7 +46,7 @@ export default function SpeciesInfoTabs({ species, speciesHealth, speciesLegisla
   const activeTab = chosenTab ?? (wild ? 'food' : 'health');
   const speciesId = species?.profile?.speciesId ?? species?.key;
   const tabs = [
-    ...(wild ? [] : [{ id: 'health', label: t('species.health'), content: <SpeciesHealthTab speciesHealth={speciesHealth} /> }]),
+    ...(wild ? [] : [{ id: 'health', label: t('species.health'), content: <div className="grid gap-5"><FerretHealthAlert speciesId={speciesId} /><SpeciesHealthTab speciesHealth={speciesHealth} /></div> }]),
     { id: 'food', label: t('species.food'), content: <SpeciesFoodTab species={species} speciesFood={speciesFood} /> },
     ...(!wild && hasEquipment(speciesEquipment?.recommendations, latin)
       ? [{ id: 'equipment', label: t('species.equipment'), content: <SpeciesEquipmentTab speciesEquipment={speciesEquipment} latin={latin} category={species?.profile?.category} /> }]

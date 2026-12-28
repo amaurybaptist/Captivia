@@ -415,11 +415,13 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
         <div className={cx('relative lg:order-2', archived && reason === 'deceased' && 'grayscale')}>
           {animal.photos?.[0] ? (
             <AnimalPhoto
+              animalId={animal.id}
+              editableCover={!archived}
               src={animal.photos[0]}
               alt={t('today.photoAlt', { name: animal.name })}
               openLabel={t('animals.photo.viewFull', { name: animal.name })}
               unavailableLabel={t('animals.photo.unavailable')}
-              className="aspect-[4/3] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto"
+              className="aspect-square sm:aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto"
               fallback={<PlaceScene place={place} className="size-full" />}
               priority
             />

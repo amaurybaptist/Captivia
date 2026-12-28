@@ -1423,7 +1423,28 @@
     "themeNatural": "Natural",
     "themeToggle": "Tema: {current}. Cambiar a {next}"
   },
+  "photoCover": {
+    "coverAction": "Ajustar encuadre: {name}",
+    "coverButton": "Ajustar",
+    "coverTitle": "Ajustar foto",
+    "coverHint": "Arrastra la foto para encuadrarla o utiliza los controles de abajo. La foto original completa sigue disponible.",
+    "coverFill": "Llenar el marco",
+    "coverFull": "Foto completa",
+    "coverHorizontal": "Posición horizontal",
+    "coverVertical": "Posición vertical",
+    "coverZoom": "Zoom",
+    "coverZoomValue": "{value} %",
+    "coverReset": "Centrar de nuevo",
+    "coverLocal": "El encuadre se guarda en este dispositivo.",
+    "coverSaveError": "No se ha podido guardar el encuadre en este dispositivo. Inténtalo de nuevo."
+  },
   "species": {
+    "ferretPrevention": {
+      "title": "Hembras de hurón: prevenir el hiperestrogenismo",
+      "body": "El celo prolongado de una hurona no esterilizada puede causar una anemia potencialmente mortal. Antes del primer celo, consulte con un veterinario de animales exóticos sobre un implante hormonal o una esterilización quirúrgica apropiados.",
+      "urgent": "Celo persistente: consulte rápidamente. Encías pálidas, debilidad intensa o hemorragias: urgencia veterinaria.",
+      "source": "Fuente veterinaria: Manual MSD"
+    },
     "allowed": "Permitido",
     "careAdvice": "Consejos de cuidado",
     "citesStatus": "Estado CITES",
@@ -4036,6 +4057,23 @@
       "unknownSpecies": "La especie de este animal todavía no está en el taller. Consulta su ficha o elige una especie parecida de la lista."
     },
     "species": {
+      "categoryLabel": "Tipo de hábitat",
+      "categories": {
+        "all": "Todos los hábitats",
+        "other": "Otras instalaciones"
+      },
+      "sections": {
+        "groundDry": "Terrario terrestre · seco",
+        "groundHumid": "Terrario terrestre · húmedo",
+        "arboreal": "Terrario arborícola",
+        "burrowing": "Terrario con sustrato profundo",
+        "cageBurrowing": "Jaula con sustrato profundo",
+        "paludarium": "Paludario / acuaterrario"
+      },
+      "available": "{count, plural, one {# especie} other {# especies}}",
+      "current": "Especie mostrada actualmente",
+      "currentHint": "El filtro no cambia el hábitat.",
+      "searchAll": "Buscar en todos los hábitats.",
       "label": "Especie",
       "search": "Buscar una especie",
       "suggestions": "Especies sugeridas",

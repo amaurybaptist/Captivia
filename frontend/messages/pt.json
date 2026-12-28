@@ -1423,7 +1423,28 @@
     "themeNatural": "Natural",
     "themeToggle": "Tema: {current}. Mudar para {next}"
   },
+  "photoCover": {
+    "coverAction": "Ajustar enquadramento: {name}",
+    "coverButton": "Ajustar",
+    "coverTitle": "Ajustar fotografia",
+    "coverHint": "Arraste a fotografia para a enquadrar ou use os controlos abaixo. A fotografia original completa continua disponível.",
+    "coverFill": "Preencher a moldura",
+    "coverFull": "Fotografia completa",
+    "coverHorizontal": "Posição horizontal",
+    "coverVertical": "Posição vertical",
+    "coverZoom": "Zoom",
+    "coverZoomValue": "{value}%",
+    "coverReset": "Voltar a centrar",
+    "coverLocal": "O enquadramento é guardado neste dispositivo.",
+    "coverSaveError": "Não foi possível guardar o enquadramento neste dispositivo. Tente novamente."
+  },
   "species": {
+    "ferretPrevention": {
+      "title": "Fêmeas de furão: prevenir o hiperestrogenismo",
+      "body": "O cio prolongado de uma fêmea não esterilizada pode causar uma anemia potencialmente fatal. Antes do primeiro cio, converse com um veterinário de animais exóticos sobre um implante hormonal ou esterilização cirúrgica adequados.",
+      "urgent": "Cio persistente: consulte rapidamente um veterinário. Gengivas pálidas, fraqueza intensa ou hemorragia: urgência veterinária.",
+      "source": "Fonte veterinária: Manual MSD"
+    },
     "allowed": "Permitido",
     "careAdvice": "Conselhos de cuidado",
     "citesStatus": "Estatuto CITES",
@@ -4036,6 +4057,23 @@
       "unknownSpecies": "A espécie deste animal ainda não está na oficina. Escolha uma espécie próxima na lista ou consulte a ficha da espécie."
     },
     "species": {
+      "categoryLabel": "Tipo de habitat",
+      "categories": {
+        "all": "Todos os habitats",
+        "other": "Outras instalações"
+      },
+      "sections": {
+        "groundDry": "Terrário terrestre · seco",
+        "groundHumid": "Terrário terrestre · húmido",
+        "arboreal": "Terrário arborícola",
+        "burrowing": "Terrário com substrato profundo",
+        "cageBurrowing": "Gaiola com substrato profundo",
+        "paludarium": "Paludário / aquaterrário"
+      },
+      "available": "{count, plural, one {# espécie} other {# espécies}}",
+      "current": "Espécie atualmente apresentada",
+      "currentHint": "O filtro não muda o habitat.",
+      "searchAll": "Pesquisar em todos os habitats.",
       "label": "Espécie",
       "search": "Procurar uma espécie",
       "suggestions": "Espécies sugeridas",

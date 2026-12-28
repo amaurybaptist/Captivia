@@ -1431,7 +1431,28 @@
     "themeNatural": "Natural",
     "themeToggle": "Theme: {current}. Switch to {next}"
   },
+  "photoCover": {
+    "coverAction": "Adjust crop: {name}",
+    "coverButton": "Adjust",
+    "coverTitle": "Adjust photo",
+    "coverHint": "Drag the photo to frame it or use the controls below. The full original photo remains available.",
+    "coverFill": "Fill frame",
+    "coverFull": "Full photo",
+    "coverHorizontal": "Horizontal position",
+    "coverVertical": "Vertical position",
+    "coverZoom": "Zoom",
+    "coverZoomValue": "{value}%",
+    "coverReset": "Recenter",
+    "coverLocal": "The crop is saved on this device.",
+    "coverSaveError": "The crop could not be saved on this device. Try again."
+  },
   "species": {
+    "ferretPrevention": {
+      "title": "Female ferrets: prevent hyperestrogenism",
+      "body": "Prolonged heat in an unneutered female ferret can cause life-threatening anaemia. Before the first heat, discuss a suitable hormone implant or surgical spaying with an exotic-animal veterinarian.",
+      "urgent": "Persistent heat: seek veterinary advice promptly. Pale gums, severe weakness or bleeding: veterinary emergency.",
+      "source": "Veterinary source: MSD Manual"
+    },
     "allowed": "Allowed",
     "careAdvice": "Care advice",
     "citesStatus": "CITES Status",
@@ -4036,6 +4057,23 @@
       "unknownSpecies": "This animal’s species is not in the studio yet. Choose a similar species from the list, or read this animal’s species guide."
     },
     "species": {
+      "categoryLabel": "Habitat type",
+      "categories": {
+        "all": "All habitats",
+        "other": "Other habitats"
+      },
+      "sections": {
+        "groundDry": "Ground terrarium · dry",
+        "groundHumid": "Ground terrarium · humid",
+        "arboreal": "Arboreal terrarium",
+        "burrowing": "Deep-substrate terrarium",
+        "cageBurrowing": "Deep-substrate cage",
+        "paludarium": "Paludarium or aquaterrarium"
+      },
+      "available": "{count, plural, one {# species} other {# species}}",
+      "current": "Currently displayed species",
+      "currentHint": "The filter does not change the habitat.",
+      "searchAll": "Search all habitats.",
       "label": "Species",
       "search": "Search for a species",
       "suggestions": "Suggested species",

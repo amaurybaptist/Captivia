@@ -29,6 +29,7 @@ import {
 import SpeciesTopicLink from '@/components/community/SpeciesTopicLink';
 import { DangersLink } from '@/components/dangers/DangersLink';
 import { SpeciesName } from '@/components/species/SpeciesName';
+import { FerretHealthAlert } from '@/components/species/FerretHealthAlert';
 import { SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
 import { useSpeciesPhoto } from '@/components/species/useSpeciesPhoto';
 import { useInitialSheet } from './_components/InitialSheet';
@@ -299,6 +300,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
         </div>
       </header>
 
+      <FerretHealthAlert speciesId={speciesId} />
       <SheetAnchors entries={toc} label={t('species.tocLabel')} />
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_13rem] xl:grid-cols-[minmax(0,1fr)_15rem]">

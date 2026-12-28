@@ -29,7 +29,7 @@ import type { Sizing } from '@/lib/habitat/studio/sizing';
 import type { Dimensions, HabitatSpecies, SceneItem, Vec3 } from '@/lib/habitat/studio/types';
 import { OpenDevice, OpenEnclosure } from './StudioStructures';
 import { creatureGeometry, swims } from './creatures';
-import { addCreaturePose, clearMotion, poseAmount, type AnimalMotion } from './creature-motion';
+import { addCreaturePose, clearMotion, poseAmount, reptileRoute, reptileRoutePose, birdPerchMotion, birdHopPose, type AnimalMotion } from './creature-motion';
 import {
   broadPlant,
   cave,
@@ -725,17 +725,30 @@ function Fish({ geometry, length, index, dimensions: d, floor, level, animate, s
 }
 
 /** Local movement only: no traversing furniture or jumping away from perches. */
-function MovingCreature({ geometry, material, spot, dimensions, items, index, kind, animate, solitary }: { geometry: BufferGeometry; material: MeshStandardMaterial; spot: { position: Vec3; rotation: Vec3 }; dimensions: Dimensions; items: SceneItem[]; index: number; kind: AnimalMotion; animate: boolean; solitary: boolean }) {
+function MovingCreature({ geometry, material, spot, dimensions, items, index, kind, animate, solitary, others }: { geometry: BufferGeometry; material: MeshStandardMaterial; spot: { position: Vec3; rotation: Vec3 }; dimensions: Dimensions; items: SceneItem[]; index: number; kind: AnimalMotion; animate: boolean; solitary: boolean; others: { position: Vec3; rotation: Vec3 }[] }) {
   const mesh = useRef<Mesh>(null);
   const clearance = useMemo(() => clearMotion(geometry, spot, dimensions, items, kind), [geometry, spot, dimensions, items, kind]);
-  useFrame(() => {
+  const route = useMemo(() => kind === 'reptile' && solitary ? reptileRoute(geometry, spot, dimensions, items) : null, [geometry, spot, dimensions, items, kind, solitary]);
+  const perch = useMemo(() => kind === 'bird' ? birdPerchMotion(geometry, spot, dimensions, items, others) : null, [geometry, spot, dimensions, items, kind, others]);
+  const motionTime = useRef(0);
+  useFrame((_, delta) => {
     const node = mesh.current;
     if (!node || !animate) return;
-    const time = clock.value;
+    motionTime.current += Math.min(delta, 0.5);
+    const time = motionTime.current;
     const phase = time * (kind === 'bird' ? 1.3 : 0.55) + index * 2.13;
     const move = solitary ? Math.sin(phase) : 0;
     const stride = solitary ? (1 - Math.cos(phase * 2)) / 2 : 0;
-    node.position.set(spot.position[0] + clearance.x * move, spot.position[1] + clearance.hop * stride, spot.position[2] + clearance.z * move);
+    if (route) {
+      const { x, z, yaw } = reptileRoutePose(route, time);
+      node.position.set(x, spot.position[1], z);
+      node.rotation.set(0, yaw, 0);
+    } else if (perch) {
+      const hop = birdHopPose(perch, time, index);
+      node.position.set(spot.position[0] + hop.x, spot.position[1] + hop.y, spot.position[2] + hop.z);
+    } else {
+      node.position.set(spot.position[0] + clearance.x * move, spot.position[1] + clearance.hop * stride, spot.position[2] + clearance.z * move);
+    }
     if (node.morphTargetInfluences) node.morphTargetInfluences[0] = poseAmount(time, index, kind);
   });
   return <mesh ref={mesh} args={[geometry, material]} position={spot.position} rotation={spot.rotation} castShadow receiveShadow />;
@@ -776,7 +789,7 @@ function Creatures({ species, dimensions: d, sizing, items, count, animate }: { 
   return (
     <group>
       {spots.map((spot, i) => (
-        kind ? <MovingCreature key={i} geometry={geometry} material={material} spot={spot} dimensions={d} items={items} index={i} kind={kind} animate={animate} solitary={spots.length === 1} /> : <mesh key={i} geometry={geometry} material={material} position={spot.position} rotation={spot.rotation} castShadow receiveShadow />
+        kind ? <MovingCreature key={i} geometry={geometry} material={material} spot={spot} dimensions={d} items={items} index={i} kind={kind} animate={animate} solitary={spots.length === 1} others={spots.filter((_, n) => n !== i)} /> : <mesh key={i} geometry={geometry} material={material} position={spot.position} rotation={spot.rotation} castShadow receiveShadow />
       ))}
     </group>
   );

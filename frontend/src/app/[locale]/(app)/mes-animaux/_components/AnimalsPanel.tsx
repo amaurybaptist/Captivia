@@ -77,7 +77,7 @@ export function AnimalsPanel({ animals, species, overview, items, today, timeZon
             return (
               <li key={animal.id} className="relative flex items-center gap-3 border-t border-line p-3 first:border-t-0 hover:bg-sunken">
                 {animal.photos?.[0] ? (
-                  <AnimalPhoto src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={kind} compact className="size-14 shrink-0 rounded-control" />
+                  <AnimalPhoto animalId={animal.id} src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={kind} compact className="size-16 shrink-0 rounded-control" />
                 ) : (
                   <Figure ratio="1/1" fallbackKind={kind} className="size-14 shrink-0" />
                 )}
@@ -106,7 +106,7 @@ export function AnimalsPanel({ animals, species, overview, items, today, timeZon
               name={animal.name}
               latin={latinName(sheet, (animal as { speciesName?: string }).speciesName)}
               kind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)}
-              personalPhoto={animal.photos?.[0] ? <AnimalPhoto src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)} className="aspect-video" /> : undefined}
+              personalPhoto={animal.photos?.[0] ? <AnimalPhoto animalId={animal.id} src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)} editableCover className="aspect-[4/3]" /> : undefined}
               href={animalDetailPath(animal.id)}
               linkAs={Link}
               headingLevel={3}

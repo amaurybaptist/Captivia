@@ -25,8 +25,8 @@
 
   /* Fonds et encres */
   --paper: #ffffff; /* fond clair lumineux */
-  --surface: #f9fbfa; /* cartes, champs */
-  --sunken: #edf2ef; /* creux : en-têtes de tableau, zones secondaires */
+  --surface: #ffffff; /* cartes et champs blancs, délimités par leur bordure */
+  --sunken: #f4f6f5; /* creux : en-têtes de tableau, zones secondaires */
   --ink: #1d2b24; /* texte principal */
   --ink-2: #5b655e; /* texte secondaire */
   --ink-3: #758178; /* décoratif / icônes uniquement (≥ 3:1), jamais pour du texte utile */
@@ -100,6 +100,12 @@
   }
 }
 
+/* Un choix Clair explicite doit rester clair même si la WebView/Chrome propose
+ * une inversion automatique (Android). Le thème Naturel reste distinct. */
+:root[data-theme='light'] {
+  color-scheme: only light;
+}
+
 /* Le thème Naturel conserve exactement la palette claire précédente. */
 :root[data-theme='natural'] {
   --paper: #f6f3ec;
@@ -155,19 +161,19 @@
 }
 
 /*
- * Un animal, un endroit : le sol du décor continue sous l'image, en teinte claire. Le reste de la
- * page garde le papier. Encre secondaire resserrée pour tenir 4,5:1 sur chaque teinte.
+ * Un animal, un endroit : en Clair, les grands fonds sont réellement blancs ; la couleur
+ * reste dans les illustrations, les accents et les filets. Naturel et Sombre gardent leurs teintes.
  */
 [data-place] {
   --ink-2: #4e5851;
   --line: var(--tint-line);
 }
-[data-place='dog'] { --tint: #fdf7f4; --tint-line: #eadfd9; }
-[data-place='cat'] { --tint: #f9f7fb; --tint-line: #e4dfe8; }
-[data-place='desert'] { --tint: #fdf9f1; --tint-line: #ece3d4; }
-[data-place='water'] { --tint: #f4faf8; --tint-line: #dce8e3; }
-[data-place='garden'] { --tint: #f7faf1; --tint-line: #e2e8d8; }
-[data-place='aviary'] { --tint: #f5fafc; --tint-line: #dce8ed; }
+[data-place='dog'] { --tint: #ffffff; --tint-line: #eadfd9; }
+[data-place='cat'] { --tint: #ffffff; --tint-line: #e4dfe8; }
+[data-place='desert'] { --tint: #ffffff; --tint-line: #ece3d4; }
+[data-place='water'] { --tint: #ffffff; --tint-line: #dce8e3; }
+[data-place='garden'] { --tint: #ffffff; --tint-line: #e2e8d8; }
+[data-place='aviary'] { --tint: #ffffff; --tint-line: #dce8ed; }
 /* En Naturel, les six teintes originales restent intactes. */
 :root[data-theme='natural'] [data-place='dog'] { --tint: #f6dfd1; --tint-line: #e4c4b1; }
 :root[data-theme='natural'] [data-place='cat'] { --tint: #e8e2ee; --tint-line: #cfc5da; }

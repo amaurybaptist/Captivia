@@ -50,6 +50,11 @@ describe('repères de l’espèce sur la page d’un animal', () => {
     expect(screen.queryByText('animals.sheet.noFeeding')).not.toBeInTheDocument();
   });
 
+  it('furet : l’alerte de prévention reste accessible sans réponse de santé du serveur', async () => {
+    await open('species.health', { species: sheet(5282447, 'Furet domestique', 'Mustela putorius furo') });
+    expect(screen.getByRole('link', { name: 'source' })).toHaveAttribute('href', 'https://www.msdvetmanual.com/exotic-and-laboratory-animals/ferrets/management-of-ferrets');
+  });
+
   it('chien : les repères d’abord, puis des produits présentés comme une liste avec leur licence', async () => {
     await open('species.food', { species: sheet(5287871, 'Chien', 'Canis familiaris', 'omnivore'), speciesFood: [{ code: '1', product_name: 'Croquettes', brands: 'Marque' }] });
     expect(screen.getByText('Croquettes')).toBeInTheDocument();

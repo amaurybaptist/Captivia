@@ -125,6 +125,17 @@ Règles de prudence :
   cuve, avec l'avis sur la taille : tout tient à l'écran. Au bureau, ces réglages sont à côté de la scène.
 - Le jeu « Qu'est-ce qui cloche ? » a les mêmes gestes : ils sont dans `StudioScene.tsx`.
 
+## Choix de l’espèce
+
+Les familles Terrarium, Aquarium, Cage, Volière et Autres installations filtrent le sélecteur
+sans modifier l'espèce ni le projet en cours. Au départ, le type d'habitat de l'espèce affichée est sélectionné ; « Tous les habitats » affiche toute la liste. Les sous-groupes distinguent notamment l’eau douce
+et marine, les terrariums au sol, arboricoles ou à sol profond, les cages à sol profond, les
+paludariums/aquaterrariums, les enclos et bassins. Au sol, les catégories sec/humide s'appuient
+uniquement sur une plage d’humidité publiée (maximum ≤ 50 % / minimum ≥ 60 %) ; les cas
+intermédiaires ou non renseignés restent au sol. La recherche par nom courant ou scientifique
+porte sur l’intégralité du catalogue, même quand un filtre est actif. Les liens, les animaux
+suivis et les projets enregistrés retrouvent leur espèce sans dépendre de ces filtres.
+
 ## Projets enregistrés
 
 | Méthode | Route | Rôle |

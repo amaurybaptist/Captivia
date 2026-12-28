@@ -1431,7 +1431,28 @@
     "themeNatural": "Naturel",
     "themeToggle": "Thème : {current}. Passer à {next}"
   },
+  "photoCover": {
+    "coverAction": "Ajuster le cadrage : {name}",
+    "coverButton": "Ajuster",
+    "coverTitle": "Ajuster la photo",
+    "coverHint": "Faites glisser la photo pour la cadrer ou utilisez les réglages ci-dessous. La photo d’origine reste disponible en entier.",
+    "coverFill": "Remplir le cadre",
+    "coverFull": "Photo entière",
+    "coverHorizontal": "Position horizontale",
+    "coverVertical": "Position verticale",
+    "coverZoom": "Agrandissement",
+    "coverZoomValue": "Agrandissement : {value} %",
+    "coverReset": "Recentrer",
+    "coverLocal": "Le cadrage est mémorisé sur cet appareil.",
+    "coverSaveError": "Impossible d’enregistrer le cadrage sur cet appareil. Réessayez."
+  },
   "species": {
+    "ferretPrevention": {
+      "title": "Furette : prévenir l’hyperœstrogénisme",
+      "body": "Les chaleurs prolongées d’une furette non stérilisée peuvent provoquer une anémie potentiellement mortelle. Avant les premières chaleurs, prévoir avec un vétérinaire NAC une contraception hormonale (implant) ou une stérilisation chirurgicale adaptée.",
+      "urgent": "Chaleurs persistantes : consultez rapidement. Gencives pâles, forte faiblesse ou saignements : urgence vétérinaire.",
+      "source": "Source vétérinaire : Manuel MSD"
+    },
     "allowed": "Autorisé",
     "careAdvice": "Conseils pour bien s'en occuper",
     "citesStatus": "Statut CITES",
@@ -4036,6 +4057,23 @@
       "unknownSpecies": "L’espèce de cet animal n’est pas encore dans l’atelier. Choisissez une espèce proche dans la liste, ou consultez sa fiche."
     },
     "species": {
+      "categoryLabel": "Type d’habitat",
+      "categories": {
+        "all": "Tous les habitats",
+        "other": "Autres installations"
+      },
+      "sections": {
+        "groundDry": "Terrarium au sol · sec",
+        "groundHumid": "Terrarium au sol · humide",
+        "arboreal": "Terrarium arboricole",
+        "burrowing": "Terrarium à sol profond",
+        "cageBurrowing": "Cage à sol profond",
+        "paludarium": "Paludarium / aquaterrarium"
+      },
+      "available": "{count, plural, one {# espèce} other {# espèces}}",
+      "current": "Espèce actuellement affichée",
+      "currentHint": "Le filtre ne change pas l’habitat.",
+      "searchAll": "Recherche dans tous les habitats.",
       "label": "Espèce",
       "search": "Chercher une espèce",
       "suggestions": "Espèces proposées",

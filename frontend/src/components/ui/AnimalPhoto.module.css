@@ -71,3 +71,103 @@
   object-fit: contain;
   object-position: center;
 }
+
+.coverButton {
+  position: absolute;
+  z-index: 11;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  max-width: calc(100% - 3.5rem);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.coverButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.coverButton svg { flex-shrink: 0; }
+
+.coverEditor {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+@media (min-width: 640px) {
+  .coverEditor {
+    inset: 1rem auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(42rem, calc(100% - 2rem));
+    border-radius: var(--radius-card);
+  }
+}
+
+.coverStage {
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.coverDrag {
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.coverDrag:active { cursor: grabbing; }
+
+.coverDrag img { pointer-events: none; user-select: none; }
+
+.coverControls {
+  display: grid;
+  gap: 0.25rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .coverControls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.coverRange {
+  display: grid;
+  font-size: 0.875rem;
+  min-width: 0;
+}
+
+.coverRange input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--accent);
+}
+
+.coverRange input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

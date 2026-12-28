@@ -39,3 +39,59 @@ describe('animation des animaux', () => {
     for (let t = 0; t < 100; t++) expect(poseAmount(t, 3, 'reptile')).toBeGreaterThanOrEqual(0);
   });
 });
+
+import { buildScene, restingSpot, footprint } from '@/lib/habitat/studio/layout';
+import { getHabitatSpecies, HABITAT_RULES } from '@/lib/habitat/studio/species';
+import { startingDimensions } from '@/lib/habitat/studio/sizing';
+import { reptileRoute, reptileRoutePose, birdPerchMotion, birdHopPose } from '../creature-motion';
+import { getStudioSpecies } from '@/lib/habitat/studio/catalog';
+
+test('gecko par défaut : déplacement visible, borné, sans traverser les éléments du décor', () => {
+  const species = getHabitatSpecies('leopard')!;
+  const d = startingDimensions(species);
+  const { items, sizing } = buildScene(species, d, HABITAT_RULES);
+  const spot = restingSpot(species, d, sizing, items)!;
+  const geometry = addCreaturePose(creatureGeometry(species.id, (species.adultLengthCm!.min + species.adultLengthCm!.max) / 200)!, 'reptile');
+  const route = reptileRoute(geometry, spot, d, items)!;
+  expect(route).not.toBeNull();
+  expect(route.radiusX * 2).toBeGreaterThanOrEqual(0.16);
+  const box = geometry.boundingBox!;
+  for (let i = 0; i < 360; i++) {
+    const { x, z, yaw } = reptileRoutePose(route, route.period * i / 360);
+    for (const bx of [box.min.x, box.max.x]) for (const bz of [box.min.z, box.max.z]) {
+      const cx = x + bx * Math.cos(yaw) + bz * Math.sin(yaw);
+      const cz = z - bx * Math.sin(yaw) + bz * Math.cos(yaw);
+      expect(Math.abs(cx)).toBeLessThan(d.width / 200);
+      expect(Math.abs(cz)).toBeLessThan(d.depth / 200);
+      for (const item of items) {
+        if (item.position[1] > spot.position[1] + box.max.y || item.position[1] + item.size[1] < spot.position[1] + box.min.y) continue;
+        const [w, depth] = footprint(item);
+        expect(Math.abs(cx - item.position[0]) > w / 2 || Math.abs(cz - item.position[2]) > depth / 2).toBe(true);
+      }
+    }
+  }
+  geometry.dispose();
+});
+
+
+test('perruche : elle se déplace sur son perchoir, sans quitter le support ni toucher un congénère', () => {
+  const species = getStudioSpecies('melopsittacus_undulatus')!;
+  const d = startingDimensions(species);
+  const { items, sizing } = buildScene(species, d, HABITAT_RULES);
+  const spots = [restingSpot(species, d, sizing, items, 0)!, restingSpot(species, d, sizing, items, 1)!];
+  const geometry = addCreaturePose(creatureGeometry(species.id, (species.adultLengthCm!.min + species.adultLengthCm!.max) / 200)!, 'bird');
+  const path = birdPerchMotion(geometry, spots[0], d, items, [spots[1]])!;
+  expect(path).not.toBeNull();
+  expect(path.to - path.from).toBeGreaterThan(0.08);
+  expect(path.hop).toBeGreaterThan(0.015);
+  const second = birdPerchMotion(geometry, spots[1], d, items, [spots[0]])!;
+  expect(second).not.toBeNull();
+  expect(second.to - second.from).toBeGreaterThanOrEqual(0.08);
+  for (let t = 0; t < 10; t += 0.05) {
+    const p = birdHopPose(path, t, 0);
+    expect(Math.abs(p.x * path.axisZ - p.z * path.axisX)).toBeLessThan(1e-8);
+    expect(p.y).toBeGreaterThanOrEqual(0);
+    expect(p.y).toBeLessThanOrEqual(path.hop + 1e-8);
+  }
+  geometry.dispose();
+});

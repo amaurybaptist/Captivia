@@ -29,7 +29,7 @@ describe('les trois palettes', () => {
       'on-accent': '#fffdf8', 'on-danger': '#fffdf8',
     });
     expect(palette('dark')).toMatchObject({ paper: '#121714', surface: '#1a211d', sunken: '#222a25' });
-    expect(palette('light')).toMatchObject({ paper: '#ffffff', surface: '#f9fbfa', sunken: '#edf2ef' });
+    expect(palette('light')).toMatchObject({ paper: '#ffffff', surface: '#ffffff', sunken: '#f4f6f5' });
   });
 
   it.each(['light', 'natural', 'dark'] as const)('%s : contrastes texte AA et bordures de champ', (theme) => {
@@ -52,7 +52,7 @@ describe('les trois palettes', () => {
   it.each(['dog', 'cat', 'desert', 'water', 'garden', 'aviary'])('%s : teinte lumineuse et contrastes dans les trois palettes', (place) => {
     const selector = `[data-place='${place}']`;
     const baseTint = readPalette(selector);
-    expect(luminance(baseTint.tint)).toBeGreaterThan(0.9);
+    expect(baseTint.tint).toBe('#ffffff');
     for (const theme of ['light', 'natural', 'dark'] as const) {
       const colors = {
         ...palette(theme),
@@ -65,6 +65,10 @@ describe('les trois palettes', () => {
         expect(contrast(colors[fg], colors.tint)).toBeGreaterThanOrEqual(4.5);
       }
     }
+  });
+
+  it('le choix clair interdit le mode sombre automatique du navigateur', () => {
+    expect(css).toMatch(/:root\[data-theme='light'\]\s*\{\s*color-scheme:\s*only light;/);
   });
 
   it('le système ne remplace jamais un choix explicite et le cycle revient au clair', () => {

@@ -1423,7 +1423,28 @@
     "themeNatural": "Naturale",
     "themeToggle": "Tema: {current}. Passa a {next}"
   },
+  "photoCover": {
+    "coverAction": "Regola inquadratura: {name}",
+    "coverButton": "Regola",
+    "coverTitle": "Regola foto",
+    "coverHint": "Trascina la foto per inquadrarla o usa i controlli qui sotto. La foto originale completa rimane disponibile.",
+    "coverFill": "Riempi il riquadro",
+    "coverFull": "Foto intera",
+    "coverHorizontal": "Posizione orizzontale",
+    "coverVertical": "Posizione verticale",
+    "coverZoom": "Zoom",
+    "coverZoomValue": "{value}%",
+    "coverReset": "Ricentra",
+    "coverLocal": "L’inquadratura viene salvata su questo dispositivo.",
+    "coverSaveError": "Non è stato possibile salvare l’inquadratura su questo dispositivo. Riprova."
+  },
   "species": {
+    "ferretPrevention": {
+      "title": "Furette: prevenire l’iperestrogenismo",
+      "body": "Il calore prolungato di una furetta non sterilizzata può causare un’anemia potenzialmente mortale. Prima del primo calore, concordare con un veterinario esperto in animali esotici un impianto ormonale o una sterilizzazione chirurgica appropriati.",
+      "urgent": "Calore persistente: consultare rapidamente il veterinario. Gengive pallide, forte debolezza o sanguinamento: emergenza veterinaria.",
+      "source": "Fonte veterinaria: Manuale MSD"
+    },
     "allowed": "Consentito",
     "careAdvice": "Consigli per la cura",
     "citesStatus": "Stato CITES",
@@ -4036,6 +4057,23 @@
       "unknownSpecies": "La specie di questo animale non è ancora disponibile qui. Scegline una simile dall’elenco o consulta la scheda della sua specie."
     },
     "species": {
+      "categoryLabel": "Tipo di habitat",
+      "categories": {
+        "all": "Tutti gli habitat",
+        "other": "Altre sistemazioni"
+      },
+      "sections": {
+        "groundDry": "Terrario a terra · secco",
+        "groundHumid": "Terrario a terra · umido",
+        "arboreal": "Terrario arboricolo",
+        "burrowing": "Terrario con substrato profondo",
+        "cageBurrowing": "Gabbia con substrato profondo",
+        "paludarium": "Paludario / acquaterrario"
+      },
+      "available": "{count, plural, one {# specie} other {# specie}}",
+      "current": "Specie attualmente visualizzata",
+      "currentHint": "Il filtro non cambia l’habitat.",
+      "searchAll": "Cerca in tutti gli habitat.",
       "label": "Specie",
       "search": "Cerca una specie",
       "suggestions": "Specie suggerite",

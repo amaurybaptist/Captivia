@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { cx } from '@/components/ui/cx';
 import { STUDIO_SPECIES } from '@/lib/habitat/studio/catalog';
 import { habitatSpeciesName } from '@/lib/habitat/studio/species';
+import { sectionLabelKey, speciesSection } from '@/lib/habitat/studio/species-categories';
 
 const SHOWN = 8;
 const plain = (text: string) =>
@@ -22,7 +23,7 @@ export function SpeciesSearch({ onPick }: { onPick: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const index = useMemo(
-    () => STUDIO_SPECIES.map((s) => ({ id: s.id, name: habitatSpeciesName(s, locale), latin: s.scientificName, layout: s.layout, words: plain(`${habitatSpeciesName(s, locale)} ${s.scientificName} ${s.synonyms.join(' ')}`) })),
+    () => STUDIO_SPECIES.map((s) => ({ id: s.id, name: habitatSpeciesName(s, locale), latin: s.scientificName, section: speciesSection(s), words: plain(`${habitatSpeciesName(s, locale)} ${s.scientificName} ${s.synonyms.join(' ')}`) })),
     [locale],
   );
   const wanted = plain(query.trim()).split(/\s+/).filter(Boolean);
@@ -93,7 +94,7 @@ export function SpeciesSearch({ onPick }: { onPick: (id: string) => void }) {
           >
             <span className="text-body text-ink">{species.name}</span>
             <span className="text-meta text-ink-2">
-              <i>{species.latin}</i> · {t(`layouts.${species.layout}`)}
+              <i>{species.latin}</i> · {t(sectionLabelKey(species.section))}
             </span>
           </li>
         ))}
