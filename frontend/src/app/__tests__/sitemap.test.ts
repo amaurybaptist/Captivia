@@ -41,14 +41,14 @@ it('site en ligne, API muette ou en erreur : l’échec remonte, Next garde le d
   await expect(load(async () => ({ ok: false, status: 503 }))).rejects.toThrow('503');
 });
 
-it('les barres du téléphone suivent le thème choisi, même après une navigation', async () => {
-  localStorage.setItem('captivia.theme', 'dark');
+it.each([['light', '#ffffff'], ['natural', '#f6f3ec'], ['dark', '#121714']])('les barres du téléphone suivent %s, même après une navigation', async (theme, color) => {
+  localStorage.setItem('captivia.theme', theme);
   document.head.innerHTML = '<meta name="theme-color" content="#f6f3ec">';
   new Function(readFileSync(path.resolve(__dirname, '../../../public/theme-init.js'), 'utf8'))();
   const colors = () => [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((meta) => meta.content);
-  expect(colors()).toEqual(['#121714']);
+  expect(colors()).toEqual([color]);
   // Next remplace la balise.
   document.head.innerHTML = '<meta name="theme-color" content="#f6f3ec">';
   await new Promise((resolve) => setTimeout(resolve));
-  expect(colors()).toEqual(['#121714']);
+  expect(colors()).toEqual([color]);
 });

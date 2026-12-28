@@ -29,6 +29,7 @@ import type { Sizing } from '@/lib/habitat/studio/sizing';
 import type { Dimensions, HabitatSpecies, SceneItem, Vec3 } from '@/lib/habitat/studio/types';
 import { OpenDevice, OpenEnclosure } from './StudioStructures';
 import { creatureGeometry, swims } from './creatures';
+import { addCreaturePose, clearMotion, poseAmount, type AnimalMotion } from './creature-motion';
 import {
   broadPlant,
   cave,
@@ -86,6 +87,7 @@ export interface StudioSceneProps {
   onSelect: (itemId: string | null) => void;
   /** Mode édition : les décors non verrouillés se déplacent en glissant. */
   onMove?: (itemId: string, position: Vec3) => void;
+  onDrag?: (dragging: boolean) => void;
   view: { name: SceneView; key: number };
   animate: boolean;
   animals: number;
@@ -720,11 +722,32 @@ function Fish({ geometry, length, index, dimensions: d, floor, level, animate, s
   return <mesh ref={mesh} geometry={geometry} material={material} castShadow />;
 }
 
+/** Local movement only: no traversing furniture or jumping away from perches. */
+function MovingCreature({ geometry, material, spot, dimensions, items, index, kind, animate, solitary }: { geometry: BufferGeometry; material: MeshStandardMaterial; spot: { position: Vec3; rotation: Vec3 }; dimensions: Dimensions; items: SceneItem[]; index: number; kind: AnimalMotion; animate: boolean; solitary: boolean }) {
+  const mesh = useRef<Mesh>(null);
+  const clearance = useMemo(() => clearMotion(geometry, spot, dimensions, items, kind), [geometry, spot, dimensions, items, kind]);
+  useFrame(() => {
+    const node = mesh.current;
+    if (!node || !animate) return;
+    const time = clock.value;
+    const phase = time * (kind === 'bird' ? 1.3 : 0.55) + index * 2.13;
+    const move = solitary ? Math.sin(phase) : 0;
+    const stride = solitary ? (1 - Math.cos(phase * 2)) / 2 : 0;
+    node.position.set(spot.position[0] + clearance.x * move, spot.position[1] + clearance.hop * stride, spot.position[2] + clearance.z * move);
+    if (node.morphTargetInfluences) node.morphTargetInfluences[0] = poseAmount(time, index, kind);
+  });
+  return <mesh ref={mesh} args={[geometry, material]} position={spot.position} rotation={spot.rotation} castShadow receiveShadow />;
+}
+
 function Creatures({ species, dimensions: d, sizing, items, count, animate }: { species: HabitatSpecies; dimensions: Dimensions; sizing: Sizing; items: SceneItem[]; count: number; animate: boolean }) {
   const adult = species.adultLengthCm;
   const length = adult ? (adult.min + adult.max) / 200 : 0;
-  const geometry = useDisposable(() => (length > 0 ? creatureGeometry(species.id, length) : null), `${species.id}:${length}`);
-  const material = useSwayMaterial(0.004, { roughness: 0.62 });
+  const kind = species.group === 'bird' || species.group === 'reptile' ? species.group : null;
+  const geometry = useDisposable(() => {
+    const drawn = length > 0 ? creatureGeometry(species.id, length) : null;
+    return drawn && kind ? addCreaturePose(drawn, kind) : drawn;
+  }, `${species.id}:${length}:${kind}`);
+  const material = useSwayMaterial(kind ? 0 : 0.004, { roughness: 0.62 });
   if (!geometry || count < 1) return null;
   const level = (sizing.waterLevelCm ?? d.height) / 100;
   if (swims(species.id)) {
@@ -751,7 +774,7 @@ function Creatures({ species, dimensions: d, sizing, items, count, animate }: { 
   return (
     <group>
       {spots.map((spot, i) => (
-        <mesh key={i} geometry={geometry} material={material} position={spot.position} rotation={spot.rotation} castShadow receiveShadow />
+        kind ? <MovingCreature key={i} geometry={geometry} material={material} spot={spot} dimensions={d} items={items} index={i} kind={kind} animate={animate} solitary={spots.length === 1} /> : <mesh key={i} geometry={geometry} material={material} position={spot.position} rotation={spot.rotation} castShadow receiveShadow />
       ))}
     </group>
   );
@@ -1054,7 +1077,7 @@ function Movable({ item, selected, onSelect, onMove, onDrag, children }: { item:
 }
 
 export default function StudioScene(props: StudioSceneProps) {
-  const { species, dimensions: d, sizing, items, markers, tags, measures, activeItemId, onSelect, onMove, view, animate, animals, onCapture, onFailure, lid, strongFlow } = props;
+  const { species, dimensions: d, sizing, items, markers, tags, measures, activeItemId, onSelect, onMove, onDrag, view, animate, animals, onCapture, onFailure, lid, strongFlow } = props;
   const t = useTranslations('habitatStudio.scene');
   const controls = useRef<OrbitControlsImpl | null>(null);
   const zoomerRef = useRef<Zoomer | null>(null);
@@ -1095,6 +1118,7 @@ export default function StudioScene(props: StudioSceneProps) {
   const drag = (next: boolean) => {
     if (controls.current) controls.current.enabled = !next;
     setDragging(next);
+    onDrag?.(next);
   };
 
   // Hors de l'écran, la scène ne consomme rien.

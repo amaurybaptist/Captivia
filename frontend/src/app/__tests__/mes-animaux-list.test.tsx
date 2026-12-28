@@ -63,6 +63,18 @@ describe('mes-animaux : cartes', () => {
     expect(logout).not.toHaveBeenCalled();
   });
 
+  it('photo entière : vignette indépendante du lien de la fiche en mode carte', async () => {
+    const { container } = render(<MyAnimalsPage />);
+    const sky = await screen.findByRole('link', { name: 'Nala' });
+    const card = sky.closest('article')!;
+    fireEvent.click(within(card).getByRole('button', { name: 'animals.photo.viewFull' }));
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('img')).toHaveAttribute('src', 'data:image/png;base64,xx');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(container.querySelectorAll('a button, button a')).toHaveLength(0);
+  });
+
   it('CARNET-05 : une liste qui ne charge pas le dit et se relit, au lieu d’annoncer « aucun animal »', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     getAllAnimals.mockReset().mockRejectedValueOnce(new Error('down')).mockResolvedValue([{ id: 'a1', name: 'Rango', speciesId: 1, photos: [] }]);
@@ -100,11 +112,16 @@ describe('mes-animaux : cartes', () => {
   });
 
   it('vingt animaux : une ligne chacun, qui mène à la fiche', async () => {
-    getAllAnimals.mockReset().mockResolvedValue(Array.from({ length: 20 }, (_, i) => ({ id: `n${i}`, name: `Diamant ${i}`, speciesId: 1, photos: [], groupName: 'Volière' })));
+    getAllAnimals.mockReset().mockResolvedValue(Array.from({ length: 20 }, (_, i) => ({ id: `n${i}`, name: `Diamant ${i}`, speciesId: 1, photos: i === 7 ? ['data:image/png;base64,xx'] : [], groupName: 'Volière' })));
     const { container } = render(<MyAnimalsPage />);
     expect(await screen.findByRole('link', { name: /Diamant 7/ })).toHaveAttribute('href', '/mes-animaux/n7');
     expect(screen.getAllByRole('link', { name: /Diamant/ })).toHaveLength(20);
     expect(container.querySelectorAll('article')).toHaveLength(0);
+    expect(container.querySelectorAll('a button, button a')).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: 'animals.photo.viewFull' }));
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('img')).toHaveAttribute('src', 'data:image/png;base64,xx');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'close' }));
   });
 
   it('PARCOURS-27 : un sexe inconnu n’occupe pas de ligne', async () => {

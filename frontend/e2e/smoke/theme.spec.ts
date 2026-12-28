@@ -6,18 +6,43 @@ test.describe('Choix du thème', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-    const themeButton = page.getByRole('button', { name: 'Thème' });
+    const themeButton = page.getByRole('button', { name: /^Thème :/ });
     await expect(themeButton).toBeVisible();
+    await themeButton.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'natural');
+    await expect(themeButton).toHaveAccessibleName('Thème : Naturel. Passer à Sombre');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim())).toBe('#f6f3ec');
     await themeButton.click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect.poll(() => page.evaluate(() => localStorage.getItem('captivia.theme'))).toBe('dark');
 
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.getByRole('button', { name: 'Thème' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(themeButton).toHaveAccessibleName('Thème : Sombre. Passer à Clair');
+    await themeButton.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim())).toMatch(/^#(?:fff|ffffff)$/i);
+    await expect.poll(() => page.evaluate(() => {
+      const colors = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((meta) => meta.content);
+      return colors.length > 0 && colors.every((color) => color.toLowerCase() === '#ffffff');
+    })).toBe(true);
   });
 
-  test('paramètres : clair, sombre et système suivent les choix malgré la préférence système opposée', async ({ page }) => {
+  test('l’accueil invité garde les teintes d’origine en naturel et devient lumineux en clair', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+    await page.goto('/mes-animaux');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const area = page.locator('[data-place="cat"]').first();
+    const tint = () => area.evaluate((node) => getComputedStyle(node).getPropertyValue('--tint').trim());
+    const button = page.getByRole('button', { name: /^Thème :/ }).locator('visible=true').first();
+    await expect.poll(tint).toBe('#f9f7fb');
+    await button.click();
+    await expect.poll(tint).toBe('#e8e2ee');
+    await button.click();
+    await expect.poll(tint).toBe('#2f2220');
+  });
+
+  test('paramètres : clair, naturel, sombre et système suivent les choix malgré la préférence système opposée', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await signIn(page);
     await page.goto('/parametres');
@@ -27,7 +52,12 @@ test.describe('Choix du thème', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect.poll(() => page.evaluate(() => localStorage.getItem('captivia.theme'))).toBe('light');
 
+    await page.getByRole('button', { name: 'Naturel', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'natural');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'natural');
     await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'natural');
     await page.getByRole('button', { name: 'Sombre', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect.poll(() => page.evaluate(() => localStorage.getItem('captivia.theme'))).toBe('dark');
@@ -49,9 +79,10 @@ test.describe('Choix du thème', () => {
     await expect(page).toHaveURL(/\/especes(?:\?.*)?$/);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
-    await page.getByRole('button', { name: 'Thème' }).click();
+    await page.getByRole('button', { name: /^Thème :/ }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await page.getByRole('link', { name: 'Compte', exact: true }).click();
+    await page.getByRole('button', { name: 'Ouvrir le menu' }).locator('visible=true').first().click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Compte', exact: true }).click();
     await expect(page).toHaveURL(/\/parametres(?:\?.*)?$/);
     await expect(page.getByRole('button', { name: 'Clair', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

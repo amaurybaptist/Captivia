@@ -11,6 +11,7 @@ import { isGuestUser } from '@/lib/guest';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { ageOf, formatAge, latinName, sheetDisplayName, type SpeciesSheet } from '@/lib/today';
+import AnimalPhoto from '@/components/ui/AnimalPhoto';
 import { SpeciesName } from '@/components/species/SpeciesName';
 import {
   Alert,
@@ -264,7 +265,7 @@ export default function AnimalsListPage() {
                     name={animal.name}
                     latin={latinName(sheet, animal.speciesName) ?? undefined}
                     kind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)}
-                    photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
+                    personalPhoto={animal.photos?.[0] ? <AnimalPhoto src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)} className="aspect-[4/3]" /> : undefined}
                     href={animalDetailPath(animal.id)}
                     linkAs={Link}
                     headingLevel={2}

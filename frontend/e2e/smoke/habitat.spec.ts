@@ -65,6 +65,8 @@ test.describe('Atelier d’habitat', () => {
     // Le fixture échoue sur toute violation de CSP : c'est ici qu'un décodeur WebAssembly refusé se verrait.
     await expect(page.locator('figure canvas')).toBeVisible({ timeout: 30_000 });
     const toolbar = page.getByRole('group', { name: 'Affichage de la scène' });
+    await expect(toolbar.getByRole('link', { name: 'Modifier le décor · Premium' })).toBeVisible();
+    await expect(toolbar.getByRole('button', { name: 'Modifier le décor' })).toHaveCount(0);
     await toolbar.getByRole('button', { name: 'De dessus' }).click();
     await toolbar.getByRole('button', { name: 'Plan coté' }).click();
     await expect(page.locator('figure canvas')).toHaveCount(0);
@@ -177,6 +179,65 @@ test.describe('Atelier d’habitat', () => {
     await expect.poll(() => page.evaluate(() => localStorage.getItem('captivia:habitat:draft:v3') ?? '')).toContain('"items":[');
   });
 
+  test('Premium : composer un décor 3D, déplacer, retirer, restaurer et garder le brouillon', async ({ page, api, isMobile }) => {
+    test.slow();
+    api.user.isPremium = true;
+    await signIn(page, { isPremium: true });
+    await openScene(page, 'betta');
+    const toolbar = page.getByRole('group', { name: 'Affichage de la scène' });
+    await toolbar.getByRole('button', { name: 'Modifier le décor' }).click();
+    const editor = page.getByRole('region', { name: 'Modifier le décor' });
+    const picker = editor.getByRole('combobox', { name: 'Choisir un objet' });
+    const original = await picker.locator('option').count();
+    await editor.getByRole('button', { name: 'Partir d’un décor vide' }).click();
+    expect(await picker.locator('option').count()).toBeLessThan(original);
+    const lockedCount = await picker.locator('option').count();
+    expect(lockedCount).toBeGreaterThan(1);
+    await editor.getByRole('button', { name: 'Roche', exact: true }).click();
+    await expect(picker.locator('option')).toHaveCount(lockedCount + 1);
+    const id = await picker.inputValue();
+    const saved = () => page.evaluate((id) => JSON.parse(localStorage.getItem('captivia:habitat:draft:v3') ?? '{}').items?.find((item: { id: string }) => item.id === id), id);
+    await expect.poll(saved).toBeTruthy();
+    const before = await saved();
+    await editor.getByRole('button', { name: 'Vers la droite' }).click();
+    await expect.poll(async () => (await saved())?.position[0]).toBeGreaterThan(before.position[0]);
+    await editor.getByRole('button', { name: 'Monter' }).click();
+    await expect.poll(async () => (await saved())?.position[1]).toBeGreaterThan(before.position[1]);
+    await editor.getByRole('button', { name: 'Tourner' }).click();
+    await expect.poll(async () => (await saved())?.rotation).toBeGreaterThan(0);
+    await editor.getByRole('button', { name: 'Annuler' }).click();
+    await expect.poll(async () => (await saved())?.rotation).toBe(0);
+    await editor.getByRole('button', { name: 'Rétablir' }).click();
+    await expect.poll(async () => (await saved())?.rotation).toBeGreaterThan(0);
+    await expect(page.locator('figure canvas')).toBeVisible();
+    const projects = page.getByRole('region', { name: 'Mes projets' });
+    await projects.getByLabel('Nom du projet').fill('Décor 3D test');
+    await projects.getByRole('button', { name: 'Enregistrer ce projet' }).click();
+    await expect(projects.getByRole('status')).toContainText('« Décor 3D test » est enregistré');
+    const savedProject = structuredClone(api.habitats[0].snapshot);
+    expect(savedProject).toMatchObject({ items: expect.arrayContaining([expect.objectContaining({ id, kind: 'rock', rotation: expect.any(Number) })]) });
+    if (isMobile && process.env.HABITAT_SCREENSHOT) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: process.env.HABITAT_SCREENSHOT, fullPage: true });
+    }
+    await page.reload();
+    await expect(page.locator('figure canvas')).toBeVisible({ timeout: 30_000 });
+    await toolbar.getByRole('button', { name: 'Modifier le décor' }).click();
+    await picker.selectOption(id);
+    await editor.getByRole('button', { name: 'Retirer' }).click();
+    await expect(picker.locator('option')).toHaveCount(lockedCount);
+    await editor.getByRole('button', { name: 'Disposition d’origine' }).click();
+    await expect(picker.locator('option')).toHaveCount(original);
+    expect(api.habitats[0].snapshot).toEqual(savedProject);
+    await editor.getByRole('button', { name: 'Annuler' }).click();
+    await expect(picker.locator('option')).toHaveCount(lockedCount);
+    await projects.getByRole('button', { name: /^Ouvrir/ }).click();
+    await expect(picker.locator('option')).toHaveCount(lockedCount + 1);
+    await picker.selectOption(id);
+    await expect.poll(async () => (await saved())?.rotation).toBeGreaterThan(0);
+    await noSeriousViolations(page);
+  });
+
   test('sans WebGL : espèce, taille, avis et liste à cocher, gardés après rechargement', async ({ page, api, isMobile }) => {
     await withoutWebgl(page);
     await page.goto('/habitat');
@@ -243,4 +304,29 @@ test.describe('Atelier d’habitat', () => {
     await expect(projects.getByText('Aucun projet enregistré pour le moment.')).toBeVisible();
     expect(api.habitats).toEqual([]);
   });
+});
+
+test('oiseaux et reptiles : scène animée, pause et préférence de mouvement réduit', async ({ page }) => {
+  test.slow();
+  for (const species of ['melopsittacus_undulatus', 'leopard']) {
+    await openScene(page, species);
+    const canvas = page.locator('figure canvas');
+    const pause = page.getByRole('button', { name: 'Figer les animations' });
+    await expect(pause).toBeVisible();
+    const first = await canvas.screenshot();
+    await page.waitForTimeout(1000);
+    const second = await canvas.screenshot();
+    expect(first.equals(second)).toBe(false);
+    await pause.click();
+    await expect(page.getByRole('button', { name: 'Relancer les animations' })).toBeVisible();
+    // Le défilement mobile et les ombres de contact peuvent encore se stabiliser après le clic.
+    await expect.poll(async () => {
+      const stopped = await canvas.screenshot();
+      await page.waitForTimeout(500);
+      return stopped.equals(await canvas.screenshot());
+    }, { timeout: 15_000 }).toBe(true);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openScene(page, 'melopsittacus_undulatus');
+  await expect(page.getByRole('button', { name: 'Figer les animations' })).toHaveCount(0);
 });

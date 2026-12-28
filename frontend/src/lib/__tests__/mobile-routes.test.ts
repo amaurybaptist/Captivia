@@ -41,13 +41,13 @@ const exportedRoutes = [...new Set([...webPages, ...pagesOf(OVERLAYS)])]
   .map((page) => (page === '/' ? '/' : `${page}/`));
 
 /** URL demandée par l'amorce pour une adresse ouverte dans la WebView. */
-function boot(url: string, { stored, languages = ['fr-FR'] }: { stored?: string; languages?: string[] } = {}): string {
+function boot(url: string, { stored, theme, languages = ['fr-FR'] }: { stored?: string; theme?: string; languages?: string[] } = {}): string {
   const { pathname, search, hash } = new URL(url, 'https://localhost');
   const replace = jest.fn();
   const script = bootstrapScript({ locales: [...routing.locales], defaultLocale: routing.defaultLocale, routes: exportedRoutes });
   new Function('location', 'localStorage', 'navigator', script)(
     { pathname, search, hash, replace },
-    { getItem: () => stored ?? null },
+    { getItem: (key: string) => key === 'captivia.theme' ? theme ?? null : stored ?? null },
     { languages },
   );
   expect(replace).toHaveBeenCalledTimes(1);
@@ -88,6 +88,11 @@ it('amorce : accueil de l’app au lancement et pour une page inconnue, langue m
   expect(boot('/', { stored: 'it', languages: ['de'] })).toBe('/it/mes-animaux/index.html');
   expect(boot('/en/inconnue/x')).toBe('/en/mes-animaux/index.html');
   expect(boot('/mes-animaux/abc1/carnet?x=1#sante')).toBe('/fr/mes-animaux/carnet/index.html?x=1&id=abc1#sante');
+});
+
+it.each(['light', 'natural', 'dark'])('amorce native : conserve la palette %s', (theme) => {
+  boot('/', { theme });
+  expect(document.documentElement.dataset.theme).toBe(theme);
 });
 
 it('chaque route à query de l’amorce est unique', () => {

@@ -41,6 +41,7 @@ import { healthRecordData } from '../animals/animal-health.service';
 import { createHash, randomBytes, randomInt } from 'node:crypto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { NoGuestGuard, GuestForbidden } from '../common/guest';
+import { PremiumGuard } from '../common/guards/premium.guard';
 import {
   CareShareRateLimitGuard,
   VaccineLabelRateLimitGuard,
@@ -161,7 +162,10 @@ export class VaccinationVisitController {
     private readonly labels: VaccineLabelService,
   ) {}
 
+  // Seule l’émission est Premium. Les liens déjà émis restent valides jusqu’à leur
+  // échéance (30 min) ou révocation ; le carnet et la saisie manuelle restent gratuits.
   @Post()
+  @UseGuards(PremiumGuard)
   @Header('Cache-Control', 'no-store')
   async create(
     @Req() req: { user: { id: string } },

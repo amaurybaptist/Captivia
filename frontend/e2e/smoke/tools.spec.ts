@@ -145,7 +145,7 @@ test.describe('Outils du compte', () => {
   test('magasin : par pays et par rayon, un article ouvre la recherche ; sans programme actif, aucune mention d’affiliation', async ({ page }) => {
     await page.goto('/magasin?rayon=terrarium');
     await expect(page.getByRole('heading', { level: 1, name: 'Magasins' })).toBeVisible();
-    await expect(page.getByLabel('Rayon')).toHaveValue('terrarium');
+    await expect(page.getByLabel('Rayon', { exact: true })).toHaveValue('terrarium');
     await page.getByLabel('Pays').selectOption('BE');
     await page.getByLabel('Article à chercher').fill('thermostat terrarium');
     const main = page.getByRole('main');

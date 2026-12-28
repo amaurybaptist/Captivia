@@ -49,6 +49,7 @@ import {
   cx,
   silhouetteKindOf,
 } from '@/components/ui';
+import { MedicalFilters, filterMedicalHistory, EMPTY_MEDICAL_FILTERS, type MedicalHistoryFilters } from '@/components/vaccination-visit/MedicalFilters';
 import { OwnerVisit } from '@/components/vaccination-visit/OwnerVisit';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { useAuth } from '@/contexts/AuthContext';
@@ -61,6 +62,7 @@ import { setFlash } from '@/lib/flash';
 import { ANIMAL_LIMIT_CODE, isGuestUser } from '@/lib/guest';
 import { guidePath } from '@/lib/guides';
 import { studioSpeciesId } from '@/lib/habitat/studio/match';
+import AnimalPhoto from '@/components/ui/AnimalPhoto';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { loginHref } from '@/lib/return-path';
@@ -128,6 +130,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const closeDialog = () => setDialog(null);
   const [healthTab, setHealthTab] = useState<HealthTab>('health');
+  const [medicalFilters, setMedicalFilters] = useState<{ animalId: string; values: MedicalHistoryFilters } | null>(null);
   const [refreshingHealth, setRefreshingHealth] = useState(false);
   useEffect(() => {
     const readHash = () => {
@@ -299,6 +302,8 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     healthTab === 'medical',
     (cm) => new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 }).format(cm),
   ).filter((entry) => !archived || entry.status === 'done');
+  const activeFilters = premium && medicalFilters?.animalId === animal.id ? medicalFilters.values : EMPTY_MEDICAL_FILTERS;
+  const visibleTimeline = healthTab === 'medical' && premium ? filterMedicalHistory(timeline, activeFilters) : timeline;
   const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications, breeding];
   const timelineLoading = timeline.length === 0 && timelineSources.some((records) => records.status === 'loading');
 
@@ -408,12 +413,17 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
       {/* L'animal d'abord : sa photo, ou l'endroit où il vit ; dessous, son nom et l'essentiel. */}
       <header data-place={place} className="cv-bleed -mt-5 overflow-hidden rounded-card bg-tint sm:mt-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className={cx('relative lg:order-2', archived && reason === 'deceased' && 'grayscale')}>
-          <PlaceScene
-            place={place}
-            photo={animal.photos?.[0]}
-            alt={animal.photos?.[0] ? t('today.photoAlt', { name: animal.name }) : ''}
-            className="aspect-[4/3] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto"
-          />
+          {animal.photos?.[0] ? (
+            <AnimalPhoto
+              src={animal.photos[0]}
+              alt={t('today.photoAlt', { name: animal.name })}
+              openLabel={t('animals.photo.viewFull', { name: animal.name })}
+              unavailableLabel={t('animals.photo.unavailable')}
+              className="aspect-[4/3] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto"
+              fallback={<PlaceScene place={place} className="size-full" />}
+              priority
+            />
+          ) : <PlaceScene place={place} className="aspect-[4/3] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto" />}
           <input ref={photoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onPhotoInputChange} />
           {photoBusy ? (
             <p role="status" className="absolute bottom-3 left-3 m-0 rounded-control bg-surface px-3 py-1.5 text-ui text-ink">
@@ -540,16 +550,21 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
             </button>
           ))}
         </div>
-        {!archived && !guest && token ? <OwnerVisit animalId={animal.id} token={token} /> : null}
+        {!archived && !guest && token ? <OwnerVisit key={animal.id} animalId={animal.id} token={token} premium={premium} /> : null}
       </section>
       <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
         <Card as="section" id="historique-medical" title={t(healthTab === 'medical' ? 'healthSpace.history' : archived ? 'animals.sheet.lastEvents' : 'animals.sheet.timelineTitle')} titleId="sheet-timeline-title" className={cx('lg:col-span-7', healthTab === 'vaccines' && 'hidden')}>
+          {healthTab === 'medical' && (
+            <MedicalFilters premium={premium} filters={activeFilters} onChange={(values) => setMedicalFilters({ animalId: animal.id, values })} />
+          )}
           {timelineLoading ? (
             <SkeletonGroup label={t('common.loading')}>
               <SkeletonText lines={3} />
             </SkeletonGroup>
           ) : timeline.length === 0 ? (
             <p className="m-0 text-ui text-ink-2">{t('animals.sheet.timelineEmpty')}</p>
+          ) : visibleTimeline.length === 0 ? (
+            <p className="m-0 text-ui text-ink-2" role="status">{t('healthSpace.filters.empty')}</p>
           ) : (
             <CareTimeline
               label={t('animals.sheet.timelineLabel', { name: animal.name })}
@@ -561,7 +576,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
                 skipped: t('today.status.skipped'),
               }}
               allDayLabel={t('today.allDayShort')}
-              items={timeline.map((entry) => ({
+              items={visibleTimeline.map((entry) => ({
                 id: entry.id,
                 date: entry.date,
                 allDay: entry.allDay,

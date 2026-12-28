@@ -31,7 +31,8 @@ export const DYNAMIC_ROUTES = [
 export function bootstrapScript({ locales, defaultLocale, routes }) {
   return `(function(){
 var LOCALES=${JSON.stringify(locales)},DEF=${JSON.stringify(defaultLocale)},ROUTES=${JSON.stringify(routes)},DYN=${JSON.stringify(DYNAMIC_ROUTES)};
-try{var t=localStorage.getItem('captivia.theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}
+var t;try{t=localStorage.getItem('captivia.theme')}catch(e){}
+try{document.documentElement.setAttribute('data-theme',t==='light'||t==='natural'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
 function pick(){try{var s=localStorage.getItem('captivia.locale');if(LOCALES.indexOf(s)>=0)return s}catch(e){}
 var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(LOCALES.indexOf(c)>=0)return c}return DEF}
 function match(p,seg){p=p.split('/');if(p.length!==seg.length)return null;var v=null;for(var i=0;i<p.length;i++){if(p[i]==='*')v=seg[i];else if(p[i]!==seg[i])return null}return v}

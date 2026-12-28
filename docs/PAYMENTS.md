@@ -1,9 +1,13 @@
 # Paiements — abonnement Premium via achats intégrés (W6-08, MOB-30)
 
-Captivia Premium (formules mensuelle et annuelle ; prix fixés dans App Store Connect et la Play Console — `[À COMPLÉTER]`, jamais codés en dur dans l’app) est vendu **uniquement** par les achats intégrés
+Captivia Premium (formules mensuelle et annuelle ; prix fixés dans App Store Connect et la Play Console, jamais codés en dur dans l’app) est vendu **uniquement** par les achats intégrés
 Apple App Store et Google Play, via **RevenueCat**. Il n'y a **aucun paiement web** (pas de
 Stripe) : `POST /users/me/subscription` répond 501 « Abonnement disponible dans l'application
 mobile ». `User.isPremium` reste l'activation **manuelle** par un opérateur (rétrocompatible).
+
+## Prix cibles (décision du propriétaire, 2026-12-28)
+
+Marché belge : **3,99 € TTC/mois** et **34,99 € TTC/an** (47,88 € pour douze mensualités, économie de 12,89 € soit environ 27 %). Cibles commerciales, pas une confirmation de référencement ou de mise en vente. Les tarifs effectivement disponibles sont ceux configurés et retournés par chaque store (localisation, devise et fiscalité). L’application affiche exclusivement les prix retournés par le store, sans prix de secours en dur.
 
 ## Architecture
 
@@ -77,7 +81,7 @@ le moment » et aucun achat n'est possible ; le web n'en a pas besoin.
 
 1. Accords, taxes et coordonnées bancaires signés (contrat « Paid Apps »).
 2. App > Abonnements : créer un **groupe d'abonnements** « Captivia Premium » contenant deux
-   abonnements **auto-renouvelables** : mensuel et annuel (prix `[À COMPLÉTER]` par le propriétaire), avec nom
+   abonnements **auto-renouvelables** : mensuel et annuel (prix cibles ci-dessus, à configurer et vérifier par le propriétaire), avec nom
    localisé, description et capture d'écran de revue.
 3. Utilisateurs et accès > Intégrations > **clé In-App Purchase** (fichier .p8) + Issuer ID,
    à téléverser dans RevenueCat ; renseigner aussi le secret partagé spécifique à l'app.

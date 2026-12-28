@@ -96,13 +96,13 @@ en `timeZone: 'UTC'`. Valeur absente : « — » ou la ligne est masquée, jamai
 
 ## 3. Jetons
 
-Définis sur `:root` (clair) et redéfinis sous `:root[data-theme='dark']` ; exposés en
+Définis sur `:root` (clair), redéfinis sous `:root[data-theme='natural']` (naturel) et `:root[data-theme='dark']` ; exposés en
 utilitaires par `@theme inline` : `bg-paper`, `text-ink-2`, `border-line`… Ce sont les **seules**
 couleurs disponibles (§ 4).
 
 ### 3.1 Couleurs
 
-| Jeton | Utilitaire | Clair | Sombre | Usage |
+| Jeton | Utilitaire | Naturel (ancien clair) | Sombre | Usage |
 | --- | --- | --- | --- | --- |
 | `--paper` | `bg-paper` | `#F6F3EC` | `#121714` | fond de page, en-tête, rail |
 | `--surface` | `bg-surface` | `#FFFDF8` | `#1A211D` | cartes, champs |
@@ -127,10 +127,15 @@ couleurs disponibles (§ 4).
 | `--scrim` | `bg-scrim` | encre 55 % | noir 70 % | fond de modale |
 | `--iucn-ex` … `--iucn-ne` | (via `IucnBadge`) | couleurs officielles de la Liste rouge | idem | statut UICN uniquement |
 
+**Clair lumineux** : même palette d'encres et d'états que Naturel, mais papier blanc `#FFFFFF`,
+surface `#F9FBFA`, creux `#EDF2EF`, filets `#DFE6E1` / `#C5D0C8`, bordure de champ `#7D8B82`,
+icônes décoratives `#758178` et texte sur accent/danger blanc. Les teintes par milieu deviennent très
+pâles en Clair (fonds presque blancs), restent identiques à leur version d'origine en Naturel et Sombre.
+
 **Teintes par milieu** — `data-place` (`src/lib/place.ts`, `placeOf(kind)`) pose `--tint`, `--tint-line`
 (qui remplace `--line`) et une `--ink-2` plus soutenue ; s'écrit `bg-tint` :
 
-| `data-place` | Pour | Clair | Sombre |
+| `data-place` | Pour | Naturel (ancien clair) | Sombre |
 | --- | --- | --- | --- |
 | `dog` | chien | `#F6DFD1` | `#33211B` |
 | `cat` | chat, rongeur, furet | `#E8E2EE` | `#2F2220` |
@@ -138,6 +143,9 @@ couleurs disponibles (§ 4).
 | `water` | poisson, aquarium | `#D9EAE4` | `#15292B` |
 | `garden` | lapin, cheval, tortue, amphibien, insecte ; défaut | `#E4EAD4` | `#20291F` |
 | `aviary` | oiseau | `#DCEAEF` | `#1B2733` |
+
+Pour Clair : chien `#FDF7F4`, chat `#F9F7FB`, désert `#FDF9F1`, eau `#F4FAF8`, jardin `#F7FAF1`,
+oiseau `#F5FAFC`.
 
 La teinte dit **de qui** l'on parle, jamais un état. `bg-lamp` / `text-on-lamp` (jaune) : un soin **en
 retard**, rien d'autre. Sur les douze fonds, `ink-2`, `accent-text`, `ok`, `warn`, `danger` et `info`
@@ -210,7 +218,7 @@ Noms latins : `<i lang="la">Boa constrictor</i>` (ou `.latin`) — Fraunces ital
 
 Couches, dans l'ordre : `theme, base, components, utilities, fields`.
 
-1. **Jetons** (`:root`, puis `:root[data-theme='dark']`). Le choix mémorisé prime sur la préférence système (§ 10.8).
+1. **Jetons** (`:root`, puis `:root[data-theme='natural']` et `:root[data-theme='dark']`). Le choix mémorisé prime sur la préférence système (§ 10.8).
 2. **Couleurs : jetons seulement** — `@theme { --color-*: initial; }` retire toute la palette
    Tailwind (`gray-*`, `emerald-*`, `white`…) : une classe de couleur brute ne produit plus rien.
    Restent les mots-clés `transparent`, `current`, `inherit`.
@@ -422,7 +430,7 @@ cadre d'après le segment.
   (`AuthFrame`, § 6.6) occupent la page.
 - **App** (`AppShell`, groupe `(app)`) : sept destinations dans le rail : **Aujourd'hui, Agenda, Espèces,
   Vétérinaires, Magasin, Communauté, Compte**. < 1024 px : barre haute de 56 px sur une ligne,
-  raccourci Compte près du thème, du menu et de la loupe ; les cinq **onglets en bas** gardent une
+  thème, menu et loupe ; Compte dans le menu (et le rail sur ordinateur). Les cinq **onglets en bas** gardent une
   place fixe : Aujourd'hui, Agenda, Espèces, Magasin, Communauté (64 px + `safe-area-inset-bottom`).
   Communauté reste annoncée « Bientôt » sans lien lorsque l'API confirme que le volet est fermé ;
   sans session, si sa disponibilité est inconnue, la page d'introduction l'explique. Aucune
@@ -957,7 +965,7 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
 ### 10.22 — Logo retenu par le propriétaire (décembre 2026)
 
 - Proposition n°14 : symbole circulaire à trois éléments (patte corail, œil de reptile turquoise, feuille
-  vert vif). Redessin vectoriel dans `src/components/ui/brand-mark.json`, même motif dans les deux thèmes,
+  vert vif). Redessin vectoriel dans `src/components/ui/brand-mark.json`, même motif dans les trois thèmes,
   et dérivés pour favicon, app installée, Android et sources iOS.
 - Les teintes propres à ce logo ne sont pas de nouveaux jetons d'interface ; elles sont limitées
   au dessin de marque. L'accent mousse, les couleurs des états et les règles sur les photos restent inchangés.
@@ -971,7 +979,7 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   légende traduite dans les six langues. Les décors des autres rubriques et les photos des animaux
   restent intacts.
 - Dessin SVG original, palette propre à l'illustration, sans image externe ni appel API ;
-  scène mousse et légende lisible dans les deux thèmes. Les mouvements d'entrée cessent en
+  scène mousse et légende lisible dans les trois thèmes. Les mouvements d'entrée cessent en
   moins de cinq secondes et sont désactivés sous `prefers-reduced-motion`. Le dessin est décoratif
   pour les lecteurs d'écran ; l'accès invité et la connexion ne changent pas.
 
@@ -984,3 +992,53 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   « Bientôt » sans lien actif ; aucun drapeau de disponibilité n'est modifié. Le magasin reste
   accessible dès que la communauté ouvre. Sur téléphone compact, créer un compte reste possible
   depuis le menu et l'accueil invité ; quatre cibles tactiles de 44 px, sans débordement à 320 px.
+
+### 10.25 — Trois apparences et barre haute épurée (28 décembre 2026)
+
+- À la demande du propriétaire : **Clair** (fond blanc et surfaces très pâles, accents mousse),
+  **Naturel** (palette crème et teintes de l'ancien clair, inchangées), **Sombre** (palette d'origine,
+  inchangée). Le contrôle au trait dans l'en-tête passe successivement de Clair à Naturel puis Sombre ;
+  le libellé accessible annonce le mode actuel et le suivant. Les paramètres proposent aussi
+  « Système » qui suit le téléphone (Clair ou Sombre). Choix persistant et fond des barres système
+  correspondant, sans toucher à l'identité ni aux données de l'application installée.
+- Compte reste dans le hamburger et le rail ordinateur, plus de bouton redondant dans la barre
+  haute mobile. Thème, menu, loupe et cinq onglets du bas restent à leur place ; chaque commande
+  a une cible tactile d'au moins 44 px. Communauté inchangée.
+
+### 10.26 — Photos personnelles des animaux, non recadrées (28 décembre 2026)
+
+- Les photos personnelles gardent leur cadre dans Aujourd’hui, la liste et la fiche de l’animal,
+  mais sont affichées en entier (`object-fit: contain`), y compris les aperçus d’ajout et d’édition.
+  Les photos éditoriales et les décors restent inchangés.
+- Un bouton distinct du lien vers le carnet, entièrement tactile, ouvre la photo sur tout l’écran.
+  La visionneuse garde le ratio de l’image, se ferme par le bouton ou Échap et rend le focus à la
+  photo. Les images absentes ou indisponibles gardent un repli explicite. Aucun changement de stockage
+  ni nouvelle transmission de données personnelles.
+
+### 10.27 — Animaleries proches dans Magasin (28 décembre 2026)
+
+- Les boutiques en ligne et leurs filtres restent présents. Une rubrique séparée recherche les
+  commerces physiques belges par localité ou code postal, au rayon de 5, 10, 20 ou 50 km à vol d'oiseau.
+  Le moteur et les données de l'annuaire sont chargés à la demande ; aucune géolocalisation, aucune
+  requête de cartes ni abonnement supplémentaire.
+- Résultats classés par distance ; adresse et contacts affichés lorsqu'ils sont renseignés, horaires
+  habituels à confirmer auprès du commerce, lien vers le site et vers la carte. Pas de statut
+  « ouvert maintenant » ni de promesse d'exhaustivité. Sources et méthode dans
+  `src/content/petshops/README.md` : OSM/ODbL, GeoNames/CC BY 3.0 et fiches officielles vérifiées.
+
+### 10.28 — Atelier 3D : composer un décor et animer les animaux (28 décembre 2026)
+
+- Les habitats 3D prédéfinis et les dimensions restent accessibles sans Premium. La commande
+  « Modifier le décor » est regroupée avec les outils de la scène ; l'atelier Premium permet
+  d'ajouter et de retirer des éléments non verrouillés, de les choisir au toucher ou au clavier,
+  de les déplacer dans les trois axes, tourner et redimensionner. Une disposition vide de décor
+  conserve les équipements verrouillés ; retour au modèle et annulation/rétablissement possibles,
+  sans écraser un projet enregistré avant une sauvegarde explicite.
+- Sélection de modèles existants adaptée au type d'habitat : roches, racines, plantes, caches,
+  perchoirs, balançoires, tunnels, plateformes et autres éléments de décor. Les indications
+  publiées de bien-être et de dimensionnement restent inchangées ; le dessin n'est pas une
+  validation médicale ou technique.
+- Oiseaux et reptiles : mouvements procéduraux discrets de la silhouette, de la tête ou du corps,
+  petits déplacements uniquement si l'espace est libre et sans quitter le support ; les poissons
+  conservent leur animation. Pause et préférence de mouvement réduit conservées. Pas de nouvelle
+  image ni de modèle externe.

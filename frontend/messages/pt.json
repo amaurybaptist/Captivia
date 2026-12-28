@@ -609,7 +609,9 @@
       "removed": "Foto removida.",
       "updated": "Foto guardada.",
       "saving": "A enviar…",
-      "useAddress": "Usar o endereço de uma imagem"
+      "useAddress": "Usar o endereço de uma imagem",
+      "viewFull": "Ver a fotografia completa de {name}",
+      "unavailable": "Fotografia indisponível"
     },
     "archive": {
       "action": "Arquivar",
@@ -1412,12 +1414,14 @@
     "guestProfile": "Sem conta, neste dispositivo",
     "memberSince": "Membro desde {date}",
     "themeTitle": "Tema",
-    "themeDescription": "Escolha o aspeto do site e da aplicação.",
+    "themeDescription": "Escolha um aspeto claro, natural ou escuro, ou siga a definição do seu dispositivo.",
     "themeSystem": "Sistema",
     "themeLight": "Claro",
     "themeDark": "Escuro",
     "expensesTitle": "Despesas",
-    "expensesDescription": "O que custam os seus animais: total do mês, do ano e por categoria."
+    "expensesDescription": "O que custam os seus animais: total do mês, do ano e por categoria.",
+    "themeNatural": "Natural",
+    "themeToggle": "Tema: {current}. Mudar para {next}"
   },
   "species": {
     "allowed": "Permitido",
@@ -1885,6 +1889,46 @@
     "affiliateLink": "Link de afiliado",
     "disclaimer": "Links de afiliado: se comprar através destes links, a Captivia recebe uma comissão. O preço é o mesmo para si.",
     "advice": "Compare o preço, a entrega e as opiniões antes de encomendar. A venda é feita com a loja.",
+    "nearby": {
+      "downloadData": "Descarregar os dados OSM (ODbL, JSON)",
+      "city": "Localidade ou código postal",
+      "radius": "Raio de pesquisa",
+      "radiusValue": "{km} km a partir do centro",
+      "results": "Resultados da pesquisa",
+      "coverage": "Diretório integrado: Bélgica. Para outros países, utilize a pesquisa no mapa.",
+      "unknown": "Localidade não reconhecida no diretório belga.",
+      "distance": "A cerca de {km} km do centro pesquisado",
+      "website": "Visitar o site",
+      "email": "Enviar um email",
+      "map": "Ver no mapa",
+      "noContact": "Contactos não indicados: consulte a ficha no mapa.",
+      "moreOnMap": "Ver mais resultados no mapa (Google Maps)",
+      "sourceDate": "Dados importados em {date}",
+      "loading": "A carregar o diretório…",
+      "approximate": "Localização estimada a partir da localidade.",
+      "checkedSource": "Contactos consultados em {date}",
+      "callShop": "Ligar para {name} através do {phone}",
+      "websiteShop": "Visitar o site: {name}",
+      "emailShop": "Enviar um email: {name}",
+      "mapShop": "Ver no mapa: {name}",
+      "placeholder": "ex.: Dinant, 5500",
+      "title": "Lojas de animais perto de si",
+      "lead": "Introduza uma localidade ou código postal para encontrar lojas físicas próximas.",
+      "search": "Pesquisar lojas de animais",
+      "count": "{count, plural, one {# loja encontrada} other {# lojas encontradas}}",
+      "empty": "Não existem lojas registadas neste raio. Experimente uma área mais ampla.",
+      "unnamed": "Loja de animais (nome não indicado)",
+      "hours": "Horário habitual",
+      "hoursUnknown": "Horário não indicado. Consulte o site ou contacte a loja.",
+      "closed": "fechado",
+      "allDay": "24 horas por dia, 7 dias por semana",
+      "publicHolidays": "feriados",
+      "schoolHolidays": "férias escolares",
+      "more": "Mostrar mais lojas",
+      "mapQueryWord": "loja de animais",
+      "disclaimer": "Diretório não exaustivo. Confirme horários, contactos e disponibilidade com a loja, sobretudo em feriados. As distâncias são aproximadas e em linha reta.",
+      "onlineStores": "Lojas online"
+    },
     "buy": {
       "label": "{shop}: procurar «{item}» (novo separador)",
       "note": "Cada link abre a pesquisa do artigo em {shop}. Confirme o tamanho e o material aconselhados aqui antes de encomendar.",
@@ -1935,7 +1979,8 @@
       "stop1": "Adicionar um animal enquanto já acompanha outro.",
       "stop2": "A página permanente dos seus animais e o respetivo código QR.",
       "stop3": "Alterar os projetos de habitat e o registo de reprodução.",
-      "back": "Se voltar a subscrever, tudo continua onde ficou."
+      "back": "Se voltar a subscrever, tudo continua onde ficou.",
+      "stop4": "Os novos códigos QR veterinários e os filtros do histórico clínico. As ligações já criadas continuam válidas até expirarem ou serem revogadas."
     }
   },
   "legal": {
@@ -2414,8 +2459,8 @@
     "premiumPrice": "Subscrição mensal ou anual",
     "premiumPriceNote": "Preço apresentado na app antes de qualquer compra.",
     "premiumPoint1": "Todos os animais que quiser, cada um com o seu boletim e os seus lembretes",
-    "premiumPoint2": "Uma página pública e um código QR para cada animal",
-    "premiumPoint3": "Os projetos de habitat guardados e o acompanhamento da reprodução",
+    "premiumPoint2": "Código QR veterinário e acompanhamento clínico avançado",
+    "premiumPoint3": "Habitats 3D personalizáveis, projetos guardados e acompanhamento da reprodução",
     "compareTitle": "O que está incluído",
     "featureColumn": "Função",
     "features": {
@@ -2434,7 +2479,10 @@
       "readings": "Medições do aquário ou do terrário",
       "expenses": "Controlo de despesas",
       "sitter": "Ligação para quem cuida do animal",
-      "lost": "Aviso de animal perdido"
+      "lost": "Aviso de animal perdido",
+      "vetQr": "Código QR veterinário temporário",
+      "clinicalVisit": "Consulta profissional com vários atos",
+      "medicalFilters": "Filtros do histórico clínico"
     },
     "included": "Incluído",
     "notIncluded": "Não incluído",
@@ -4043,6 +4091,8 @@
       "markers": "Marcadores",
       "pause": "Parar a água",
       "play": "Animar a água",
+      "pauseAnimals": "Pausar animações",
+      "playAnimals": "Retomar animações",
       "shuffle": "Outra disposição",
       "hint": "Arraste para rodar à volta do habitat; a roda do rato ou dois dedos aproximam. Toque num número para saber para que serve o elemento.",
       "unavailable": "A vista 3D não funciona neste dispositivo. O esquema com medidas mostra a mesma disposição.",
@@ -4324,7 +4374,46 @@
       "add": "Adicionar",
       "locked": "Este equipamento mantém o seu lugar: depende do tamanho do habitat.",
       "overlap": "{first} e {second} sobrepõem-se. Afaste os dois elementos para deixar passagem.",
-      "full": "O habitat já contém o número máximo de elementos."
+      "full": "O habitat já contém o número máximo de elementos.",
+      "blank": "Começar sem decoração",
+      "choose": "Escolher um objeto",
+      "none": "Nenhum objeto selecionado",
+      "higher": "Subir",
+      "lower": "Descer",
+      "visualOnly": "Apenas composição visual: verifique as necessidades reais da espécie. O equipamento técnico permanece no lugar.",
+      "models": {
+        "rock": "Rocha",
+        "live_rock": "Rocha viva",
+        "driftwood": "Raiz",
+        "branch": "Ramo",
+        "ribbon_plant": "Planta de fita",
+        "fern": "Feto",
+        "cork_hide": "Abrigo de cortiça",
+        "cave": "Gruta",
+        "dish": "Taça",
+        "moss": "Musgo",
+        "stem_plant": "Planta de caule",
+        "broad_plant": "Planta de folhas largas",
+        "floating_plant": "Planta flutuante",
+        "cork_panel": "Painel de cortiça",
+        "leaf_litter": "Folhas secas",
+        "platform": "Plataforma",
+        "ledge": "Prateleira de alimentação",
+        "perch": "Poleiro",
+        "swing": "Baloiço",
+        "nest_box": "Casota",
+        "tunnel": "Túnel",
+        "toy": "Brinquedo",
+        "wheel": "Roda",
+        "shelf": "Prateleira",
+        "hay_rack": "Suporte de feno",
+        "feeder": "Comedouro",
+        "sand_bath": "Banho de areia",
+        "shelter": "Abrigo",
+        "pool": "Lago",
+        "tree": "Árvore",
+        "climbing_frame": "Estrutura de escalada"
+      }
     },
     "projects": {
       "title": "Os meus projetos",
@@ -6414,7 +6503,10 @@
     "registryEmpty": "Nenhum veterinário registado.",
     "registryActive": "Identidade ativa",
     "registryInactive": "Identidade expirada ou revogada",
-    "registryRevoke": "Revogar identidade"
+    "registryRevoke": "Revogar identidade",
+    "premiumBadge": "Premium",
+    "premiumRequired": "Criar um acesso veterinário requer Premium. O boletim de saúde, os cuidados e as consultas continuam disponíveis.",
+    "seePremium": "Ver Premium"
   },
   "healthSpace": {
     "title": "Área de saúde",
@@ -6434,6 +6526,25 @@
     "unverifiedVisit": "Esta consulta será registada sem uma identidade profissional verificada.",
     "saveVisit": "Guardar consulta",
     "clinicalSaved": "Consulta adicionada ao boletim",
-    "source": "Origem"
+    "source": "Origem",
+    "filters": {
+      "title": "Acompanhamento clínico avançado",
+      "teaser": "Encontre atos por categoria, período ou pesquisa com Premium. O seu histórico continua disponível abaixo.",
+      "category": "Categoria",
+      "all": "Todas as categorias",
+      "visit": "Consultas",
+      "vaccine": "Vacinas e lembretes",
+      "weighing": "Medições",
+      "health": "Atos de saúde",
+      "treatment": "Tratamentos",
+      "breeding": "Reprodução",
+      "from": "De",
+      "to": "Até",
+      "search": "Pesquisar no histórico",
+      "reset": "Repor",
+      "empty": "Nenhum ato corresponde aos filtros.",
+      "premium": "Premium",
+      "upgrade": "Ver Premium"
+    }
   }
 }

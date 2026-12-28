@@ -318,7 +318,7 @@ export default function EditAnimalModal({ animal, species, hasOffspring = false,
         <div className="flex flex-wrap items-center gap-3">
           {values.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL ou adresse saisie)
-            <img src={values.photoUrl} alt="" className="size-16 rounded-control border border-line object-cover" />
+            <img src={values.photoUrl} alt="" className="size-16 rounded-control border border-line bg-sunken object-contain" />
           ) : null}
           <input ref={photoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onPhotoInputChange} />
           <Button variant="secondary" size="sm" onClick={() => void openPhotoPicker()}>

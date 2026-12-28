@@ -218,7 +218,7 @@ export function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Captivia</title>
-<style>html,body{margin:0;min-height:100%;background:#f6f3ec}html[data-theme=dark],html[data-theme=dark] body{background:#121714}</style>
+<style>html,body{margin:0;min-height:100%;background:#ffffff}html[data-theme=natural],html[data-theme=natural] body{background:#f6f3ec}html[data-theme=dark],html[data-theme=dark] body{background:#121714}</style>
 <!-- Amorce de l'app (scripts/build-mobile.mjs) : / → /<locale>/mes-animaux/, routes dynamiques → routes à query. -->
 <script>${script}</script>
 </head>

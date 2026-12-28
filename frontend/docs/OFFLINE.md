@@ -114,12 +114,14 @@ refusé, arrêt d'urgence).
 - **Démarrage** : `start_url` ouvre « Aujourd'hui ». Pour les apps installées avant ce changement,
   `public/app-launch.js` y renvoie au premier écran si l'app s'ouvre sur la page d'accueil.
 - **Icônes** : `scripts/brand-mark.mjs` (géométrie du logo) et `scripts/make-web-app.mjs`. Maskable : motif
-  dans le disque central de 80 %. Favicon : feuille seule, lisible à 16 px.
+  dans le disque central de 80 %. Les URL des quatre icônes du manifeste portent `?v=14` pour
+  signaler le nouveau logo à l'app déjà installée, sans changer l'identifiant ni l'adresse de démarrage.
+  Le navigateur peut demander de confirmer le changement d'icône.
 - **Captures** de la fenêtre d'installation : `npm run screenshots:pwa` après
   `NEXT_PUBLIC_API_URL=http://127.0.0.1:4010 npm run build`, données fictives. À relancer quand
   « Aujourd'hui », l'agenda ou la fiche d'un animal change d'allure.
-- **Couleur de la barre** : papier clair ou sombre (`viewport.themeColor`), puis `theme-init.js` selon le
-  thème choisi dans l'app.
+- **Couleur de la barre** : papier blanc ou sombre (`viewport.themeColor`), puis `theme-init.js?v=2` selon les trois palettes de l’app.
+  L'URL versionnée renouvelle l'amorce sans effacer le carnet ou les pages hors ligne.
 - **Invitation** (`src/components/install/InstallApp.tsx`) : en bas d'« Aujourd'hui », à partir du deuxième
   jour d'utilisation, pour un compte à l'adresse vérifiée, hors app installée. Refusée une fois, elle ne
   revient plus. « Compte » garde la proposition. Sur iPhone et iPad, où aucun navigateur ne propose

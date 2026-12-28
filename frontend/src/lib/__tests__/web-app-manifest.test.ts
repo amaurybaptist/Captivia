@@ -27,10 +27,11 @@ it.each(locales)('%s : le fichier publié suit les textes traduits', (locale) =>
 it.each(locales)('%s : démarre sur « Aujourd’hui » dans sa langue, avec des fichiers qui existent', (locale) => {
   const manifest = load(locale);
   const prefix = locale === 'fr' ? '' : `/${locale}`;
-  expect(manifest).toMatchObject({ id: '/', scope: '/', lang: locale, display: 'standalone', start_url: `${prefix}/mes-animaux` });
+  expect(manifest).toMatchObject({ id: '/', scope: '/', lang: locale, display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFFFFF', start_url: `${prefix}/mes-animaux` });
+  expect(manifest.icons.every((icon: { src: string }) => icon.src.endsWith('?v=14'))).toBe(true);
   expect(manifest.icons.map((icon: { purpose: string }) => icon.purpose).sort()).toEqual(['any', 'any', 'maskable', 'maskable']);
   const icons = [...manifest.icons, ...manifest.shortcuts.flatMap((shortcut: { icons: object[] }) => shortcut.icons)];
-  for (const icon of icons) expect(pngSize(icon.src)).toBe(icon.sizes);
+  for (const icon of icons) expect(pngSize(icon.src.split('?')[0])).toBe(icon.sizes);
   for (const shortcut of manifest.shortcuts) expect(shortcut.url.startsWith(`${prefix}/`)).toBe(true);
   for (const shot of manifest.screenshots) expect(existsSync(join(PUBLIC, shot.src))).toBe(true);
   // Fenêtre d'installation enrichie : une capture de téléphone et une d'ordinateur au moins.

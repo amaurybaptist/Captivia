@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Copy, ImageDown, Pause, Play, Printer, Ruler, Share2, Shuffle, X } from 'lucide-react';
+import { Copy, ImageDown, Pause, Play, Printer, Pencil, Ruler, Share2, Shuffle, X } from 'lucide-react';
 import { Alert, Button, ErrorBoundary, ExternalLink, SectionHeader, buttonClasses } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { isGuestUser } from '@/lib/guest';
@@ -20,7 +20,7 @@ import { placeOfHabitat } from '@/lib/place';
 import { studioSpeciesId } from '@/lib/habitat/studio/match';
 import { buildChecklist } from '@/lib/habitat/studio/checklist';
 import { HABITAT_CSS, habitatBodyHtml } from '@/lib/habitat/studio/printable';
-import { DECOR_CATALOG, buildScene, clampItem, groundHeight, overlaps } from '@/lib/habitat/studio/layout';
+import { DECOR_CATALOG, buildScene, clampItem, createDecor, availableDecor, overlaps } from '@/lib/habitat/studio/layout';
 import { readDraft, writeDraft } from '@/lib/habitat/studio/projects';
 import { drawnAnimals, fitOf, heatSource, isOpenAir, speciesFitting, startingDimensions } from '@/lib/habitat/studio/sizing';
 import { MAX_ITEMS, fromQuery, newSnapshot, toQuery, type HabitatSnapshot } from '@/lib/habitat/studio/snapshot';
@@ -79,6 +79,7 @@ export default function HabitatStudio() {
   const params = useSearchParams();
   const { user, token } = useAuth();
   const premium = user?.isPremium === true;
+  const canEdit = premium && Boolean(token);
   const motionAllowed = useMotionAllowed();
   const quantityLabel = useQuantityLabel();
 
@@ -92,6 +93,8 @@ export default function HabitatStudio() {
   const [paused, setPaused] = useState(false);
   const [showMarkers, setShowMarkers] = useState(true);
   const [editing, setEditing] = useState(false);
+  const dragStart = useRef<HabitatSnapshot | null>(null);
+  const dragMoved = useRef(false);
   const [view, setView] = useState<{ name: SceneView; key: number }>({ name: 'three-quarter', key: 0 });
   const [sizeOpen, setSizeOpen] = useState(false);
   const sizeButton = useRef<HTMLButtonElement>(null);
@@ -180,12 +183,10 @@ export default function HabitatStudio() {
 
   /** Chaque changement voulu entre dans l'historique d'édition ; les curseurs, eux, n'y passent pas. */
   const commit = useCallback((next: HabitatSnapshot) => {
-    setSnapshot((previous) => {
-      setPast((history) => [...history.slice(-HISTORY_LIMIT), previous]);
-      return next;
-    });
+    setPast((history) => [...history.slice(-(HISTORY_LIMIT - 1)), snapshot]);
+    setSnapshot(next);
     setFuture([]);
-  }, []);
+  }, [snapshot]);
 
   const chooseSpecies = useCallback(
     (id: string, options: { keepSize?: boolean; animalId?: string } = {}) => {
@@ -294,21 +295,40 @@ export default function HabitatStudio() {
     setActive(id);
     stage.current?.scrollIntoView({ behavior: motionAllowed ? 'smooth' : 'auto', block: 'start' });
   };
-  const editItem = (next: SceneItem, history = true) => {
-    const updated = { ...snapshot, items: items.map((item) => (item.id === next.id ? clampItem(next, dimensions) : item)) };
-    if (history) commit(updated);
-    else setSnapshot(updated);
+  const editItem = (next: SceneItem) => {
+    if (!canEdit || next.locked) return;
+    commit({ ...snapshot, items: items.map((item) => (item.id === next.id ? clampItem(next, dimensions) : item)) });
+  };
+  const drag = (started: boolean) => {
+    if (started) {
+      dragStart.current = snapshot;
+      dragMoved.current = false;
+    } else {
+      const previous = dragStart.current;
+      if (previous && dragMoved.current) {
+        setPast((history) => [...history.slice(-(HISTORY_LIMIT - 1)), previous]);
+        setFuture([]);
+      }
+      dragStart.current = null;
+    }
+  };
+  const moveItem = (id: string, position: Vec3) => {
+    if (!canEdit || !dragStart.current) return;
+    dragMoved.current = true;
+    setSnapshot((previous) => {
+      const currentItems = previous.items ?? base.items;
+      return { ...previous, items: currentItems.map((item) => item.id === id && !item.locked ? clampItem({ ...item, position }, dimensions) : item) };
+    });
   };
   const addDecor = (index: number) => {
-    const entry = DECOR_CATALOG[index];
+    if (!canEdit || !availableDecor(species).some((entry) => entry.index === index)) return;
     if (items.length >= MAX_ITEMS) {
       setNotice(t('editor.full'));
       return;
     }
-    const id = `${entry.code}-c${Date.now().toString(36)}`;
-    const item = clampItem({ id, code: entry.code, kind: entry.kind, position: [0, groundHeight(sizing, species, dimensions, dimensions.depth / 400), dimensions.depth / 400], size: entry.size, rotation: 0, locked: false, custom: true }, dimensions);
+    const item = createDecor(DECOR_CATALOG[index], items, species, dimensions, sizing);
     commit({ ...snapshot, items: [...items, item] });
-    setActive(id);
+    select(item.id);
   };
 
   // Dans l'app, l'origine de la WebView n'est pas une adresse à partager.
@@ -399,7 +419,8 @@ export default function HabitatStudio() {
                     measures={showMarkers ? measures : null}
                     activeItemId={active}
                     onSelect={select}
-                    onMove={premium && editing ? (id, position) => { const item = items.find((entry) => entry.id === id); if (item) editItem({ ...item, position }, false); } : undefined}
+                    onMove={canEdit && editing ? moveItem : undefined}
+                    onDrag={canEdit && editing ? drag : undefined}
                     view={view}
                     animate={animate}
                     animals={drawnAnimals(species, sizing)}
@@ -455,6 +476,13 @@ export default function HabitatStudio() {
           </figure>
 
           <div className="noprint flex flex-wrap items-center gap-2" role="group" aria-label={t('scene.toolbar')}>
+            {canEdit ? (
+              <Button size="sm" variant={editing ? 'secondary' : 'primary'} iconStart={<Pencil size={16} />} aria-expanded={editing} aria-controls="habitat-editor" onClick={() => { setEditing((value) => !value); if (!editing && !sceneFailed) setMode('3d'); }}>
+                {editing ? t('editor.stop') : t('editor.start')}
+              </Button>
+            ) : (
+              <Link href="/parametres/abonnement" className={toggle}>{t('editor.start')} · Premium</Link>
+            )}
             {!sceneFailed ? (
               <button type="button" className={toggle} aria-pressed={!sceneOn} onClick={() => setMode(sceneOn ? 'plan' : '3d')}>
                 {t('scene.plan')}
@@ -470,9 +498,9 @@ export default function HabitatStudio() {
                 <button type="button" className={toggle} aria-pressed={showMarkers} onClick={() => setShowMarkers((value) => !value)}>
                   {t('scene.markers')}
                 </button>
-                {motionAllowed && sizing.waterLevelCm !== null ? (
+                {motionAllowed && (sizing.waterLevelCm !== null || species.group === 'bird' || species.group === 'reptile') ? (
                   <Button size="sm" variant="secondary" iconStart={paused ? <Play size={16} /> : <Pause size={16} />} onClick={() => setPaused((value) => !value)}>
-                    {paused ? t('scene.play') : t('scene.pause')}
+                    {species.group === 'bird' || species.group === 'reptile' ? (paused ? t('scene.playAnimals') : t('scene.pauseAnimals')) : (paused ? t('scene.play') : t('scene.pause'))}
                   </Button>
                 ) : null}
               </>
@@ -490,9 +518,13 @@ export default function HabitatStudio() {
             </Button>
           </div>
           <p className="noprint m-0 text-meta text-ink-2">{sceneFailed ? t('scene.unavailable') : t('scene.hint')}</p>
-          {premium && editing ? (
+          {canEdit && editing ? (
             <StudioEditor
-              layout={species.layout}
+              species={species}
+              dimensions={dimensions}
+              items={items}
+              onSelect={select}
+              onClear={() => { commit({ ...snapshot, items: items.filter((item) => item.locked) }); select(null); }}
               selected={selected}
               overlapping={overlapping}
               canUndo={past.length > 0}
@@ -518,6 +550,7 @@ export default function HabitatStudio() {
               }}
               onChange={(item) => editItem(item)}
               onRemove={(id) => {
+                if (!items.some((item) => item.id === id && !item.locked)) return;
                 commit({ ...snapshot, items: items.filter((item) => item.id !== id) });
                 setActive(null);
               }}
@@ -687,21 +720,13 @@ export default function HabitatStudio() {
       </section>
 
       <section aria-label={t('premium.label')} className="noprint grid gap-6 border-t border-line pt-8">
-        {premium && token ? (
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="secondary" aria-pressed={editing} onClick={() => setEditing((value) => !value)}>
-              {editing ? t('editor.stop') : t('editor.start')}
-            </Button>
-            <p className="m-0 text-ui text-ink-2">{t('editor.lead')}</p>
-          </div>
-        ) : (
-          <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-body text-ink-2">
+          {!canEdit ? <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-body text-ink-2">
             <span className="max-w-[60ch]">{t('premium.text')}</span>
             <Link href="/parametres/abonnement" className="inline-flex min-h-11 items-center font-medium text-accent-text">
               {t('premium.link')}
             </Link>
           </p>
-        )}
+        : null}
         {token && !isGuestUser(user) ? (
           <StudioProjects
             token={token}

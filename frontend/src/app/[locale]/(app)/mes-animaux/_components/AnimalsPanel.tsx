@@ -8,6 +8,7 @@ import { lastWeight } from '@/lib/day';
 import { animalDetailPath } from '@/lib/platform';
 import { ageOf, commonName, formatAge, formatRelativeDays, formatWeight, latinName, type SpeciesSheet } from '@/lib/today';
 import { daysBetween, dayInZone, formatDay, formatTime } from '@/lib/zoned-time';
+import AnimalPhoto from '@/components/ui/AnimalPhoto';
 import { AnimalCard, Button, Figure, TaskPill, buttonClasses, silhouetteKindOf } from '@/components/ui';
 
 /** Au-delà, une ligne par animal : tout le monde tient à l'écran. */
@@ -76,7 +77,7 @@ export function AnimalsPanel({ animals, species, overview, items, today, timeZon
             return (
               <li key={animal.id} className="relative flex items-center gap-3 border-t border-line p-3 first:border-t-0 hover:bg-sunken">
                 {animal.photos?.[0] ? (
-                  <Figure src={animal.photos[0]} alt="" userPhoto ratio="1/1" fallbackKind={kind} sizes="56px" className="size-14 shrink-0" />
+                  <AnimalPhoto src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={kind} compact className="size-14 shrink-0 rounded-control" />
                 ) : (
                   <Figure ratio="1/1" fallbackKind={kind} className="size-14 shrink-0" />
                 )}
@@ -105,7 +106,7 @@ export function AnimalsPanel({ animals, species, overview, items, today, timeZon
               name={animal.name}
               latin={latinName(sheet, (animal as { speciesName?: string }).speciesName)}
               kind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)}
-              photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
+              personalPhoto={animal.photos?.[0] ? <AnimalPhoto src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)} className="aspect-video" /> : undefined}
               href={animalDetailPath(animal.id)}
               linkAs={Link}
               headingLevel={3}

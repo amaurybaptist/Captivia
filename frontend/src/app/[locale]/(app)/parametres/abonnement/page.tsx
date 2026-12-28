@@ -131,7 +131,7 @@ function StoreLinks({ label }: { label: string }) {
  * W6-08 — L'abonnement Premium se souscrit uniquement dans l'application mobile
  * (achats intégrés App Store / Google Play, RevenueCat). Dans l'app native : paywall du store
  * (`NativePaywall`). Le web affiche l'état et le lien de gestion, jamais de bouton d'achat. Offre (docs/PRODUCT.md) : gratuit = 1 animal et son carnet complet ;
- * Premium = plusieurs animaux (+ page publique, reproduction). Aucun prix affiché sur le web :
+ * Premium = plusieurs animaux, accès vétérinaire, suivi médical avancé, page publique, habitat et reproduction. Aucun prix affiché sur le web :
  * le tarif vient des stores (RevenueCat) et s'affiche dans l'app avant tout achat. Tant qu'aucune
  * fiche de store n'est en ligne, la page dit que Premium arrivera avec l'app, sans date.
  */
@@ -295,7 +295,7 @@ export default function AbonnementPage() {
               <p className="m-0 font-medium text-ink">{periodEnd ? t('subscription.expiredOn', { date: periodEnd }) : t('subscription.expired')}</p>
               <div className="grid gap-5 sm:grid-cols-2">
                 <AfterList title={t('subscription.after.keptTitle')} items={[t('subscription.after.kept1'), t('subscription.after.kept2')]} />
-                <AfterList title={t('subscription.after.stopTitle')} items={[t('subscription.after.stop1'), t('subscription.after.stop2'), t('subscription.after.stop3')]} />
+                <AfterList title={t('subscription.after.stopTitle')} items={[t('subscription.after.stop1'), t('subscription.after.stop2'), t('subscription.after.stop3'), t('subscription.after.stop4')]} />
               </div>
               <p className="m-0 text-ui text-ink-2">{t('subscription.after.back')}</p>
             </div>

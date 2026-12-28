@@ -7,8 +7,9 @@ import fr from '../../../../../messages/fr.json';
 import it_ from '../../../../../messages/it.json';
 import pt from '../../../../../messages/pt.json';
 import { buildChecklist } from '../checklist';
-import { DECOR_CATALOG, buildScene, clampItem, footprint, overlaps, restingSpot } from '../layout';
+import { DECOR_CATALOG, availableDecor, createDecor, buildScene, clampItem, footprint, overlaps, restingSpot } from '../layout';
 import { habitatSpeciesId } from '../match';
+import { STUDIO_SPECIES, STUDIO_SPECIES_IDS } from '../catalog';
 import { computeSizing, dimensionsFor, fitOf, heatSource, heaterChoice, holdsWater, isAquatic, meetsReference, speciesFitting, startingDimensions } from '../sizing';
 import { MAX_ITEMS, fromQuery, newSnapshot, parseSnapshot, toQuery } from '../snapshot';
 import { HABITAT_RULES, HABITAT_SPECIES, HABITAT_SPECIES_IDS, getHabitatSpecies } from '../species';
@@ -230,5 +231,31 @@ describe('correspondance avec les fiches', () => {
     for (const other of ['Elaphe guttata emoryi', 'Heterodon nasicus gloydi', 'Carassius auratus gibelio', 'Amphiprion ocellaris × percula', 'Pogona vitticeps x henrylawsoni']) {
       expect(habitatSpeciesId(other)).toBeUndefined();
     }
+  });
+});
+
+describe('catalogue de composition 3D', () => {
+  it('propose des modèles selon l’habitat, sans roue pour un oiseau ni balançoire pour un rongeur', () => {
+    const bird = STUDIO_SPECIES.find((s) => s.group === 'bird' && s.layout === 'cage')!;
+    const mammal = STUDIO_SPECIES.find((s) => s.group === 'mammal' && s.layout === 'cage')!;
+    expect(availableDecor(bird).map((item) => item.kind)).toContain('perch');
+    expect(availableDecor(bird).map((item) => item.kind)).not.toContain('wheel');
+    expect(availableDecor(mammal).map((item) => item.kind)).toContain('tunnel');
+    expect(availableDecor(mammal).map((item) => item.kind)).not.toContain('swing');
+  });
+
+  it('relit tous les modèles ajoutés dans le format de projet v3 existant, pour chaque type d’habitat', () => {
+    const checked = new Set<number>();
+    for (const habitat of STUDIO_SPECIES) {
+      const d = startingDimensions(habitat);
+      const { items, sizing } = buildScene(habitat, d, HABITAT_RULES);
+      for (const entry of availableDecor(habitat)) {
+        const item = createDecor(entry, items, habitat, d, sizing);
+        const snapshot = { ...newSnapshot(habitat.id, d), items: [item] };
+        expect(parseSnapshot(snapshot, STUDIO_SPECIES_IDS)?.items?.[0]).toMatchObject({ id: item.id, kind: entry.kind, custom: true, locked: false });
+        checked.add(entry.index);
+      }
+    }
+    expect(DECOR_CATALOG.filter((_entry, index) => !checked.has(index))).toEqual([]);
   });
 });

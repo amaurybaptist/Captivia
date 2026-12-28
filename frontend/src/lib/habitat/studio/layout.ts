@@ -404,27 +404,67 @@ export function buildScene(species: HabitatSpecies, d: Dimensions, rules: RuleSe
   return { items, sizing };
 }
 
-/** Le catalogue d'ajout de la version Premium : uniquement du décor, jamais un équipement technique. */
-export const DECOR_CATALOG: { code: string; kind: SceneKind; size: Vec3; layouts: HabitatSpecies['layout'][] }[] = [
-  { code: 'smooth_rocks', kind: 'rock', size: [0.14, 0.09, 0.12], layouts: ['freshwater', 'marine', 'paludarium', 'terrestrial', 'burrowing'] },
-  { code: 'driftwood', kind: 'driftwood', size: [0.32, 0.18, 0.16], layouts: ['freshwater', 'paludarium', 'terrestrial'] },
-  { code: 'climbing_branches', kind: 'branch', size: [0.45, 0.24, 0.05], layouts: ['terrestrial', 'arboreal', 'paludarium'] },
-  { code: 'live_plants', kind: 'ribbon_plant', size: [0.08, 0.24, 0.08], layouts: ['freshwater', 'paludarium'] },
-  { code: 'live_plants', kind: 'fern', size: [0.22, 0.2, 0.22], layouts: ['terrestrial', 'arboreal', 'burrowing'] },
+/** Catalogue de modèles déjà rendus en 3D, sans téléchargement d'assets. */
+type DecorEntry = { code: string; kind: SceneKind; size: Vec3; layouts: HabitatSpecies['layout'][]; group?: HabitatSpecies['group']; furnishing?: string; elevation?: number };
+export const DECOR_CATALOG: DecorEntry[] = [
+  { code: 'smooth_rocks', kind: 'rock', size: [0.14, 0.09, 0.12], layouts: ['freshwater', 'marine', 'paludarium', 'terrestrial', 'arboreal', 'burrowing', 'pond', 'enclosure'] },
+  { code: 'driftwood', kind: 'driftwood', size: [0.32, 0.18, 0.16], layouts: ['freshwater', 'paludarium', 'terrestrial', 'pond'] },
+  { code: 'climbing_branches', kind: 'branch', size: [0.45, 0.24, 0.05], layouts: ['terrestrial', 'arboreal', 'paludarium', 'cage', 'aviary', 'enclosure'] },
+  { code: 'live_plants', kind: 'ribbon_plant', size: [0.08, 0.24, 0.08], layouts: ['freshwater', 'paludarium', 'pond'] },
+  { code: 'live_plants', kind: 'fern', size: [0.22, 0.2, 0.22], layouts: ['terrestrial', 'arboreal', 'burrowing', 'paludarium', 'enclosure'] },
   { code: 'hide_cool', kind: 'cork_hide', size: [0.24, 0.1, 0.18], layouts: ['terrestrial', 'arboreal', 'burrowing'] },
-  { code: 'caves', kind: 'cave', size: [0.16, 0.09, 0.16], layouts: ['freshwater', 'paludarium', 'marine'] },
-  { code: 'water_dish', kind: 'dish', size: [0.14, 0.03, 0.14], layouts: ['terrestrial', 'arboreal', 'burrowing'] },
+  { code: 'caves', kind: 'cave', size: [0.16, 0.09, 0.16], layouts: ['freshwater', 'paludarium', 'marine', 'terrestrial', 'burrowing', 'pond'] },
+  { code: 'water_dish', kind: 'dish', size: [0.14, 0.03, 0.14], layouts: ['terrestrial', 'arboreal', 'burrowing', 'cage', 'aviary', 'enclosure'] },
   { code: 'moss', kind: 'moss', size: [0.12, 0.03, 0.1], layouts: ['freshwater', 'paludarium', 'arboreal', 'terrestrial'] },
-  { code: 'live_plants', kind: 'ribbon_plant', size: [0.4, 0.6, 0.4], layouts: ['pond'] },
-  { code: 'perches', kind: 'perch', size: [0.5, 0.02, 0.02], layouts: ['cage', 'aviary'] },
-  { code: 'climbing_branches', kind: 'branch', size: [0.5, 0.3, 0.05], layouts: ['cage', 'aviary'] },
-  { code: 'hides', kind: 'nest_box', size: [0.26, 0.17, 0.22], layouts: ['cage', 'aviary'] },
-  { code: 'tunnels', kind: 'tunnel', size: [0.36, 0.1, 0.1], layouts: ['cage', 'enclosure'] },
-  { code: 'toys', kind: 'toy', size: [0.12, 0.05, 0.08], layouts: ['cage', 'aviary', 'enclosure'] },
+  { code: 'live_plants', kind: 'stem_plant', size: [0.12, 0.21, 0.1], layouts: ['freshwater', 'paludarium', 'pond'] },
+  { code: 'live_plants', kind: 'broad_plant', size: [0.18, 0.24, 0.18], layouts: ['freshwater', 'paludarium', 'terrestrial', 'arboreal'] },
+  { code: 'floating_plants', kind: 'floating_plant', size: [0.12, 0.02, 0.12], layouts: ['freshwater', 'paludarium', 'pond'], elevation: 1 },
+  { code: 'live_rock', kind: 'live_rock', size: [0.22, 0.17, 0.19], layouts: ['marine'] },
+  { code: 'cork_bark', kind: 'cork_panel', size: [0.22, 0.32, 0.05], layouts: ['arboreal', 'terrestrial', 'paludarium'] },
+  { code: 'leaf_litter', kind: 'leaf_litter', size: [0.2, 0.015, 0.16], layouts: ['terrestrial', 'arboreal', 'burrowing', 'paludarium'] },
+  { code: 'basking_platform', kind: 'platform', size: [0.18, 0.07, 0.16], layouts: ['terrestrial', 'paludarium'], furnishing: 'basking_platform' },
+  { code: 'feeding_ledge', kind: 'ledge', size: [0.1, 0.03, 0.08], layouts: ['arboreal'], group: 'reptile', elevation: 0.5 },
+  { code: 'perches', kind: 'perch', size: [0.5, 0.02, 0.02], layouts: ['cage', 'aviary'], group: 'bird', elevation: 0.5 },
+  { code: 'toys', kind: 'swing', size: [0.15, 0.22, 0.06], layouts: ['cage', 'aviary'], group: 'bird', furnishing: 'toys', elevation: 0.65 },
+  { code: 'nest_box', kind: 'nest_box', size: [0.26, 0.17, 0.22], layouts: ['cage', 'aviary', 'burrowing', 'enclosure'], furnishing: 'nest_box' },
+  { code: 'hides', kind: 'nest_box', size: [0.26, 0.17, 0.22], layouts: ['cage', 'burrowing', 'enclosure'], group: 'mammal' },
+  { code: 'tunnels', kind: 'tunnel', size: [0.36, 0.1, 0.1], layouts: ['cage', 'burrowing', 'enclosure'], group: 'mammal' },
+  { code: 'toys', kind: 'toy', size: [0.12, 0.05, 0.08], layouts: ['cage', 'aviary', 'enclosure'], group: 'bird' },
+  { code: 'chew_toys', kind: 'toy', size: [0.12, 0.05, 0.08], layouts: ['cage', 'enclosure', 'burrowing'], group: 'mammal' },
+  { code: 'wheel', kind: 'wheel', size: [0.3, 0.31, 0.12], layouts: ['cage', 'burrowing', 'terrestrial'], furnishing: 'wheel' },
+  { code: 'shelves', kind: 'shelf', size: [0.3, 0.03, 0.16], layouts: ['cage', 'burrowing'], furnishing: 'shelves', elevation: 0.5 },
+  { code: 'hay', kind: 'hay_rack', size: [0.22, 0.18, 0.1], layouts: ['cage', 'enclosure'], furnishing: 'hay' },
+  { code: 'feeder', kind: 'feeder', size: [0.14, 0.07, 0.14], layouts: ['cage', 'aviary', 'enclosure'] },
+  { code: 'bird_bath', kind: 'dish', size: [0.22, 0.04, 0.18], layouts: ['cage', 'aviary', 'enclosure'], group: 'bird', furnishing: 'bird_bath' },
+  { code: 'sand_bath', kind: 'sand_bath', size: [0.22, 0.06, 0.18], layouts: ['cage', 'burrowing', 'aviary', 'enclosure'], furnishing: 'sand_bath' },
   { code: 'shelter', kind: 'shelter', size: [1.2, 0.9, 0.9], layouts: ['enclosure'] },
-  { code: 'pool', kind: 'pool', size: [1.2, 0.12, 0.9], layouts: ['enclosure'] },
-  { code: 'water_dish', kind: 'dish', size: [0.12, 0.04, 0.12], layouts: ['cage', 'aviary', 'enclosure'] },
+  { code: 'pool', kind: 'pool', size: [1.2, 0.12, 0.9], layouts: ['enclosure', 'paludarium'], furnishing: 'pool' },
+  { code: 'shade', kind: 'tree', size: [0.8, 1.4, 0.8], layouts: ['enclosure', 'aviary'] },
+  { code: 'climbing_structure', kind: 'climbing_frame', size: [0.6, 0.35, 0.35], layouts: ['enclosure', 'cage'], furnishing: 'climbing_structure' },
 ];
+
+export function availableDecor(species: HabitatSpecies) {
+  return DECOR_CATALOG.map((entry, index) => ({ ...entry, index })).filter((entry) =>
+    entry.layouts.includes(species.layout) && (!entry.group || entry.group === species.group) &&
+    (!entry.furnishing || species.furnishings.some((f) => f.code === entry.furnishing)));
+}
+
+/** Place un nouveau modèle dans un espace libre si possible; les tailles restent indicatives. */
+export function createDecor(entry: DecorEntry, items: SceneItem[], species: HabitatSpecies, d: Dimensions, sizing: Sizing): SceneItem {
+  const id = `${entry.code}-c${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const spots = [[0, 0.27], [-0.28, 0.27], [0.28, 0.27], [-0.28, 0], [0.28, 0], [0, -0.27], [-0.28, -0.27], [0.28, -0.27]];
+  const candidates = spots.map(([fx, fz]) => {
+    const x = fx * d.width / 100, z = fz * d.depth / 100;
+    const ground = groundHeight(sizing, species, d, z);
+    const y = entry.elevation === 1 && sizing.waterLevelCm !== null ? sizing.waterLevelCm / 100 - entry.size[1] : entry.elevation ? d.height / 100 * entry.elevation : ground;
+    return clampItem({ id, code: entry.code, kind: entry.kind, size: entry.size, position: [x, Math.max(ground, y), z], rotation: 0, locked: false, custom: true }, d);
+  });
+  return candidates.find((candidate) => items.every((other) => {
+    const [w, depth] = footprint(candidate), [ow, od] = footprint(other);
+    return Math.abs(candidate.position[0] - other.position[0]) >= (w + ow) / 2 || Math.abs(candidate.position[2] - other.position[2]) >= (depth + od) / 2 ||
+      candidate.position[1] >= other.position[1] + other.size[1] || other.position[1] >= candidate.position[1] + candidate.size[1];
+  })) ?? candidates[0];
+}
 
 /** Deux volumes solides se croisent : signalé, jamais corrigé d'office. */
 const SOLID = new Set<SceneKind>(['rock', 'live_rock', 'cork_hide', 'cave', 'dish', 'filter', 'heater', 'pump', 'skimmer', 'wheel', 'nest_box', 'platform', 'shelter', 'pool', 'sand_bath', 'hay_rack', 'feeder', 'climbing_frame']);

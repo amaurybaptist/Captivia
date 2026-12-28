@@ -609,7 +609,9 @@
       "removed": "Photo retirée.",
       "updated": "Photo enregistrée.",
       "saving": "Envoi…",
-      "useAddress": "Utiliser l'adresse d'une image"
+      "useAddress": "Utiliser l'adresse d'une image",
+      "viewFull": "Voir la photo entière de {name}",
+      "unavailable": "Photo indisponible"
     },
     "archive": {
       "action": "Archiver",
@@ -1420,12 +1422,14 @@
     "guestProfile": "Sans compte, sur cet appareil",
     "memberSince": "Membre depuis {date}",
     "themeTitle": "Thème",
-    "themeDescription": "Choisissez l’apparence du site et de l’application.",
+    "themeDescription": "Choisissez un fond lumineux, naturel ou sombre, ou suivez le réglage de votre appareil.",
     "themeSystem": "Système",
     "themeLight": "Clair",
     "themeDark": "Sombre",
     "expensesTitle": "Dépenses",
-    "expensesDescription": "Ce que coûtent vos animaux : total du mois, de l’année et par catégorie."
+    "expensesDescription": "Ce que coûtent vos animaux : total du mois, de l’année et par catégorie.",
+    "themeNatural": "Naturel",
+    "themeToggle": "Thème : {current}. Passer à {next}"
   },
   "species": {
     "allowed": "Autorisé",
@@ -1893,6 +1897,46 @@
     "affiliateLink": "Lien affilié",
     "disclaimer": "Liens affiliés : si vous achetez par ces liens, Captivia touche une commission. Le prix reste le même pour vous.",
     "advice": "Comparez le prix, la livraison et les avis avant de commander. La vente se conclut avec le magasin.",
+    "nearby": {
+      "downloadData": "Télécharger les données OSM (ODbL, JSON)",
+      "city": "Ville ou code postal",
+      "radius": "Rayon de recherche",
+      "radiusValue": "{km} km autour du centre",
+      "results": "Résultats de la recherche",
+      "coverage": "Annuaire intégré : Belgique. Pour les autres pays, consultez la recherche sur la carte.",
+      "unknown": "Localité non reconnue dans l’annuaire belge.",
+      "distance": "À environ {km} km du centre recherché",
+      "website": "Site internet",
+      "email": "Envoyer un e-mail",
+      "map": "Voir sur la carte",
+      "noContact": "Coordonnées non renseignées : consultez la fiche cartographique.",
+      "moreOnMap": "Voir d’autres résultats sur la carte (Google Maps)",
+      "sourceDate": "Données importées le {date}",
+      "loading": "Chargement de l’annuaire…",
+      "approximate": "Position estimée à partir de la localité.",
+      "checkedSource": "Coordonnées consultées le {date}",
+      "callShop": "Appeler {name} au {phone}",
+      "websiteShop": "Site internet : {name}",
+      "emailShop": "Envoyer un e-mail : {name}",
+      "mapShop": "Voir sur la carte : {name}",
+      "placeholder": "Dinant, 5500…",
+      "title": "Animaleries près de chez vous",
+      "lead": "Indiquez une ville ou un code postal pour trouver les commerces physiques les plus proches.",
+      "search": "Rechercher les animaleries",
+      "count": "{count, plural, one {# animalerie trouvée} other {# animaleries trouvées}}",
+      "empty": "Aucune animalerie répertoriée dans ce rayon. Essayez un rayon plus large.",
+      "unnamed": "Animalerie (nom non renseigné)",
+      "hours": "Horaires habituels",
+      "hoursUnknown": "Horaires non renseignés. Consultez le site ou contactez le magasin.",
+      "closed": "fermé",
+      "allDay": "24 h/24, 7 j/7",
+      "publicHolidays": "jours fériés",
+      "schoolHolidays": "vacances scolaires",
+      "more": "Afficher plus de magasins",
+      "mapQueryWord": "animalerie",
+      "disclaimer": "Annuaire non exhaustif. Horaires, coordonnées et disponibilités à confirmer auprès du magasin, notamment les jours fériés. Les distances sont approximatives, à vol d’oiseau.",
+      "onlineStores": "Boutiques en ligne"
+    },
     "buy": {
       "label": "{shop} : chercher « {item} » (nouvel onglet)",
       "note": "Chaque lien ouvre la recherche de l’article sur {shop}. Vérifiez la taille et la matière conseillées ici avant de commander.",
@@ -1943,7 +1987,8 @@
       "stop1": "L’ajout d’un animal, tant que vous en suivez déjà un.",
       "stop2": "La page permanente de vos animaux et son QR code.",
       "stop3": "La modification des projets d’habitat et du suivi de reproduction.",
-      "back": "Si vous vous réabonnez, tout reprend où vous l’avez laissé."
+      "back": "Si vous vous réabonnez, tout reprend où vous l’avez laissé.",
+      "stop4": "Les nouveaux QR vétérinaires et les filtres de suivi médical. Les liens déjà créés restent valables jusqu’à leur expiration ou révocation."
     }
   },
   "transparency": {
@@ -2414,8 +2459,8 @@
     "premiumPrice": "Abonnement mensuel ou annuel",
     "premiumPriceNote": "Tarif affiché dans l’app avant tout achat.",
     "premiumPoint1": "Autant d’animaux que vous voulez, chacun avec son carnet et ses rappels",
-    "premiumPoint2": "Une page publique et un QR code pour chaque animal",
-    "premiumPoint3": "Les projets d’habitat enregistrés et le suivi de la reproduction",
+    "premiumPoint2": "QR vétérinaire et suivi médical avancé",
+    "premiumPoint3": "Les habitats 3D personnalisables, les projets enregistrés et le suivi de reproduction",
     "compareTitle": "Ce qui est compris",
     "featureColumn": "Fonction",
     "features": {
@@ -2434,7 +2479,10 @@
       "readings": "Relevés de l’aquarium ou du terrarium",
       "expenses": "Suivi des dépenses",
       "sitter": "Lien pour la personne qui garde l’animal",
-      "lost": "Avis « animal perdu »"
+      "lost": "Avis « animal perdu »",
+      "vetQr": "QR vétérinaire temporaire",
+      "clinicalVisit": "Consultation professionnelle multi-actes",
+      "medicalFilters": "Filtres de suivi médical"
     },
     "included": "Inclus",
     "notIncluded": "Non inclus",
@@ -4043,6 +4091,8 @@
       "markers": "Repères",
       "pause": "Figer l’eau",
       "play": "Animer l’eau",
+      "pauseAnimals": "Figer les animations",
+      "playAnimals": "Relancer les animations",
       "shuffle": "Autre disposition",
       "hint": "Faites glisser pour tourner autour de l’habitat ; la molette ou deux doigts rapprochent. Touchez un numéro pour savoir à quoi sert l’élément.",
       "unavailable": "La vue 3D ne fonctionne pas sur cet appareil. Le plan coté montre la même disposition.",
@@ -4324,7 +4374,46 @@
       "add": "Ajouter",
       "locked": "Cet équipement garde sa place : elle dépend de la taille de l’habitat.",
       "overlap": "{first} et {second} se chevauchent. Écartez-les pour garder un passage.",
-      "full": "L’habitat contient déjà le nombre maximal d’éléments."
+      "full": "L’habitat contient déjà le nombre maximal d’éléments.",
+      "blank": "Partir d’un décor vide",
+      "choose": "Choisir un objet",
+      "none": "Aucun objet sélectionné",
+      "higher": "Monter",
+      "lower": "Descendre",
+      "visualOnly": "Aménagement visuel uniquement : vérifiez les besoins réels de l’espèce. Le matériel technique reste en place.",
+      "models": {
+        "rock": "Roche",
+        "live_rock": "Roche vivante",
+        "driftwood": "Racine",
+        "branch": "Branche",
+        "ribbon_plant": "Plante ruban",
+        "fern": "Fougère",
+        "cork_hide": "Cachette en liège",
+        "cave": "Grotte",
+        "dish": "Gamelle",
+        "moss": "Mousse",
+        "stem_plant": "Plante à tiges",
+        "broad_plant": "Plante à larges feuilles",
+        "floating_plant": "Plante flottante",
+        "cork_panel": "Panneau de liège",
+        "leaf_litter": "Litière de feuilles",
+        "platform": "Plateforme",
+        "ledge": "Support de nourrissage",
+        "perch": "Perchoir",
+        "swing": "Balançoire",
+        "nest_box": "Cabane",
+        "tunnel": "Tunnel de passage",
+        "toy": "Jouet",
+        "wheel": "Roue",
+        "shelf": "Étagère",
+        "hay_rack": "Râtelier à foin",
+        "feeder": "Mangeoire",
+        "sand_bath": "Bac à sable",
+        "shelter": "Abri",
+        "pool": "Bassin",
+        "tree": "Arbre",
+        "climbing_frame": "Structure d’escalade"
+      }
     },
     "projects": {
       "title": "Mes projets",
@@ -6414,7 +6503,10 @@
     "registryEmpty": "Aucun vétérinaire inscrit.",
     "registryActive": "Identité active",
     "registryInactive": "Identité expirée ou révoquée",
-    "registryRevoke": "Révoquer l’identité"
+    "registryRevoke": "Révoquer l’identité",
+    "premiumBadge": "Premium",
+    "premiumRequired": "Créer un accès vétérinaire nécessite Premium. Votre carnet, vos soins et vos visites restent accessibles.",
+    "seePremium": "Voir Premium"
   },
   "healthSpace": {
     "title": "Espace santé",
@@ -6434,6 +6526,25 @@
     "unverifiedVisit": "Cette consultation sera enregistrée sans identité professionnelle vérifiée.",
     "saveVisit": "Enregistrer la consultation",
     "clinicalSaved": "Consultation ajoutée au carnet",
-    "source": "Origine"
+    "source": "Origine",
+    "filters": {
+      "title": "Suivi médical avancé",
+      "teaser": "Retrouvez vos actes par catégorie, période ou recherche avec Premium. Votre historique reste disponible ci-dessous.",
+      "category": "Catégorie",
+      "all": "Toutes les catégories",
+      "visit": "Consultations",
+      "vaccine": "Vaccins et rappels",
+      "weighing": "Mesures",
+      "health": "Actes de santé",
+      "treatment": "Traitements",
+      "breeding": "Reproduction",
+      "from": "Du",
+      "to": "Au",
+      "search": "Rechercher dans l’historique",
+      "reset": "Réinitialiser",
+      "empty": "Aucun acte ne correspond aux filtres.",
+      "premium": "Premium",
+      "upgrade": "Voir Premium"
+    }
   }
 }

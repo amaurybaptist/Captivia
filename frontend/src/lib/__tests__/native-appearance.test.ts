@@ -21,15 +21,20 @@ describe('followAppearance', () => {
     root.dataset.theme = 'dark';
     const stop = followAppearance();
     await flush();
-    expect(seen()).toEqual(['Appearance.apply {"dark":true}', 'StatusBar.setStyle {"style":"DARK"}']);
+    expect(seen()).toEqual(['Appearance.apply {"dark":true,"theme":"dark"}', 'StatusBar.setStyle {"style":"DARK"}']);
 
     win.__nativeCalls.length = 0;
     root.dataset.theme = 'light';
     await flush();
-    expect(seen()).toEqual(['Appearance.apply {"dark":false}', 'StatusBar.setStyle {"style":"LIGHT"}']);
+    expect(seen()).toEqual(['Appearance.apply {"dark":false,"theme":"light"}', 'StatusBar.setStyle {"style":"LIGHT"}']);
 
     win.__nativeCalls.length = 0;
-    root.dataset.theme = 'light';
+    root.dataset.theme = 'natural';
+    await flush();
+    expect(seen()).toEqual(['Appearance.apply {"dark":false,"theme":"natural"}', 'StatusBar.setStyle {"style":"LIGHT"}']);
+
+    win.__nativeCalls.length = 0;
+    root.dataset.theme = 'natural';
     await flush();
     stop();
     root.dataset.theme = 'dark';

@@ -89,7 +89,7 @@ test.describe('Coquille de l’app', () => {
     }
   });
 
-  test('les destinations de l’app, le magasin compris, et Compte en haut', async ({ page, isMobile }) => {
+  test('les destinations de l’app, le magasin compris, et Compte dans le menu', async ({ page, isMobile }) => {
     await page.goto('/mes-animaux');
     const nav = page.getByRole('navigation', { name: /^Navigation (principale|mobile)$/ }).locator('visible=true').first();
     await expect(nav.getByRole('link', { name: 'Aujourd’hui' })).toHaveAttribute('aria-current', 'page');
@@ -100,23 +100,24 @@ test.describe('Coquille de l’app', () => {
       await expect(nav.getByText('Communauté', { exact: true })).toBeVisible();
       await expect(nav.getByText('Bientôt', { exact: true })).toBeVisible();
       await expect(nav.getByRole('link', { name: 'Compte' })).toHaveCount(0);
-      const account = page.locator('.app-shell__topbar').getByRole('link', { name: 'Compte', exact: true });
-      await expect(account).toBeVisible();
+      const header = page.locator('.app-shell__topbar');
+      await expect(header.getByRole('link', { name: 'Compte', exact: true })).toHaveCount(0);
+      await header.getByRole('button', { name: 'Ouvrir le menu' }).click();
+      const account = page.getByRole('dialog').getByRole('link', { name: 'Compte', exact: true });
       await expect(account).toHaveAttribute('href', '/parametres');
       await account.click();
       await expect(page).toHaveURL(/\/parametres$/);
-      await expect(account).toHaveAttribute('aria-current', 'page');
     } else await expect(nav.getByRole('link', { name: 'Compte' })).toBeVisible();
   });
 
-  test('navigation mobile stable : cinq onglets et Compte en haut avant et après ouverture', async ({ page, api, isMobile }) => {
+  test('navigation mobile stable : cinq onglets et Compte dans le menu avant et après ouverture', async ({ page, api, isMobile }) => {
     test.skip(!isMobile, 'barre des onglets du téléphone');
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/parametres');
     const header = page.locator('.app-shell__topbar');
     const tabs = page.locator('.app-shell__tabbar');
-    const account = header.getByRole('link', { name: 'Compte', exact: true });
-    await expect(account).toHaveAttribute('aria-current', 'page');
+    const topAccount = header.getByRole('link', { name: 'Compte', exact: true });
+    await expect(topAccount).toHaveCount(0);
     await expect(tabs.getByRole('listitem')).toHaveCount(5);
     await expect(tabs.getByText('Bientôt', { exact: true })).toBeVisible();
     await expect(tabs.getByRole('link', { name: 'Magasin' })).toBeVisible();
@@ -127,15 +128,16 @@ test.describe('Coquille de l’app', () => {
     await page.reload();
     await expect(tabs.getByRole('link', { name: 'Communauté' })).toBeVisible();
     await expect(tabs.getByRole('link', { name: 'Magasin' })).toBeVisible();
-    await expect(account).toHaveAttribute('aria-current', 'page');
+    await expect(topAccount).toHaveCount(0);
     expect(await overflowing(page)).toEqual([]);
     expect(await tabs.getByRole('listitem').count()).toBe(5);
     await tabs.getByRole('link', { name: 'Communauté' }).click();
     await expect(page).toHaveURL(/\/communaute$/, { timeout: 30_000 });
     await expect(tabs.getByRole('link', { name: 'Communauté' })).toHaveAttribute('aria-current', 'page');
-    await account.click();
+    await header.getByRole('button', { name: 'Ouvrir le menu' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Compte', exact: true }).click();
     await expect(page).toHaveURL(/\/parametres$/);
-    await expect(account).toHaveAttribute('aria-current', 'page');
+    await expect(topAccount).toHaveCount(0);
   });
 
   test('menu et loupe accessibles après connexion, recherche des fonctions et des espèces', async ({ page, isMobile }) => {
@@ -234,27 +236,26 @@ test('visiteur : barre du site sur une ligne, champs à 16 px au moins', async (
   }
 });
 
-test('visiteur dans l’app : compte, thème, menu et loupe restent utilisables dans les six langues', async ({ page, isMobile }) => {
+test('visiteur dans l’app : thème, menu et loupe restent utilisables dans les six langues', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'largeurs de téléphone');
   await page.setViewportSize({ width: 320, height: 800 });
   for (const prefix of ['', '/en', '/es', '/de', '/it', '/pt']) {
     await page.goto(`${prefix}/parametres`);
     const header = page.locator('.app-shell__topbar');
-    const account = header.locator('.app-shell__topbar-destination');
-    await expect(account).toBeVisible();
-    await expect(account).toHaveAttribute('href', /\/parametres$/);
+    await expect(header.locator('a[href$="/parametres"]')).toHaveCount(0);
     for (const c of await header.locator('.app-shell__controls .theme-toggle').all()) {
       await expect(c).toBeVisible();
       const bounds = (await c.boundingBox())!;
       expect(bounds.width).toBeGreaterThanOrEqual(44);
       expect(bounds.height).toBeGreaterThanOrEqual(44);
     }
-    expect(await header.locator('.app-shell__controls .theme-toggle').count()).toBe(4);
+    expect(await header.locator('.app-shell__controls .theme-toggle').count()).toBe(3);
     expect(await overflowing(page), prefix || '/fr').toEqual([]);
     expect((await header.boundingBox())!.height).toBeLessThanOrEqual(57);
     // L'en-tête compact ne tronque plus le texte « Créer un compte » : le menu garde l'accès.
     await header.locator('.quick-navigation button').first().click();
     await expect(page.getByRole('dialog').locator('a[href$="/register"]')).toBeVisible();
+    await expect(page.getByRole('dialog').locator('a[href$="/parametres"]')).toBeVisible();
     await page.keyboard.press('Escape');
   }
 });

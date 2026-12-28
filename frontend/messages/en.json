@@ -609,7 +609,9 @@
       "removed": "Photo removed.",
       "updated": "Photo saved.",
       "saving": "Sending…",
-      "useAddress": "Use an image address"
+      "useAddress": "Use an image address",
+      "viewFull": "View the full photo of {name}",
+      "unavailable": "Photo unavailable"
     },
     "archive": {
       "action": "Archive",
@@ -1420,12 +1422,14 @@
     "guestProfile": "No account, on this device",
     "memberSince": "Member since {date}",
     "themeTitle": "Theme",
-    "themeDescription": "Choose how the website and app look.",
+    "themeDescription": "Choose a light, natural or dark appearance, or follow your device setting.",
     "themeSystem": "System",
     "themeLight": "Light",
     "themeDark": "Dark",
     "expensesTitle": "Expenses",
-    "expensesDescription": "What your animals cost: totals by month, year and category."
+    "expensesDescription": "What your animals cost: totals by month, year and category.",
+    "themeNatural": "Natural",
+    "themeToggle": "Theme: {current}. Switch to {next}"
   },
   "species": {
     "allowed": "Allowed",
@@ -1893,6 +1897,46 @@
     "affiliateLink": "Affiliate link",
     "disclaimer": "Affiliate links: if you buy through these links, Captivia earns a commission. The price is the same for you.",
     "advice": "Compare price, delivery and reviews before ordering. The sale is concluded with the shop.",
+    "nearby": {
+      "downloadData": "Download OSM data (ODbL, JSON)",
+      "city": "Town or postcode",
+      "radius": "Search radius",
+      "radiusValue": "{km} km from the centre",
+      "results": "Search results",
+      "coverage": "Built-in directory: Belgium. For other countries, use the map search.",
+      "unknown": "Location not recognised in the Belgian directory.",
+      "distance": "About {km} km from the search centre",
+      "website": "Visit website",
+      "email": "Send an email",
+      "map": "View on map",
+      "noContact": "Contact details not listed: check the map entry.",
+      "moreOnMap": "See more results on the map (Google Maps)",
+      "sourceDate": "Data imported on {date}",
+      "loading": "Loading the directory…",
+      "approximate": "Location estimated from the town.",
+      "checkedSource": "Contact details checked on {date}",
+      "callShop": "Call {name} on {phone}",
+      "websiteShop": "Visit website: {name}",
+      "emailShop": "Send an email: {name}",
+      "mapShop": "View on map: {name}",
+      "placeholder": "e.g. Dinant, 5500",
+      "title": "Pet shops near you",
+      "lead": "Enter a town or postcode to find nearby physical pet shops.",
+      "search": "Find pet shops",
+      "count": "{count, plural, one {# pet shop found} other {# pet shops found}}",
+      "empty": "No pet shops listed in this radius. Try a wider area.",
+      "unnamed": "Pet shop (name not listed)",
+      "hours": "Usual opening hours",
+      "hoursUnknown": "Opening hours not listed. Check the website or contact the shop.",
+      "closed": "closed",
+      "allDay": "24 hours a day, 7 days a week",
+      "publicHolidays": "public holidays",
+      "schoolHolidays": "school holidays",
+      "more": "Show more shops",
+      "mapQueryWord": "pet shop",
+      "disclaimer": "This directory is not exhaustive. Confirm opening hours, contact details and availability with the shop, especially on holidays. Distances are approximate and as the crow flies.",
+      "onlineStores": "Online shops"
+    },
     "buy": {
       "label": "{shop}: search for “{item}” (new tab)",
       "note": "Each link opens a search for the item on {shop}. Check the size and material advised here before ordering.",
@@ -1943,7 +1987,8 @@
       "stop1": "Adding an animal while you already track one.",
       "stop2": "Your animals’ permanent pages and their QR codes.",
       "stop3": "Editing habitat projects and breeding records.",
-      "back": "If you subscribe again, everything picks up where you left it."
+      "back": "If you subscribe again, everything picks up where you left it.",
+      "stop4": "New veterinary QR codes and medical history filters. Previously created links remain valid until expiry or revocation."
     }
   },
   "transparency": {
@@ -2414,8 +2459,8 @@
     "premiumPrice": "Monthly or yearly subscription",
     "premiumPriceNote": "Price shown in the app before any purchase.",
     "premiumPoint1": "As many pets as you like, each with its own record and reminders",
-    "premiumPoint2": "A public page and a QR code for each pet",
-    "premiumPoint3": "Saved habitat projects and breeding records",
+    "premiumPoint2": "Veterinary QR code and advanced medical tracking",
+    "premiumPoint3": "Customizable 3D habitats, saved projects and breeding records",
     "compareTitle": "What’s included",
     "featureColumn": "Feature",
     "features": {
@@ -2434,7 +2479,10 @@
       "readings": "Aquarium or terrarium readings",
       "expenses": "Expense tracking",
       "sitter": "Link for your pet sitter",
-      "lost": "Lost-pet notice"
+      "lost": "Lost-pet notice",
+      "vetQr": "Temporary veterinary QR code",
+      "clinicalVisit": "Multi-procedure professional consultation",
+      "medicalFilters": "Medical history filters"
     },
     "included": "Included",
     "notIncluded": "Not included",
@@ -4043,6 +4091,8 @@
       "markers": "Markers",
       "pause": "Pause water",
       "play": "Animate water",
+      "pauseAnimals": "Pause animations",
+      "playAnimals": "Resume animations",
       "shuffle": "Shuffle layout",
       "hint": "Drag to turn around the habitat; the wheel or two fingers zoom in. Touch a number to see what the item is for.",
       "unavailable": "The 3D view does not work on this device. The scale plan shows the same layout.",
@@ -4324,7 +4374,46 @@
       "add": "Add",
       "locked": "This equipment keeps its place: it depends on the size of the habitat.",
       "overlap": "{first} and {second} overlap. Move them apart to leave room to get through.",
-      "full": "The habitat already holds the maximum number of items."
+      "full": "The habitat already holds the maximum number of items.",
+      "blank": "Start with empty decor",
+      "choose": "Choose an object",
+      "none": "No object selected",
+      "higher": "Raise",
+      "lower": "Lower",
+      "visualOnly": "Visual layout only: verify the species’ actual needs. Technical equipment stays in place.",
+      "models": {
+        "rock": "Rock",
+        "live_rock": "Live rock",
+        "driftwood": "Driftwood",
+        "branch": "Branch",
+        "ribbon_plant": "Ribbon plant",
+        "fern": "Fern",
+        "cork_hide": "Cork hide",
+        "cave": "Cave",
+        "dish": "Bowl",
+        "moss": "Moss",
+        "stem_plant": "Stem plant",
+        "broad_plant": "Broad-leaved plant",
+        "floating_plant": "Floating plant",
+        "cork_panel": "Cork panel",
+        "leaf_litter": "Leaf litter",
+        "platform": "Platform",
+        "ledge": "Feeding ledge",
+        "perch": "Perch",
+        "swing": "Swing",
+        "nest_box": "Hideaway",
+        "tunnel": "Tunnel",
+        "toy": "Toy",
+        "wheel": "Wheel",
+        "shelf": "Shelf",
+        "hay_rack": "Hay rack",
+        "feeder": "Feeder",
+        "sand_bath": "Sand bath",
+        "shelter": "Shelter",
+        "pool": "Pool",
+        "tree": "Tree",
+        "climbing_frame": "Climbing frame"
+      }
     },
     "projects": {
       "title": "My projects",
@@ -6414,7 +6503,10 @@
     "registryEmpty": "No veterinarians registered.",
     "registryActive": "Active identity",
     "registryInactive": "Expired or revoked identity",
-    "registryRevoke": "Revoke identity"
+    "registryRevoke": "Revoke identity",
+    "premiumBadge": "Premium",
+    "premiumRequired": "Creating veterinary access requires Premium. Your health record, care and visits remain accessible.",
+    "seePremium": "View Premium"
   },
   "healthSpace": {
     "title": "Health centre",
@@ -6434,6 +6526,25 @@
     "unverifiedVisit": "This consultation will be recorded without a verified professional identity.",
     "saveVisit": "Save consultation",
     "clinicalSaved": "Consultation added to the record",
-    "source": "Source"
+    "source": "Source",
+    "filters": {
+      "title": "Advanced medical tracking",
+      "teaser": "Find entries by category, date range or search with Premium. Your history remains available below.",
+      "category": "Category",
+      "all": "All categories",
+      "visit": "Vet visits",
+      "vaccine": "Vaccinations and reminders",
+      "weighing": "Measurements",
+      "health": "Health procedures",
+      "treatment": "Treatments",
+      "breeding": "Breeding",
+      "from": "From",
+      "to": "To",
+      "search": "Search history",
+      "reset": "Reset",
+      "empty": "No entries match the filters.",
+      "premium": "Premium",
+      "upgrade": "View Premium"
+    }
   }
 }

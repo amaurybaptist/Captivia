@@ -169,8 +169,8 @@ describe('HabitatStudio', () => {
     await open();
     fireEvent.click(screen.getByRole('button', { name: 'Modifier le décor' }));
     expect(screen.getByRole('button', { name: 'Annuler' })).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: 'Pierres lisses' }));
-    const tools = screen.getByRole('group', { name: 'Modifier : Pierres lisses' });
+    fireEvent.click(screen.getByRole('button', { name: 'Roche' }));
+    const tools = screen.getByRole('group', { name: 'Modifier : Roche' });
     fireEvent.click(within(tools).getByRole('button', { name: 'Vers la droite' }));
     fireEvent.click(screen.getByRole('button', { name: 'Annuler' }));
     fireEvent.click(screen.getByRole('button', { name: 'Annuler' }));

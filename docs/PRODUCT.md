@@ -21,7 +21,7 @@
 |---|---|---|
 | **Invité** (sans compte, sur l'appareil) | **1** | App utilisable immédiatement ; invitation discrète à créer un compte pour sauvegarder / synchroniser. |
 | **Compte gratuit** | **1** | Sauvegarde et synchronisation multi-appareils. |
-| **Abonnement Premium** (in-app, RevenueCat ; pas de Stripe) | **Plusieurs** | Ajouter plus d'un animal exige un compte **et** l'abonnement. |
+| **Abonnement Premium** (in-app, RevenueCat ; pas de Stripe) | **Illimité** | Plusieurs animaux, page publique et QR, atelier d’habitat personnalisable et projets enregistrés, reproduction, accès vétérinaire temporaire et consultation professionnelle multi-actes. |
 
 Passage invité → compte **sans perte de données** (l'animal et son carnet sont rattachés au nouveau compte).
 
@@ -40,6 +40,7 @@ Ce qui a été écrit appartient à la personne. Quand l'abonnement s'arrête :
 - **tous les animaux restent**, avec leur carnet complet et leurs rappels, y compris ceux au-delà du premier ; seul l'ajout d'un animal est bloqué ;
 - les **projets d'habitat** et le **suivi de reproduction** se lisent, s'exportent et se suppriment ; en créer ou en modifier demande Premium ;
 - la **page permanente** et son QR code ne répondent plus (l'avis de recherche reste gratuit) ;
+- la création d’un nouveau QR vétérinaire temporaire est réservée à Premium ; les QR déjà émis restent utilisables au maximum 30 minutes, révocables à tout moment. Les actes déjà consignés, leur provenance et leurs rappels restent accessibles dans le carnet gratuit ; la saisie manuelle, les visites, les traitements, les vaccins, les mesures et l’impression/export restent ouverts ;
 - un e-mail et la page Abonnement disent ce qui reste, ce qui s'arrête et ce qui revient avec un nouvel abonnement.
 
 Un paiement refusé n'est pas une fin d'abonnement : Premium reste ouvert pendant le délai de grâce du store et jusqu'au bout de la période payée (`docs/PAYMENTS.md`).
@@ -53,6 +54,10 @@ Gratuit pour tout compte, et un avis ne reste jamais en ligne à l'insu de la pe
 - **« Retrouvé »** efface aussitôt la date, le lieu, le message et les coordonnées.
 
 Le lien public ne porte pas de langue : chaque personne lit la page dans la sienne. Règle appliquée par `backend/src/animals/lost-notice.policy.ts` et la maintenance quotidienne.
+
+### Accès vétérinaire (décision du propriétaire, 2026-12-28)
+
+Premium permet d’inviter le vétérinaire pour consigner une consultation multi-actes via un lien privé temporaire, avec vérification professionnelle lorsqu’une identité contrôlée est disponible. Les filtres d’historique médical (catégorie, période, recherche) font également partie du suivi avancé Premium, sans masquer les actes au compte gratuit. L’accès à l’annuaire et aux soins essentiels, la saisie manuelle et l’historique des actes, quelle que soit leur provenance, restent gratuits. Ce dispositif n’est pas un passeport officiel. Aucune statistique avancée ni partage familial nouveau n’est annoncé comme livré.
 
 ### Décision D-16 (validée par le propriétaire le 2026-10-02)
 Aujourd'hui le carnet de santé détaillé (soins, mesures, vaccins) est réservé au Premium dans l'API. Proposition alignée sur la promesse « on y consigne tout » : **le carnet complet est disponible pour l'animal unique de l'invité et du compte gratuit** ; le Premium débloque **plusieurs animaux** (+ éventuels extras : export avancé, partage vétérinaire, stockage photo étendu). Validé.

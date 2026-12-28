@@ -306,7 +306,7 @@ export default function AddAnimalFlow({
             <div className="flex flex-wrap items-center gap-3">
               {photoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL)
-                <img src={photoUrl} alt="" className="size-14 rounded-control border border-line object-cover" />
+                <img src={photoUrl} alt="" className="size-14 rounded-control border border-line bg-sunken object-contain" />
               ) : null}
               <input ref={photoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onPhotoInputChange} />
               <Button variant="secondary" size="sm" onClick={() => void openPhotoPicker()}>
