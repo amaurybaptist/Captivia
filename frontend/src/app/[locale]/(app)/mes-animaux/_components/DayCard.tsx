@@ -96,11 +96,13 @@ export function DayCard({ status, items, animals, species, next, today, timeZone
       <article data-place={placeFor(hero)} className="cv-bleed overflow-hidden rounded-card bg-tint">
         {hero?.photos?.[0] ? (
           <AnimalPhoto
+            animalId={hero.id}
+            editableCover
             src={hero.photos[0]}
             alt={t('today.photoAlt', { name: hero.name })}
             openLabel={t('animals.photo.viewFull', { name: hero.name })}
             unavailableLabel={t('animals.photo.unavailable')}
-            className="aspect-[8/5] sm:aspect-[2/1]"
+            className="aspect-[4/3] sm:aspect-[3/2]"
             fallback={<PlaceScene place={placeFor(hero)} className="size-full" />}
             priority
           />
@@ -181,6 +183,7 @@ export function DayCard({ status, items, animals, species, next, today, timeZone
               >
                 {animal?.photos?.[0] ? (
                   <AnimalPhoto
+                    animalId={animal.id}
                     src={animal.photos[0]}
                     alt={t('today.photoAlt', { name: animal.name })}
                     openLabel={t('animals.photo.viewFull', { name: animal.name })}

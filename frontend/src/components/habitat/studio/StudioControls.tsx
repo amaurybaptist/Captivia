@@ -4,10 +4,11 @@ import { useId, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Badge, Button, Field } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
-import { STUDIO_SPECIES } from '@/lib/habitat/studio/catalog';
+import { getStudioSpecies, STUDIO_SPECIES } from '@/lib/habitat/studio/catalog';
+import { SPECIES_CATEGORIES, SPECIES_SECTIONS, categoryLabelKey, sectionLabelKey, speciesCategory, speciesSection, type CategoryFilter } from '@/lib/habitat/studio/species-categories';
 import { clampDimension, dimensionsFor, fitOf, maxSide } from '@/lib/habitat/studio/sizing';
 import { habitatSpeciesName } from '@/lib/habitat/studio/species';
-import { DIMENSION_MAX, DIMENSION_MIN, HABITAT_LAYOUTS, type Dimensions, type Fit, type HabitatSpecies } from '@/lib/habitat/studio/types';
+import { DIMENSION_MAX, DIMENSION_MIN, type Dimensions, type Fit, type HabitatSpecies } from '@/lib/habitat/studio/types';
 import { SpeciesSearch } from './SpeciesSearch';
 import { formatDimensions } from './format';
 
@@ -140,11 +141,23 @@ export function StudioControls({ species, dimensions, animals, animalId, onSpeci
   const minimum = species.minimum ? dimensionsFor(species.minimum, species) : null;
   const recommended = species.recommended ? dimensionsFor(species.recommended, species) : null;
   const nf = new Intl.NumberFormat(locale);
+  // Un filtre est un outil de navigation, pas une modification du projet.
+  // Une espèce choisie ailleurs (URL, animal, projet sauvegardé) retrouve son type d’habitat.
+  const [filter, setFilter] = useState<{ category: CategoryFilter; forSpecies: string }>({ category: speciesCategory(species), forSpecies: species.id });
+  const category = filter.forSpecies === species.id ? filter.category : speciesCategory(species);
+  const currentOutside = category !== 'all' && speciesCategory(species) !== category;
   const groups = useMemo(() => {
     const collator = new Intl.Collator(locale);
-    const named = STUDIO_SPECIES.map((s) => ({ id: s.id, layout: s.layout, name: habitatSpeciesName(s, locale) })).sort((a, b) => collator.compare(a.name, b.name));
-    return HABITAT_LAYOUTS.map((layout) => ({ layout, options: named.filter((s) => s.layout === layout) })).filter(({ options }) => options.length > 0);
+    const named = STUDIO_SPECIES.map((s) => ({ id: s.id, category: speciesCategory(s), section: speciesSection(s), name: habitatSpeciesName(s, locale) })).sort((a, b) => collator.compare(a.name, b.name));
+    return SPECIES_CATEGORIES.flatMap((family) => SPECIES_SECTIONS[family].map((section) => ({ category: family, section, options: named.filter((s) => s.category === family && s.section === section) }))).filter(({ options }) => options.length > 0);
   }, [locale]);
+  const shown = groups.filter((group) => category === 'all' || group.category === category);
+  const pick = (id: string) => {
+    const next = getStudioSpecies(id);
+    if (!next) return;
+    setFilter({ forSpecies: id, category: category === 'all' ? 'all' : speciesCategory(next) });
+    onSpecies(id);
+  };
   return (
     <div className="grid gap-5">
       {animals.length > 0 ? (
@@ -159,20 +172,43 @@ export function StudioControls({ species, dimensions, animals, animalId, onSpeci
           </select>
         </Field>
       ) : null}
-      <SpeciesSearch onPick={onSpecies} />
-      <Field label={t('species.label')}>
-        <select value={species.id} onChange={(event) => onSpecies(event.target.value)}>
-          {groups.map(({ layout, options }) => (
-            <optgroup key={layout} label={t(`layouts.${layout}`)}>
-              {options.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-      </Field>
+      <div className="grid gap-3">
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="mb-2 p-0 text-ui font-medium text-ink">{t('species.categoryLabel')}</legend>
+          <div className="grid grid-cols-2 gap-2">
+            {(['all', ...SPECIES_CATEGORIES] as const).map((family) => (
+              <Button key={family} size="md" variant="secondary" wrap
+                aria-pressed={category === family}
+                className="min-w-0 px-2 aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:font-semibold"
+                onClick={() => setFilter({ category: family, forSpecies: species.id })}>
+                {t(categoryLabelKey(family))}
+              </Button>
+            ))}
+          </div>
+          <p role="status" className="m-0 mt-2 text-meta text-ink-2">
+            {t('species.available', { count: shown.reduce((count, group) => count + group.options.length, 0) })}
+          </p>
+        </fieldset>
+        <Field label={t('species.label')}>
+          <select value={species.id} onChange={(event) => pick(event.target.value)}>
+            {currentOutside ? (
+              <optgroup label={t('species.current')}>
+                <option value={species.id}>{habitatSpeciesName(species, locale)}</option>
+              </optgroup>
+            ) : null}
+            {shown.map(({ section, options }) => (
+              <optgroup key={section} label={t(sectionLabelKey(section))}>
+                {options.map((s) => (
+                  <option key={s.id} value={s.id}>{s.name}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </Field>
+        {currentOutside ? <p className="m-0 text-meta text-ink-2">{t('species.currentHint')}</p> : null}
+        <SpeciesSearch onPick={pick} />
+        <p className="m-0 text-meta text-ink-2">{t('species.searchAll')}</p>
+      </div>
       {/* Petits écrans : ces trois réglages sont dans la scène, sous « Dimensions ». */}
       <fieldset className="m-0 grid gap-4 border-0 p-0 max-lg:hidden">
         <legend className="mb-1 p-0 text-ui font-medium text-ink-2">{t('dimensions.legend')}</legend>

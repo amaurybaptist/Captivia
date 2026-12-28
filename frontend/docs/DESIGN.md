@@ -127,10 +127,11 @@ couleurs disponibles (§ 4).
 | `--scrim` | `bg-scrim` | encre 55 % | noir 70 % | fond de modale |
 | `--iucn-ex` … `--iucn-ne` | (via `IucnBadge`) | couleurs officielles de la Liste rouge | idem | statut UICN uniquement |
 
-**Clair lumineux** : même palette d'encres et d'états que Naturel, mais papier blanc `#FFFFFF`,
-surface `#F9FBFA`, creux `#EDF2EF`, filets `#DFE6E1` / `#C5D0C8`, bordure de champ `#7D8B82`,
-icônes décoratives `#758178` et texte sur accent/danger blanc. Les teintes par milieu deviennent très
-pâles en Clair (fonds presque blancs), restent identiques à leur version d'origine en Naturel et Sombre.
+**Clair lumineux** : même palette d'encres et d'états que Naturel, mais papier et surfaces blancs `#FFFFFF`,
+creux `#F4F6F5`, filets `#DFE6E1` / `#C5D0C8`, bordure de champ `#7D8B82`,
+icônes décoratives `#758178` et texte sur accent/danger blanc. Les fonds des panneaux par milieu sont blancs ;
+les couleurs restent sur les illustrations, les filets et les accents. Naturel et Sombre conservent leurs teintes d'origine.
+Un choix Clair explicite fixe aussi `color-scheme: only light` pour éviter l'inversion automatique du navigateur.
 
 **Teintes par milieu** — `data-place` (`src/lib/place.ts`, `placeOf(kind)`) pose `--tint`, `--tint-line`
 (qui remplace `--line`) et une `--ink-2` plus soutenue ; s'écrit `bg-tint` :
@@ -1047,3 +1048,7 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   ne captent plus de clic de consultation. En édition, la sélection sert uniquement aux outils du
   décor ; même si les repères sont réaffichés, aucune fiche explicative ne recouvre la scène.
   Les explications restent dans la liste de matériel et dans la consultation avec repères.
+
+### Photos personnelles des animaux
+
+La couverture de la carte et de la fiche est grande et remplit le cadre. Le bouton « Ajuster » ouvre un éditeur accessible au glissement et au clavier : position horizontale/verticale, zoom borné et mode photo entière. Le cadrage (et non la photo) est conservé sur cet appareil par animal et référence d’image ; la visionneuse au toucher conserve toujours le fichier intégral.

@@ -59,7 +59,11 @@ const GROUPS: [string, { entries: string[]; except?: string[]; names: string[] }
   ['application', { entries: ['(app)'], except: Object.keys(scopes.APP_SECTION_MESSAGES).map((section) => `(app)/${section}`), names: [...FRAME, ...scopes.appMessageNames(FR)] }],
   ...Object.entries(scopes.APP_SECTION_MESSAGES).map(([section, own]): (typeof GROUPS)[number] => [
     `application, ${section}`,
-    { entries: [`(app)/${section}`], names: [...FRAME, ...scopes.appMessageNames(FR), ...own] },
+    {
+      entries: [`(app)/${section}`],
+      except: Object.keys(scopes.APP_SECTION_MESSAGES).filter((child) => child.startsWith(section + '/')).map((child) => `(app)/${child}`),
+      names: [...FRAME, ...scopes.appMessageNames(FR), ...Object.entries(scopes.APP_SECTION_MESSAGES).filter(([parent]) => section.startsWith(parent + '/')).flatMap(([, inherited]) => inherited), ...own],
+    },
   ]),
 ];
 

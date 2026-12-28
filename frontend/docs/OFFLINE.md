@@ -69,7 +69,9 @@ voix haute les écritures et demande au service worker de garder la page ouverte
    d'e-mail, flux internes de Next (RSC), réponses de l'API.
 
 Les photos des animaux sont dans les réponses de l'API : elles se relisent avec elles. Les photos d'espèces
-viennent d'autres sites : sans réseau, la silhouette les remplace.
+viennent d'autres sites : sans réseau, la silhouette les remplace. Le cadrage de couverture des photos
+personnelles est un réglage local par animal (position, zoom, mode et empreinte de la référence
+d’image) ; il ne modifie pas le fichier, n’est pas synchronisé et est effacé à la déconnexion.
 
 ## 4. Versions du service worker
 

@@ -526,6 +526,12 @@
      "symptoms": "Fièvre, abattement, perte d’appétit, nez qui coule, éternuements.",
      "prevention": "Si vous avez la grippe, laissez quelqu’un d’autre s’en occuper.",
      "whenToConsult": "S’il ne mange plus ou respire mal."
+    },
+    {
+     "name": "Hyperœstrogénisme de la furette (chaleurs persistantes)",
+     "symptoms": "Chez une femelle non stérilisée qui n’ovule pas, les chaleurs peuvent se prolonger. L’excès d’œstrogènes peut inhiber la moelle osseuse et provoquer une anémie grave, des hémorragies et des infections, parfois mortelles. Signes : vulve gonflée, perte de poils, fatigue, gencives pâles, saignements.",
+     "prevention": "Organiser avec un vétérinaire NAC la prévention des chaleurs avant la maturité sexuelle : implant hormonal (notamment à base de desloréline) ou stérilisation chirurgicale selon la situation. Le choix dépend de l’animal et des risques surrénaliens ; ne pas attendre des symptômes.",
+     "whenToConsult": "Si les chaleurs persistent, contacter rapidement un vétérinaire NAC, sans attendre. Gencives pâles, grande faiblesse, respiration rapide ou saignements : urgence vétérinaire immédiate."
     }
    ],
    "sources": [
@@ -548,6 +554,31 @@
      "type": "vet",
      "url": "https://www.merckvetmanual.com/all-other-pets/ferrets/providing-a-home-for-a-ferret",
      "title": "Providing a Home for a Ferret — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.msdvetmanual.com/exotic-and-laboratory-animals/ferrets/management-of-ferrets",
+     "title": "Management of Ferrets — MSD Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/ferrets-as-pets",
+     "title": "Ferrets as pets — PDSA"
+    },
+    {
+     "type": "pubmed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23117991/",
+     "title": "Oestrus suppression in female ferrets — PMID 23117991"
+    },
+    {
+     "type": "pubmed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/7196908/",
+     "title": "Aplastic anemia associated with estrus in pet ferrets — PMID 7196908"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/veterinary-care/primary/know-your-pet/reproductive-diseases-in-ferrets",
+     "title": "Reproductive Diseases in Ferrets — VCA Animal Hospitals"
     }
    ]
   }

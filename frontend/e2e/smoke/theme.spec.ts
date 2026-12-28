@@ -28,14 +28,16 @@ test.describe('Choix du thème', () => {
     })).toBe(true);
   });
 
-  test('l’accueil invité garde les teintes d’origine en naturel et devient lumineux en clair', async ({ page }) => {
+  test('l’accueil invité garde les teintes d’origine en naturel et devient blanc en clair', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
     await page.goto('/mes-animaux');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const area = page.locator('[data-place="cat"]').first();
     const tint = () => area.evaluate((node) => getComputedStyle(node).getPropertyValue('--tint').trim());
     const button = page.getByRole('button', { name: /^Thème :/ }).locator('visible=true').first();
-    await expect.poll(tint).toBe('#f9f7fb');
+    await expect.poll(tint).toMatch(/^#(?:fff|ffffff)$/i);
+    await expect(area).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await button.click();
     await expect.poll(tint).toBe('#e8e2ee');
     await button.click();
@@ -50,6 +52,8 @@ test.describe('Choix du thème', () => {
 
     await page.getByRole('button', { name: 'Clair', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toMatch(/^(only light|light only)$/);
     await expect.poll(() => page.evaluate(() => localStorage.getItem('captivia.theme'))).toBe('light');
 
     await page.getByRole('button', { name: 'Naturel', exact: true }).click();

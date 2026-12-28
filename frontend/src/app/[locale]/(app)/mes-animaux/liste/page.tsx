@@ -236,6 +236,7 @@ export default function AnimalsListPage() {
               return (
                 <li key={animal.id} className="grid bg-surface lg:last:odd:col-span-2">
                   <AnimalRow
+                    animalId={animal.id}
                     name={animal.name}
                     latin={latinName(sheet, animal.speciesName)}
                     detail={[sex, age ? formatAge(age, locale) : null].filter(Boolean).join(' · ') || undefined}
@@ -265,7 +266,7 @@ export default function AnimalsListPage() {
                     name={animal.name}
                     latin={latinName(sheet, animal.speciesName) ?? undefined}
                     kind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)}
-                    personalPhoto={animal.photos?.[0] ? <AnimalPhoto src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)} className="aspect-[4/3]" /> : undefined}
+                    personalPhoto={animal.photos?.[0] ? <AnimalPhoto animalId={animal.id} editableCover src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} openLabel={t('animals.photo.viewFull', { name: animal.name })} unavailableLabel={t('animals.photo.unavailable')} fallbackKind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)} className="aspect-square sm:aspect-[4/3]" /> : undefined}
                     href={animalDetailPath(animal.id)}
                     linkAs={Link}
                     headingLevel={2}

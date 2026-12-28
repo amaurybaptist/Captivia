@@ -1423,7 +1423,28 @@
     "themeNatural": "Natur",
     "themeToggle": "Darstellung: {current}. Wechseln zu {next}"
   },
+  "photoCover": {
+    "coverAction": "Bildausschnitt anpassen: {name}",
+    "coverButton": "Anpassen",
+    "coverTitle": "Foto anpassen",
+    "coverHint": "Ziehen Sie das Foto in den gewünschten Bildausschnitt oder nutzen Sie die Einstellungen unten. Das vollständige Originalfoto bleibt verfügbar.",
+    "coverFill": "Rahmen füllen",
+    "coverFull": "Ganzes Foto",
+    "coverHorizontal": "Horizontale Position",
+    "coverVertical": "Vertikale Position",
+    "coverZoom": "Zoom",
+    "coverZoomValue": "{value} %",
+    "coverReset": "Neu zentrieren",
+    "coverLocal": "Der Bildausschnitt wird auf diesem Gerät gespeichert.",
+    "coverSaveError": "Der Bildausschnitt konnte nicht gespeichert werden. Versuchen Sie es erneut."
+  },
   "species": {
+    "ferretPrevention": {
+      "title": "Fähen: Hyperöstrogenismus vorbeugen",
+      "body": "Anhaltende Ranz bei einer unkastrierten Fähe kann lebensbedrohliche Blutarmut verursachen. Vor der ersten Ranz mit einer auf Heimtiere spezialisierten Tierarztpraxis ein geeignetes Hormonimplantat oder eine chirurgische Kastration besprechen.",
+      "urgent": "Anhaltende Ranz: zeitnah tierärztlich abklären. Blasses Zahnfleisch, starke Schwäche oder Blutungen: tierärztlicher Notfall.",
+      "source": "Tierärztliche Quelle: MSD Manual"
+    },
     "allowed": "Erlaubt",
     "careAdvice": "Pflegehinweise",
     "citesStatus": "CITES-Status",
@@ -4036,6 +4057,23 @@
       "unknownSpecies": "Die Art dieses Tieres gibt es im Habitatplaner noch nicht. Wählen Sie eine ähnliche Art aus der Liste oder lesen Sie das Artenporträt."
     },
     "species": {
+      "categoryLabel": "Haltungsform",
+      "categories": {
+        "all": "Alle Haltungsformen",
+        "other": "Weitere Haltungsformen"
+      },
+      "sections": {
+        "groundDry": "Bodenterrarium · trocken",
+        "groundHumid": "Bodenterrarium · feucht",
+        "arboreal": "Baumterrarium",
+        "burrowing": "Terrarium mit tiefem Bodengrund",
+        "cageBurrowing": "Käfig mit tiefem Bodengrund",
+        "paludarium": "Paludarium / Aquaterrarium"
+      },
+      "available": "{count, plural, one {# Art} other {# Arten}}",
+      "current": "Aktuell angezeigte Art",
+      "currentHint": "Der Filter ändert das Habitat nicht.",
+      "searchAll": "Alle Habitate durchsuchen.",
       "label": "Art",
       "search": "Art suchen",
       "suggestions": "Vorgeschlagene Arten",

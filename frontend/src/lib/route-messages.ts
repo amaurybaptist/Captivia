@@ -51,6 +51,7 @@ export const APP_SECTION_MESSAGES: Record<string, string[]> = {
   jeu: ['dangerGame', 'dangers', 'habitatGame', 'habitatStudio', 'whoAmI'],
   magasin: ['store'],
   veterinaires: ['vetDirectory'],
+  'mes-animaux': ['photoCover'],
   'mes-animaux/[id]': ['healthSpace', 'vaccinationVisit', 'dangers.link', 'guides.open', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
   parametres: ['vaccinationVisit', 'auth', 'emailChange', 'grade', 'subscription', 'settings'],
   species: ['dangers', 'guides', 'habitatStudio.checklist', 'habitatStudio.items', 'habitatStudio.units', 'species', 'store.buy'],
