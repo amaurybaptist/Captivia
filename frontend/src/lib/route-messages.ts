@@ -13,7 +13,7 @@ import type { AbstractIntlMessages } from 'next-intl';
 /** Cadre du site (en-tête, session, pied), erreurs et page 404 : présents partout. */
 export const FRAME_MESSAGES = [
   // `attribution.publicDomain` : crédit des photos.
-  'attribution.publicDomain', 'common', 'emailVerification', 'errors', 'footer', 'home', 'learnNav', 'nav', 'offline.pageText', 'offline.pageTitle', 'settings.themeTitle', 'settings.themeDescription', 'settings.themeSystem', 'settings.themeLight', 'settings.themeDark',
+  'attribution.publicDomain', 'common', 'emailVerification', 'errors', 'footer', 'home', 'learnNav', 'nav', 'offline.pageText', 'offline.pageTitle', 'settings.themeTitle', 'settings.themeDescription', 'settings.themeSystem', 'settings.themeLight', 'settings.themeNatural', 'settings.themeDark', 'settings.themeToggle',
   // Bandeau du compte : conditions mises à jour et mots laissés par l'écran précédent (`lib/flash.ts`).
   'terms', 'account.deletedNotice', 'account.deletedNoticeGuest', 'account.languageNotSaved', 'account.languageSaved', 'account.switchedElsewhere',
   'animals.remove.done', 'guest.claimed', 'guest.parkedNotice', 'guest.parkedNoticeNamed',

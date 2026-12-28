@@ -16,7 +16,7 @@ export interface AnimalCardProps {
   name: string;
   /** Binôme latin de l'espèce. */
   latin?: string;
-  /** Photo de l'animal : crédit requis, sauf pour la photo de l'utilisateur (`userPhoto`). */
+  /** Photo éditoriale de l'animal : crédit requis. */
   photo?:
     | {
         src: string;
@@ -27,8 +27,9 @@ export interface AnimalCardProps {
         sources?: FigureSource[];
         sizes?: string;
         creditPlacement?: 'caption' | 'overlay' | 'external';
-      }
-    | { src: string; alt: string; userPhoto: true };
+      };
+  /** Vignette interactive d’une photo personnelle, fournie uniquement par les pages du carnet. */
+  personalPhoto?: ReactNode;
   /** Classe animale : décide du décor et de la teinte. */
   kind?: SilhouetteKind;
   /** Pastilles d'état (`TaskPill`, `Badge`, `PremiumBadge`). */
@@ -64,6 +65,7 @@ export default function AnimalCard({
   name,
   latin,
   photo,
+  personalPhoto,
   kind = 'other',
   status,
   facts,
@@ -77,10 +79,7 @@ export default function AnimalCard({
   className,
 }: AnimalCardProps) {
   const place = placeOf(kind);
-  const media = photo ? (
-    'userPhoto' in photo ? (
-      <Figure src={photo.src} alt={photo.alt} userPhoto ratio={ratio} fallbackKind={kind} sizes={sizes} />
-    ) : (
+  const media = personalPhoto ?? (photo ? (
       <Figure
         src={photo.src}
         alt={photo.alt}
@@ -92,10 +91,9 @@ export default function AnimalCard({
         ratio={ratio}
         fallbackKind={kind}
       />
-    )
   ) : (
     <PlaceScene place={place} className={ratio === '16/9' ? 'aspect-video' : 'aspect-[4/3]'} sizes={sizes} />
-  );
+  ));
 
   return (
     <MediaCard

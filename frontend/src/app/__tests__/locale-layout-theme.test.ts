@@ -42,7 +42,7 @@ describe('LocaleLayout theme bootstrap', () => {
     const attribute = (name: string) => attributes.find((property): property is ts.JsxAttribute =>
       ts.isJsxAttribute(property) && property.name.getText(sourceFile) === name,
     );
-    expect(attribute('src')?.initializer?.getText(sourceFile)).toBe('"/theme-init.js"');
+    expect(attribute('src')?.initializer?.getText(sourceFile)).toBe('"/theme-init.js?v=2"');
     // Bloquant : ni différé, ni asynchrone, ni confié à la file d'attente de Next.
     expect(attribute('async')?.initializer?.getText(sourceFile)).toBe('{false}');
     expect(attribute('defer')).toBeUndefined();

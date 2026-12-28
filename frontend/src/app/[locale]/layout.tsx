@@ -53,7 +53,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
   // Papier clair et sombre ; `theme-init.js` les aligne ensuite sur le thème choisi dans l'app.
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f3ec' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
     { media: '(prefers-color-scheme: dark)', color: '#121714' },
   ],
   viewportFit: 'cover',
@@ -84,7 +84,7 @@ export default async function LocaleLayout({
       <body className={bodyClasses}>
         {/* Balise directe, premier élément du body : le thème est posé avant tout affichage. `beforeInteractive` attend
             le code de Next et laissait voir la page en clair. Le head reste implicite, pour l'hydratation Netlify. */}
-        <script src="/theme-init.js" async={false} />
+        <script src="/theme-init.js?v=2" async={false} />
         <Script src="/app-launch.js" strategy="beforeInteractive" />
         <IntlProvider locale={locale}>
           <AuthProvider>

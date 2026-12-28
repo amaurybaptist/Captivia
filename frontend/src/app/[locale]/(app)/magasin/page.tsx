@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { LocalPetShops } from '@/components/petshops/LocalPetShops';
 import { Badge, Card, ExternalLink, Field, SectionHeader, buttonClasses } from '@/components/ui';
 import { countryName } from '@/lib/country';
 import { useHomeCountry } from '@/lib/home-country';
@@ -49,76 +50,81 @@ export default function MagasinPage() {
     <div className="cv-container grid gap-6 py-6 sm:py-8">
       <SectionHeader title={t('pageTitle')} description={t('lead')} />
 
-      <div className="grid items-start gap-4 min-[400px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">
-        <Field label={t('country')} id="shop-country">
-          <select value={country} onChange={(event) => chooseHome(event.target.value)}>
-            {SHOP_COUNTRIES.map((code) => (
-              <option key={code} value={code}>
-                {countryName(code, locale)}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label={t('aisle')} id="shop-aisle">
-          <select value={aisle ?? ''} onChange={(event) => setChosenAisle(event.target.value)}>
-            <option value="">{t('allAisles')}</option>
-            {AISLES.map((code) => (
-              <option key={code} value={code}>
-                {t(`aisles.${code}`)}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field
-          label={t('article')}
-          id="shop-article"
-          hint={t('articleHint', { example: searchWords(EXAMPLE[aisle ?? 'terrarium'], shopLanguage(country)) })}
-          className="min-[400px]:col-span-2 lg:col-span-1"
-        >
-          <input type="search" enterKeyHint="done" autoComplete="off" maxLength={80} value={article} onChange={(event) => setArticle(event.target.value)} />
-        </Field>
-      </div>
+      <LocalPetShops />
+      <section aria-labelledby="online-shops-title" className="grid gap-6">
+        <h2 id="online-shops-title" className="m-0 font-display text-h3 text-ink">{t('nearby.onlineStores')}</h2>
 
-      <p role="status" className="m-0 text-ui text-ink-2">
-        {t('count', { count: shops.length })}
-      </p>
+        <div className="grid items-start gap-4 min-[400px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">
+          <Field label={t('country')} id="shop-country">
+            <select value={country} onChange={(event) => chooseHome(event.target.value)}>
+              {SHOP_COUNTRIES.map((code) => (
+                <option key={code} value={code}>
+                  {countryName(code, locale)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={t('aisle')} id="shop-aisle">
+            <select value={aisle ?? ''} onChange={(event) => setChosenAisle(event.target.value)}>
+              <option value="">{t('allAisles')}</option>
+              {AISLES.map((code) => (
+                <option key={code} value={code}>
+                  {t(`aisles.${code}`)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field
+            label={t('article')}
+            id="shop-article"
+            hint={t('articleHint', { example: searchWords(EXAMPLE[aisle ?? 'terrarium'], shopLanguage(country)) })}
+            className="min-[400px]:col-span-2 lg:col-span-1"
+          >
+            <input type="search" enterKeyHint="done" autoComplete="off" maxLength={80} value={article} onChange={(event) => setArticle(event.target.value)} />
+          </Field>
+        </div>
 
-      <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-        {shops.map((shop) => {
-          const partner = isAffiliated(country, shop);
-          const searching = Boolean(article.trim() && shop.search);
-          return (
-            <Card as="li" key={shop.id} className="flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="m-0 font-display text-h4 font-semibold text-ink">{shop.name}</h2>
-                {partner ? <Badge>{t('affiliateLink')}</Badge> : null}
-              </div>
-              <p className="m-0 flex-1 text-ui text-ink-2">{shop.aisles.map((code) => t(`aisles.${code}`)).join(' · ')}</p>
-              <ExternalLink
-                href={affiliateHref(country, shop, shopHref(shop, article))}
-                rel={partner ? 'sponsored' : undefined}
-                shareOrigin={partner}
-                className={buttonClasses({ variant: 'secondary', className: 'self-start' })}
-              >
-                {t(searching ? 'searchStore' : 'visitStore')}
-                <span className="sr-only">
-                  {' '}
-                  {shop.name} {tPlans('newTab')}
-                </span>
-              </ExternalLink>
-            </Card>
-          );
-        })}
-      </ul>
+        <p role="status" className="m-0 text-ui text-ink-2">
+          {t('count', { count: shops.length })}
+        </p>
 
-      <aside className="grid max-w-[68ch] gap-2 border-t border-line pt-4 text-meta text-ink-2">
-        {affiliated.length > 0 ? <p className="m-0">{t('disclaimer')}</p> : null}
-        {affiliated.some((shop) => shop.id === 'amazon') ? <p className="m-0">{t('buy.amazonStatement')}</p> : null}
-        <p className="m-0">{t('advice')}</p>
-        <Link href="/transparency" className="inline-flex min-h-6 items-center justify-self-start text-accent-text underline underline-offset-2 pointer-coarse:min-h-11">
-          {tFooter('transparency')}
-        </Link>
-      </aside>
+        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {shops.map((shop) => {
+            const partner = isAffiliated(country, shop);
+            const searching = Boolean(article.trim() && shop.search);
+            return (
+              <Card as="li" key={shop.id} className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="m-0 font-display text-h4 font-semibold text-ink">{shop.name}</h3>
+                  {partner ? <Badge>{t('affiliateLink')}</Badge> : null}
+                </div>
+                <p className="m-0 flex-1 text-ui text-ink-2">{shop.aisles.map((code) => t(`aisles.${code}`)).join(' · ')}</p>
+                <ExternalLink
+                  href={affiliateHref(country, shop, shopHref(shop, article))}
+                  rel={partner ? 'sponsored' : undefined}
+                  shareOrigin={partner}
+                  className={buttonClasses({ variant: 'secondary', className: 'self-start' })}
+                >
+                  {t(searching ? 'searchStore' : 'visitStore')}
+                  <span className="sr-only">
+                    {' '}
+                    {shop.name} {tPlans('newTab')}
+                  </span>
+                </ExternalLink>
+              </Card>
+            );
+          })}
+        </ul>
+
+        <aside className="grid max-w-[68ch] gap-2 border-t border-line pt-4 text-meta text-ink-2">
+          {affiliated.length > 0 ? <p className="m-0">{t('disclaimer')}</p> : null}
+          {affiliated.some((shop) => shop.id === 'amazon') ? <p className="m-0">{t('buy.amazonStatement')}</p> : null}
+          <p className="m-0">{t('advice')}</p>
+          <Link href="/transparency" className="inline-flex min-h-6 items-center justify-self-start text-accent-text underline underline-offset-2 pointer-coarse:min-h-11">
+            {tFooter('transparency')}
+          </Link>
+        </aside>
+      </section>
     </div>
   );
 }

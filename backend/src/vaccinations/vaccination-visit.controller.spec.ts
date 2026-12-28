@@ -1,9 +1,51 @@
-import { ForbiddenException, NotFoundException } from '@nestjs/common';
+import {
+  ExecutionContext,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
 import { AnimalsService } from '../animals/animals.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { MailService } from '../mail/mail.service';
 import type { VaccineLabelService } from './vaccine-label.service';
-import { VaccinationVisitGuestController } from './vaccination-visit.controller';
+import {
+  VaccinationVisitController,
+  VaccinationVisitGuestController,
+} from './vaccination-visit.controller';
+import { GUARDS_METADATA } from '@nestjs/common/constants';
+import { PremiumGuard } from '../common/guards/premium.guard';
+
+describe('QR vétérinaire Premium', () => {
+  const guards = (handler: object): unknown[] =>
+    (Reflect.getMetadata(GUARDS_METADATA, handler) as unknown[] | undefined) ??
+    [];
+  const method = (prototype: object, key: string): object =>
+    Object.getOwnPropertyDescriptor(prototype, key)?.value as object;
+  it('protège seulement l’émission, jamais la révocation ou la lecture d’un QR actif', () => {
+    expect(
+      guards(method(VaccinationVisitController.prototype, 'create')),
+    ).toContain(PremiumGuard);
+    expect(
+      guards(method(VaccinationVisitController.prototype, 'revoke')),
+    ).not.toContain(PremiumGuard);
+    expect(
+      guards(method(VaccinationVisitController.prototype, 'label')),
+    ).not.toContain(PremiumGuard);
+    expect(guards(VaccinationVisitController)).not.toContain(PremiumGuard);
+    expect(guards(VaccinationVisitGuestController)).not.toContain(PremiumGuard);
+    expect(
+      guards(method(VaccinationVisitGuestController.prototype, 'submit')),
+    ).not.toContain(PremiumGuard);
+  });
+  it('refuse le compte gratuit et accepte un droit Premium effectif', () => {
+    const context = (isPremium: boolean) =>
+      ({
+        switchToHttp: () => ({ getRequest: () => ({ user: { isPremium } }) }),
+      }) as unknown as ExecutionContext;
+    const guard = new PremiumGuard();
+    expect(() => guard.canActivate(context(false))).toThrow(ForbiddenException);
+    expect(guard.canActivate(context(true))).toBe(true);
+  });
+});
 
 describe('vaccination visit link', () => {
   const token = 'a'.repeat(64);

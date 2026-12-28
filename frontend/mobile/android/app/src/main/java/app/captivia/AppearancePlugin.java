@@ -12,8 +12,10 @@ public class AppearancePlugin extends Plugin {
     @PluginMethod
     public void apply(PluginCall call) {
         boolean dark = Boolean.TRUE.equals(call.getBoolean("dark", false));
+        String theme = call.getString("theme", dark ? "dark" : "light");
+        final String palette = "natural".equals(theme) ? "natural" : "dark".equals(theme) ? "dark" : "light";
         getActivity().runOnUiThread(() -> {
-            ((MainActivity) getActivity()).applyAppearance(dark);
+            ((MainActivity) getActivity()).applyAppearance(palette);
             call.resolve();
         });
     }

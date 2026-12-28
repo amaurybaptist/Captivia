@@ -29,11 +29,14 @@ describe('theme preference', () => {
     expect(localStorage.getItem('captivia.theme')).toBeNull();
   });
 
-  it('persists explicit light and dark choices', async () => {
+  it('persists all three explicit theme choices', async () => {
     mockColorScheme(false);
     render(<ThemePreference />);
     await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'light'));
 
+    fireEvent.click(screen.getByRole('button', { name: 'settings.themeNatural' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'natural');
+    expect(localStorage.getItem('captivia.theme')).toBe('natural');
     fireEvent.click(screen.getByRole('button', { name: 'settings.themeDark' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
     expect(localStorage.getItem('captivia.theme')).toBe('dark');
@@ -45,22 +48,24 @@ describe('theme preference', () => {
   it('the compact header toggle switches and persists the effective theme', async () => {
     mockColorScheme(false);
     render(<ThemeToggle />);
-    const toggle = screen.getByRole('button', { name: 'settings.themeTitle' });
+    const toggle = screen.getByRole('button', { name: 'settings.themeToggle' });
     await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'light'));
-    fireEvent.click(toggle);
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
-    expect(localStorage.getItem('captivia.theme')).toBe('dark');
-    await waitFor(() => expect(toggle).toHaveAttribute('aria-pressed', 'true'));
+    for (const theme of ['natural', 'dark', 'light']) {
+      fireEvent.click(toggle);
+      expect(document.documentElement).toHaveAttribute('data-theme', theme);
+      expect(localStorage.getItem('captivia.theme')).toBe(theme);
+    }
+    expect(toggle).not.toHaveAttribute('aria-pressed');
   });
 
   it('updates the current theme when another tab changes the saved preference', async () => {
     mockColorScheme(false);
     render(<ThemePreference />);
     await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'light'));
-    localStorage.setItem('captivia.theme', 'dark');
-    fireEvent(window, new StorageEvent('storage', { key: 'captivia.theme', newValue: 'dark' }));
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
-    expect(screen.getByRole('button', { name: 'settings.themeDark' })).toHaveAttribute('aria-pressed', 'true');
+    localStorage.setItem('captivia.theme', 'natural');
+    fireEvent(window, new StorageEvent('storage', { key: 'captivia.theme', newValue: 'natural' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'natural');
+    expect(screen.getByRole('button', { name: 'settings.themeNatural' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('the external prepaint bootstrap honors storage or the system before hydration', () => {
@@ -68,8 +73,20 @@ describe('theme preference', () => {
     const source = readFileSync(path.join(process.cwd(), 'public/theme-init.js'), 'utf8');
     window.eval(source);
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
-    localStorage.setItem('captivia.theme', 'light');
-    window.eval(source);
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+    for (const theme of ['natural', 'light', 'dark']) {
+      localStorage.setItem('captivia.theme', theme);
+      window.eval(source);
+      expect(document.documentElement).toHaveAttribute('data-theme', theme);
+    }
   });
+});
+
+it('the two header controls and settings share the same preference', async () => {
+  mockColorScheme(false);
+  render(<><ThemeToggle /><ThemeToggle /><ThemePreference /></>);
+  await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'light'));
+  fireEvent.click(screen.getAllByRole('button', { name: 'settings.themeToggle' })[0]);
+  expect(screen.getByRole('button', { name: 'settings.themeNatural' })).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(screen.getAllByRole('button', { name: 'settings.themeToggle' })[1]);
+  expect(screen.getByRole('button', { name: 'settings.themeDark' })).toHaveAttribute('aria-pressed', 'true');
 });

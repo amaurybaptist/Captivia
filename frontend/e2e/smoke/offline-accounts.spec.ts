@@ -217,7 +217,8 @@ async function logoutDuringSlowRead(page: Page, isMobile: boolean) {
   // Navigation interne : la requête de la page quittée continue dans le même document.
   await page.getByRole('link', { name: /^Aujourd.hui$/ }).locator('visible=true').first().click();
   await slow.arrived;
-  await page.getByRole('link', { name: 'Compte', exact: true }).locator('visible=true').first().click();
+  await page.getByRole('button', { name: 'Ouvrir le menu' }).locator('visible=true').first().click();
+  await page.getByRole('dialog').getByRole('link', { name: 'Compte', exact: true }).click();
   await pressLogout(page, isMobile);
   return slow;
 }

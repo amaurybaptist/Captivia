@@ -294,7 +294,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
               </Button>
             ) : null}
           </div>
-          {token && !user?.isGuest && !animal.archivedAt ? <OwnerVisit animalId={animal.id} token={token} /> : null}
+          {token && !user?.isGuest && !animal.archivedAt ? <OwnerVisit key={animal.id} animalId={animal.id} token={token} premium={user?.isPremium === true} /> : null}
           <p className="m-0 max-w-prose text-ui text-ink-2">{t(native ? 'carnetPrint.shareHint' : 'carnetPrint.printHint')}</p>
           {shareError && (
             <p className="m-0 text-ui font-medium text-danger" role="alert">

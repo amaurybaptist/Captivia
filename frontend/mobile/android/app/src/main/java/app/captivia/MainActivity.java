@@ -29,10 +29,12 @@ public class MainActivity extends BridgeActivity {
     /** L'écran de lancement s'efface au premier affichage de l'app, au plus tard après ce délai. */
     private static final long SPLASH_MAX_MS = 3_000;
 
-    private static final int PAPER_LIGHT = Color.parseColor("#F6F3EC");
+    private static final int PAPER_LIGHT = Color.parseColor("#FFFFFF");
+    private static final int PAPER_NATURAL = Color.parseColor("#F6F3EC");
     private static final int PAPER_DARK = Color.parseColor("#121714");
     private static final String PREFERENCES = "appearance";
     private static final String DARK = "dark";
+    private static final String THEME = "theme";
 
     private boolean ready = false;
 
@@ -44,18 +46,19 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AppearancePlugin.class);
         super.onCreate(savedInstanceState);
         if (getBridge() == null) return;
-        paint(lastKnownDark());
+        paint(lastKnownTheme());
         ViewCompat.setOnApplyWindowInsetsListener(container(), MainActivity::fitToBarsAndKeyboard);
     }
 
     /** Thème choisi dans l'app : fond, barres du système, et premier fond du prochain lancement. */
-    void applyAppearance(boolean dark) {
+    void applyAppearance(String theme) {
         ready = true;
-        preferences().edit().putBoolean(DARK, dark).apply();
-        paint(dark);
+        preferences().edit().putBoolean(DARK, "dark".equals(theme)).putString(THEME, theme).apply();
+        paint(theme);
     }
 
-    private void paint(boolean dark) {
+    private void paint(String theme) {
+        boolean dark = "dark".equals(theme);
         SystemBarStyle status = dark
             ? SystemBarStyle.dark(Color.TRANSPARENT)
             : SystemBarStyle.light(Color.TRANSPARENT, PAPER_DARK);
@@ -63,7 +66,7 @@ public class MainActivity extends BridgeActivity {
             ? SystemBarStyle.dark(Color.TRANSPARENT)
             : SystemBarStyle.light(Color.TRANSPARENT, PAPER_DARK);
         EdgeToEdge.enable(this, status, navigation);
-        int paper = dark ? PAPER_DARK : PAPER_LIGHT;
+        int paper = dark ? PAPER_DARK : "natural".equals(theme) ? PAPER_NATURAL : PAPER_LIGHT;
         container().setBackgroundColor(paper);
         getBridge().getWebView().setBackgroundColor(paper);
     }
@@ -76,9 +79,11 @@ public class MainActivity extends BridgeActivity {
         return getSharedPreferences(PREFERENCES, MODE_PRIVATE);
     }
 
-    private boolean lastKnownDark() {
+    private String lastKnownTheme() {
+        String saved = preferences().getString(THEME, null);
+        if ("light".equals(saved) || "natural".equals(saved) || "dark".equals(saved)) return saved;
         int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        return preferences().getBoolean(DARK, night == Configuration.UI_MODE_NIGHT_YES);
+        return preferences().getBoolean(DARK, night == Configuration.UI_MODE_NIGHT_YES) ? "dark" : "light";
     }
 
     /**

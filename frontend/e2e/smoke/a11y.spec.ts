@@ -180,6 +180,24 @@ test.describe('Accessibilité (axe-core)', () => {
     }
   });
 
+  test.describe('thème naturel forcé', () => {
+    test.use({ colorScheme: 'dark' });
+
+    for (const path of ['/', '/especes', '/parametres', '/mes-animaux', '/agenda']) {
+      test(`${path} (naturel choisi) : aucune violation sérieuse`, async ({ page, api }) => {
+        await page.addInitScript(() => localStorage.setItem('captivia.theme', 'natural'));
+        if (['/parametres', '/mes-animaux', '/agenda'].includes(path)) {
+          await signIn(page);
+          api.animals = [fixture<MockAnimal>('animal')];
+        }
+        await page.goto(path);
+        await waitForContent(page);
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'natural');
+        await expectNoSeriousViolations(page, `${path} (naturel choisi)`);
+      });
+    }
+  });
+
   test.describe('thème sombre forcé', () => {
     test.use({ colorScheme: 'light' });
 

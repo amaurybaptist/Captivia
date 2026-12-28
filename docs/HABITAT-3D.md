@@ -16,6 +16,16 @@ Pourquoi : dimensionner correctement une cuve est une question de bien-être, el
 apporte le confort de composer et de garder ses projets. Le droit Premium vient de l'API (`PremiumGuard`),
 jamais du navigateur. Un abonnement terminé ne supprime aucun projet.
 
+La commande de personnalisation est près des autres commandes de la scène. Un membre Premium
+peut partir du modèle ou retirer les décors non verrouillés pour composer sa disposition, sélectionner
+un élément en 3D ou dans la liste, le placer sur les trois axes, le tourner ou redimensionner,
+puis sauvegarder explicitement. Les modèles et les équipements verrouillés restent présents dans
+le modèle d'origine. Les décors ajoutés utilisent les types de géométrie déjà acceptés par la
+validation du projet version 3 ; aucun nouvel abonnement ni schéma de stockage.
+Les oiseaux et reptiles ont également des mouvements visuels légers, interrompus à la pause
+ou en mouvement réduit. Ces animations ne constituent pas une simulation de comportement animal.
+
+
 ## D'où viennent les chiffres
 
 L'atelier réunit deux jeux de données :

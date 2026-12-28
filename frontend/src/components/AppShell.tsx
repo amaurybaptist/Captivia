@@ -27,8 +27,6 @@ export interface AppDestination {
    * Sans session, rien n'est sondé : le lien mène à la page, qui dit elle-même si le volet est ouvert.
    */
   feature?: 'community';
-  /** Destination du rail et de la barre haute mobile, hors des cinq onglets du bas. */
-  topbar?: boolean;
   /** Destination du rail et du menu permanent, hors de la barre mobile limitée à cinq onglets. */
   railOnly?: boolean;
 }
@@ -36,7 +34,7 @@ export interface AppDestination {
 /**
  * Destinations de l'app. Le rail les montre toutes ; sur mobile, cinq onglets gardent leur place :
  * Aujourd'hui, Agenda, Espèces, Magasin et Communauté (annoncée « Bientôt » tant qu'elle est fermée).
- * Compte reste accessible par la barre haute, près du thème, du menu et de la recherche.
+ * Compte reste accessible dans le menu permanent et dans le rail sur ordinateur.
  * « Aujourd'hui » est la page d'arrivée ; l'abonnement et les notifications vivent sous « Compte »,
  * et tout ce qui se consulte sans animal (fiches, atelier, guides, quiz) sous « Espèces », dont le
  * sommaire est `LearnNav`.
@@ -53,7 +51,7 @@ export const APP_DESTINATIONS: AppDestination[] = [
   { href: '/veterinaires', labelKey: 'nav.vets', icon: Stethoscope, match: ['/veterinaires'], railOnly: true },
   { href: '/magasin', labelKey: 'common.shop', icon: Store, match: ['/magasin'] },
   { href: '/communaute', labelKey: 'nav.community', icon: MessagesSquare, match: ['/communaute'], feature: 'community' },
-  { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres', '/depenses'], topbar: true },
+  { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres', '/depenses'], railOnly: true },
 ];
 
 const isActive = (path: string, prefixes: string[]) =>
@@ -70,7 +68,7 @@ export interface AppShellProps {
  * de l'en-tête marketing (`MarketingHeader`, landing et pages légales).
  *  - mobile (< 1024 px) : barre haute minimale + barre d'onglets en bas (safe areas, 56 px) ;
  *  - bureau (≥ 1024 px) : rail latéral de 240 px (marque, destinations, compte) + contenu.
- * Le bas du rail (et la barre haute en mobile) porte le profil, ou, en mode invité,
+ * Le bas du rail porte le profil ; sur mobile, le menu permanent donne accès au compte. En mode invité,
  * « Invité · Créer un compte » : l'app reste utilisable sans compte.
  * La coquille rend `<main id="main-content">` : le layout du groupe `(app)` ne doit pas en ajouter.
  */
@@ -80,8 +78,7 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
   const { user, isLoading, logout } = useAuth();
   const community = useCommunityAvailability(Boolean(user));
   const communityOpen = community === 'available' || (!isLoading && !user && community === 'unknown');
-  const tabs = destinations.filter((item) => !item.railOnly && !item.topbar).slice(0, 5);
-  const topbarDestinations = destinations.filter((item) => item.topbar);
+  const tabs = destinations.filter((item) => !item.railOnly).slice(0, 5);
   // Invité (sans e-mail) : pictogramme de profil au trait plutôt que des initiales factices.
   const initials = user?.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-4" strokeWidth={1.5} />;
   // Session invité (sans e-mail) : même emplacement que sans session, mais l'invitation mène à la
@@ -176,18 +173,6 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
           </Link>
         ) : null}
         <div className="app-shell__controls">
-          {topbarDestinations.map(({ href, labelKey, icon: Icon, match }) => (
-            <Link
-              key={href}
-              href={href}
-              className="theme-toggle app-shell__topbar-destination"
-              aria-label={t(labelKey)}
-              title={t(labelKey)}
-              aria-current={isActive(pathname, match) ? 'page' : undefined}
-            >
-              <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-            </Link>
-          ))}
           <ThemeToggle />
           <QuickNavigation communityOpen={community === 'available'} communityMember={Boolean(user && !guestSession)} createAccountHref={!isLoading && (!user || guestSession) ? createAccountHref : undefined} onLogout={user && !guestSession ? logout : undefined} />
         </div>

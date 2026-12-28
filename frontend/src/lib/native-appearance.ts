@@ -8,32 +8,35 @@
  */
 import { registerPlugin } from '@capacitor/core';
 import { getPlatform, isNative } from './platform';
+import type { Theme } from './theme';
 
 interface AppearanceApi {
-  apply(options: Record<'dark', boolean>): Promise<void>;
+  apply(options: { 'dark': boolean; theme: Theme }): Promise<void>;
 }
 
 // Jamais renvoyé par une fonction async (voir `platform.ts`).
 const Appearance = registerPlugin<AppearanceApi>('Appearance');
 
-async function applyAppearance(onDark: boolean): Promise<void> {
+async function applyAppearance(theme: Theme): Promise<void> {
+  const onDark = theme === 'dark';
   const { StatusBar, Style } = await import('@capacitor/status-bar');
   await Promise.allSettled([
     // `Style.Dark` désigne un fond sombre, donc des icônes claires.
     StatusBar.setStyle({ style: onDark ? Style.Dark : Style.Light }),
-    getPlatform() === 'android' ? Appearance.apply({ 'dark': onDark }) : undefined,
+    getPlatform() === 'android' ? Appearance.apply({ 'dark': onDark, theme }) : undefined,
   ]);
 }
 
 /** Applique le thème courant puis suit ses changements. Renvoie la fonction d'arrêt. */
 export function followAppearance(root: HTMLElement = document.documentElement): () => void {
   if (!isNative()) return () => undefined;
-  let current: boolean | null = null;
+  let current: Theme | null = null;
   const update = () => {
-    const dark = root.dataset.theme === 'dark';
-    if (dark === current) return;
-    current = dark;
-    void applyAppearance(dark).catch(() => undefined);
+    const saved = root.dataset.theme;
+    const theme: Theme = saved === 'natural' || saved === 'dark' ? saved : 'light';
+    if (theme === current) return;
+    current = theme;
+    void applyAppearance(theme).catch(() => undefined);
   };
   update();
   const observer = new MutationObserver(update);

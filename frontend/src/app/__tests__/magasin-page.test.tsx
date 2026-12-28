@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { AnchorHTMLAttributes } from 'react';
 import { parseAffiliateLinks } from '@/lib/shop/affiliate';
@@ -36,16 +36,18 @@ beforeEach(() => {
   window.history.replaceState({}, '', '/fr/magasin?rayon=terrarium');
 });
 
-const names = () => screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+const online = () => within(screen.getByRole('region', { name: 'Boutiques en ligne' }));
+const names = () => online().getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
 
 it('ouvre le rayon demandé, et le pays choisi reste mémorisé', () => {
   open();
-  expect(screen.getByLabelText('Rayon')).toHaveValue('terrarium');
+  expect(online().getByLabelText('Rayon', { exact: true })).toHaveValue('terrarium');
   expect(names()).toContain('La Ferme Tropicale');
   expect(names()).not.toContain('Wanimo');
-  expect(screen.getByRole('status')).toHaveTextContent(`${names().length} magasins`);
+  expect(online().getByRole('status')).toHaveTextContent(`${names().length} magasins`);
+  expect(screen.getByRole('region', { name: 'Animaleries près de chez vous' })).toBeVisible();
 
-  fireEvent.change(screen.getByLabelText('Rayon'), { target: { value: '' } });
+  fireEvent.change(online().getByLabelText('Rayon', { exact: true }), { target: { value: '' } });
   expect(names()).toContain('Wanimo');
   fireEvent.change(screen.getByLabelText('Pays'), { target: { value: 'BE' } });
   expect(names()).toContain('Ornibird');

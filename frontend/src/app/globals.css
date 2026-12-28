@@ -8,7 +8,7 @@
  * Contrat complet (principes, jetons, composants, migration) : frontend/docs/DESIGN.md.
  *
  * Organisation de ce fichier :
- *   1. Jetons (variables CSS) — clair puis sombre (choix mémorisé / système)
+ *   1. Jetons (variables CSS) — clair, naturel, puis sombre (choix mémorisé / système)
  *   2. Couleurs — palette Tailwind par défaut retirée (remise à zéro avant les jetons)
  *   3. Pont Tailwind 4 — jetons sémantiques exposés en utilitaires (bg-paper, text-ink…)
  *   4. @layer base — typographie, focus, liens, impression ; @layer forms — champs de formulaire
@@ -24,24 +24,24 @@
   color-scheme: light;
 
   /* Fonds et encres */
-  --paper: #f6f3ec; /* fond de page : papier */
-  --surface: #fffdf8; /* cartes, champs */
-  --sunken: #efebe2; /* creux : en-têtes de tableau, zones secondaires */
-  --ink: #1d2b24; /* texte principal — 13,3:1 sur papier, 14,5:1 sur surface */
-  --ink-2: #5b655e; /* texte secondaire — 5,5:1 sur papier, 6,0:1 sur surface */
-  --ink-3: #80877f; /* décoratif / icônes uniquement (≥ 3:1), jamais pour du texte utile */
+  --paper: #ffffff; /* fond clair lumineux */
+  --surface: #f9fbfa; /* cartes, champs */
+  --sunken: #edf2ef; /* creux : en-têtes de tableau, zones secondaires */
+  --ink: #1d2b24; /* texte principal */
+  --ink-2: #5b655e; /* texte secondaire */
+  --ink-3: #758178; /* décoratif / icônes uniquement (≥ 3:1), jamais pour du texte utile */
 
   /* Filets */
-  --line: #e2dccf; /* filet fin, séparateurs */
-  --line-strong: #cdc5b4; /* filet appuyé, bordure de carte interactive */
-  --line-field: #8c8576; /* bordure de champ — 3,3:1 sur papier, 3,6:1 sur surface (WCAG 1.4.11) */
+  --line: #dfe6e1; /* filet fin, séparateurs */
+  --line-strong: #c5d0c8; /* filet appuyé, bordure de carte interactive */
+  --line-field: #7d8b82; /* bordure de champ — ≥ 3:1 (WCAG 1.4.11) */
 
   /* Accent « mousse » */
   --accent: #2f5d46; /* boutons, pastilles — texte clair dessus 7,4:1 */
   --accent-strong: #234836; /* survol */
   --accent-soft: #e3ece4; /* aplats légers */
   --accent-text: #2f5d46; /* accent utilisé comme texte (liens) */
-  --on-accent: #fffdf8;
+  --on-accent: #ffffff;
 
   /* Statuts */
   --ok: #2f6b4f;
@@ -51,7 +51,7 @@
   --danger: #a63a2a;
   --danger-strong: #8a2f21;
   --danger-soft: #f7e4df;
-  --on-danger: #fffdf8;
+  --on-danger: #ffffff;
   --info: #2d5b7a;
   --info-soft: #e1ebf2;
 
@@ -98,6 +98,19 @@
   :root {
     --gutter: 24px;
   }
+}
+
+/* Le thème Naturel conserve exactement la palette claire précédente. */
+:root[data-theme='natural'] {
+  --paper: #f6f3ec;
+  --surface: #fffdf8;
+  --sunken: #efebe2;
+  --ink-3: #80877f;
+  --line: #e2dccf;
+  --line-strong: #cdc5b4;
+  --line-field: #8c8576;
+  --on-accent: #fffdf8;
+  --on-danger: #fffdf8;
 }
 
 :root[data-theme='dark'] {
@@ -149,12 +162,19 @@
   --ink-2: #4e5851;
   --line: var(--tint-line);
 }
-[data-place='dog'] { --tint: #f6dfd1; --tint-line: #e4c4b1; }
-[data-place='cat'] { --tint: #e8e2ee; --tint-line: #cfc5da; }
-[data-place='desert'] { --tint: #f7e6c8; --tint-line: #e3cba1; }
-[data-place='water'] { --tint: #d9eae4; --tint-line: #b4d0c7; }
-[data-place='garden'] { --tint: #e4ead4; --tint-line: #c6d0ae; }
-[data-place='aviary'] { --tint: #dceaef; --tint-line: #b8cfd8; }
+[data-place='dog'] { --tint: #fdf7f4; --tint-line: #eadfd9; }
+[data-place='cat'] { --tint: #f9f7fb; --tint-line: #e4dfe8; }
+[data-place='desert'] { --tint: #fdf9f1; --tint-line: #ece3d4; }
+[data-place='water'] { --tint: #f4faf8; --tint-line: #dce8e3; }
+[data-place='garden'] { --tint: #f7faf1; --tint-line: #e2e8d8; }
+[data-place='aviary'] { --tint: #f5fafc; --tint-line: #dce8ed; }
+/* En Naturel, les six teintes originales restent intactes. */
+:root[data-theme='natural'] [data-place='dog'] { --tint: #f6dfd1; --tint-line: #e4c4b1; }
+:root[data-theme='natural'] [data-place='cat'] { --tint: #e8e2ee; --tint-line: #cfc5da; }
+:root[data-theme='natural'] [data-place='desert'] { --tint: #f7e6c8; --tint-line: #e3cba1; }
+:root[data-theme='natural'] [data-place='water'] { --tint: #d9eae4; --tint-line: #b4d0c7; }
+:root[data-theme='natural'] [data-place='garden'] { --tint: #e4ead4; --tint-line: #c6d0ae; }
+:root[data-theme='natural'] [data-place='aviary'] { --tint: #dceaef; --tint-line: #b8cfd8; }
 :root[data-theme='dark'] [data-place] { --ink-2: #b9beb6; }
 :root[data-theme='dark'] [data-place='dog'] { --tint: #33211b; --tint-line: #513830; }
 :root[data-theme='dark'] [data-place='cat'] { --tint: #2f2220; --tint-line: #4d3a36; }
@@ -750,16 +770,10 @@
     flex: none;
     gap: 4px;
   }
-  /* Quatre commandes de 44 px : le raccourci de compte remplace l'invitation textuelle
-     sur les petits écrans. « Créer un compte » reste dans le menu et l'écran invité. */
+  /* Trois commandes de 44 px. « Créer un compte » reste dans le menu et l'écran invité. */
   @media (max-width: 599.98px) {
     .app-shell__topbar { gap: 4px; }
     .app-shell__topbar > .app-shell__guest-cta { display: none; }
-  }
-  .app-shell__topbar-destination[aria-current='page'] {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    border-color: var(--accent);
   }
   @media (max-width: 359.98px) {
     .app-shell__topbar .site-brand__name {

@@ -14,7 +14,7 @@ export interface StudioChecklistProps {
   checked: ReadonlySet<string>;
   numbers: ReadonlyMap<string, number>;
   onToggle: (code: string) => void;
-  onShow: (itemId: string) => void;
+  onShow?: (itemId: string) => void;
 }
 
 /** La liste complète, par rayon : à cocher au fil des achats, avec la raison et la source de chaque ligne. */
@@ -56,7 +56,7 @@ export function StudioChecklist({ species, entries, checked, numbers, onToggle, 
                       <p className="m-0 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-2">
                         {!entry.required ? <Badge>{t('checklist.optional')}</Badge> : null}
                         <BuyLink term={studioTerm(species, entry.code, entry.details)} item={t(`items.${entry.code}.name`)} aisle={studioAisle(species)} />
-                        {number !== undefined && entry.sceneItemId ? (
+                        {onShow && number !== undefined && entry.sceneItemId ? (
                           <button type="button" onClick={() => onShow(entry.sceneItemId!)} className="noprint inline-flex min-h-6 items-center text-accent-text underline underline-offset-2 pointer-coarse:min-h-11">
                             {t('checklist.showInScene', { number })}
                           </button>

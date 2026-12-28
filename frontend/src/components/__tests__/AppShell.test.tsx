@@ -36,19 +36,19 @@ describe('AppShell', () => {
   });
   const hrefs = (nav: HTMLElement) => within(nav).getAllByRole('link').map((link) => link.getAttribute('href'));
 
-  it('connecté : compte, menu, thème et loupe restent accessibles dans la barre haute', () => {
+  it('connecté : menu, thème et loupe restent accessibles sans raccourci Compte', () => {
     mockedAuth.mockReturnValue({ user: { email: 'smoke@captivia.test' }, isLoading: false, logout });
     render(<AppShell>…</AppShell>);
     const banner = screen.getByRole('banner');
-    expect(within(banner).getByRole('link', { name: 'nav.account' })).toHaveAttribute('href', '/parametres');
-    expect(within(banner).getByRole('button', { name: 'settings.themeTitle' })).toBeInTheDocument();
+    expect(within(banner).queryByRole('link', { name: 'nav.account' })).not.toBeInTheDocument();
+    expect(within(banner).getByRole('button', { name: 'settings.themeToggle' })).toBeInTheDocument();
     expect(within(banner).getByRole('button', { name: 'home.openMenu' })).toBeInTheDocument();
     expect(within(banner).getByRole('button', { name: 'nav.quick.search' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'home.openMenu' })).toHaveLength(2);
     expect(screen.getAllByRole('button', { name: 'nav.quick.search' })).toHaveLength(2);
   });
 
-  it('communauté fermée : cinq emplacements stables, Compte en haut et Communauté annoncée', () => {
+  it('communauté fermée : cinq emplacements stables, Compte dans le rail et Communauté annoncée', () => {
     mockedAuth.mockReturnValue({ user: { email: 'smoke@captivia.test' }, isLoading: false, logout });
     render(
       <AppShell>
@@ -60,7 +60,7 @@ describe('AppShell', () => {
     expect(within(tabbar).getAllByRole('listitem')).toHaveLength(5);
     expect(within(tabbar).getByText('nav.community').parentElement).toHaveAttribute('aria-disabled', 'true');
     expect(within(tabbar).getByText('nav.soon')).toBeInTheDocument();
-    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'nav.account' })).toHaveAttribute('href', '/parametres');
+    expect(within(screen.getByRole('banner')).queryByRole('link', { name: 'nav.account' })).not.toBeInTheDocument();
     // Communauté : « bientôt » dans le rail tant que l'API n'a pas confirmé le volet.
     expect(within(rail).getAllByRole('listitem')).toHaveLength(APP_DESTINATIONS.length);
     expect(hrefs(rail)).toEqual(['/mes-animaux', '/agenda', '/especes', '/veterinaires', '/magasin', '/parametres']);
@@ -107,7 +107,8 @@ describe('AppShell', () => {
     render(<AppShell>…</AppShell>);
     const hrefs = screen.getAllByRole('link', { current: 'page' }).map((link) => link.getAttribute('href'));
     expect(new Set(hrefs)).toEqual(new Set(['/parametres']));
-    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'nav.account', current: 'page' })).toHaveAttribute('href', '/parametres');
+    expect(within(railAndTabs().rail).getByRole('link', { name: 'nav.account', current: 'page' })).toHaveAttribute('href', '/parametres');
+    expect(within(screen.getByRole('banner')).queryByRole('link', { name: 'nav.account' })).not.toBeInTheDocument();
     expect(within(railAndTabs().tabbar).queryByRole('link', { name: 'nav.account' })).not.toBeInTheDocument();
   });
 
@@ -126,7 +127,7 @@ describe('AppShell', () => {
     const { rail, tabbar } = railAndTabs();
     expect(hrefs(rail)).toContain('/communaute');
     expect(hrefs(tabbar)).toEqual(['/mes-animaux', '/agenda', '/especes', '/magasin', '/communaute']);
-    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'nav.account' })).toHaveAttribute('href', '/parametres');
+    expect(within(screen.getByRole('banner')).queryByRole('link', { name: 'nav.account' })).not.toBeInTheDocument();
   });
 
   it('Communauté fermée : « bientôt », désactivée, sans lien mort', () => {

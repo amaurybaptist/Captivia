@@ -11,6 +11,7 @@ import { placeOf, type Place } from '@/lib/place';
 import { animalDetailPath } from '@/lib/platform';
 import type { SpeciesSheet } from '@/lib/today';
 import { formatDay, formatTime, shiftDay } from '@/lib/zoned-time';
+import AnimalPhoto from '@/components/ui/AnimalPhoto';
 import { Alert, Button, PlaceScene, Skeleton, SkeletonGroup, buttonClasses, silhouetteKindOf } from '@/components/ui';
 import { CareRow, type CareRowProps } from '@/components/care/CareRow';
 
@@ -93,12 +94,17 @@ export function DayCard({ status, items, animals, species, next, today, timeZone
       </div>
 
       <article data-place={placeFor(hero)} className="cv-bleed overflow-hidden rounded-card bg-tint">
-        <PlaceScene
-          place={placeFor(hero)}
-          photo={hero?.photos?.[0]}
-          alt={hero?.photos?.[0] ? t('today.photoAlt', { name: hero.name }) : ''}
-          className="aspect-[8/5] sm:aspect-[2/1]"
-        />
+        {hero?.photos?.[0] ? (
+          <AnimalPhoto
+            src={hero.photos[0]}
+            alt={t('today.photoAlt', { name: hero.name })}
+            openLabel={t('animals.photo.viewFull', { name: hero.name })}
+            unavailableLabel={t('animals.photo.unavailable')}
+            className="aspect-[8/5] sm:aspect-[2/1]"
+            fallback={<PlaceScene place={placeFor(hero)} className="size-full" />}
+            priority
+          />
+        ) : <PlaceScene place={placeFor(hero)} className="aspect-[8/5] sm:aspect-[2/1]" />}
         <div className="grid gap-4 px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-4">
           {hero && name ? (
             <h3 className="m-0 font-sans text-body font-semibold tracking-normal">
@@ -173,7 +179,16 @@ export function DayCard({ status, items, animals, species, next, today, timeZone
                 data-place={place}
                 className="grid grid-cols-[5.5rem_minmax(0,1fr)] overflow-hidden rounded-card bg-tint sm:grid-cols-[9rem_minmax(0,1fr)]"
               >
-                <PlaceScene place={place} photo={animal?.photos?.[0]} sizes="144px" thumb />
+                {animal?.photos?.[0] ? (
+                  <AnimalPhoto
+                    src={animal.photos[0]}
+                    alt={t('today.photoAlt', { name: animal.name })}
+                    openLabel={t('animals.photo.viewFull', { name: animal.name })}
+                    unavailableLabel={t('animals.photo.unavailable')}
+                    fallback={<PlaceScene place={place} sizes="144px" className="size-full" thumb />}
+                    compact
+                  />
+                ) : <PlaceScene place={place} sizes="144px" thumb />}
                 <div className="min-w-0 px-4 pt-3 pb-1">
                   {group.animalName ? (
                     <h3 className="m-0 font-display text-h4 font-semibold text-ink">

@@ -16,9 +16,9 @@ describe('offre', () => {
     for (const key of ['record', 'reminders', 'species', 'habitat']) expect(byKey[key].guest).toBe(true);
   });
 
-  it('page publique, projets d’habitat et reproduction : Premium seulement', () => {
+  it('accès vétérinaire, page publique, projets d’habitat et reproduction : Premium seulement', () => {
     const premiumOnly = OFFER_FEATURES.filter((feature) => !feature.free && feature.premium).map((feature) => feature.key);
-    expect(premiumOnly).toEqual(['publicPage', 'habitatProjects', 'breeding']);
+    expect(premiumOnly).toEqual(['vetQr', 'medicalFilters', 'clinicalVisit', 'publicPage', 'habitatProjects', 'breeding']);
   });
 
   it('chaque formule comprend au moins la précédente', () => {
