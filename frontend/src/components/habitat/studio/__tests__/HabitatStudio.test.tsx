@@ -51,6 +51,22 @@ describe('HabitatStudio', () => {
     expect(screen.queryByRole('button', { name: 'Modifier le décor' })).not.toBeInTheDocument();
   });
 
+  it('le plan de repli permet de désactiver et réactiver les repères sans masquer la liste', async () => {
+    await open();
+    const markers = screen.getByRole('button', { name: 'Repères', exact: true });
+    const details = screen.getAllByRole('button', { name: /^Voir le repère/ });
+    fireEvent.click(details[0]);
+    expect(screen.getByRole('button', { name: 'Fermer le détail' })).toBeVisible();
+    fireEvent.click(markers);
+    expect(markers).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByRole('button', { name: 'Fermer le détail' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Voir le repère/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Aquarium' })).toBeVisible();
+    fireEvent.click(markers);
+    expect(markers).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('button', { name: /^Voir le repère/ })).toHaveLength(details.length);
+  });
+
   it('la taille change le verdict et les quantités en direct', async () => {
     mockSearch = 'espece=leopard&l=120&p=60&h=60';
     await open();

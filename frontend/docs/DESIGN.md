@@ -1042,3 +1042,8 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   petits déplacements uniquement si l'espace est libre et sans quitter le support ; les poissons
   conservent leur animation. Pause et préférence de mouvement réduit conservées. Pas de nouvelle
   image ni de modèle externe.
+- La commande « Modifier le décor » désactive automatiquement les repères. Si l’utilisateur
+  désactive les repères en consultation, les bulles de détail se ferment et les objets de la scène
+  ne captent plus de clic de consultation. En édition, la sélection sert uniquement aux outils du
+  décor ; même si les repères sont réaffichés, aucune fiche explicative ne recouvre la scène.
+  Les explications restent dans la liste de matériel et dans la consultation avec repères.

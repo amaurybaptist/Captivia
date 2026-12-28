@@ -85,6 +85,8 @@ export interface StudioSceneProps {
   measures: { width: string; depth: string; height: string } | null;
   activeItemId: string | null;
   onSelect: (itemId: string | null) => void;
+  /** En consultation sans repères, aucun objet ne capture de clic. Le jeu garde son comportement. */
+  selectMeshes?: boolean;
   /** Mode édition : les décors non verrouillés se déplacent en glissant. */
   onMove?: (itemId: string, position: Vec3) => void;
   onDrag?: (dragging: boolean) => void;
@@ -1026,7 +1028,7 @@ function Capture({ onCapture }: { onCapture: StudioSceneProps['onCapture'] }) {
 
 /* ── Scène ───────────────────────────────────────────────────────────────────────────────────── */
 
-function Movable({ item, selected, onSelect, onMove, onDrag, children }: { item: SceneItem; selected: boolean; onSelect: () => void; onMove?: StudioSceneProps['onMove']; onDrag: (dragging: boolean) => void; children: ReactNode }) {
+function Movable({ item, selected, onSelect, onMove, onDrag, children }: { item: SceneItem; selected: boolean; onSelect?: () => void; onMove?: StudioSceneProps['onMove']; onDrag: (dragging: boolean) => void; children: ReactNode }) {
   const grab = useRef<{ plane: Plane; offset: Vector3 } | null>(null);
   const editable = Boolean(onMove) && !item.locked;
   const down = (event: ThreeEvent<PointerEvent>) => {
@@ -1038,7 +1040,7 @@ function Movable({ item, selected, onSelect, onMove, onDrag, children }: { item:
     grab.current = { plane, offset: hit.sub(new Vector3(...item.position)) };
     (event.target as Element | null)?.setPointerCapture?.(event.pointerId);
     onDrag(true);
-    onSelect();
+    onSelect?.();
   };
   const move = (event: ThreeEvent<PointerEvent>) => {
     if (!grab.current || !onMove) return;
@@ -1056,14 +1058,14 @@ function Movable({ item, selected, onSelect, onMove, onDrag, children }: { item:
     <group
       position={item.position}
       rotation={[0, item.rotation, 0]}
-      onClick={(event) => {
+      onClick={onSelect ? (event) => {
         event.stopPropagation();
         onSelect();
-      }}
-      onPointerDown={down}
-      onPointerMove={move}
-      onPointerUp={up}
-      onPointerCancel={up}
+      } : undefined}
+      onPointerDown={editable ? down : undefined}
+      onPointerMove={editable ? move : undefined}
+      onPointerUp={editable ? up : undefined}
+      onPointerCancel={editable ? up : undefined}
     >
       {children}
       {selected ? (
@@ -1077,7 +1079,7 @@ function Movable({ item, selected, onSelect, onMove, onDrag, children }: { item:
 }
 
 export default function StudioScene(props: StudioSceneProps) {
-  const { species, dimensions: d, sizing, items, markers, tags, measures, activeItemId, onSelect, onMove, onDrag, view, animate, animals, onCapture, onFailure, lid, strongFlow } = props;
+  const { species, dimensions: d, sizing, items, markers, tags, measures, activeItemId, onSelect, selectMeshes = true, onMove, onDrag, view, animate, animals, onCapture, onFailure, lid, strongFlow } = props;
   const t = useTranslations('habitatStudio.scene');
   const controls = useRef<OrbitControlsImpl | null>(null);
   const zoomerRef = useRef<Zoomer | null>(null);
@@ -1188,7 +1190,7 @@ export default function StudioScene(props: StudioSceneProps) {
         {water !== null ? <Water dimensions={d} level={water} marine={species.layout === 'marine'} /> : null}
         {strongFlow && water !== null ? <StrongFlow items={items} dimensions={d} level={water} /> : null}
         {items.map((item) => (
-          <Movable key={item.id} item={item} selected={activeItemId === item.id} onSelect={() => onSelect(item.id)} onMove={onMove} onDrag={drag}>
+          <Movable key={item.id} item={item} selected={activeItemId === item.id} onSelect={selectMeshes ? () => onSelect(item.id) : undefined} onMove={onMove} onDrag={drag}>
             <ItemMesh item={item} water={aquatic || (species.layout === 'paludarium' && item.position[1] < (water ?? 0))} reach={Math.max(0.05, h - sizing.substrateCm / 100)} />
           </Movable>
         ))}

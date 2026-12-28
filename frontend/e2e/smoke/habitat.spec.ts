@@ -155,7 +155,6 @@ test.describe('Atelier d’habitat', () => {
     api.user.isPremium = true;
     await signIn(page, { isPremium: true });
     await openScene(page);
-    await page.getByRole('button', { name: 'Modifier le décor' }).click();
     await page.getByRole('group', { name: 'Affichage de la scène' }).getByRole('button', { name: 'De dessus' }).click();
     const marker = page.getByRole('button', { name: /^\d+\. Cachette côté chaud/ });
     await expect(marker).toBeVisible();
@@ -164,12 +163,16 @@ test.describe('Atelier d’habitat', () => {
     const before = await place();
     const width = await page.locator('[data-point="measure-width"]').evaluate((node) => (node as HTMLElement).style.transform);
     const box = (await marker.boundingBox())!;
-    // Sans les repères, le doigt se pose sur le décor lui-même.
+    // L'entrée dans l'éditeur masque automatiquement les repères, puis le doigt
+    // se pose sur le décor lui-même. Ni l'ancien repère ni le détail ne couvrent le mouvement.
     const markers = page.getByRole('button', { name: 'Repères', exact: true });
-    await markers.dispatchEvent('click');
+    await page.getByRole('button', { name: 'Modifier le décor' }).dispatchEvent('click');
+    await expect(markers).toHaveAttribute('aria-pressed', 'false');
     await expect(marker).toHaveCount(0);
+    await expect(page.locator('.habitat-studio-card')).toHaveCount(0);
     const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     await gesture(page, (t) => [{ x: from.x + t * 10, y: from.y - t * 50 }]);
+    await expect(page.locator('.habitat-studio-card')).toHaveCount(0);
     await markers.dispatchEvent('click');
     await expect(marker).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBe(0);

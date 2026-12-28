@@ -93,6 +93,7 @@ export default function HabitatStudio() {
   const [paused, setPaused] = useState(false);
   const [showMarkers, setShowMarkers] = useState(true);
   const [editing, setEditing] = useState(false);
+  const editingScene = canEdit && editing;
   const dragStart = useRef<HabitatSnapshot | null>(null);
   const dragMoved = useRef(false);
   const [view, setView] = useState<{ name: SceneView; key: number }>({ name: 'three-quarter', key: 0 });
@@ -284,16 +285,30 @@ export default function HabitatStudio() {
     setActive(id);
     setNotice('');
   };
+  const toggleMarkers = () => {
+    if (showMarkers && !editingScene) select(null);
+    setShowMarkers(!showMarkers);
+  };
+  const toggleEditor = () => {
+    select(null);
+    if (!editing) {
+      // Un décor se manipule directement, sans infobulle ni cible HTML au-dessus.
+      setShowMarkers(false);
+      if (!sceneFailed) setMode('3d');
+    }
+    setEditing(!editing);
+  };
   const toggleSize = () => {
     setSizeOpen(!sizeOpen);
     // Ouvert, le panneau tient à l'écran avec la cuve : la page remonte la scène sous la barre du haut.
     if (!sizeOpen) requestAnimationFrame(() => stage.current?.scrollIntoView?.({ behavior: motionAllowed ? 'smooth' : 'auto', block: 'start' }));
   };
   const showInScene = (id: string) => {
+    // Le lien explicite de la liste reste utilisable quand les repères sont visibles.
+    if (!showMarkers || editingScene) return;
     if (!sceneFailed) setMode('3d');
-    setShowMarkers(true);
     setActive(id);
-    stage.current?.scrollIntoView({ behavior: motionAllowed ? 'smooth' : 'auto', block: 'start' });
+    stage.current?.scrollIntoView?.({ behavior: motionAllowed ? 'smooth' : 'auto', block: 'start' });
   };
   const editItem = (next: SceneItem) => {
     if (!canEdit || next.locked) return;
@@ -395,7 +410,9 @@ export default function HabitatStudio() {
     }
   };
 
-  const plan = <StudioPlan dimensions={dimensions} items={items} markers={markers} measures={measures} activeItemId={active} title={t('plan.title', { species: name, size: formatDimensions(locale, dimensions) })} />;
+  const planTitle = t('plan.title', { species: name, size: formatDimensions(locale, dimensions) });
+  const plan = <StudioPlan dimensions={dimensions} items={items} markers={showMarkers ? markers : []} measures={measures} activeItemId={editingScene || showMarkers ? active : null} title={planTitle} />;
+  const printablePlan = <StudioPlan dimensions={dimensions} items={items} markers={markers} measures={measures} title={planTitle} />;
   const sceneOn = mode === '3d' && !sceneFailed;
   const toggle = buttonClasses({ size: 'sm', variant: 'secondary', className: 'aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-text' });
 
@@ -417,10 +434,11 @@ export default function HabitatStudio() {
                     markers={showMarkers ? markers : []}
                     tags={showMarkers ? tags : []}
                     measures={showMarkers ? measures : null}
-                    activeItemId={active}
+                    activeItemId={editingScene || showMarkers ? active : null}
+                    selectMeshes={showMarkers || editingScene}
                     onSelect={select}
-                    onMove={canEdit && editing ? moveItem : undefined}
-                    onDrag={canEdit && editing ? drag : undefined}
+                    onMove={editingScene ? moveItem : undefined}
+                    onDrag={editingScene ? drag : undefined}
                     view={view}
                     animate={animate}
                     animals={drawnAnimals(species, sizing)}
@@ -434,7 +452,7 @@ export default function HabitatStudio() {
               ) : (
                 <div className="habitat-studio-plan p-4 sm:p-8">{plan}</div>
               )}
-              {selected ? (
+              {selected && showMarkers && !editingScene ? (
                 <div className="habitat-studio-card" aria-live="polite">
                   <div className="flex items-start justify-between gap-3">
                     <p className="m-0 font-display text-h4 text-ink">
@@ -477,7 +495,7 @@ export default function HabitatStudio() {
 
           <div className="noprint flex flex-wrap items-center gap-2" role="group" aria-label={t('scene.toolbar')}>
             {canEdit ? (
-              <Button size="sm" variant={editing ? 'secondary' : 'primary'} iconStart={<Pencil size={16} />} aria-expanded={editing} aria-controls="habitat-editor" onClick={() => { setEditing((value) => !value); if (!editing && !sceneFailed) setMode('3d'); }}>
+              <Button size="sm" variant={editing ? 'secondary' : 'primary'} iconStart={<Pencil size={16} />} aria-expanded={editing} aria-controls="habitat-editor" onClick={toggleEditor}>
                 {editing ? t('editor.stop') : t('editor.start')}
               </Button>
             ) : (
@@ -495,9 +513,6 @@ export default function HabitatStudio() {
                     {t(`scene.views.${viewName}`)}
                   </Button>
                 ))}
-                <button type="button" className={toggle} aria-pressed={showMarkers} onClick={() => setShowMarkers((value) => !value)}>
-                  {t('scene.markers')}
-                </button>
                 {motionAllowed && (sizing.waterLevelCm !== null || species.group === 'bird' || species.group === 'reptile') ? (
                   <Button size="sm" variant="secondary" iconStart={paused ? <Play size={16} /> : <Pause size={16} />} onClick={() => setPaused((value) => !value)}>
                     {species.group === 'bird' || species.group === 'reptile' ? (paused ? t('scene.playAnimals') : t('scene.pauseAnimals')) : (paused ? t('scene.play') : t('scene.pause'))}
@@ -505,6 +520,9 @@ export default function HabitatStudio() {
                 ) : null}
               </>
             ) : null}
+            <button type="button" className={toggle} aria-pressed={showMarkers} onClick={toggleMarkers}>
+              {t('scene.markers')}
+            </button>
             <Button
               size="sm"
               variant="secondary"
@@ -639,14 +657,14 @@ export default function HabitatStudio() {
             </span>
           }
         />
-        <div ref={printPlan} className="hidden max-w-xl print:block">{plan}</div>
+        <div ref={printPlan} className="hidden max-w-xl print:block">{printablePlan}</div>
         <BuyNote aisle={studioAisle(species)} />
         <StudioChecklist
           species={species}
           entries={checklist}
           checked={checked}
           numbers={numbers}
-          onShow={showInScene}
+          onShow={showMarkers && !editingScene ? showInScene : undefined}
           onToggle={(code) => setSnapshot((previous) => ({ ...previous, checked: previous.checked.includes(code) ? previous.checked.filter((c) => c !== code) : [...previous.checked, code] }))}
         />
       </section>
