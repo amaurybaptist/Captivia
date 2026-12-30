@@ -61,6 +61,9 @@ const webConfig: NextConfig = {
   // 404 des adresses inconnues : document complet rendu par le serveur (src/app/global-not-found.tsx).
   experimental: {
     globalNotFound: true,
+    // Build conteneur : limiter les processus de prérendu sur les machines de build à RAM bornée.
+    // Sans cette variable, Netlify et la CI conservent leurs réglages habituels.
+    ...(process.env.CAPTIVIA_BUILD_CPUS === '2' ? { cpus: 2 } : {}),
     // Sous 20 Ko (seuil par défaut), les morceaux communs sont recopiés dans plusieurs fichiers d'une
     // même page. À 10 Ko : 15 à 25 Ko de scripts en moins par page, pour une dizaine de fichiers de plus.
     turbopackChunking: { minChunkSize: 10_000 },
