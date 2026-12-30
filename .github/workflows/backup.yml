@@ -53,7 +53,7 @@ jobs:
     services:
       # Base jetable de la restauration de contrôle.
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_USER: controle
           POSTGRES_PASSWORD: controle
@@ -68,7 +68,7 @@ jobs:
     env:
       # Le client pg_dump doit être de version >= celle du serveur Neon, et l'image ci-dessus de
       # la même version : à augmenter ensemble si le projet Neon change de version majeure.
-      PG_VERSION: '17'
+      PG_VERSION: '18'
     steps:
       - uses: actions/checkout@v7
 
