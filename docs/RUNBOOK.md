@@ -163,9 +163,9 @@ Un rollback de code **ne défait pas les migrations** : les migrations doivent r
 
 - **Neon** : historique et restauration (PITR) selon l'offre ; sur l'offre Free l'historique est très court (`docs/DEPLOY.md` §8). Voir la documentation Neon.
 - **Dump logique quotidien** : workflow `Database Backup` (`.github/workflows/backup.yml`), chaque jour à 03:17 UTC, ou à la demande (*Actions* → *Database Backup* → *Run workflow*). Il exécute `scripts/backup-db.sh` (`pg_dump` au format custom), **restaure le dump dans une base jetable** pour vérifier qu'il se lit, le chiffre avec **age**, puis le dépose dans un artefact `database-backup-<run_id>` conservé **30 jours** ou, si les quatre secrets `BACKUP_S3_*` sont posés, dans un bucket privé (Cloudflare R2). Le dépôt étant public, préférer R2 : un artefact, même chiffré, est téléchargeable par toute personne connectée à GitHub.
-- La perte de données maximale est d'environ une journée.
+- Après confirmation d'une sauvegarde quotidienne réussie, l'objectif de perte maximale de données est d'environ une journée ; un échec peut allonger cette durée.
 - Sauvegarde absente (secret manquant, échec) : ticket GitHub « **Sauvegarde de la base absente** », fermé à la première sauvegarde réussie. Un dump non chiffré n'est jamais envoyé.
-- Le workflow installe `postgresql-client-17` (variable `PG_VERSION` de `backup.yml`) : le client doit être de version supérieure ou égale à celle du serveur Neon. En cas d'erreur « server version mismatch », augmenter `PG_VERSION`.
+- Le workflow installe le client PostgreSQL (variable `PG_VERSION` de `backup.yml`) : le client doit être de version supérieure ou égale à celle du serveur Neon. En cas d'erreur « server version mismatch », mettre à jour ensemble `PG_VERSION` et l’image PostgreSQL de restauration de contrôle.
 
 ### 3.2 Mise en place (une fois)
 
@@ -185,7 +185,7 @@ Un rollback de code **ne défait pas les migrations** : les migrations doivent r
 
 ⚠️ **Destructif** : la base de production est remplacée par le contenu du dump. Les données créées après la date du dump sont perdues. **Tester d'abord la procédure sur une branche jetable (§3.4).**
 
-Prérequis sur le poste : dépôt cloné, `age`, `psql` et `pg_restore` de version **17 ou supérieure** (un `pg_restore` plus ancien ne lit pas une archive produite par `pg_dump` 17).
+Prérequis sur le poste : dépôt cloné, `age`, `psql` et `pg_restore` de version **au moins égale à celle du `pg_dump`** qui a produit l’archive.
 
 1. **Récupérer le dump** : GitHub → *Actions* → *Database Backup* → exécution voulue → *Artifacts* → `database-backup-<run_id>` (zip) → extraire `captivia-AAAAMMJJ-HHMMSS.dump.age`.
 2. **Déchiffrer** avec la clé privée :
